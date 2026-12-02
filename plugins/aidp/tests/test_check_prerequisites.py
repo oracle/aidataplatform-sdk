@@ -881,6 +881,9 @@ class CheckPrerequisitesTest(unittest.TestCase):
             "references/installation.md",
             "references/troubleshooting.md",
             "references/aidp-target-selection.md",
+            "references/assisted-sign-in.md",
+            "references/install-and-upgrade-prompts.md",
+            "references/oci-profile-validation.md",
             "scripts/check_prerequisites.py",
         ):
             self.assertEqual(

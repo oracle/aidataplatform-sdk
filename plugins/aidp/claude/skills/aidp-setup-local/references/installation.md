@@ -68,6 +68,11 @@ Save new or changed validated `pythonCli` and `ociCli` independently through the
 [context helper](context-cli.md#record-successful-context), then present the
 updated prerequisite summary. Do not save missing or failed selections.
 
+When this final check returns an `add_to_path` action, add one line after the
+result, once: `To use aidp and oci in your own terminal, add <path_hint> to your PATH (for example in ~/.zshrc or ~/.bashrc, or your user Path environment variable on Windows).`
+Name only `aidp` or only `oci` when just one needs it. It is information, not a
+next step; do not ask about it or repeat it.
+
 Run `<environment-python> -m pip check` once per pip environment changed by setup;
 skip it when no packages changed. Block completion only on missing/incompatible
 requirements needed by OCI CLI/SDK, AIDP CLI/client or their dependencies.

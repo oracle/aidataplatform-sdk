@@ -112,7 +112,7 @@ Do not run the individual version commands yourself while the script can run, an
   - `add_to_path` is a session-scoped execution adjustment, not a shell-configuration change. It appears only when the selected CLI is not the executable current `PATH` resolves; comparison resolves symlinks. Use its `path_hint` as described below. No approval question or shell startup edit is needed.
 - `ok` and `blocking`: whether every required prerequisite is installed, and which ones are not. The script exits `0` when `ok` is true and `1` otherwise; mismatches or available updates alone do not make it fail, but an invalid or below-minimum AIDP CLI version or an unknown required prerequisite blocks setup. If the Python package probe fails, report validation as incomplete with `prerequisites.aidp_python_client.detail` and stop the pending AIDP operation. Do not report success or infer that packages are missing and offer installation from a failed probe. An unknown latest-published version remains nonblocking.
 
-If the script cannot start, finish the machine-interpreter and assistant-runtime checks above before declaring Python missing. When no compatible interpreter works, bootstrap the summary without Python: report Python and pip as missing, run `oci --version` and `aidp --version` directly for their rows, mark the AIDP Python client and the version results as unknown, and ask the installation question below. Wait for explicit confirmation before installing Python/pip; after self-installation, wait for the user's completion confirmation. Run the script as soon as a compatible interpreter is available, even if pip is missing.
+If the script cannot start, finish the machine-interpreter and assistant-runtime checks above before declaring Python missing. When no compatible interpreter works, bootstrap the summary without Python: report Python and pip as missing, run `oci --version` and `aidp --version` directly for their rows, mark the AIDP Python client and the version results as unknown, and ask the installation question in [install and upgrade prompts](references/install-and-upgrade-prompts.md#missing-prerequisites). Wait for explicit confirmation before installing Python/pip; after self-installation, wait for the user's completion confirmation. Run the script as soon as a compatible interpreter is available, even if pip is missing.
 
 The minimum check compares only the first three numeric components (`major.minor.patch`). Extra build numbers and suffixes do not affect eligibility: `5.1.0`, `5.1.0.36.45595`, and `5.1.0rc1` all satisfy the `5.1.0` minimum. SDK/CLI matching still uses the full version, and upgrade selection compares all numeric components.
 
@@ -141,41 +141,7 @@ When `aidp-cli` triggers the check for a resource request and `ok` is true with 
 
 #### Upgrade prompt: stop and wait
 
-When an `upgrade_aidp_packages` or `install_aidp_packages` action has `command: null`, there is nothing safe to run yet. Never build an install or upgrade command yourself in that case. If `actions` also contains `restore_pip`, offer to run its command first, because no matching release can be verified without pip; after the user agrees and it succeeds, rerun the script. If the index could not be read, first apply the network-permission rerun described above; a rerun that verifies a version returns a command. Otherwise report its `reasons` and `blocked` text in a user-visible reply and do not ask the upgrade question or stop. Continue with the pending request using the installed CLI when it works; when a package is missing or `aidp_cli` is below its required version, setup cannot complete until a matching release can be verified.
-
-When `actions` contains `upgrade_aidp_packages` with a command, this is a stopping point. Do not run the pending AIDP request, including a read-only one, until the user has answered.
-
-1. In a user-visible reply, report its `reasons`, show its `command`, and ask:
-
-   ```text
-   Would you like me to upgrade aidp-cli and aidp-python-client to <target_version>?
-   ```
-
-   For `install_method` `virtualenv`, explain briefly that the packages go into a dedicated environment to keep installations separate. Offer `alternative_command` only when present.
-2. End the turn and wait for the answer. A progress or status update that mentions the problem and then continues does not count as asking, because those updates may be collapsed or skimmed. Use the host's question tool when one is available.
-3. Keep this prompt about the upgrade; defer instance, endpoint, and authentication questions until all planned installations and final prerequisite checks finish.
-4. If the user declines, keep the reported status and continue with the pending request without asking again this session. If the user agrees, run that exact command, rerun the script, report the updated versions, and then continue with the pending request. For `install_method` `virtualenv`, rerun the script with `--aidp <verify_aidp>` to verify the new CLI, then save its changed selection and apply its session command environment. This explicit verification overrides a still-working old context path.
-
-The mismatch or update itself does not make the AIDP CLI unusable; it only requires this question before continuing.
-
-
-If anything is missing or invalid, list exactly what is required and ask:
-
-```text
-Would you like to install the missing prerequisites yourself, or would you like me to install them for you?
-```
-
-- If the user chooses self-installation, provide relevant guidance from [references/installation.md](references/installation.md), wait for confirmation that installation is complete, then validate every missing item again. Do not proceed while a required prerequisite still fails.
-- If the user asks the agent to install them, treat that response as approval for all missing prerequisites already listed and begin installation without another conversational confirmation. Briefly state what is being installed, but do not ask `May I run these commands?` or pause between packages. Then follow [references/installation.md](references/installation.md):
-  - Install Python 3.9 or later and/or pip only when the bootstrap checks found them missing and the user explicitly confirmed installation of those listed components. Reuse any working assistant or machine runtime instead of installing another Python. Follow the established installer guidance for the detected operating system.
-  - Follow the [Windows installation sequence](references/installation.md#windows-oci-cli-installation) on Windows; it owns the separate package destinations, OCI-first ordering and MSI recovery. Other platforms retain their existing flow.
-  - Install the AIDP Python client and CLI together in a dedicated virtual environment when no working Python CLI exists; keep any TypeScript installation intact. Use the configured Python package index. When the prerequisite script returned `install_aidp_packages`, run its `command`; this install question replaces the upgrade prompt for that action. Otherwise follow [references/installation.md](references/installation.md).
-- Follow [installation process handling](references/installation.md#installation-process): retain and poll the original installer session to completion before the next package or verification step; avoid repeated CPU/process checks. For failed downloads, stalled installers, or Windows path/script errors, use [setup troubleshooting](references/troubleshooting.md), also used by `/oracle-aidp:doctor`. Normal setup may recover directly without asking the user to run doctor.
-- Complete [final installation verification](references/installation.md#final-verification), then present the updated summary. If a required check fails, apply the relevant troubleshooting procedure; its specific stopping rules take priority over generic retry guidance.
-
-Ask again only if installation requires a materially different action that was not covered by the summary, such as installing a package manager, using elevated privileges, replacing existing configuration, or modifying files outside the active environment. System- or tool-generated permission prompts may still appear and are separate from the skill's conversational approval.
-
-Do not query GitHub releases or download release archives during setup except to obtain and verify the official Windows OCI MSI after the user explicitly chooses the documented fallback. This exception does not apply to AIDP packages. Use the configured Python package index for latest-version checks and upgrades as described in [references/installation.md](references/installation.md). Describe an older installed version as having an update available, never as unsupported; only report an explicit minimum-version requirement from an authoritative AIDP source.
+When `actions` contains `upgrade_aidp_packages` or `install_aidp_packages`, or anything is missing or invalid, read [install and upgrade prompts](references/install-and-upgrade-prompts.md) before replying. It holds the exact upgrade and installation questions and the installation steps. An upgrade action with a command is a stopping point: ask in a user-visible reply and end the turn before running the pending AIDP request, even a read-only one.
 
 ### Session command environment
 
@@ -229,69 +195,28 @@ When this validation confirms that a previously used security token is expired o
 The OCI security-token session for profile <profile_name> is <expired_or_invalid>. Would you like to refresh it yourself, or would you like me to help you refresh it?
 ```
 
-If the user asks for help, enter the assisted security-token flow directly; do not repeat the general authentication-choice question. If the user chooses to refresh it, provide the exact authentication command for the retained profile and OCID-resolved region, wait for completion, and validate it before retrying the AIDP request.
+If the user asks for help, enter the assisted security-token flow directly; do not repeat the general authentication-choice question. If the user chooses to refresh it, provide the exact authentication command for the retained profile and OCID-resolved region, wait for completion, and validate it before retrying the AIDP request; report the new expiry from that validation as the one-line FYI in [assisted sign-in](references/assisted-sign-in.md#security-token).
 
 Retain the selected authentication mode and profile as session state. Record the selection after either live OCI validation or a successful AIDP workspace-list request establishes that it works. A persistence failure is nonfatal and must not repeat authentication or the AIDP request.
 
 #### Customer configures authentication
 
 1. Wait for the customer to complete authentication or profile configuration.
-2. Ask which authentication method they configured—`security_token` or `api_key`—and which profile name they used. Offer `DEFAULT` only as a convenience; do not assume it was used.
+2. Ask which authentication method they configured—`security_token` or `api_key`—and which profile name they used. Do not suggest or assume a profile name; use exactly the one they give.
 3. For a pending read-only AIDP resource request using `security_token`, retain the supplied profile and proceed directly to workspace-list validation without running the profile helper or showing a reuse question; `aidp-cli` reports what it used with the final result. For a mutation, explicit authentication check, or standalone authentication setup, run the profile reuse validation first. Show the tenancy name and ask whether to continue, or omit unavailable details and ask whether to continue with the active profile. If that validation fails, wait for the customer to repair or replace the profile; do not authenticate on their behalf unless they explicitly change to the assisted flow.
 4. For `api_key`, do not run the security-token reuse validation. Retain the exact profile the customer supplied and proceed to AIDP validation; validate it only if the AIDP request returns an authentication-related error.
 
 #### Agent helps with authentication
 
-Only enter this flow after the user explicitly asks for help. Select `security_token` with the `DEFAULT` profile without asking. Never ask the user which authentication method or which OCI profile to use, and never present the available profiles for them to pick from, even when several exist or some have expired tokens. Use a different method or profile only when the user explicitly requests it.
+Only enter this flow after the user explicitly asks for help. Before any sign-in or AIDP request in this flow, read [assisted sign-in](references/assisted-sign-in.md) and follow it. It selects `security_token` with the dedicated `AIDPCLI` profile unless the user named a profile, signs in before any AIDP request when the plugin chose the profile, never signs in over a profile set up for another method, and runs the browser sign-in steps, including the session-expiry FYI.
 
-For a pending read-only AIDP resource request, retain the selected `DEFAULT` profile and proceed directly to workspace-list validation without running the profile helper or showing a reuse question; `aidp-cli` reports the profile and authentication mode with the final result. If that request returns `401 NotAuthenticated`, follow the authentication checkpoint and continue into the already authorized assisted flow when the profile is invalid or expired. For a mutation or standalone authentication setup, run profile reuse validation before starting browser authentication. When it is valid, show its tenancy name and ask whether to continue, or omit unavailable details and ask whether to continue with the active profile. If the profile is missing, invalid, expired, or confirmed active in a different region, explain the result and continue to the security-token authentication steps because the user's request for assisted authentication already authorized that flow.
+#### Never sign in over another profile type
+
+`oci session authenticate` replaces an existing profile of the same name without asking. Before running that command or giving it to the user to refresh themselves, run the read-only profile-type check in [assisted sign-in](references/assisted-sign-in.md#never-sign-in-over-another-profile-type). Never run or offer it for a profile set up for another method: when that check reports `api_key` or `other`, the profile-validation helper returns `not_security_token_profile`, or an AIDP command fails with `security_token auth requires security_token_file in the OCI config profile.` Ask the question in assisted sign-in instead.
 
 #### Security token
 
-1. Use the resolved region from the AIDP instance OCID; do not request the region again. Tell the user:
-
-   ```text
-   I’ll use OCI security-token authentication with the DEFAULT profile and region <resolved_region> from the AIDP instance OCID.
-
-   I will run:
-   oci session authenticate --region <resolved_region> --profile-name DEFAULT
-   ```
-
-   OCI sign-in lets the user select their tenancy in the browser, so do not ask for a tenancy name.
-2. Use `DEFAULT` as the OCI profile name unless the user explicitly requested another profile.
-3. Select the OCI config and token locations:
-   - If `OCI_CLI_CONFIG_FILE` is set, use it as `<config_file>` and use a `sessions` directory beside it as `<token_directory>`.
-   - Otherwise use the normal OCI config and session locations.
-4. Start browser-based authentication:
-   - Explain that authentication opens a browser or prints a login link.
-   - Check whether TCP port `8181` is already in use. If the authentication process started by this flow owns it, keep that process running and continue reading its terminal output; do not start a second authentication attempt. Never terminate an unrelated process without user approval.
-   - Ensure the parent directories for `<config_file>` and `<token_directory>` exist. Do not create an empty config file before authentication.
-   - Run the following command in a foreground pseudo-terminal that provides a persistent session handle. Keep polling that same session while it waits for the browser callback; do not replace it with another process because output is temporarily idle.
-
-   ```bash
-     env OCI_CLI_CONFIG_FILE="<config_file>" oci session authenticate \
-     --region <resolved_region> \
-     --profile-name <profile_name> \
-     --config-location <config_file> \
-     --token-location <token_directory>
-   ```
-
-   Never add `--no-browser` in this assisted security-token flow. In a fresh environment it requires another authentication method, can invoke API-key bootstrap, and can produce a misleading missing-user-OCID error.
-5. Watch the running process. When it prints `You can also open the following URL in a web browser window to continue:`, immediately send the complete clickable URL while keeping the process alive. If an attempt is restarted, clearly identify the new URL as the only one to use.
-   - Keep the active task and the same pseudo-terminal session open while authentication waits for the browser callback. Do not finish the response or release the authentication process merely because its output is temporarily idle. If the user must act after an interruption or a progress message may no longer be visible, repeat the complete URL for the currently running attempt. Never repeat or recommend a URL from an earlier attempt.
-6. Ask the user to complete sign-in and MFA. Browser success alone is not CLI completion: continue polling the same process until it exits successfully and prints `Config written to: <config_file>`.
-7. If the browser reports success but the process exits early, its output is lost, or completion is otherwise uncertain, do not request another login yet. First run this bounded local check against the same config:
-
-   ```bash
-   env OCI_CLI_CONFIG_FILE="<config_file>" \
-     oci session validate --profile <profile_name> --auth security_token
-   ```
-
-   - If valid, retain the profile and continue to AIDP validation without another login.
-   - If invalid and the original process is still running, keep polling it. Ask before stopping that exact process if it is genuinely stuck.
-   - If invalid after the process has exited, report its final error or exit status, verify port `8181` is free, and restart the same browser command at most once. Relay its fresh URL and tell the user not to reuse an older link.
-8. Only after that retry also fails may the user be asked to run authentication locally. Provide the exact command above, including the selected config and token paths. After the user says it completed, run the same `oci session validate` check before any AIDP request.
-9. Proceed to the AIDP workspace-list command after confirmed CLI success or successful session validation. Otherwise stop with the actual authentication error. Do not switch to `--no-browser` or API-key authentication.
+The browser sign-in steps are in [assisted sign-in](references/assisted-sign-in.md#security-token). Use them for every security-token sign-in or refresh the agent runs, and for the exact command to give a user who refreshes it themselves.
 
 #### API key
 
@@ -320,6 +245,8 @@ AIDP_CLI_STRICT_URL_ENCODING=true aidp \
   --instance-id <aidp_instance_ocid> \
   workspace list
 ```
+
+The command prints a `Response:` line followed by a JSON object; there is no option to omit that line. A success contains `data`, `headers`, and `status`; an error contains `status`, `code`, `message`, and `opc-request-id`. Read the output as text, or parse the JSON starting at the first `{`; never pipe the raw output straight into a JSON parser such as `jq` or `json.load`.
 
 For an explicit endpoint, replace `--region <region>` with `--endpoint <normalized_endpoint>`; never pass both. The OCID-resolved region still governs OCI authentication and profile validation.
 

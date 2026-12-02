@@ -55,7 +55,7 @@ Authentication, after either live OCI validation or a successful AIDP workspace-
 ```bash
 python3 <setup_skill_dir>/scripts/aidp_context.py set lastUsedAuth \
   --auth-type security_token \
-  --profile DEFAULT
+  --profile AIDPCLI
 ```
 
 Add `--config-file-path <absolute_path>` only when a custom OCI config file was explicitly selected. The calling skills treat this path as part of the remembered authentication selection and apply it as a scoped `OCI_CLI_CONFIG_FILE`; they never silently fall back to the default config when the remembered path is unavailable.
@@ -134,7 +134,7 @@ python3 <setup_skill_dir>/scripts/aidp_context.py clear
   "ociCli": {"path": "/home/example/.aidp-venv/bin/oci"},
   "lastUsedAuth": {
     "authType": "security_token",
-    "profile": "DEFAULT",
+    "profile": "AIDPCLI",
     "configFilePath": null,
     "lastValidatedAt": "2026-09-28T10:00:00Z"
   },

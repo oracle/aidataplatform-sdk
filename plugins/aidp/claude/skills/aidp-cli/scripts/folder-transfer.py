@@ -41,7 +41,7 @@ def parser():
     source.add_argument("--sourceZipPath", help="Existing .zip archive (.aidp also supported for workspace)")
     p.add_argument("--destPath", required=True)
     p.add_argument("--aidp", default="aidp", help="AIDP CLI executable path")
-    p.add_argument("--profile", default="DEFAULT")
+    p.add_argument("--profile", default="AIDPCLI")
     p.add_argument("--auth", default="security_token")
     route = p.add_mutually_exclusive_group(required=True)
     route.add_argument("--endpoint")

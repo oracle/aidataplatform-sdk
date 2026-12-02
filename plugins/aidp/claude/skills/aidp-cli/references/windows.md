@@ -39,6 +39,9 @@ single-line commands rather than backslash continuations. Quote literal paths
 with single quotes and double any embedded single quote; use `&` before a quoted
 executable path. Use filesystem tools or the selected Python for reference-file
 searches/extraction rather than requiring Unix utilities.
+For the reference lookup, run the generator and then the extraction in the same
+invocation as two statements separated by `;`. Do not join them with `&&`, which
+Windows PowerShell 5.1 rejects.
 
 ## Context and identity helpers
 

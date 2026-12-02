@@ -6,12 +6,15 @@ import contextlib
 import importlib.util
 import io
 import json
+import os
 import stat
+import subprocess
 import sys
 import tempfile
 import time
 import unittest
 from pathlib import Path
+from unittest import mock
 
 
 REPO_ROOT = Path(__file__).resolve().parents[3]
@@ -35,6 +38,11 @@ class ValidateSecurityTokenTest(unittest.TestCase):
     def setUp(self) -> None:
         self.temp_dir = tempfile.TemporaryDirectory()
         self.module = load_module()
+        # Never read the real OCI config; tests that need one write it here.
+        self.config_file = Path(self.temp_dir.name) / "config"
+        patcher = mock.patch.dict(os.environ, {"OCI_CLI_CONFIG_FILE": str(self.config_file)})
+        patcher.start()
+        self.addCleanup(patcher.stop)
 
     def tearDown(self) -> None:
         self.temp_dir.cleanup()
@@ -74,6 +82,38 @@ class ValidateSecurityTokenTest(unittest.TestCase):
         self.assertEqual(result["status"], "profile_missing")
         self.assertIn("not found", result["detail"])
 
+    def test_api_key_profile_is_not_a_security_token_profile(self) -> None:
+        # Signing in over this profile would replace its API-key settings.
+        line = "ERROR: No security_token_file was found in config for profile: DEFAULT"
+        oci = self.fake_oci("echo '" + line + "' >&2\nexit 1")
+        result = self.validate(oci)
+        self.assertEqual(result["status"], "not_security_token_profile")
+        self.assertEqual(result["detail"], line)
+
+    def test_api_key_profile_inheriting_a_token_file_is_caught_before_oci(self) -> None:
+        # [DEFAULT] keys reach every profile, so OCI would call this expired.
+        self.config_file.write_text(
+            "[DEFAULT]\nsecurity_token_file=t\nkey_file=k\nfingerprint=f\ntenancy=x\nregion=r\n"
+            "[DEFAULT_KEY]\nuser=u\nkey_file=k\nfingerprint=f\ntenancy=x\nregion=r\n"
+        )
+        oci = self.fake_oci("echo '" + EXPIRED_LINE + "'\nexit 1")
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.module.validate("DEFAULT_KEY", "us-phoenix-1", oci)
+        self.assertEqual(json.loads(output.getvalue())["status"], "not_security_token_profile")
+
+    def test_missing_profile_type_helper_reports_json_not_a_crash(self) -> None:
+        lone = Path(self.temp_dir.name) / "validate_oci_security_token.py"
+        lone.write_bytes(SCRIPT.read_bytes())
+        completed = subprocess.run(
+            [sys.executable, str(lone), "--profile", "DEFAULT", "--target-region", "us-phoenix-1"],
+            capture_output=True, text=True, check=False, timeout=30,
+        )
+        self.assertEqual(completed.returncode, 0, completed.stderr)
+        result = json.loads(completed.stdout)
+        self.assertEqual(result["status"], "validation_unavailable")
+        self.assertEqual(result["reason"], "profile_type_helper_unavailable")
+
     def test_detail_is_one_bounded_line_without_colour_codes(self) -> None:
         long_text = "x" * 400
         oci = self.fake_oci(
@@ -109,6 +149,7 @@ class ValidateSecurityTokenTest(unittest.TestCase):
     def test_claude_and_codex_copies_are_identical(self) -> None:
         for relative_path in (
             "scripts/validate_oci_security_token.py",
+            "scripts/oci_profile_type.py",
             "references/oci-profile-validation.md",
         ):
             self.assertEqual(

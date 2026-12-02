@@ -7,7 +7,7 @@ the single-file API, not this helper.
 The helper keeps PAR URLs inside the process: CREATE → PUT → UPDATE → poll for
 upload; create ZIP → poll → GET for download. It prints only progress, operation
 key, final paths, and URL-redacted error diagnostics. It neither modifies the GA CLI nor retries failed transfers.
-Use the session's validated authentication, profile, instance, and endpoint.
+Use the session's validated authentication, profile, instance, and endpoint. Pass the session's authentication mode as `<auth_type>`, `security_token` or `api_key`; never assume `security_token`.
 Use setup’s session command environment. When either `prerequisites.aidp_cli.path_adjustment_required` or `prerequisites.oci_cli.path_adjustment_required` is true, prepend the `add_to_path` action’s `path_hint` to the helper process’s `PATH`; its child `aidp` calls inherit the selection. No separate CLI-path argument is needed.
 `<skill_dir>` is the aidp-cli skill directory containing SKILL.md. In a restricted
 environment, obtain network access for the helper before running it; this covers
@@ -20,25 +20,25 @@ Pass `--region` instead of `--endpoint` when using regional routing; optional
 python3 <skill_dir>/scripts/folder-transfer.py upload \
   --aidpOCID <instance-ocid> --workspaceKey <workspace-key> \
   --sourceZipPath /local/MyFolder.zip --destPath imports \
-  --auth security_token --profile <profile> --endpoint <endpoint>
+  --auth <auth_type> --profile <profile> --endpoint <endpoint>
 
 # Volume folder archive upload (.zip only)
 python3 <skill_dir>/scripts/folder-transfer.py upload \
   --aidpOCID <instance-ocid> --volumeKey <catalog.schema.volume> \
   --sourceZipPath /local/MyFolder.zip --destPath imports \
-  --auth security_token --profile <profile> --endpoint <endpoint>
+  --auth <auth_type> --profile <profile> --endpoint <endpoint>
 
 # Workspace folder download
 python3 <skill_dir>/scripts/folder-transfer.py download \
   --aidpOCID <instance-ocid> --workspaceKey <workspace-key> \
   --sourcePath imports/MyFolder --destPath /local/downloads \
-  --auth security_token --profile <profile> --endpoint <endpoint>
+  --auth <auth_type> --profile <profile> --endpoint <endpoint>
 
 # Volume folder download
 python3 <skill_dir>/scripts/folder-transfer.py download \
   --aidpOCID <instance-ocid> --volumeKey <catalog.schema.volume> \
   --sourcePath imports/MyFolder --destPath /local/downloads \
-  --auth security_token --profile <profile> --endpoint <endpoint>
+  --auth <auth_type> --profile <profile> --endpoint <endpoint>
 ```
 
 For automatic folder packaging, replace `--sourceZipPath /local/MyFolder.zip`

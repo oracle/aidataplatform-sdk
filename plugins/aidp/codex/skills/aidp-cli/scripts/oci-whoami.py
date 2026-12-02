@@ -61,7 +61,7 @@ def resolve(args):
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--profile", default="DEFAULT")
+    parser.add_argument("--profile", default="AIDPCLI")
     mode = parser.add_mutually_exclusive_group(required=True)
     mode.add_argument("--output")
     mode.add_argument("--tenancy-only", action="store_true")
