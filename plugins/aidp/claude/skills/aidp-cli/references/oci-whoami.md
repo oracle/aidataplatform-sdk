@@ -46,17 +46,17 @@ After permission, run the bundled helper with only the fields required and prese
 
 ```bash
 python3 <skill-directory>/scripts/oci-whoami.py \
-  --profile DEFAULT \
+  --profile <profile_name> \
   --output "ocid"
 ```
 
 When the helper has already been staged at the known temporary path, the equivalent invocation is:
 
 ```bash
-python3 <temporary-directory>/oci-whoami.py --profile DEFAULT --output "ocid"
+python3 <temporary-directory>/oci-whoami.py --profile <profile_name> --output "ocid"
 ```
 
-Replace `DEFAULT` only when the session established another profile. Valid output fields are `ocid`, `name`, and `email`; combine them only when the operation requires more than one. The helper reads only the selected profile, obtains a user OCID from its `user` field or locally extracts only the security token's `sub` claim, and uses `oci iam user get` to return only the requested allowlisted fields. It must never print or store the token, decoded payload, private key, fingerprint, or authorization header.
+Use the session's established profile for `<profile_name>`, which is `AIDPCLI` when the plugin signed in for the user. Valid output fields are `ocid`, `name`, and `email`; combine them only when the operation requires more than one. The helper reads only the selected profile, obtains a user OCID from its `user` field or locally extracts only the security token's `sub` claim, and uses `oci iam user get` to return only the requested allowlisted fields. It must never print or store the token, decoded payload, private key, fingerprint, or authorization header.
 
 If the helper fails, do not open, decode, print, or otherwise inspect the token manually. Say:
 

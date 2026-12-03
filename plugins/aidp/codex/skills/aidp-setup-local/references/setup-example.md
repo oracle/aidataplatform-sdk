@@ -33,10 +33,10 @@ If the user does not have an instance, the agent recommends these OCI Console st
 
 The agent also links to the official [Oracle AI Data Platform Workbench getting-started guide](https://docs.oracle.com/en/cloud/paas/ai-data-platform/aidug/get-started-oracle-ai-data-platform.html) and notes that appropriate IAM permission is required to create an instance.
 
-Once it has the selected OCID, the agent reuses `lastUsedAuth` from the same returned `context` without another context read. For a pending read-only AIDP resource request, remembered authentication is used directly for the required workspace-list validation without a separate profile check or confirmation; the final resource result names the profile and authentication mode. A successful workspace-list response establishes working session authentication. A `401 NotAuthenticated` invokes the authentication checkpoint and retries the same request once after authentication is restored. If remembered authentication is absent, the agent asks who will handle authentication. If the user requests help for a pending read-only request, it selects `DEFAULT` and uses the workspace-list request as the first live check; for standalone setup or a pending mutation, it validates authentication first, resolves the tenancy name when available, and asks:
+Once it has the selected OCID, the agent reuses `lastUsedAuth` from the same returned `context` without another context read. For a pending read-only AIDP resource request, remembered authentication is used directly for the required workspace-list validation without a separate profile check or confirmation; the final resource result names the profile and authentication mode. A successful workspace-list response establishes working session authentication. A `401 NotAuthenticated` invokes the authentication checkpoint and retries the same request once after authentication is restored. If remembered authentication is absent, the agent asks who will handle authentication. If the user requests help for a pending read-only request, it selects the `AIDPCLI` profile, runs the read-only profile-type check and then one local `oci session validate --local` check, signs in unless a valid session already exists, and only then runs the workspace-list request; for standalone setup or a pending mutation, it validates authentication first, resolves the tenancy name when available, and asks:
 
 ```text
-OCI profile DEFAULT is valid for target region us-phoenix-1.
+OCI profile AIDPCLI is valid for target region us-phoenix-1.
 Tenancy: <tenancy_name>
 Would you like to continue with this profile?
 ```
@@ -44,29 +44,29 @@ Would you like to continue with this profile?
 If region or tenancy discovery is incompatible with the operating system or unavailable tooling, the agent keeps the successful session-validation result and asks only:
 
 ```text
-OCI profile DEFAULT is active.
+OCI profile AIDPCLI is active.
 Would you like to continue with this profile for target region us-phoenix-1?
 ```
 
 After a successful read-only workspace validation, or when the user agrees to either reuse prompt in another flow, the agent retains the working profile and region and automatically records that validated authentication selection. The first successful HTTP 2xx response for a new instance OCID triggers target saving, whether it comes from workspace validation or a direct operation. If the name is already known, it saves with that name; otherwise it calls the bundled bounded name helper once, then saves with `--name` when successful. A failed lookup cannot block validation or the requested operation and is not repeated for the same OCID during the session, even if the endpoint changes. It retains any resolved instance name for the session and does not repeat the reuse checks or confirmation on later operations unless the profile or region changes, the user requests fresh authentication, or an authentication error occurs.
 
-If the profile is missing, invalid, expired, or confirmed active in a different region, the agent explains the result and starts the already-requested assisted authentication flow:
+If the profile is set up for another method, such as an API key, the agent does not sign in over it and asks whether to use it with API-key authentication or sign in to a separate profile. If the profile is missing, invalid, expired, or confirmed active in a different region, the agent explains the result and starts the already-requested assisted authentication flow:
 
 ```text
-I’ll use OCI security-token authentication with the DEFAULT profile and region us-phoenix-1 from the AIDP instance OCID.
+I’ll use OCI security-token authentication with the AIDPCLI profile and region us-phoenix-1 from the AIDP instance OCID.
 
 I will run:
-oci session authenticate --region us-phoenix-1 --profile-name DEFAULT
+oci session authenticate --region us-phoenix-1 --profile-name AIDPCLI
 ```
 
-The agent runs browser-based sign-in in a foreground terminal, leaves it running for the browser callback, and shares the printed URL if the browser does not open. It keeps the task active while awaiting the callback and repeats the full clickable URL in a final response if a user follow-up requires one, because progress updates may be collapsed. It waits for a successful `Config written to:` message, then proceeds directly to AIDP validation rather than separately validating the OCI profile.
+The agent runs browser-based sign-in in a foreground terminal, leaves it running for the browser callback, and shares the printed URL if the browser does not open. It keeps the task active while awaiting the callback and repeats the full clickable URL in a final response if a user follow-up requires one, because progress updates may be collapsed. It waits for a successful `Config written to:` message, runs one local `oci session validate --local` check, tells the user in one FYI line in the final message of that turn when the new session expires (local time, exactly as OCI prints it), and then proceeds to AIDP validation.
 
 The agent validates access with:
 
 ```bash
 AIDP_CLI_STRICT_URL_ENCODING=true aidp \
   --auth security_token \
-  --profile DEFAULT \
+  --profile AIDPCLI \
   --region us-phoenix-1 \
   --instance-id <aidp_instance_ocid> \
   workspace list

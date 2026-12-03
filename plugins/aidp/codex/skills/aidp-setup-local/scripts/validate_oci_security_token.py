@@ -6,11 +6,13 @@
 from __future__ import annotations
 
 import argparse
+import importlib.util
 import json
 import re
 import shutil
 import subprocess
 from dataclasses import dataclass
+from pathlib import Path
 from typing import Optional, Sequence, Union
 
 
@@ -25,11 +27,25 @@ ANSI_RE = re.compile(r"\x1b\[[0-9;]*[A-Za-z]")
 # OCI CLI's message for an expired session; any other failure that merely
 # mentions "expired" (for example a TLS certificate) is reported as invalid.
 EXPIRED_MARKER = "session has expired"
+# OCI reports this for a profile set up for another method, such as an API key.
+NOT_TOKEN_PROFILE_MARKER = "no security_token_file was found"
 DETAIL_MAX_LENGTH = 300
 
 SESSION_TIMEOUT_SECONDS = 15
 DISCOVERY_TIMEOUT_SECONDS = 20
 TENANCY_TIMEOUT_SECONDS = 20
+
+
+def _profile_type(profile: str) -> Optional[str]:
+    """Run the sibling profile-type helper; None when it cannot be loaded."""
+    path = Path(__file__).with_name("oci_profile_type.py")
+    try:
+        spec = importlib.util.spec_from_file_location("aidp_oci_profile_type", path)
+        module = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(module)
+    except (OSError, ImportError, SyntaxError, AttributeError):
+        return None
+    return module.profile_type(profile)
 
 
 @dataclass(frozen=True)
@@ -110,6 +126,8 @@ def _failure_detail(text: str) -> str:
 
 def _classify_validation_failure(text: str) -> str:
     lowered = text.lower()
+    if NOT_TOKEN_PROFILE_MARKER in lowered:
+        return "not_security_token_profile"
     if EXPIRED_MARKER in lowered:
         return "expired"
     if "profile" in lowered and any(
@@ -125,6 +143,17 @@ def validate(profile: str, target_region: str, oci_path: str = "oci") -> int:
         return _emit("invalid_input", profile, target_region, reason="invalid_profile")
     if not REGION_RE.fullmatch(target_region):
         return _emit("invalid_input", profile, target_region, reason="invalid_region")
+    # Checked before OCI, which can report an API-key profile as expired.
+    kind = _profile_type(profile)
+    if kind is None:
+        return _emit(
+            "validation_unavailable",
+            profile,
+            target_region,
+            reason="profile_type_helper_unavailable",
+        )
+    if kind in ("api_key", "other"):
+        return _emit("not_security_token_profile", profile, target_region)
     if shutil.which(oci_path) is None:
         return _emit("oci_unavailable", profile, target_region)
 

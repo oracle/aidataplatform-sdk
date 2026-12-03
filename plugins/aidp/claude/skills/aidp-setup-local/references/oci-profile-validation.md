@@ -31,6 +31,7 @@ When this validation supports a pending read-only AIDP resource operation, an `a
 | `active` | For a pending read-only resource operation, continue automatically. Otherwise show the profile, target region, tenancy name, and `validUntil` when returned, then ask whether to continue. |
 | `active_details_unavailable` | For a pending read-only resource operation, continue automatically. Otherwise show `validUntil` when returned, omit unavailable region or tenancy details, and ask whether to continue with the profile for the target region. |
 | `region_mismatch` | Explain the confirmed region mismatch. In the assisted flow, continue to authentication; otherwise wait for the user to choose another profile or request authentication. |
+| `not_security_token_profile` | The profile exists but is set up for another method, such as an API key. Never start authentication for it, even in the assisted flow; follow "Never sign in over another profile type" in [assisted sign-in](assisted-sign-in.md#never-sign-in-over-another-profile-type) and ask its question. |
 | `expired`, `invalid`, or `profile_missing` | Report that the profile cannot be reused, and show `detail` so the user sees OCI's actual reason. In the assisted flow, continue to authentication; otherwise wait for the user. |
 | `validation_unavailable` or `oci_unavailable` | Report that validation could not run. Do not classify the credential as invalid and do not start authentication without the user's direction. |
 | `invalid_input` | Correct the profile or region input before continuing. |
