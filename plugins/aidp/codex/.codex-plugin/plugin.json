@@ -17,8 +17,11 @@
     "cli"
   ],
   "skills": "./skills/",
+  "requires_local_executor": true,
   "interface": {
     "displayName": "Oracle AI Data Platform",
+    "logo": "./assets/aidp-icon.svg",
+    "composerIcon": "./assets/aidp-icon.svg",
     "shortDescription": "Oracle AI Data Platform tools",
     "longDescription": "Installs and validates the AIDP CLI and helps manage AIDP resources with documented, resource-specific workflows.",
     "developerName": "Oracle",
