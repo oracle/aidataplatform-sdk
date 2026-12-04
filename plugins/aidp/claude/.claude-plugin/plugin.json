@@ -17,6 +17,7 @@
     "data-platform",
     "cli"
   ],
+  "icon": "./assets/aidp-icon.svg",
   "documentationUrl": "https://docs.oracle.com/en/cloud/paas/ai-data-platform/index.html",
   "supportUrl": "https://github.com/oracle/aidataplatform-sdk/issues",
   "privacyPolicyUrl": "https://www.oracle.com/legal/privacy/",
