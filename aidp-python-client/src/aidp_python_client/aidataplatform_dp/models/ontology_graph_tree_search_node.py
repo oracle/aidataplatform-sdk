@@ -38,6 +38,14 @@ class OntologyGraphTreeSearchNode(object):
             The value to assign to the display_name property of this OntologyGraphTreeSearchNode.
         :type display_name: str
 
+        :param target:
+            The value to assign to the target property of this OntologyGraphTreeSearchNode.
+        :type target: str
+
+        :param subtype:
+            The value to assign to the subtype property of this OntologyGraphTreeSearchNode.
+        :type subtype: str
+
         :param has_children:
             The value to assign to the has_children property of this OntologyGraphTreeSearchNode.
         :type has_children: bool
@@ -53,6 +61,8 @@ class OntologyGraphTreeSearchNode(object):
             'type': 'str',
             'name': 'str',
             'display_name': 'str',
+            'target': 'str',
+            'subtype': 'str',
             'has_children': 'bool',
             'context_path': 'list[OntologyGraphTreeContextPathItem]'
         }
@@ -62,6 +72,8 @@ class OntologyGraphTreeSearchNode(object):
             'type': 'type',
             'name': 'name',
             'display_name': 'displayName',
+            'target': 'target',
+            'subtype': 'subtype',
             'has_children': 'hasChildren',
             'context_path': 'contextPath'
         }
@@ -70,6 +82,8 @@ class OntologyGraphTreeSearchNode(object):
         self._type = None
         self._name = None
         self._display_name = None
+        self._target = None
+        self._subtype = None
         self._has_children = None
         self._context_path = None
 
@@ -77,7 +91,7 @@ class OntologyGraphTreeSearchNode(object):
     def uid(self):
         """
         **[Required]** Gets the uid of this OntologyGraphTreeSearchNode.
-        Stable unique identifier used as parentUid on expansion requests.
+        Stable node identifier used as parentUid on expansion requests. Restriction rows share the class and restriction identifier across distinct targets; combine uid and target to distinguish expanded rows.
 
 
         :return: The uid of this OntologyGraphTreeSearchNode.
@@ -89,7 +103,7 @@ class OntologyGraphTreeSearchNode(object):
     def uid(self, uid):
         """
         Sets the uid of this OntologyGraphTreeSearchNode.
-        Stable unique identifier used as parentUid on expansion requests.
+        Stable node identifier used as parentUid on expansion requests. Restriction rows share the class and restriction identifier across distinct targets; combine uid and target to distinguish expanded rows.
 
 
         :param uid: The uid of this OntologyGraphTreeSearchNode.
@@ -184,6 +198,54 @@ class OntologyGraphTreeSearchNode(object):
         :type: str
         """
         self._display_name = display_name
+
+    @property
+    def target(self):
+        """
+        Gets the target of this OntologyGraphTreeSearchNode.
+        Resolved target as a compact IRI, with full IRI fallback, or Turtle literal. Absent when unresolved.
+
+
+        :return: The target of this OntologyGraphTreeSearchNode.
+        :rtype: str
+        """
+        return self._target
+
+    @target.setter
+    def target(self, target):
+        """
+        Sets the target of this OntologyGraphTreeSearchNode.
+        Resolved target as a compact IRI, with full IRI fallback, or Turtle literal. Absent when unresolved.
+
+
+        :param target: The target of this OntologyGraphTreeSearchNode.
+        :type: str
+        """
+        self._target = target
+
+    @property
+    def subtype(self):
+        """
+        Gets the subtype of this OntologyGraphTreeSearchNode.
+        Restriction rows have subtype restriction; absent for other rows.
+
+
+        :return: The subtype of this OntologyGraphTreeSearchNode.
+        :rtype: str
+        """
+        return self._subtype
+
+    @subtype.setter
+    def subtype(self, subtype):
+        """
+        Sets the subtype of this OntologyGraphTreeSearchNode.
+        Restriction rows have subtype restriction; absent for other rows.
+
+
+        :param subtype: The subtype of this OntologyGraphTreeSearchNode.
+        :type: str
+        """
+        self._subtype = subtype
 
     @property
     def has_children(self):

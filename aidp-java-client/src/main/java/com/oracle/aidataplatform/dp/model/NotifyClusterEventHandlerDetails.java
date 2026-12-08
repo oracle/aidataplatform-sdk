@@ -12,10 +12,11 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class NotifyClusterEventHandlerDetails  {
     @Deprecated
-    @java.beans.ConstructorProperties({"clusterName", "phase", "state", "clusterEvent"})
-    public NotifyClusterEventHandlerDetails(String clusterName, Phase phase, State state, ClusterEvent clusterEvent) {
+    @java.beans.ConstructorProperties({"clusterName", "computeClusterId", "phase", "state", "clusterEvent"})
+    public NotifyClusterEventHandlerDetails(String clusterName, String computeClusterId, Phase phase, State state, ClusterEvent clusterEvent) {
         super();
         this.clusterName = clusterName;
+        this.computeClusterId = computeClusterId;
         this.phase = phase;
         this.state = state;
         this.clusterEvent = clusterEvent;
@@ -24,14 +25,24 @@ public final class NotifyClusterEventHandlerDetails  {
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
                 /**
-     * A unique name for the job cluster.
+     * Unique name of the customer-managed job cluster. Required for customer-managed
+* compute and legacy cluster events. Optional for serverless driver-recovery
+* notifications that supply computeClusterId. The model keeps this field optional
+* so generated clients can construct an OCID-only serverless notification;
+* the notification API validates the conditional identifier requirement.
+* 
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("clusterName")
 private String clusterName;
 
         /**
-         * A unique name for the job cluster.
+         * Unique name of the customer-managed job cluster. Required for customer-managed
+* compute and legacy cluster events. Optional for serverless driver-recovery
+* notifications that supply computeClusterId. The model keeps this field optional
+* so generated clients can construct an OCID-only serverless notification;
+* the notification API validates the conditional identifier requirement.
+* 
          * @param clusterName the value to set
          * @return this builder
          **/
@@ -39,6 +50,34 @@ private String clusterName;
 
 public Builder clusterName(String clusterName) {
     this.clusterName = clusterName;
+    return this;
+}
+            /**
+     * Physical Data Flow compute-cluster OCID supplied only for serverless compute
+* in internal driver-failure notifications. Customer-managed compute continues
+* to use clusterName and the workspace-local cluster-key lookup. Optional in
+* the shared model; must be nonblank when supplied. An OCID-only serverless
+* driver-recovery notification may omit clusterName.
+* 
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("computeClusterId")
+private String computeClusterId;
+
+        /**
+         * Physical Data Flow compute-cluster OCID supplied only for serverless compute
+* in internal driver-failure notifications. Customer-managed compute continues
+* to use clusterName and the workspace-local cluster-key lookup. Optional in
+* the shared model; must be nonblank when supplied. An OCID-only serverless
+* driver-recovery notification may omit clusterName.
+* 
+         * @param computeClusterId the value to set
+         * @return this builder
+         **/
+        
+
+public Builder computeClusterId(String computeClusterId) {
+    this.computeClusterId = computeClusterId;
     return this;
 }
             /**
@@ -91,6 +130,7 @@ public Builder clusterEvent(ClusterEvent clusterEvent) {
 
         public NotifyClusterEventHandlerDetails build() {
             NotifyClusterEventHandlerDetails model = new NotifyClusterEventHandlerDetails(this.clusterName
+                , this.computeClusterId
                 , this.phase
                 , this.state
                 , this.clusterEvent);            return model;
@@ -99,6 +139,7 @@ public Builder clusterEvent(ClusterEvent clusterEvent) {
         @com.fasterxml.jackson.annotation.JsonIgnore
         public Builder copy(NotifyClusterEventHandlerDetails model) {
                 this.clusterName(model.getClusterName());
+    this.computeClusterId(model.getComputeClusterId());
     this.phase(model.getPhase());
     this.state(model.getState());
     this.clusterEvent(model.getClusterEvent());
@@ -122,19 +163,56 @@ return this;
 
 
         /**
-     * A unique name for the job cluster.
+     * Unique name of the customer-managed job cluster. Required for customer-managed
+* compute and legacy cluster events. Optional for serverless driver-recovery
+* notifications that supply computeClusterId. The model keeps this field optional
+* so generated clients can construct an OCID-only serverless notification;
+* the notification API validates the conditional identifier requirement.
+* 
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("clusterName")
     private final String clusterName;
 
         /**
-     * A unique name for the job cluster.
+     * Unique name of the customer-managed job cluster. Required for customer-managed
+* compute and legacy cluster events. Optional for serverless driver-recovery
+* notifications that supply computeClusterId. The model keeps this field optional
+* so generated clients can construct an OCID-only serverless notification;
+* the notification API validates the conditional identifier requirement.
+* 
      * @return the value
      **/
     
     public String getClusterName() {
         return clusterName;
+    }
+
+
+        /**
+     * Physical Data Flow compute-cluster OCID supplied only for serverless compute
+* in internal driver-failure notifications. Customer-managed compute continues
+* to use clusterName and the workspace-local cluster-key lookup. Optional in
+* the shared model; must be nonblank when supplied. An OCID-only serverless
+* driver-recovery notification may omit clusterName.
+* 
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("computeClusterId")
+    private final String computeClusterId;
+
+        /**
+     * Physical Data Flow compute-cluster OCID supplied only for serverless compute
+* in internal driver-failure notifications. Customer-managed compute continues
+* to use clusterName and the workspace-local cluster-key lookup. Optional in
+* the shared model; must be nonblank when supplied. An OCID-only serverless
+* driver-recovery notification may omit clusterName.
+* 
+     * @return the value
+     **/
+    
+    public String getComputeClusterId() {
+        return computeClusterId;
     }
 
     /**
@@ -284,6 +362,7 @@ return this;
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("NotifyClusterEventHandlerDetails(");
         sb.append("clusterName=").append(String.valueOf(this.clusterName));
+        sb.append(", computeClusterId=").append(String.valueOf(this.computeClusterId));
         sb.append(", phase=").append(String.valueOf(this.phase));
         sb.append(", state=").append(String.valueOf(this.state));
         sb.append(", clusterEvent=").append(String.valueOf(this.clusterEvent));
@@ -302,6 +381,7 @@ return this;
 
         NotifyClusterEventHandlerDetails other = (NotifyClusterEventHandlerDetails) o;
         return java.util.Objects.equals(this.clusterName, other.clusterName) &&
+            java.util.Objects.equals(this.computeClusterId, other.computeClusterId) &&
             java.util.Objects.equals(this.phase, other.phase) &&
             java.util.Objects.equals(this.state, other.state) &&
             java.util.Objects.equals(this.clusterEvent, other.clusterEvent);
@@ -312,6 +392,7 @@ return this;
         final int PRIME = 59;
         int result = 1;
         result = (result * PRIME) + (this.clusterName == null ? 43 : this.clusterName.hashCode());
+        result = (result * PRIME) + (this.computeClusterId == null ? 43 : this.computeClusterId.hashCode());
         result = (result * PRIME) + (this.phase == null ? 43 : this.phase.hashCode());
         result = (result * PRIME) + (this.state == null ? 43 : this.state.hashCode());
         result = (result * PRIME) + (this.clusterEvent == null ? 43 : this.clusterEvent.hashCode());

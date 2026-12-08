@@ -11,6 +11,7 @@ export enum AsyncOperationResourceType {
     Catalog = "CATALOG",
     Schema = "SCHEMA",
     Table = "TABLE",
+    ColumnMask = "COLUMN_MASK",
     View = "VIEW",
     Volume = "VOLUME",
     VolumeFile = "VOLUME_FILE",
@@ -27,6 +28,7 @@ export enum AsyncOperationResourceType {
     ModelDeployment = "MODEL_DEPLOYMENT",
     PrivateNetworkProfile = "PRIVATE_NETWORK_PROFILE",
     LineageImport = "LINEAGE_IMPORT",
+    OntologyProject = "ONTOLOGY_PROJECT",
     
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this

@@ -12,8 +12,8 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class OntologyProject  {
     @Deprecated
-    @java.beans.ConstructorProperties({"id", "workspaceId", "key", "displayName", "description", "namespace", "creator", "ontologyVersion", "baseUri", "defaultLanguage", "workspaceBasePath", "sourceType", "gitRepositoryKey", "gitBranchName", "gitFolderPath", "targetConnection", "lifecycleState", "status", "timeCreated", "timeUpdated", "updatedBy", "timePublished", "publishedBy", "version", "freeformTags", "definedTags", "systemTags"})
-    public OntologyProject(String id, String workspaceId, String key, String displayName, String description, String namespace, String creator, String ontologyVersion, String baseUri, String defaultLanguage, String workspaceBasePath, OntologyProjectSourceType sourceType, String gitRepositoryKey, String gitBranchName, String gitFolderPath, OntologyPublishTargetConnectionReference targetConnection, String lifecycleState, String status, java.util.Date timeCreated, java.util.Date timeUpdated, String updatedBy, java.util.Date timePublished, String publishedBy, Integer version, java.util.Map<String, String> freeformTags, java.util.Map<String, java.util.Map<String, Object>> definedTags, java.util.Map<String, java.util.Map<String, Object>> systemTags) {
+    @java.beans.ConstructorProperties({"id", "workspaceId", "key", "displayName", "description", "namespace", "creator", "ontologyVersion", "baseUri", "defaultLanguage", "workspaceBasePath", "sourceType", "gitRepositoryKey", "gitBranchName", "gitFolderPath", "targetConnection", "lifecycleState", "status", "enrichmentStatus", "timeCreated", "timeUpdated", "updatedBy", "timePublished", "publishedBy", "version", "freeformTags", "definedTags", "systemTags"})
+    public OntologyProject(String id, String workspaceId, String key, String displayName, String description, String namespace, String creator, String ontologyVersion, String baseUri, String defaultLanguage, String workspaceBasePath, OntologyProjectSourceType sourceType, String gitRepositoryKey, String gitBranchName, String gitFolderPath, OntologyPublishTargetConnectionReference targetConnection, String lifecycleState, String status, EnrichmentStatus enrichmentStatus, java.util.Date timeCreated, java.util.Date timeUpdated, String updatedBy, java.util.Date timePublished, String publishedBy, Integer version, java.util.Map<String, String> freeformTags, java.util.Map<String, java.util.Map<String, Object>> definedTags, java.util.Map<String, java.util.Map<String, Object>> systemTags) {
         super();
         this.id = id;
         this.workspaceId = workspaceId;
@@ -33,6 +33,7 @@ public final class OntologyProject  {
         this.targetConnection = targetConnection;
         this.lifecycleState = lifecycleState;
         this.status = status;
+        this.enrichmentStatus = enrichmentStatus;
         this.timeCreated = timeCreated;
         this.timeUpdated = timeUpdated;
         this.updatedBy = updatedBy;
@@ -314,6 +315,24 @@ public Builder status(String status) {
     this.status = status;
     return this;
 }
+            /**
+     * Latest enrichment attempt status, independently of project and publish status. Project list and single-project read responses return NOT_STARTED when no enrichment attempt exists. Active statuses are refreshed asynchronously.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("enrichmentStatus")
+private EnrichmentStatus enrichmentStatus;
+
+        /**
+         * Latest enrichment attempt status, independently of project and publish status. Project list and single-project read responses return NOT_STARTED when no enrichment attempt exists. Active statuses are refreshed asynchronously.
+         * @param enrichmentStatus the value to set
+         * @return this builder
+         **/
+        
+
+public Builder enrichmentStatus(EnrichmentStatus enrichmentStatus) {
+    this.enrichmentStatus = enrichmentStatus;
+    return this;
+}
         
 @com.fasterxml.jackson.annotation.JsonProperty("timeCreated")
 private java.util.Date timeCreated;
@@ -449,6 +468,7 @@ public Builder systemTags(java.util.Map<String, java.util.Map<String, Object>> s
                 , this.targetConnection
                 , this.lifecycleState
                 , this.status
+                , this.enrichmentStatus
                 , this.timeCreated
                 , this.timeUpdated
                 , this.updatedBy
@@ -480,6 +500,7 @@ public Builder systemTags(java.util.Map<String, java.util.Map<String, Object>> s
     this.targetConnection(model.getTargetConnection());
     this.lifecycleState(model.getLifecycleState());
     this.status(model.getStatus());
+    this.enrichmentStatus(model.getEnrichmentStatus());
     this.timeCreated(model.getTimeCreated());
     this.timeUpdated(model.getTimeUpdated());
     this.updatedBy(model.getUpdatedBy());
@@ -764,6 +785,62 @@ return this;
         return status;
     }
 
+    /**
+     * Latest enrichment attempt status, independently of project and publish status. Project list and single-project read responses return NOT_STARTED when no enrichment attempt exists. Active statuses are refreshed asynchronously.
+     **/
+    public enum EnrichmentStatus implements com.oracle.bmc.http.internal.BmcEnum {
+        NotStarted("NOT_STARTED"),
+        Enriching("ENRICHING"),
+        Enriched("ENRICHED"),
+        EnrichFailed("ENRICH_FAILED"),
+        ;
+
+        
+
+        private final String value;
+        private static java.util.Map<String, EnrichmentStatus> map;
+
+        static {
+            map = new java.util.HashMap<>();
+            for (EnrichmentStatus v : EnrichmentStatus.values()) {
+                    map.put(v.getValue(), v);
+                
+            }
+        }
+
+        EnrichmentStatus(String value) {
+            this.value = value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonCreator
+        public static EnrichmentStatus create(String key) {
+            if (map.containsKey(key)) {
+                return map.get(key);
+            }
+            throw new IllegalArgumentException("Invalid EnrichmentStatus: " + key);
+        }
+    };
+        /**
+     * Latest enrichment attempt status, independently of project and publish status. Project list and single-project read responses return NOT_STARTED when no enrichment attempt exists. Active statuses are refreshed asynchronously.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("enrichmentStatus")
+    private final EnrichmentStatus enrichmentStatus;
+
+        /**
+     * Latest enrichment attempt status, independently of project and publish status. Project list and single-project read responses return NOT_STARTED when no enrichment attempt exists. Active statuses are refreshed asynchronously.
+     * @return the value
+     **/
+    
+    public EnrichmentStatus getEnrichmentStatus() {
+        return enrichmentStatus;
+    }
+
 
     
     @com.fasterxml.jackson.annotation.JsonProperty("timeCreated")
@@ -906,6 +983,7 @@ return this;
         sb.append(", targetConnection=").append(String.valueOf(this.targetConnection));
         sb.append(", lifecycleState=").append(String.valueOf(this.lifecycleState));
         sb.append(", status=").append(String.valueOf(this.status));
+        sb.append(", enrichmentStatus=").append(String.valueOf(this.enrichmentStatus));
         sb.append(", timeCreated=").append(String.valueOf(this.timeCreated));
         sb.append(", timeUpdated=").append(String.valueOf(this.timeUpdated));
         sb.append(", updatedBy=").append(String.valueOf(this.updatedBy));
@@ -947,6 +1025,7 @@ return this;
             java.util.Objects.equals(this.targetConnection, other.targetConnection) &&
             java.util.Objects.equals(this.lifecycleState, other.lifecycleState) &&
             java.util.Objects.equals(this.status, other.status) &&
+            java.util.Objects.equals(this.enrichmentStatus, other.enrichmentStatus) &&
             java.util.Objects.equals(this.timeCreated, other.timeCreated) &&
             java.util.Objects.equals(this.timeUpdated, other.timeUpdated) &&
             java.util.Objects.equals(this.updatedBy, other.updatedBy) &&
@@ -980,6 +1059,7 @@ return this;
         result = (result * PRIME) + (this.targetConnection == null ? 43 : this.targetConnection.hashCode());
         result = (result * PRIME) + (this.lifecycleState == null ? 43 : this.lifecycleState.hashCode());
         result = (result * PRIME) + (this.status == null ? 43 : this.status.hashCode());
+        result = (result * PRIME) + (this.enrichmentStatus == null ? 43 : this.enrichmentStatus.hashCode());
         result = (result * PRIME) + (this.timeCreated == null ? 43 : this.timeCreated.hashCode());
         result = (result * PRIME) + (this.timeUpdated == null ? 43 : this.timeUpdated.hashCode());
         result = (result * PRIME) + (this.updatedBy == null ? 43 : this.updatedBy.hashCode());

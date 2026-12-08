@@ -120,8 +120,14 @@ export namespace Schema {
                     return model.AlhSchema.getJsonObj(<model.AlhSchema>(<object>jsonObj), true);
                 case "ADW":
                     return model.AdwSchema.getJsonObj(<model.AdwSchema>(<object>jsonObj), true);
+                case "SQLSERVER":
+                    return model.SqlServerSchema.getJsonObj(<model.SqlServerSchema>(<object>jsonObj), true);
                 case "ATP":
                     return model.AtpSchema.getJsonObj(<model.AtpSchema>(<object>jsonObj), true);
+                case "POSTGRESQL":
+                    return model.PostgresqlSchema.getJsonObj(<model.PostgresqlSchema>(<object>jsonObj), true);
+                case "DATABRICKS_UNITY_CATALOG":
+                    return model.DatabricksUnityCatalogSchema.getJsonObj(<model.DatabricksUnityCatalogSchema>(<object>jsonObj), true);
                 case "EXADATA":
                     return model.ExadataSchema.getJsonObj(<model.ExadataSchema>(<object>jsonObj), true);
                 case "GOOGLE_BIGQUERY":
@@ -175,8 +181,14 @@ export namespace Schema {
                     return model.AlhSchema.getDeserializedJsonObj(<model.AlhSchema>(<object>jsonObj), true);
                 case "ADW":
                     return model.AdwSchema.getDeserializedJsonObj(<model.AdwSchema>(<object>jsonObj), true);
+                case "SQLSERVER":
+                    return model.SqlServerSchema.getDeserializedJsonObj(<model.SqlServerSchema>(<object>jsonObj), true);
                 case "ATP":
                     return model.AtpSchema.getDeserializedJsonObj(<model.AtpSchema>(<object>jsonObj), true);
+                case "POSTGRESQL":
+                    return model.PostgresqlSchema.getDeserializedJsonObj(<model.PostgresqlSchema>(<object>jsonObj), true);
+                case "DATABRICKS_UNITY_CATALOG":
+                    return model.DatabricksUnityCatalogSchema.getDeserializedJsonObj(<model.DatabricksUnityCatalogSchema>(<object>jsonObj), true);
                 case "EXADATA":
                     return model.ExadataSchema.getDeserializedJsonObj(<model.ExadataSchema>(<object>jsonObj), true);
                 case "GOOGLE_BIGQUERY":

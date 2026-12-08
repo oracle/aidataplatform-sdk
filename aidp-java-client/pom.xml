@@ -6,7 +6,7 @@
 
   <groupId>com.oracle.aidataplatform</groupId>
   <artifactId>aidp-java-client</artifactId>
-  <version>5.1.1</version>
+  <version>5.2.0</version>
   <packaging>jar</packaging>
   <name>aidp-java-client</name>
   <description>Java SDK to use Oracle AI Data Platform.</description>

@@ -37,7 +37,7 @@ export interface AgentDiagramNode {
     */
     'parentNodeId'?: string;
     /**
-    * Configuration object for this node.
+    * Configuration for this node. A2UI settings apply only to the Chat Trigger (START_NODE).
     */
     'configuration'?: { [key: string]: any; };
     /**

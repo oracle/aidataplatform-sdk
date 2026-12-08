@@ -22,7 +22,7 @@ class SecretTokenCredentialDetails(CredentialDetails):
 
         :param credential_type:
             The value to assign to the credential_type property of this SecretTokenCredentialDetails.
-            Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"
+            Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"
         :type credential_type: str
 
         :param secret_token_pair:

@@ -16,6 +16,10 @@ export interface RetrieveParRequest extends common.BaseRequest {
  */
  'tableKey': string;
 /**
+ * When true, skip user OCID translation and return raw OCIDs.
+ */
+ 'shouldSkipOcidTranslation'?: boolean;
+/**
  * For optimistic concurrency control. In the PUT or DELETE call for a resource, set the
 * {@code if-match} parameter to the value of the etag from a previous GET or POST response for
 * that resource. The resource will be updated or deleted only if the etag you provide

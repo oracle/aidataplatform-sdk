@@ -10,7 +10,7 @@ from oci.decorators import init_model_state_from_kwargs
 @init_model_state_from_kwargs
 class OntologyEntityPatchOperation(object):
     """
-    JSON Patch-style operation. Paths are scoped to flat entity property paths.
+    JSON Patch-style operation. Paths are scoped to flat entity property paths. SKOS synonyms accept replace/remove at /altLabels/{index} using original entity list indices, and add at /altLabels/-. Replacements preserve literal metadata; additions inherit the term label language.
     """
 
     def __init__(self, **kwargs):

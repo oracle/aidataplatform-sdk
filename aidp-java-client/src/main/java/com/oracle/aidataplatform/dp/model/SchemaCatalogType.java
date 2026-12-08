@@ -18,8 +18,11 @@ public enum SchemaCatalogType implements com.oracle.bmc.http.internal.BmcEnum {
     Mysql("MYSQL"),
     Db2("DB2"),
     AzureSqlserver("AZURE_SQLSERVER"),
+    Sqlserver("SQLSERVER"),
+    Postgresql("POSTGRESQL"),
     Snowflake("SNOWFLAKE"),
     GoogleBigquery("GOOGLE_BIGQUERY"),
+    DatabricksUnityCatalog("DATABRICKS_UNITY_CATALOG"),
     OracleAnalytics("ORACLE_ANALYTICS"),
     
 

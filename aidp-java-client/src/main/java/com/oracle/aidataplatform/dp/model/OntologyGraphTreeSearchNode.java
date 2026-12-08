@@ -12,14 +12,16 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class OntologyGraphTreeSearchNode  {
     @Deprecated
-    @java.beans.ConstructorProperties({"uid", "parentUid", "type", "name", "displayName", "hasChildren", "contextPath"})
-    public OntologyGraphTreeSearchNode(String uid, String parentUid, String type, String name, String displayName, Boolean hasChildren, java.util.List<OntologyGraphTreeContextPathItem> contextPath) {
+    @java.beans.ConstructorProperties({"uid", "parentUid", "type", "name", "displayName", "target", "subtype", "hasChildren", "contextPath"})
+    public OntologyGraphTreeSearchNode(String uid, String parentUid, String type, String name, String displayName, String target, String subtype, Boolean hasChildren, java.util.List<OntologyGraphTreeContextPathItem> contextPath) {
         super();
         this.uid = uid;
         this.parentUid = parentUid;
         this.type = type;
         this.name = name;
         this.displayName = displayName;
+        this.target = target;
+        this.subtype = subtype;
         this.hasChildren = hasChildren;
         this.contextPath = contextPath;
     }
@@ -27,14 +29,14 @@ public final class OntologyGraphTreeSearchNode  {
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
                 /**
-     * Stable unique identifier used as parentUid on expansion requests.
+     * Stable node identifier used as parentUid on expansion requests. Restriction rows share the class and restriction identifier across distinct targets; combine uid and target to distinguish expanded rows.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("uid")
 private String uid;
 
         /**
-         * Stable unique identifier used as parentUid on expansion requests.
+         * Stable node identifier used as parentUid on expansion requests. Restriction rows share the class and restriction identifier across distinct targets; combine uid and target to distinguish expanded rows.
          * @param uid the value to set
          * @return this builder
          **/
@@ -100,6 +102,42 @@ public Builder displayName(String displayName) {
     this.displayName = displayName;
     return this;
 }
+            /**
+     * Resolved target as a compact IRI, with full IRI fallback, or Turtle literal. Absent when unresolved.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("target")
+private String target;
+
+        /**
+         * Resolved target as a compact IRI, with full IRI fallback, or Turtle literal. Absent when unresolved.
+         * @param target the value to set
+         * @return this builder
+         **/
+        
+
+public Builder target(String target) {
+    this.target = target;
+    return this;
+}
+            /**
+     * Restriction rows have subtype restriction; absent for other rows.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("subtype")
+private String subtype;
+
+        /**
+         * Restriction rows have subtype restriction; absent for other rows.
+         * @param subtype the value to set
+         * @return this builder
+         **/
+        
+
+public Builder subtype(String subtype) {
+    this.subtype = subtype;
+    return this;
+}
         
 @com.fasterxml.jackson.annotation.JsonProperty("hasChildren")
 private Boolean hasChildren;
@@ -136,6 +174,8 @@ public Builder contextPath(java.util.List<OntologyGraphTreeContextPathItem> cont
                 , this.type
                 , this.name
                 , this.displayName
+                , this.target
+                , this.subtype
                 , this.hasChildren
                 , this.contextPath);            return model;
         }
@@ -147,6 +187,8 @@ public Builder contextPath(java.util.List<OntologyGraphTreeContextPathItem> cont
     this.type(model.getType());
     this.name(model.getName());
     this.displayName(model.getDisplayName());
+    this.target(model.getTarget());
+    this.subtype(model.getSubtype());
     this.hasChildren(model.getHasChildren());
     this.contextPath(model.getContextPath());
 return this;
@@ -169,14 +211,14 @@ return this;
 
 
         /**
-     * Stable unique identifier used as parentUid on expansion requests.
+     * Stable node identifier used as parentUid on expansion requests. Restriction rows share the class and restriction identifier across distinct targets; combine uid and target to distinguish expanded rows.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("uid")
     private final String uid;
 
         /**
-     * Stable unique identifier used as parentUid on expansion requests.
+     * Stable node identifier used as parentUid on expansion requests. Restriction rows share the class and restriction identifier across distinct targets; combine uid and target to distinguish expanded rows.
      * @return the value
      **/
     
@@ -239,6 +281,40 @@ return this;
     }
 
 
+        /**
+     * Resolved target as a compact IRI, with full IRI fallback, or Turtle literal. Absent when unresolved.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("target")
+    private final String target;
+
+        /**
+     * Resolved target as a compact IRI, with full IRI fallback, or Turtle literal. Absent when unresolved.
+     * @return the value
+     **/
+    
+    public String getTarget() {
+        return target;
+    }
+
+
+        /**
+     * Restriction rows have subtype restriction; absent for other rows.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("subtype")
+    private final String subtype;
+
+        /**
+     * Restriction rows have subtype restriction; absent for other rows.
+     * @return the value
+     **/
+    
+    public String getSubtype() {
+        return subtype;
+    }
+
+
     
     @com.fasterxml.jackson.annotation.JsonProperty("hasChildren")
     private final Boolean hasChildren;
@@ -283,6 +359,8 @@ return this;
         sb.append(", type=").append(String.valueOf(this.type));
         sb.append(", name=").append(String.valueOf(this.name));
         sb.append(", displayName=").append(String.valueOf(this.displayName));
+        sb.append(", target=").append(String.valueOf(this.target));
+        sb.append(", subtype=").append(String.valueOf(this.subtype));
         sb.append(", hasChildren=").append(String.valueOf(this.hasChildren));
         sb.append(", contextPath=").append(String.valueOf(this.contextPath));
         sb.append(")");
@@ -304,6 +382,8 @@ return this;
             java.util.Objects.equals(this.type, other.type) &&
             java.util.Objects.equals(this.name, other.name) &&
             java.util.Objects.equals(this.displayName, other.displayName) &&
+            java.util.Objects.equals(this.target, other.target) &&
+            java.util.Objects.equals(this.subtype, other.subtype) &&
             java.util.Objects.equals(this.hasChildren, other.hasChildren) &&
             java.util.Objects.equals(this.contextPath, other.contextPath);
     }
@@ -317,6 +397,8 @@ return this;
         result = (result * PRIME) + (this.type == null ? 43 : this.type.hashCode());
         result = (result * PRIME) + (this.name == null ? 43 : this.name.hashCode());
         result = (result * PRIME) + (this.displayName == null ? 43 : this.displayName.hashCode());
+        result = (result * PRIME) + (this.target == null ? 43 : this.target.hashCode());
+        result = (result * PRIME) + (this.subtype == null ? 43 : this.subtype.hashCode());
         result = (result * PRIME) + (this.hasChildren == null ? 43 : this.hasChildren.hashCode());
         result = (result * PRIME) + (this.contextPath == null ? 43 : this.contextPath.hashCode());
         return result;

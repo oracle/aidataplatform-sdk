@@ -29,6 +29,8 @@ export namespace TestToolDetails {
         
         if (obj && "toolType" in obj && obj.toolType) {
             switch (obj.toolType) {
+                case "AGENT":
+                    return model.TestAgentToolDetails.getJsonObj(<model.TestAgentToolDetails>(<object>jsonObj), true);
                 case "CUSTOM":
                     return model.TestCustomToolDetails.getJsonObj(<model.TestCustomToolDetails>(<object>jsonObj), true);
                 case "HTTP":
@@ -59,6 +61,8 @@ export namespace TestToolDetails {
         
         if (obj && "toolType" in obj && obj.toolType) {
             switch (obj.toolType) {
+                case "AGENT":
+                    return model.TestAgentToolDetails.getDeserializedJsonObj(<model.TestAgentToolDetails>(<object>jsonObj), true);
                 case "CUSTOM":
                     return model.TestCustomToolDetails.getDeserializedJsonObj(<model.TestCustomToolDetails>(<object>jsonObj), true);
                 case "HTTP":

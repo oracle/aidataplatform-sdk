@@ -12,9 +12,10 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class McpToolConfiguration  {
     @Deprecated
-    @java.beans.ConstructorProperties({"endpoint", "auth", "allowedTools", "customHeaders"})
-    public McpToolConfiguration(String endpoint, Auth auth, java.util.List<AllowedToolDetails> allowedTools, java.util.Map<String, String> customHeaders) {
+    @java.beans.ConstructorProperties({"aiRegistryId", "endpoint", "auth", "allowedTools", "customHeaders"})
+    public McpToolConfiguration(String aiRegistryId, String endpoint, Auth auth, java.util.List<AllowedToolDetails> allowedTools, java.util.Map<String, String> customHeaders) {
         super();
+        this.aiRegistryId = aiRegistryId;
         this.endpoint = endpoint;
         this.auth = auth;
         this.allowedTools = allowedTools;
@@ -24,6 +25,24 @@ public final class McpToolConfiguration  {
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
                 /**
+     * Identifier of the AI Registry entry from which this MCP server was added.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("aiRegistryId")
+private String aiRegistryId;
+
+        /**
+         * Identifier of the AI Registry entry from which this MCP server was added.
+         * @param aiRegistryId the value to set
+         * @return this builder
+         **/
+        
+
+public Builder aiRegistryId(String aiRegistryId) {
+    this.aiRegistryId = aiRegistryId;
+    return this;
+}
+            /**
      * The endpoint of the mcp to connect to
      **/
     
@@ -90,7 +109,8 @@ public Builder customHeaders(java.util.Map<String, String> customHeaders) {
 
 
         public McpToolConfiguration build() {
-            McpToolConfiguration model = new McpToolConfiguration(this.endpoint
+            McpToolConfiguration model = new McpToolConfiguration(this.aiRegistryId
+                , this.endpoint
                 , this.auth
                 , this.allowedTools
                 , this.customHeaders);            return model;
@@ -98,7 +118,8 @@ public Builder customHeaders(java.util.Map<String, String> customHeaders) {
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         public Builder copy(McpToolConfiguration model) {
-                this.endpoint(model.getEndpoint());
+                this.aiRegistryId(model.getAiRegistryId());
+    this.endpoint(model.getEndpoint());
     this.auth(model.getAuth());
     this.allowedTools(model.getAllowedTools());
     this.customHeaders(model.getCustomHeaders());
@@ -119,6 +140,23 @@ return this;
     }
 
     
+
+
+        /**
+     * Identifier of the AI Registry entry from which this MCP server was added.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("aiRegistryId")
+    private final String aiRegistryId;
+
+        /**
+     * Identifier of the AI Registry entry from which this MCP server was added.
+     * @return the value
+     **/
+    
+    public String getAiRegistryId() {
+        return aiRegistryId;
+    }
 
 
         /**
@@ -194,7 +232,8 @@ return this;
     public String toString(boolean includeByteArrayContents) {
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("McpToolConfiguration(");
-        sb.append("endpoint=").append(String.valueOf(this.endpoint));
+        sb.append("aiRegistryId=").append(String.valueOf(this.aiRegistryId));
+        sb.append(", endpoint=").append(String.valueOf(this.endpoint));
         sb.append(", auth=").append(String.valueOf(this.auth));
         sb.append(", allowedTools=").append(String.valueOf(this.allowedTools));
         sb.append(", customHeaders=").append(String.valueOf(this.customHeaders));
@@ -212,7 +251,8 @@ return this;
         }
 
         McpToolConfiguration other = (McpToolConfiguration) o;
-        return java.util.Objects.equals(this.endpoint, other.endpoint) &&
+        return java.util.Objects.equals(this.aiRegistryId, other.aiRegistryId) &&
+            java.util.Objects.equals(this.endpoint, other.endpoint) &&
             java.util.Objects.equals(this.auth, other.auth) &&
             java.util.Objects.equals(this.allowedTools, other.allowedTools) &&
             java.util.Objects.equals(this.customHeaders, other.customHeaders);
@@ -222,6 +262,7 @@ return this;
     public int hashCode() {
         final int PRIME = 59;
         int result = 1;
+        result = (result * PRIME) + (this.aiRegistryId == null ? 43 : this.aiRegistryId.hashCode());
         result = (result * PRIME) + (this.endpoint == null ? 43 : this.endpoint.hashCode());
         result = (result * PRIME) + (this.auth == null ? 43 : this.auth.hashCode());
         result = (result * PRIME) + (this.allowedTools == null ? 43 : this.allowedTools.hashCode());

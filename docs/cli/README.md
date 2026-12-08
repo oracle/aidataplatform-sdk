@@ -34,6 +34,7 @@ This guide summarizes the command groups, commands, options, and payload require
 - [Git](#git)
 - [ML Ops](#mlops)
 - [Notebook](#notebook)
+- [Notifications](#notifications)
 - [Private Network Profile](#private-network-profile)
 - [Role](#role)
 - [Schema](#schema)
@@ -255,7 +256,7 @@ Creates an agent.
 
 **Request Body (`CreateAgentDetails`):**
 - `agentCardConfig` (object, optional) —
-- `computeKey` (string, optional) — The key of the agent compute associated with this agent.
+- `computeKey` (string, optional) — AI Compute key for this agent in the specified workspace.
 - `dependenciesFilePath` (string, optional) — The path to dependencies file.
 - `description` (string, optional) — Agent description.
 - `diagram` (object, optional) —
@@ -676,7 +677,7 @@ Deploys a specified agent.
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 
 **Request Body (`DeployAgentDetails`):**
-- `agentComputeKey` (string, optional) — The Agent Compute Key where client can run or test the agent.
+- `agentComputeKey` (string, optional) — AI Compute key for running or testing the agent in the specified workspace.
 - `agentKey` (string, required) — The Agent key for which the session is started.
 - `description` (string, optional) — deployment description.
 - `displayName` (string, optional) — Display name.
@@ -809,7 +810,8 @@ Returns a list of agents in a schema.
 **Path Arguments:**
 - `workspace-key` (string, required) — The key of the Workspace
 **Options:**
-- `compute-key` (string, optional) — Compute key.
+- `compute-key` (string, optional) — AI Compute key.
+- `deployment-type` (string, optional) — Returns only agents with a deployment of the specified type, regardless of deployment lifecycle state. If omitted, agents are not filtered by deployment type. Allowed values are: "TEST", "PROD", "CODE"
 - `display-name` (string, optional) — A filter to return only resources that match the given display name exactly.
 - `display-name-contains` (string, optional) — A filter to return only resources that have a display name containing the text provided.
 - `limit` (integer, optional) — For list pagination. The maximum number of results per page, or items to return in a paginated "List" call. For important details about how pagination works, see List Pagination.
@@ -1106,7 +1108,7 @@ Redeploys an agent.
 ```
 
 **Request Body (`UpdateAgentDeploymentDetails`):**
-- `agentComputeKey` (string, optional) — The Agent Compute Key where client can run or test the agent.
+- `agentComputeKey` (string, optional) — AI Compute key for running or testing the agent in the specified workspace.
 - `agentKey` (string, required) — The Agent key for which the session is started.
 - `description` (string, optional) — deployment description.
 - `displayName` (string, optional) — Display name.
@@ -1575,7 +1577,7 @@ Updates an agent with provided details.
 **Request Body (`UpdateAgentDetails`):**
 - `addedNodes` (array, optional) — List of node keys that were newly added to the agent diagram.
 - `agentCardConfig` (object, optional) —
-- `computeKey` (string, optional) — The key of the agent compute associated with this agent.
+- `computeKey` (string, optional) — AI Compute key for this agent in the specified workspace.
 - `deletedNodes` (array, optional) — List of node keys that were removed from the agent diagram.
 - `dependenciesFilePath` (string, optional) — The path to dependencies file.
 - `description` (string, optional) — Agent description.
@@ -1855,13 +1857,13 @@ Searches audit logs.
 
 **Request Body (`SearchAuditLogsDetails`):**
 - `objectName` (string, optional) — Name of the object.
-- `objectType` (string, optional) — Type of object. Allowed values: DATA_LAKE, ROLE, CATALOG, SCHEMA, TABLE, VOLUME, VIEW, WORKSPACE, WORKSPACE_FILE, WORKSPACE_FOLDER, COMPUTE, FOLDER, FILE, AUTO_POPULATE, VOLUME_FILE, VOLUME_FOLDER, KNOWLEDGE_BASE, KNOWLEDGE_BASE_JOB, KNOWLEDGE_BASE_JOB_RUN, KNOWLEDGE_BASE_OWNERSHIP, VECTOR_STORE_CREDENTIALS, AUDIT_LOG, WORKFLOW, CREDENTIAL, AGENT.
-- `operation` (string, optional) — Type of operation. Allowed values: CREATE, UPDATE, DELETE, VIEW, GRANT, REVOKE, ATTACH, DETACH, VIEW_LOGS, RENAME, TERMINATE, MOVE, EXECUTE, MANAGE_ACCESS, QUERY, SQL_STATEMENT, MANAGE, READ, WRITE, START, STOP, COPY, DEPLOY, UNDEPLOY.
+- `objectType` (string, optional) — Type of object. Allowed values: DATA_LAKE, ROLE, CATALOG, SCHEMA, TABLE, VOLUME, VIEW, WORKSPACE, WORKSPACE_FILE, WORKSPACE_FOLDER, COMPUTE, FOLDER, FILE, AUTO_POPULATE, VOLUME_FILE, VOLUME_FOLDER, KNOWLEDGE_BASE, KNOWLEDGE_BASE_JOB, KNOWLEDGE_BASE_JOB_RUN, KNOWLEDGE_BASE_OWNERSHIP, VECTOR_STORE_CREDENTIALS, AUDIT_LOG, WORKFLOW, CREDENTIAL, AGENT, DIAGENT, LINEAGE_IMPORT, MODEL, MODEL_VERSION, MODEL_DEPLOYMENT, MODEL_ENDPOINT, EXPERIMENT, RUN, MLOPS_ARTIFACT, SHARE, RECIPIENT.
+- `operation` (string, optional) — Type of operation. Allowed values: CREATE, UPDATE, DELETE, VIEW, GRANT, REVOKE, ATTACH, DETACH, VIEW_LOGS, RENAME, TERMINATE, MOVE, EXECUTE, MANAGE_ACCESS, QUERY, SQL_STATEMENT, MANAGE, READ, WRITE, START, STOP, COPY, DEPLOY, UNDEPLOY, IMPORT, PROMOTE, ARCHIVE, ACTIVATE, DEACTIVATE, RESTORE, HARD_DELETE.
 - `query` (string, optional) — Query to search the log.
 - `sortBy` (string, optional) — The field to sort by. Allowed values: startedBy, status, operation, objectType, objectName, time.
 - `sortOrder` (string, optional) — Sort order for search results. Allowed values: ASC, DESC.
 - `startedBy` (string, optional) — Operation started by.
-- `status` (string, optional) — Status of log. Allowed values: SUCCEEDED, FAILED.
+- `status` (string, optional) — Status of log. Allowed values: SUCCEEDED, FAILED, ACCEPTED, CANCELLED.
 - `timeBegin` (datetime, optional) — Start time of the logs.
 - `timeEnd` (datetime, optional) — End time of the logs.
 
@@ -1884,26 +1886,30 @@ Searches audit logs.
 **Return:** [Back to Audit](#audit) • [Top](#top)
 
 ## <a id="bundle"></a>Bundle
-Bundles, bundle actions, bundle deployment status, and bundle deployment status actions.
+Bundles, bundle actions, bundle deployment status actions, and bundle publish status actions.
 **Command Index:**
 - [bundle create](#bundle-create)
 - [bundle create-action](#bundle-create-action)
-- [bundle deploy](#bundle-deploy)
+- [bundle delete](#bundle-delete)
 - [bundle deploy-action](#bundle-deploy-action)
-- [bundle fetch-deployment-status](#bundle-fetch-deployment-status)
 - [bundle fetch-deployment-status-action](#bundle-fetch-deployment-status-action)
 - [bundle fetch-publish-status-action](#bundle-fetch-publish-status-action)
+- [bundle get](#bundle-get)
+- [bundle get-publish-status](#bundle-get-publish-status)
+- [bundle list](#bundle-list)
+- [bundle publish](#bundle-publish)
 - [bundle publish-bundle-action](#bundle-publish-bundle-action)
 - [bundle purge](#bundle-purge)
 - [bundle purge-action](#bundle-purge-action)
-- [bundle sync-bundle](#bundle-sync-bundle)
+- [bundle sync](#bundle-sync)
 - [bundle sync-bundle-action](#bundle-sync-bundle-action)
+- [bundle update](#bundle-update)
 ### Commands
 
 #### `aidp bundle create`
 <a id="bundle-create"></a>
-(Deprecated).
-(Deprecated)
+(Preview) Creates a bundle folder named name inside the parent folder specified by path.
+(Preview) Creates a bundle folder named name inside the parent folder specified by path. For example, path /Workspace/team and name demo create /Workspace/team/demo. The 202 response contains the stable bundle key and an aidp-async-operation-key header. Poll GetAsyncOperation with that operation key until SUCCEEDED before using the bundle. Save the bundle key for later reads and actions; moving the folder within this workspace preserves its key. Reuse the same retry token and request body when retrying this request. Requires ADMIN access to the parent folder.
 
 **Usage:**
 
@@ -1929,14 +1935,16 @@ Bundles, bundle actions, bundle deployment status, and bundle deployment status 
 
 **Request Body (`CreateBundleDetails`):**
 - `bundledResources` (array, optional) — List of workspace resource descriptors (jobs, agentflows) to be included. Each has minimally resourceType and resourceKey.
+- `computeHandling` (string, optional) — Whether compute definitions are included in the bundle or attached through target variables at publish time. ATTACH_LATER requires the external-compute feature to be enabled; omitted or INCLUDE_DEFINITIONS preserves existing packaging. Allowed values: INCLUDE_DEFINITIONS, ATTACH_LATER.
 - `description` (string, optional) — Description for the bundle.
-- `name` (string, required) — Name for the new bundle.
-- `path` (string, required) — Target folder for the new bundle.
+- `name` (string, required) — Name for the new bundle and its folder. Use letters, digits and underscores, up to 128 characters.
+- `path` (string, required) — Parent folder for the new bundle, such as /Workspace/team. Creation appends name; path /Workspace/team and name demo create /Workspace/team/demo.
 
 **Example:**
 ```json
 {
   "bundledResources": [],
+  "computeHandling": "INCLUDE_DEFINITIONS",
   "description": "<string>",
   "name": "<string>",
   "path": "<string>"
@@ -1947,8 +1955,8 @@ Bundles, bundle actions, bundle deployment status, and bundle deployment status 
 
 #### `aidp bundle create-action`
 <a id="bundle-create-action"></a>
-(Preview) Creates a new bundle.
-(Preview) Creates a new bundle. This operation is asynchronous. The service validates the request, starts bundle creation, and returns an async operation key in the response headers. Use the async operation APIs to track completion. Typical use cases: - capture selected workspace resources into a version-controlled bundle - prepare a bundle for later deployment or promotion - establish a bundle root that can later be inspected, updated, or deployed Request notes: - path identifies the parent folder in the workspace volume where the bundle should be created - name identifies the bundle folder name - bundledResources identifies which workspace resources should be included
+(Deprecated) Creates a new bundle.
+(Deprecated) Creates a new bundle. This operation is asynchronous. The service validates the request, starts bundle creation, and returns an async operation key in the response headers. Use the async operation APIs to track completion. Typical use cases: - capture selected workspace resources into a version-controlled bundle - prepare a bundle for later deployment or promotion - establish a bundle root that can later be inspected, updated, or deployed Request notes: - path identifies the parent folder in the workspace volume where the bundle should be created - name identifies the bundle folder name - bundledResources identifies which workspace resources should be included
 
 **Usage:**
 
@@ -1974,14 +1982,16 @@ Bundles, bundle actions, bundle deployment status, and bundle deployment status 
 
 **Request Body (`CreateBundleDetails`):**
 - `bundledResources` (array, optional) — List of workspace resource descriptors (jobs, agentflows) to be included. Each has minimally resourceType and resourceKey.
+- `computeHandling` (string, optional) — Whether compute definitions are included in the bundle or attached through target variables at publish time. ATTACH_LATER requires the external-compute feature to be enabled; omitted or INCLUDE_DEFINITIONS preserves existing packaging. Allowed values: INCLUDE_DEFINITIONS, ATTACH_LATER.
 - `description` (string, optional) — Description for the bundle.
-- `name` (string, required) — Name for the new bundle.
-- `path` (string, required) — Target folder for the new bundle.
+- `name` (string, required) — Name for the new bundle and its folder. Use letters, digits and underscores, up to 128 characters.
+- `path` (string, required) — Parent folder for the new bundle, such as /Workspace/team. Creation appends name; path /Workspace/team and name demo create /Workspace/team/demo.
 
 **Example:**
 ```json
 {
   "bundledResources": [],
+  "computeHandling": "INCLUDE_DEFINITIONS",
   "description": "<string>",
   "name": "<string>",
   "path": "<string>"
@@ -1990,37 +2000,28 @@ Bundles, bundle actions, bundle deployment status, and bundle deployment status 
 ---
 **Return:** [Back to Bundle](#bundle) • [Top](#top)
 
-#### `aidp bundle deploy`
-<a id="bundle-deploy"></a>
-(Deprecated).
-(Deprecated)
+#### `aidp bundle delete`
+<a id="bundle-delete"></a>
+(Preview) Deletes a ready bundle package when no bundle operation is active.
+(Preview) Deletes a ready bundle package when no bundle operation is active. Published jobs and agents remain. To remove them as well, purge the bundle and wait for the purge operation to succeed before deleting the package. The deleted key is no longer available through GetBundle or ListBundles. Requires ADMIN access to the bundle folder.
 
 **Usage:**
 
-`aidp bundle deploy <WORKSPACE-KEY> --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+`aidp bundle delete <WORKSPACE-KEY> <BUNDLE-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
 
 **Path Arguments:**
 - `workspace-key` (string, required) — The key of the Workspace
+- `bundle-key` (string, required) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
 **Options:**
 - `opc-retry-token` (string, optional) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
-
-**Request Body (`DeployBundleDetails`):**
-- `path` (string, required) — Target folder for the new bundle.
-
-**Example:**
-```json
-{
-  "path": "<string>"
-}
-```
 ---
 **Return:** [Back to Bundle](#bundle) • [Top](#top)
 
 #### `aidp bundle deploy-action`
 <a id="bundle-deploy-action"></a>
-Deprecated compatibility API.
-Deprecated compatibility API. Use publish for new callers.
+(Deprecated) Use the keyed publish API at POST /bundles/{bundleKey}/actions/publish in this workspace.
+(Deprecated) Use the keyed publish API at POST /bundles/{bundleKey}/actions/publish in this workspace. Find bundleKey with ListBundles using the path filter.
 
 **Usage:**
 
@@ -2033,33 +2034,7 @@ Deprecated compatibility API. Use publish for new callers.
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 
 **Request Body (`DeployBundleDetails`):**
-- `path` (string, required) — Target folder for the new bundle.
-
-**Example:**
-```json
-{
-  "path": "<string>"
-}
-```
----
-**Return:** [Back to Bundle](#bundle) • [Top](#top)
-
-#### `aidp bundle fetch-deployment-status`
-<a id="bundle-fetch-deployment-status"></a>
-(Deprecated).
-(Deprecated)
-
-**Usage:**
-
-`aidp bundle fetch-deployment-status <WORKSPACE-KEY> --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
-
-**Path Arguments:**
-- `workspace-key` (string, required) — The key of the Workspace
-**Options:**
-- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
-
-**Request Body (`FetchBundleDeploymentStatusDetails`):**
-- `path` (string, required) — Target folder for the new bundle.
+- `path` (string, required) — Complete bundle root path in the workspace, such as /Workspace/team/demo.
 
 **Example:**
 ```json
@@ -2072,8 +2047,8 @@ Deprecated compatibility API. Use publish for new callers.
 
 #### `aidp bundle fetch-deployment-status-action`
 <a id="bundle-fetch-deployment-status-action"></a>
-Deprecated compatibility API.
-Deprecated compatibility API. Use getBundlePublishStatus for new callers.
+(Deprecated) Use GetBundlePublishStatus at GET /bundles/{bundleKey}/actions/getPublishStatus in this workspace.
+(Deprecated) Use GetBundlePublishStatus at GET /bundles/{bundleKey}/actions/getPublishStatus in this workspace. Find bundleKey with ListBundles using the path filter.
 
 **Usage:**
 
@@ -2085,7 +2060,7 @@ Deprecated compatibility API. Use getBundlePublishStatus for new callers.
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 
 **Request Body (`FetchBundleDeploymentStatusDetails`):**
-- `path` (string, required) — Target folder for the new bundle.
+- `path` (string, required) — Complete bundle root path in the workspace, such as /Workspace/team/demo.
 
 **Example:**
 ```json
@@ -2098,7 +2073,7 @@ Deprecated compatibility API. Use getBundlePublishStatus for new callers.
 
 #### `aidp bundle fetch-publish-status-action`
 <a id="bundle-fetch-publish-status-action"></a>
-(Preview) Returns the latest publish summary.
+(Deprecated) Returns the latest publish summary.
 
 **Usage:**
 
@@ -2110,7 +2085,7 @@ Deprecated compatibility API. Use getBundlePublishStatus for new callers.
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 
 **Request Body (`FetchBundlePublishStatusDetails`):**
-- `path` (string, required) — Target folder for the new bundle.
+- `path` (string, required) — Complete bundle root path in the workspace, such as /Workspace/team/demo.
 
 **Example:**
 ```json
@@ -2121,10 +2096,82 @@ Deprecated compatibility API. Use getBundlePublishStatus for new callers.
 ---
 **Return:** [Back to Bundle](#bundle) • [Top](#top)
 
+#### `aidp bundle get`
+<a id="bundle-get"></a>
+(Preview) Returns bundle metadata and its current root path.
+(Preview) Returns bundle metadata and its current root path. Use the key returned by CreateBundle or ListBundles. A move within this workspace preserves the key; a copy has a separate key. ACTIVE means the package is ready for use, not that publication succeeded. Use GetBundlePublishStatus to inspect publication. Requires READ access to the bundle folder.
+
+**Usage:**
+
+`aidp bundle get <WORKSPACE-KEY> <BUNDLE-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Path Arguments:**
+- `workspace-key` (string, required) — The key of the Workspace
+- `bundle-key` (string, required) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+**Options:**
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Bundle](#bundle) • [Top](#top)
+
+#### `aidp bundle get-publish-status`
+<a id="bundle-get-publish-status"></a>
+(Preview) Returns the latest publish or purge status and recorded resource keys.
+(Preview) Returns the latest publish or purge status and recorded resource keys. NOT_PUBLISHED means no publish or purge operation has been recorded, or the latest purge succeeded. This status is independent of the package lifecycleState. Poll the async operation returned by publish or purge to track that specific request. Requires MANAGE access to the bundle folder.
+
+**Usage:**
+
+`aidp bundle get-publish-status <WORKSPACE-KEY> <BUNDLE-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Path Arguments:**
+- `workspace-key` (string, required) — The key of the Workspace
+- `bundle-key` (string, required) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+**Options:**
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Bundle](#bundle) • [Top](#top)
+
+#### `aidp bundle list`
+<a id="bundle-list"></a>
+(Preview) Returns bundles you can read in this workspace.
+(Preview) Returns bundles you can read in this workspace. Continue with opc-next-page until that header is absent, even when a page has no items. Match the returned path to find the key for an existing bundle; keep that key for subsequent operations.
+
+**Usage:**
+
+`aidp bundle list <WORKSPACE-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Path Arguments:**
+- `workspace-key` (string, required) — The key of the Workspace
+**Options:**
+- `path` (string, optional) — Return bundles at this path or directly inside it, for example /Workspace/team. Use isRecursive=true to include all descendants. Omit path to list all visible bundles. Keep path and isRecursive unchanged when following a page token.
+- `is-recursive` (boolean, optional) — Include all bundles beneath path, at any depth. Has no effect when path is omitted.
+- `limit` (integer, optional) — Maximum number of visible bundles in this page, from 1 to 100; defaults to 50. Follow opc-next-page even if this page has no items.
+- `page` (string, optional) — For list pagination. The value of the opc-next-page response header from the previous "List" call. For important details about how pagination works, see List Pagination.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Bundle](#bundle) • [Top](#top)
+
+#### `aidp bundle publish`
+<a id="bundle-publish"></a>
+(Preview) Creates or updates jobs and agents from the bundle contents.
+(Preview) Creates or updates jobs and agents from the bundle contents. The 202 response accepts background work; poll GetAsyncOperation with aidp-async-operation-key until SUCCEEDED. Then use GetBundlePublishStatus to inspect the published resource keys. ACTIVE package state alone does not prove publication succeeded. Requires MANAGE access to the bundle folder. For a retry of the same request, reuse its retry token and bundle key.
+
+**Usage:**
+
+`aidp bundle publish <WORKSPACE-KEY> <BUNDLE-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Path Arguments:**
+- `workspace-key` (string, required) — The key of the Workspace
+- `bundle-key` (string, required) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+**Options:**
+- `opc-retry-token` (string, optional) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Bundle](#bundle) • [Top](#top)
+
 #### `aidp bundle publish-bundle-action`
 <a id="bundle-publish-bundle-action"></a>
-(Preview) Publishes the specified bundle, creating or updating jobs and agent flows according to the bundle manifest.
-(Preview) Publishes the specified bundle, creating or updating jobs and agent flows according to the bundle manifest. Returns an async job key for tracking publish progress. This operation is asynchronous. The request is accepted for background execution and returns an async operation key in the response headers. Publishing typically uses: - the bundle manifest at the bundle root - top-level resource descriptors in the bundle - dependency descriptors referenced by those top-level resources - default or override variable values when present Use this operation when you want to apply the bundle contents into the target workspace state. Request notes: - path identifies the bundle root folder in the workspace volume
+(Deprecated) Publishes the specified bundle, creating or updating jobs and agent flows according to the bundle manifest.
+(Deprecated) Publishes the specified bundle, creating or updating jobs and agent flows according to the bundle manifest. Returns an async job key for tracking publish progress. This operation is asynchronous. The request is accepted for background execution and returns an async operation key in the response headers. Publishing typically uses: - the bundle manifest at the bundle root - top-level resource descriptors in the bundle - dependency descriptors referenced by those top-level resources - default or override variable values when present Use this operation when you want to apply the bundle contents into the target workspace state. Request notes: - path identifies the bundle root folder in the workspace volume
 
 **Usage:**
 
@@ -2137,7 +2184,7 @@ Deprecated compatibility API. Use getBundlePublishStatus for new callers.
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 
 **Request Body (`PublishBundleDetails`):**
-- `path` (string, required) — Target folder for the new bundle.
+- `path` (string, required) — Complete bundle root path in the workspace, such as /Workspace/team/demo.
 
 **Example:**
 ```json
@@ -2150,35 +2197,26 @@ Deprecated compatibility API. Use getBundlePublishStatus for new callers.
 
 #### `aidp bundle purge`
 <a id="bundle-purge"></a>
-(Deprecated).
-(Deprecated)
+(Preview) Removes resources published from this bundle and keeps the bundle package files.
+(Preview) Removes resources published from this bundle and keeps the bundle package files. The 202 response accepts background work; poll GetAsyncOperation with aidp-async-operation-key until SUCCEEDED before deleting or publishing the package again. If the operation fails, inspect its error before retrying. Requires ADMIN access to the bundle folder. For a retry of the same request, reuse its retry token and bundle key.
 
 **Usage:**
 
-`aidp bundle purge <WORKSPACE-KEY> --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+`aidp bundle purge <WORKSPACE-KEY> <BUNDLE-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
 
 **Path Arguments:**
 - `workspace-key` (string, required) — The key of the Workspace
+- `bundle-key` (string, required) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
 **Options:**
 - `opc-retry-token` (string, optional) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
-
-**Request Body (`PurgeBundleDetails`):**
-- `path` (string, required) — Target folder for the new bundle.
-
-**Example:**
-```json
-{
-  "path": "<string>"
-}
-```
 ---
 **Return:** [Back to Bundle](#bundle) • [Top](#top)
 
 #### `aidp bundle purge-action`
 <a id="bundle-purge-action"></a>
-(Preview) Tears down all resources deployed by the specified bundle in the workspace.
-(Preview) Tears down all resources deployed by the specified bundle in the workspace. This operation is intended to tear down resources that were created or managed through bundle deployment. It does not delete the bundle files themselves from the workspace volume. This operation is asynchronous. The service accepts the purge request, starts the background teardown workflow, and returns async operation headers. Typical use cases: - remove resources that were previously deployed from a bundle - clean up a workspace before re-deploying or retiring a bundle Request notes: - path identifies the bundle root folder in the workspace volume
+(Deprecated) Tears down all resources deployed by the specified bundle in the workspace.
+(Deprecated) Tears down all resources deployed by the specified bundle in the workspace. This operation is intended to tear down resources that were created or managed through bundle deployment. It does not delete the bundle files themselves from the workspace volume. This operation is asynchronous. The service accepts the purge request, starts the background teardown workflow, and returns async operation headers. Typical use cases: - remove resources that were previously deployed from a bundle - clean up a workspace before re-deploying or retiring a bundle Request notes: - path identifies the bundle root folder in the workspace volume
 
 **Usage:**
 
@@ -2191,7 +2229,7 @@ Deprecated compatibility API. Use getBundlePublishStatus for new callers.
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 
 **Request Body (`PurgeBundleDetails`):**
-- `path` (string, required) — Target folder for the new bundle.
+- `path` (string, required) — Complete bundle root path in the workspace, such as /Workspace/team/demo.
 
 **Example:**
 ```json
@@ -2202,37 +2240,28 @@ Deprecated compatibility API. Use getBundlePublishStatus for new callers.
 ---
 **Return:** [Back to Bundle](#bundle) • [Top](#top)
 
-#### `aidp bundle sync-bundle`
-<a id="bundle-sync-bundle"></a>
-(Deprecated).
-(Deprecated)
+#### `aidp bundle sync`
+<a id="bundle-sync"></a>
+(Preview) Refreshes this bundle from its original source jobs and agents.
+(Preview) Refreshes this bundle from its original source jobs and agents. Sync pulls source changes into the package; it does not publish the package. Sync is supported only in the AIDP instance and workspace where the bundle was created and requires accessible source resources. A bundle copied to another workspace can be published there but cannot sync from its former workspace. Existing environment overrides are preserved. The 202 response accepts background work; poll GetAsyncOperation with aidp-async-operation-key until SUCCEEDED. Requires ADMIN access to the bundle folder. For a retry of the same request, reuse its retry token and bundle key.
 
 **Usage:**
 
-`aidp bundle sync-bundle <WORKSPACE-KEY> --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+`aidp bundle sync <WORKSPACE-KEY> <BUNDLE-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
 
 **Path Arguments:**
 - `workspace-key` (string, required) — The key of the Workspace
+- `bundle-key` (string, required) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
 **Options:**
 - `opc-retry-token` (string, optional) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
-
-**Request Body (`SyncBundleDetails`):**
-- `path` (string, required) — Target folder for the new bundle.
-
-**Example:**
-```json
-{
-  "path": "<string>"
-}
-```
 ---
 **Return:** [Back to Bundle](#bundle) • [Top](#top)
 
 #### `aidp bundle sync-bundle-action`
 <a id="bundle-sync-bundle-action"></a>
-(Preview) Synchronizes the code, descriptors, and mapping in the bundle by reconciling the contents with the resource origins.
-(Preview) Synchronizes the code, descriptors, and mapping in the bundle by reconciling the contents with the resource origins. Returns an async job key for tracking sync progress. This operation is intended for cases where the bundle should be refreshed to reflect newer source changes while preserving the bundle structure and identity. This operation is asynchronous and returns async operation headers when accepted. Typical use cases: - refresh bundle contents after upstream workspace resources have changed - reconcile descriptor or artifact content with current resource origins - preserve local bundle overrides while pulling in source resource updates - keep a bundle current before promoting it Request notes: - path identifies the bundle root folder in the workspace volume - the bundle must contain a valid aidp_workbench.yaml - the bundle must contain .aidp/resource_origins.yaml - origin metadata must refer to the same AIDP/Data Lake and workspace as the request
+(Deprecated) Synchronizes the code, descriptors, and mapping in the bundle by reconciling the contents with the resource origins.
+(Deprecated) Synchronizes the code, descriptors, and mapping in the bundle by reconciling the contents with the resource origins. Returns an async job key for tracking sync progress. This operation is intended for cases where the bundle should be refreshed to reflect newer source changes while preserving the bundle structure and identity. This operation is asynchronous and returns async operation headers when accepted. Typical use cases: - refresh bundle contents after upstream workspace resources have changed - reconcile descriptor or artifact content with current resource origins - preserve local bundle overrides while pulling in source resource updates - keep a bundle current before promoting it Request notes: - path identifies the bundle root folder in the workspace volume - the bundle must contain a valid aidp_workbench.yaml - the bundle must contain .aidp/resource_origins.yaml - origin metadata must refer to the same AIDP/Data Lake and workspace as the request
 
 **Usage:**
 
@@ -2245,11 +2274,42 @@ Deprecated compatibility API. Use getBundlePublishStatus for new callers.
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 
 **Request Body (`SyncBundleDetails`):**
-- `path` (string, required) — Target folder for the new bundle.
+- `path` (string, required) — Complete bundle root path in the workspace, such as /Workspace/team/demo.
 
 **Example:**
 ```json
 {
+  "path": "<string>"
+}
+```
+---
+**Return:** [Back to Bundle](#bundle) • [Top](#top)
+
+#### `aidp bundle update`
+<a id="bundle-update"></a>
+(Preview) Updates the bundle name or description and optionally moves its folder.
+(Preview) Updates the bundle name or description and optionally moves its folder. Name changes update bundle metadata; path identifies the complete destination root, not its parent. For example, path /Workspace/shared/demo moves the folder to that exact path while preserving the bundle key. Omitted fields retain their values. Requires MANAGE access for metadata changes and ADMIN access to the source and destination for a move. Bundle APIs do not support caller If-Match preconditions.
+
+**Usage:**
+
+`aidp bundle update <WORKSPACE-KEY> <BUNDLE-KEY> --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+
+**Path Arguments:**
+- `workspace-key` (string, required) — The key of the Workspace
+- `bundle-key` (string, required) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+**Options:**
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+
+**Request Body (`UpdateBundleDetails`):**
+- `description` (string, optional) — New bundle description.
+- `name` (string, optional) — New bundle metadata name; this does not rename its folder. Use letters, digits and underscores, up to 128 characters.
+- `path` (string, optional) — Optional complete destination root path, such as /Workspace/shared/demo. The destination must be available; the bundle key stays unchanged.
+
+**Example:**
+```json
+{
+  "description": "<string>",
+  "name": "<string>",
   "path": "<string>"
 }
 ```
@@ -2272,7 +2332,8 @@ Catalogs, catalog permissions, and connections.
 
 #### `aidp catalog create`
 <a id="catalog-create"></a>
-Creates a catalog with the given ID.
+Creates a catalog asynchronously in the AI Data Platform with the given ID.
+Creates a catalog asynchronously in the AI Data Platform with the given ID. For an EXTERNAL catalog, set isTestConnectionEnabled to test the connection before creation. Poll the async operation identified by the response headers for completion and connection-test failures.
 
 **Usage:**
 
@@ -2288,8 +2349,9 @@ Creates a catalog with the given ID.
 - `connectionDetails` (object, optional) —
 - `description` (string, optional) — Short description of the catalog.
 - `displayName` (string, required) — Catalog display name.
+- `isTestConnectionEnabled` (boolean, optional) — Whether to test the connection before creating an EXTERNAL catalog. When true, requires active default compute when the request is accepted and when the test runs. Accepted requests return HTTP 202; connection validation and creation use the same async operation. Poll that operation for completion and connection-test failures. A failed connection test prevents catalog creation and harvesting. Omitted or false preserves the existing creation behavior. Ignored for INTERNAL catalogs.
 - `properties` (object, optional) — Key-value pair used to provide catalog properties like the subCompartment OCID where the buckets need to reside.
-- `sourceType` (string, optional) — External catalog source type. Allowed values: ADW, ALH, KAFKA, ATP, ORACLE, EXADATA, MYSQL, AZURE_SQLSERVER, SNOWFLAKE, GOOGLE_BIGQUERY, DB2, ORACLE_ANALYTICS.
+- `sourceType` (string, optional) — External catalog source type. Allowed values: ADW, ALH, KAFKA, ATP, ORACLE, EXADATA, MYSQL, AZURE_SQLSERVER, SQLSERVER, POSTGRESQL, SNOWFLAKE, GOOGLE_BIGQUERY, DB2, ORACLE_ANALYTICS, DATABRICKS_UNITY_CATALOG.
 
 **Example:**
 ```json
@@ -2298,6 +2360,7 @@ Creates a catalog with the given ID.
   "connectionDetails": {},
   "description": "<string>",
   "displayName": "<string>",
+  "isTestConnectionEnabled": true,
   "properties": {},
   "sourceType": "ADW"
 }
@@ -2507,7 +2570,7 @@ Tests the connection to an external catalog.
 **Request Body (`CatalogTestConnectionDetails`):**
 - `connectionDetails` (object, optional) —
 - `key` (string, optional) — The AI Data Platform catalog key.
-- `sourceType` (string, optional) — External catalog source type. Allowed values: ADW, ALH, KAFKA, ATP, ORACLE, EXADATA, MYSQL, AZURE_SQLSERVER, SNOWFLAKE, GOOGLE_BIGQUERY, DB2, ORACLE_ANALYTICS.
+- `sourceType` (string, optional) — External catalog source type. Allowed values: ADW, ALH, KAFKA, ATP, ORACLE, EXADATA, MYSQL, AZURE_SQLSERVER, SQLSERVER, POSTGRESQL, SNOWFLAKE, GOOGLE_BIGQUERY, DB2, ORACLE_ANALYTICS, DATABRICKS_UNITY_CATALOG.
 
 **Example:**
 ```json
@@ -2674,7 +2737,7 @@ Creates a new cluster with the provided details.
 **Request Body (`CreateAiComputeDetails`):**
 - `autoScaleConfiguration` (object, optional) —
 - `description` (string, optional) — Cluster description.
-- `displayName` (string, required) — Cluster name.
+- `displayName` (string, required) — Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 - `driverConfig` (object, required) —
 - `nodeType` (string, optional) — Cluster node type encodes the node shape and associated resources.
 - `replicaConfig` (object, optional) —
@@ -2695,7 +2758,7 @@ Creates a new cluster with the provided details.
 
 **Request Body (`CreateClusterDetails`):**
 - `description` (string, optional) — Cluster description.
-- `displayName` (string, required) — Cluster name.
+- `displayName` (string, required) — Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 - `driverConfig` (object, required) —
 - `nodeType` (string, optional) — Cluster node type encodes the node shape and associated resources.
 - `type` (string, required) — ClusterType. Allowed values: USER, AI_COMPUTE.
@@ -2718,7 +2781,7 @@ Creates a new cluster with the provided details.
 
 **Request Body (`CreateDflComputeDetails`):**
 - `description` (string, optional) — Cluster description.
-- `displayName` (string, required) — Cluster name.
+- `displayName` (string, required) — Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 - `driverConfig` (object, required) —
 - `nodeType` (string, optional) — Cluster node type encodes the node shape and associated resources.
 - `type` (string, required) — ClusterType. Must be `DFL` for this variant.
@@ -2739,8 +2802,9 @@ Creates a new cluster with the provided details.
 - `autoTerminationMinutes` (integer, optional) — Optional timeout value in minutes used to automatically stop idle compute clusters.
 - `clusterRuntimeConfig` (object, optional) —
 - `description` (string, optional) — Cluster description.
-- `displayName` (string, required) — Cluster name.
+- `displayName` (string, required) — Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 - `driverConfig` (object, required) —
+- `isAcceleratedCluster` (boolean, optional) — Request Spark acceleration for this cluster when the runtime is Spark 3.5.0 and acceleration is enabled for the tenant. Spark 4.1.3 always disables acceleration, regardless of this value.
 - `loggingConfig` (object, optional) —
 - `nodeType` (string, optional) — Cluster node type encodes the node shape and associated resources.
 - `subscription` (object, optional) —
@@ -2757,6 +2821,7 @@ Creates a new cluster with the provided details.
   "description": "<string>",
   "displayName": "<string>",
   "driverConfig": {},
+  "isAcceleratedCluster": true,
   "loggingConfig": {},
   "nodeType": "<string>",
   "subscription": {},
@@ -2768,7 +2833,7 @@ Creates a new cluster with the provided details.
 
 **Request Body (`DriverConfig`):**
 - `driverNodeType` (string, optional) — Node type of optional driver node that encodes the driver node shape and associated resources.
-- `driverShape` (string, optional) — Shape of compute cluster driver instance. Example - VM.Standard2.x, VM.Standard.E3.Flex
+- `driverShape` (string, optional) — Driver shape. Spark cluster creation requires driverConfig with this field. May be omitted on update. Example - VM.Standard2.x, VM.Standard.E3.Flex
 - `driverShapeConfig` (object, optional) —
 
 **Example:**
@@ -2886,9 +2951,9 @@ Creates a new cluster with the provided details.
 ```
 
 **Request Body (`WorkerConfig`):**
-- `maxWorkerCount` (integer, optional) — Maximum number of workers. When this property is specified, the cluster is auto-scaled.
-- `minWorkerCount` (integer, optional) — Minimum number of workers.
-- `workerShape` (string, optional) — Shape of the compute cluster worker instance.
+- `maxWorkerCount` (integer, optional) — Maximum worker count. Required for Spark cluster creation. The configured maximum must be at least the configured minimum. May be omitted on update. Equal counts use fixed capacity; different counts define the autoscaling range.
+- `minWorkerCount` (integer, optional) — Minimum worker count. Required and at least 1 for Spark cluster creation. May be omitted on update.
+- `workerShape` (string, optional) — Worker shape. Spark cluster creation requires workerConfig with this field, minWorkerCount, and maxWorkerCount. May be omitted on update.
 - `workerShapeConfig` (object, optional) —
 
 **Example:**
@@ -2905,7 +2970,8 @@ Creates a new cluster with the provided details.
 
 #### `aidp cluster delete`
 <a id="cluster-delete"></a>
-Deletes a cluster from a workspace.
+Permanently deletes a cluster from a workspace.
+Permanently deletes a cluster from a workspace. Requires ADMIN permission on the cluster.
 
 **Usage:**
 
@@ -3569,7 +3635,7 @@ Update the details of a given cluster.
 
 **Request Body (`DriverConfig`):**
 - `driverNodeType` (string, optional) — Node type of optional driver node that encodes the driver node shape and associated resources.
-- `driverShape` (string, optional) — Shape of compute cluster driver instance. Example - VM.Standard2.x, VM.Standard.E3.Flex
+- `driverShape` (string, optional) — Driver shape. Spark cluster creation requires driverConfig with this field. May be omitted on update. Example - VM.Standard2.x, VM.Standard.E3.Flex
 - `driverShapeConfig` (object, optional) —
 
 **Example:**
@@ -3689,7 +3755,7 @@ Update the details of a given cluster.
 **Request Body (`UpdateAiComputeDetails`):**
 - `autoScaleConfiguration` (object, optional) —
 - `description` (string, optional) — Cluster description.
-- `displayName` (string, optional) — Cluster name.
+- `displayName` (string, optional) — Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 - `driverConfig` (object, optional) —
 - `nodeType` (string, optional) — Cluster node type encodes the node shape and associated resources.
 - `replicaConfig` (object, optional) —
@@ -3710,7 +3776,7 @@ Update the details of a given cluster.
 
 **Request Body (`UpdateClusterDetails`):**
 - `description` (string, optional) — Cluster description.
-- `displayName` (string, optional) — Cluster name.
+- `displayName` (string, optional) — Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 - `driverConfig` (object, optional) —
 - `nodeType` (string, optional) — Cluster node type encodes the node shape and associated resources.
 - `type` (string, required) — ClusterType. Allowed values: USER, AI_COMPUTE.
@@ -3734,8 +3800,9 @@ Update the details of a given cluster.
 - `autoTerminationMinutes` (integer, optional) — Optional timeout value in minutes used to automatically stop idle compute clusters.
 - `clusterRuntimeConfig` (object, optional) —
 - `description` (string, optional) — Cluster description.
-- `displayName` (string, optional) — Cluster name.
+- `displayName` (string, optional) — Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 - `driverConfig` (object, optional) —
+- `isAcceleratedCluster` (boolean, optional) — For Spark 3.5.0, set to true to enable acceleration when enabled for the tenant, or false to disable it. Omit to leave the current setting unchanged. Spark 4.1.3 always disables acceleration, including when this field is omitted, which restarts an accelerated cluster.
 - `loggingConfig` (object, optional) —
 - `nodeType` (string, optional) — Cluster node type encodes the node shape and associated resources.
 - `subscription` (object, optional) —
@@ -3750,6 +3817,7 @@ Update the details of a given cluster.
   "description": "<string>",
   "displayName": "<string>",
   "driverConfig": {},
+  "isAcceleratedCluster": true,
   "loggingConfig": {},
   "nodeType": "<string>",
   "subscription": {},
@@ -3759,9 +3827,9 @@ Update the details of a given cluster.
 ```
 
 **Request Body (`WorkerConfig`):**
-- `maxWorkerCount` (integer, optional) — Maximum number of workers. When this property is specified, the cluster is auto-scaled.
-- `minWorkerCount` (integer, optional) — Minimum number of workers.
-- `workerShape` (string, optional) — Shape of the compute cluster worker instance.
+- `maxWorkerCount` (integer, optional) — Maximum worker count. Required for Spark cluster creation. The configured maximum must be at least the configured minimum. May be omitted on update. Equal counts use fixed capacity; different counts define the autoscaling range.
+- `minWorkerCount` (integer, optional) — Minimum worker count. Required and at least 1 for Spark cluster creation. May be omitted on update.
+- `workerShape` (string, optional) — Worker shape. Spark cluster creation requires workerConfig with this field, minWorkerCount, and maxWorkerCount. May be omitted on update.
 - `workerShapeConfig` (object, optional) —
 
 **Example:**
@@ -3821,6 +3889,7 @@ Creates a new credential object with the provided details. The operation complet
 
 **Variants** (selected by `credentialType`):
 - `SERVICE_ACCOUNT` → `ServiceAccountCredentialDetails`
+- `OAUTH` → `OAuthCredentialDetails`
 - `SECRET_TOKEN` → `SecretTokenCredentialDetails`
 - `VAULT_REFERENCE` → `VaultReferenceCredentialDetails`
 
@@ -3828,6 +3897,115 @@ Creates a new credential object with the provided details. The operation complet
 ```json
 {
   "credentialType": "SECRET_TOKEN"
+}
+```
+
+**Request Body (`OAuthAuthorizationCodeFlowConfigDetails`):**
+- `authorizationUrl` (string, optional) — Absolute HTTPS authorization endpoint without userinfo or fragment, limited to 4000 UTF-8 bytes. Required on create only when issuer is omitted; if supplied with issuer, it must match discovery metadata.
+- `clientId` (string, optional) — OAuth client identifier, required on create and encrypted at rest. Its value is null in list responses. Get returns the decrypted client identifier for a DEFAULT credential when the resolved IAM user has credential USE. The sensitive-read allowlist controls clientSecret only. Omitted or null values preserve the stored identifier on update.
+- `clientSecret` (string, optional) — OAuth client secret, encrypted at rest. Its value is null in list responses. Get returns the decrypted value only for a DEFAULT credential when the authenticated workload namespace is allowlisted for sensitive reads and the resolved user has credential USE. Get masks this field for other callers, including every caller when the allowlist is empty. Omitted or null values preserve the stored secret on update.
+- `grantType` (string, required) — The grant represented by this configuration. CLIENT_CREDENTIALS and DEVICE_CODE are not yet supported. Must be `AUTHORIZATION_CODE` for this variant.
+- `isPkceRequired` (boolean, optional) — Whether authorization-code requests require S256 PKCE. Must be true when clientSecret is absent or blank in the effective configuration. Defaults to false when omitted on create with a nonblank clientSecret; omission on update preserves the stored value.
+- `issuer` (string, optional) — Absolute HTTPS authorization server issuer without userinfo, query, or fragment and with the default HTTPS port or 443, limited to 4000 UTF-8 bytes. For the currently supported authorization-code grant, the service fetches RFC 8414 metadata, verifies its issuer and authorization-code support, and stores the discovered authorization and token endpoints. Without issuer, the selected grant endpoints must be supplied on create.
+- `redirectUrls` (array, optional) — Absolute redirect URLs for the authorization-code flow. HTTPS is required except HTTP is allowed for localhost, 127.0.0.1, or IPv6 loopback callbacks. Userinfo and fragments are not allowed. At least one is required on create; omission on update preserves the stored list.
+- `refreshUrl` (string, optional) — Optional absolute HTTPS refresh endpoint without userinfo or fragment, limited to 4000 UTF-8 bytes.
+- `scopes` (object, optional) — Scope names mapped to descriptions. Scope names must not be blank.
+- `tokenUrl` (string, optional) — Absolute HTTPS token endpoint without userinfo or fragment, limited to 4000 UTF-8 bytes. Required on create only when issuer is omitted; if supplied with issuer, it must match discovery metadata.
+
+**Example:**
+```json
+{
+  "authorizationUrl": "<string>",
+  "clientId": "<string>",
+  "clientSecret": "<string>",
+  "grantType": "AUTHORIZATION_CODE",
+  "isPkceRequired": true,
+  "issuer": "<string>",
+  "redirectUrls": [],
+  "refreshUrl": "<string>",
+  "scopes": {},
+  "tokenUrl": "<string>"
+}
+```
+
+**Request Body (`OAuthClientCredentialsFlowConfigDetails`):**
+- `clientId` (string, optional) — OAuth client identifier, required on create and encrypted at rest. Its value is null in list responses. Get returns the decrypted client identifier for a DEFAULT credential when the resolved IAM user has credential USE. The sensitive-read allowlist controls clientSecret only. Omitted or null values preserve the stored identifier on update.
+- `clientSecret` (string, optional) — OAuth client secret, encrypted at rest. Its value is null in list responses. Get returns the decrypted value only for a DEFAULT credential when the authenticated workload namespace is allowlisted for sensitive reads and the resolved user has credential USE. Get masks this field for other callers, including every caller when the allowlist is empty. Omitted or null values preserve the stored secret on update.
+- `grantType` (string, required) — The grant represented by this configuration. CLIENT_CREDENTIALS and DEVICE_CODE are not yet supported. Must be `CLIENT_CREDENTIALS` for this variant.
+- `issuer` (string, optional) — Absolute HTTPS authorization server issuer without userinfo, query, or fragment and with the default HTTPS port or 443, limited to 4000 UTF-8 bytes. For the currently supported authorization-code grant, the service fetches RFC 8414 metadata, verifies its issuer and authorization-code support, and stores the discovered authorization and token endpoints. Without issuer, the selected grant endpoints must be supplied on create.
+- `scopes` (object, optional) — Scope names mapped to descriptions. Scope names must not be blank.
+- `tokenUrl` (string, optional) — Absolute HTTPS token endpoint without userinfo or fragment, limited to 4000 UTF-8 bytes. Required on create only when issuer is omitted; if supplied with issuer, it must match discovery metadata.
+
+**Example:**
+```json
+{
+  "clientId": "<string>",
+  "clientSecret": "<string>",
+  "grantType": "CLIENT_CREDENTIALS",
+  "issuer": "<string>",
+  "scopes": {},
+  "tokenUrl": "<string>"
+}
+```
+
+**Request Body (`OAuthCredentialDetails`):**
+- `credentialType` (string, required) — Specifies the type of credential. Allowed values are defined in CredentialType. Must be `OAUTH` for this variant.
+- `flowConfigDetails` (object, required) —
+
+**Example:**
+```json
+{
+  "credentialType": "OAUTH",
+  "flowConfigDetails": {}
+}
+```
+
+**Request Body (`OAuthDeviceCodeFlowConfigDetails`):**
+- `clientId` (string, optional) — OAuth client identifier, required on create and encrypted at rest. Its value is null in list responses. Get returns the decrypted client identifier for a DEFAULT credential when the resolved IAM user has credential USE. The sensitive-read allowlist controls clientSecret only. Omitted or null values preserve the stored identifier on update.
+- `clientSecret` (string, optional) — OAuth client secret, encrypted at rest. Its value is null in list responses. Get returns the decrypted value only for a DEFAULT credential when the authenticated workload namespace is allowlisted for sensitive reads and the resolved user has credential USE. Get masks this field for other callers, including every caller when the allowlist is empty. Omitted or null values preserve the stored secret on update.
+- `deviceAuthorizationUrl` (string, optional) — Device authorization endpoint. Reserved for future support.
+- `grantType` (string, required) — The grant represented by this configuration. CLIENT_CREDENTIALS and DEVICE_CODE are not yet supported. Must be `DEVICE_CODE` for this variant.
+- `issuer` (string, optional) — Absolute HTTPS authorization server issuer without userinfo, query, or fragment and with the default HTTPS port or 443, limited to 4000 UTF-8 bytes. For the currently supported authorization-code grant, the service fetches RFC 8414 metadata, verifies its issuer and authorization-code support, and stores the discovered authorization and token endpoints. Without issuer, the selected grant endpoints must be supplied on create.
+- `refreshUrl` (string, optional) — Optional refresh endpoint. Reserved for future support.
+- `scopes` (object, optional) — Scope names mapped to descriptions. Scope names must not be blank.
+- `tokenUrl` (string, optional) — Absolute HTTPS token endpoint without userinfo or fragment, limited to 4000 UTF-8 bytes. Required on create only when issuer is omitted; if supplied with issuer, it must match discovery metadata.
+
+**Example:**
+```json
+{
+  "clientId": "<string>",
+  "clientSecret": "<string>",
+  "deviceAuthorizationUrl": "<string>",
+  "grantType": "DEVICE_CODE",
+  "issuer": "<string>",
+  "refreshUrl": "<string>",
+  "scopes": {},
+  "tokenUrl": "<string>"
+}
+```
+
+**Request Body (`OAuthFlowConfigDetails`):**
+- `clientId` (string, optional) — OAuth client identifier, required on create and encrypted at rest. Its value is null in list responses. Get returns the decrypted client identifier for a DEFAULT credential when the resolved IAM user has credential USE. The sensitive-read allowlist controls clientSecret only. Omitted or null values preserve the stored identifier on update.
+- `clientSecret` (string, optional) — OAuth client secret, encrypted at rest. Its value is null in list responses. Get returns the decrypted value only for a DEFAULT credential when the authenticated workload namespace is allowlisted for sensitive reads and the resolved user has credential USE. Get masks this field for other callers, including every caller when the allowlist is empty. Omitted or null values preserve the stored secret on update.
+- `grantType` (string, required) — The grant represented by this configuration. CLIENT_CREDENTIALS and DEVICE_CODE are not yet supported. Allowed values: AUTHORIZATION_CODE, CLIENT_CREDENTIALS, DEVICE_CODE.
+- `issuer` (string, optional) — Absolute HTTPS authorization server issuer without userinfo, query, or fragment and with the default HTTPS port or 443, limited to 4000 UTF-8 bytes. For the currently supported authorization-code grant, the service fetches RFC 8414 metadata, verifies its issuer and authorization-code support, and stores the discovered authorization and token endpoints. Without issuer, the selected grant endpoints must be supplied on create.
+- `scopes` (object, optional) — Scope names mapped to descriptions. Scope names must not be blank.
+- `tokenUrl` (string, optional) — Absolute HTTPS token endpoint without userinfo or fragment, limited to 4000 UTF-8 bytes. Required on create only when issuer is omitted; if supplied with issuer, it must match discovery metadata.
+
+**Variants** (selected by `grantType`):
+- `CLIENT_CREDENTIALS` → `OAuthClientCredentialsFlowConfigDetails`
+- `AUTHORIZATION_CODE` → `OAuthAuthorizationCodeFlowConfigDetails`
+- `DEVICE_CODE` → `OAuthDeviceCodeFlowConfigDetails`
+
+**Example:**
+```json
+{
+  "clientId": "<string>",
+  "clientSecret": "<string>",
+  "grantType": "AUTHORIZATION_CODE",
+  "issuer": "<string>",
+  "scopes": {},
+  "tokenUrl": "<string>"
 }
 ```
 
@@ -3941,7 +4119,7 @@ Returns a list of credentials.
 - `page` (string, optional) — For list pagination. The value of the opc-next-page response header from the previous "List" call. For important details about how pagination works, see List Pagination.
 - `sort-order` (string, optional) — The sort order to use, either ascending (ASC) or descending (DESC). Allowed values are: "ASC", "DESC"
 - `sort-by` (string, optional) — The field to sort by. Only one sort order may be provided. Default order for timeCreated is descending. Default order for displayName is ascending. Allowed values are: "timeCreated", "name"
-- `credential-type` (string, optional) — The type of the Credential Allowed values are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"
+- `credential-type` (string, optional) — The type of the Credential Allowed values are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 - `should-update-recent` (boolean, optional) — A flag to identify if the recent list should be updated.
 ---
@@ -3968,6 +4146,7 @@ Updates a credential object. The operation completes synchronously; callers can 
 
 **Variants** (selected by `credentialType`):
 - `SERVICE_ACCOUNT` → `ServiceAccountCredentialDetails`
+- `OAUTH` → `OAuthCredentialDetails`
 - `SECRET_TOKEN` → `SecretTokenCredentialDetails`
 - `VAULT_REFERENCE` → `VaultReferenceCredentialDetails`
 
@@ -3975,6 +4154,115 @@ Updates a credential object. The operation completes synchronously; callers can 
 ```json
 {
   "credentialType": "SECRET_TOKEN"
+}
+```
+
+**Request Body (`OAuthAuthorizationCodeFlowConfigDetails`):**
+- `authorizationUrl` (string, optional) — Absolute HTTPS authorization endpoint without userinfo or fragment, limited to 4000 UTF-8 bytes. Required on create only when issuer is omitted; if supplied with issuer, it must match discovery metadata.
+- `clientId` (string, optional) — OAuth client identifier, required on create and encrypted at rest. Its value is null in list responses. Get returns the decrypted client identifier for a DEFAULT credential when the resolved IAM user has credential USE. The sensitive-read allowlist controls clientSecret only. Omitted or null values preserve the stored identifier on update.
+- `clientSecret` (string, optional) — OAuth client secret, encrypted at rest. Its value is null in list responses. Get returns the decrypted value only for a DEFAULT credential when the authenticated workload namespace is allowlisted for sensitive reads and the resolved user has credential USE. Get masks this field for other callers, including every caller when the allowlist is empty. Omitted or null values preserve the stored secret on update.
+- `grantType` (string, required) — The grant represented by this configuration. CLIENT_CREDENTIALS and DEVICE_CODE are not yet supported. Must be `AUTHORIZATION_CODE` for this variant.
+- `isPkceRequired` (boolean, optional) — Whether authorization-code requests require S256 PKCE. Must be true when clientSecret is absent or blank in the effective configuration. Defaults to false when omitted on create with a nonblank clientSecret; omission on update preserves the stored value.
+- `issuer` (string, optional) — Absolute HTTPS authorization server issuer without userinfo, query, or fragment and with the default HTTPS port or 443, limited to 4000 UTF-8 bytes. For the currently supported authorization-code grant, the service fetches RFC 8414 metadata, verifies its issuer and authorization-code support, and stores the discovered authorization and token endpoints. Without issuer, the selected grant endpoints must be supplied on create.
+- `redirectUrls` (array, optional) — Absolute redirect URLs for the authorization-code flow. HTTPS is required except HTTP is allowed for localhost, 127.0.0.1, or IPv6 loopback callbacks. Userinfo and fragments are not allowed. At least one is required on create; omission on update preserves the stored list.
+- `refreshUrl` (string, optional) — Optional absolute HTTPS refresh endpoint without userinfo or fragment, limited to 4000 UTF-8 bytes.
+- `scopes` (object, optional) — Scope names mapped to descriptions. Scope names must not be blank.
+- `tokenUrl` (string, optional) — Absolute HTTPS token endpoint without userinfo or fragment, limited to 4000 UTF-8 bytes. Required on create only when issuer is omitted; if supplied with issuer, it must match discovery metadata.
+
+**Example:**
+```json
+{
+  "authorizationUrl": "<string>",
+  "clientId": "<string>",
+  "clientSecret": "<string>",
+  "grantType": "AUTHORIZATION_CODE",
+  "isPkceRequired": true,
+  "issuer": "<string>",
+  "redirectUrls": [],
+  "refreshUrl": "<string>",
+  "scopes": {},
+  "tokenUrl": "<string>"
+}
+```
+
+**Request Body (`OAuthClientCredentialsFlowConfigDetails`):**
+- `clientId` (string, optional) — OAuth client identifier, required on create and encrypted at rest. Its value is null in list responses. Get returns the decrypted client identifier for a DEFAULT credential when the resolved IAM user has credential USE. The sensitive-read allowlist controls clientSecret only. Omitted or null values preserve the stored identifier on update.
+- `clientSecret` (string, optional) — OAuth client secret, encrypted at rest. Its value is null in list responses. Get returns the decrypted value only for a DEFAULT credential when the authenticated workload namespace is allowlisted for sensitive reads and the resolved user has credential USE. Get masks this field for other callers, including every caller when the allowlist is empty. Omitted or null values preserve the stored secret on update.
+- `grantType` (string, required) — The grant represented by this configuration. CLIENT_CREDENTIALS and DEVICE_CODE are not yet supported. Must be `CLIENT_CREDENTIALS` for this variant.
+- `issuer` (string, optional) — Absolute HTTPS authorization server issuer without userinfo, query, or fragment and with the default HTTPS port or 443, limited to 4000 UTF-8 bytes. For the currently supported authorization-code grant, the service fetches RFC 8414 metadata, verifies its issuer and authorization-code support, and stores the discovered authorization and token endpoints. Without issuer, the selected grant endpoints must be supplied on create.
+- `scopes` (object, optional) — Scope names mapped to descriptions. Scope names must not be blank.
+- `tokenUrl` (string, optional) — Absolute HTTPS token endpoint without userinfo or fragment, limited to 4000 UTF-8 bytes. Required on create only when issuer is omitted; if supplied with issuer, it must match discovery metadata.
+
+**Example:**
+```json
+{
+  "clientId": "<string>",
+  "clientSecret": "<string>",
+  "grantType": "CLIENT_CREDENTIALS",
+  "issuer": "<string>",
+  "scopes": {},
+  "tokenUrl": "<string>"
+}
+```
+
+**Request Body (`OAuthCredentialDetails`):**
+- `credentialType` (string, required) — Specifies the type of credential. Allowed values are defined in CredentialType. Must be `OAUTH` for this variant.
+- `flowConfigDetails` (object, required) —
+
+**Example:**
+```json
+{
+  "credentialType": "OAUTH",
+  "flowConfigDetails": {}
+}
+```
+
+**Request Body (`OAuthDeviceCodeFlowConfigDetails`):**
+- `clientId` (string, optional) — OAuth client identifier, required on create and encrypted at rest. Its value is null in list responses. Get returns the decrypted client identifier for a DEFAULT credential when the resolved IAM user has credential USE. The sensitive-read allowlist controls clientSecret only. Omitted or null values preserve the stored identifier on update.
+- `clientSecret` (string, optional) — OAuth client secret, encrypted at rest. Its value is null in list responses. Get returns the decrypted value only for a DEFAULT credential when the authenticated workload namespace is allowlisted for sensitive reads and the resolved user has credential USE. Get masks this field for other callers, including every caller when the allowlist is empty. Omitted or null values preserve the stored secret on update.
+- `deviceAuthorizationUrl` (string, optional) — Device authorization endpoint. Reserved for future support.
+- `grantType` (string, required) — The grant represented by this configuration. CLIENT_CREDENTIALS and DEVICE_CODE are not yet supported. Must be `DEVICE_CODE` for this variant.
+- `issuer` (string, optional) — Absolute HTTPS authorization server issuer without userinfo, query, or fragment and with the default HTTPS port or 443, limited to 4000 UTF-8 bytes. For the currently supported authorization-code grant, the service fetches RFC 8414 metadata, verifies its issuer and authorization-code support, and stores the discovered authorization and token endpoints. Without issuer, the selected grant endpoints must be supplied on create.
+- `refreshUrl` (string, optional) — Optional refresh endpoint. Reserved for future support.
+- `scopes` (object, optional) — Scope names mapped to descriptions. Scope names must not be blank.
+- `tokenUrl` (string, optional) — Absolute HTTPS token endpoint without userinfo or fragment, limited to 4000 UTF-8 bytes. Required on create only when issuer is omitted; if supplied with issuer, it must match discovery metadata.
+
+**Example:**
+```json
+{
+  "clientId": "<string>",
+  "clientSecret": "<string>",
+  "deviceAuthorizationUrl": "<string>",
+  "grantType": "DEVICE_CODE",
+  "issuer": "<string>",
+  "refreshUrl": "<string>",
+  "scopes": {},
+  "tokenUrl": "<string>"
+}
+```
+
+**Request Body (`OAuthFlowConfigDetails`):**
+- `clientId` (string, optional) — OAuth client identifier, required on create and encrypted at rest. Its value is null in list responses. Get returns the decrypted client identifier for a DEFAULT credential when the resolved IAM user has credential USE. The sensitive-read allowlist controls clientSecret only. Omitted or null values preserve the stored identifier on update.
+- `clientSecret` (string, optional) — OAuth client secret, encrypted at rest. Its value is null in list responses. Get returns the decrypted value only for a DEFAULT credential when the authenticated workload namespace is allowlisted for sensitive reads and the resolved user has credential USE. Get masks this field for other callers, including every caller when the allowlist is empty. Omitted or null values preserve the stored secret on update.
+- `grantType` (string, required) — The grant represented by this configuration. CLIENT_CREDENTIALS and DEVICE_CODE are not yet supported. Allowed values: AUTHORIZATION_CODE, CLIENT_CREDENTIALS, DEVICE_CODE.
+- `issuer` (string, optional) — Absolute HTTPS authorization server issuer without userinfo, query, or fragment and with the default HTTPS port or 443, limited to 4000 UTF-8 bytes. For the currently supported authorization-code grant, the service fetches RFC 8414 metadata, verifies its issuer and authorization-code support, and stores the discovered authorization and token endpoints. Without issuer, the selected grant endpoints must be supplied on create.
+- `scopes` (object, optional) — Scope names mapped to descriptions. Scope names must not be blank.
+- `tokenUrl` (string, optional) — Absolute HTTPS token endpoint without userinfo or fragment, limited to 4000 UTF-8 bytes. Required on create only when issuer is omitted; if supplied with issuer, it must match discovery metadata.
+
+**Variants** (selected by `grantType`):
+- `CLIENT_CREDENTIALS` → `OAuthClientCredentialsFlowConfigDetails`
+- `AUTHORIZATION_CODE` → `OAuthAuthorizationCodeFlowConfigDetails`
+- `DEVICE_CODE` → `OAuthDeviceCodeFlowConfigDetails`
+
+**Example:**
+```json
+{
+  "clientId": "<string>",
+  "clientSecret": "<string>",
+  "grantType": "AUTHORIZATION_CODE",
+  "issuer": "<string>",
+  "scopes": {},
+  "tokenUrl": "<string>"
 }
 ```
 
@@ -4055,36 +4343,29 @@ Updates a credential object. The operation completes synchronously; callers can 
 **Return:** [Back to Credentials](#credentials) • [Top](#top)
 
 ## <a id="data-lineage"></a>Data Lineage
-Entity lineages.
+Lineage imports, entity lineages, import lineages, and lineage import logs.
 **Command Index:**
-- [data-lineage export](#data-lineage-export)
+- [data-lineage delete-import](#data-lineage-delete-import)
 - [data-lineage fetch-entity-lineage](#data-lineage-fetch-entity-lineage)
+- [data-lineage get-import](#data-lineage-get-import)
+- [data-lineage import-lineage](#data-lineage-import-lineage)
+- [data-lineage list-import-logs](#data-lineage-list-import-logs)
+- [data-lineage list-import-run-events](#data-lineage-list-import-run-events)
+- [data-lineage list-imports](#data-lineage-list-imports)
 ### Commands
 
-#### `aidp data-lineage export`
-<a id="data-lineage-export"></a>
-(Preview) Returns complete lineage for the provided anchor node in CSV format.
+#### `aidp data-lineage delete-import`
+<a id="data-lineage-delete-import"></a>
+(Preview) Deletes a lineage import asynchronously.
 
 **Usage:**
 
-`aidp data-lineage export --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+`aidp data-lineage delete-import <LINEAGE-IMPORT-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
 
+**Path Arguments:**
+- `lineage-import-key` (string, required) — Generated lineage import key.
 **Options:**
-- `opc-retry-token` (string, optional) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
-- `if-match` (string, optional) — For optimistic concurrency control. In the PUT or DELETE call for a resource, set the if-match parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.
-
-**Request Body (`ExportLineageDetails`):**
-- `anchorNode` (string, required) — Root entity node from which lineage is to be exported. Example format: `aidp://catalogs@<aidpocid>/o/{catalog.db.table}`.
-- `direction` (string, required) — Direction of the lineage returned. Allowed values: UPSTREAM, BOTH, DOWNSTREAM.
-
-**Example:**
-```json
-{
-  "anchorNode": "<string>",
-  "direction": "UPSTREAM"
-}
-```
 ---
 **Return:** [Back to Data-Lineage](#data-lineage) • [Top](#top)
 
@@ -4182,6 +4463,112 @@ Entity lineages.
   "passThroughNode": {}
 }
 ```
+---
+**Return:** [Back to Data-Lineage](#data-lineage) • [Top](#top)
+
+#### `aidp data-lineage get-import`
+<a id="data-lineage-get-import"></a>
+(Preview) Gets a lineage import by identifier.
+
+**Usage:**
+
+`aidp data-lineage get-import <LINEAGE-IMPORT-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Path Arguments:**
+- `lineage-import-key` (string, required) — Generated lineage import key.
+**Options:**
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Data-Lineage](#data-lineage) • [Top](#top)
+
+#### `aidp data-lineage import-lineage`
+<a id="data-lineage-import-lineage"></a>
+(Preview) Asynchronously imports lineage of the specified payload type.
+(Preview) Asynchronously imports lineage of the specified payload type. Currently, OPEN_LINEAGE_RUN_EVENT is supported.
+
+**Usage:**
+
+`aidp data-lineage import-lineage --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+
+**Options:**
+- `opc-retry-token` (string, optional) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+
+**Request Body (`ImportLineageDetails`):**
+- `lineagePayload` (string, required) — Base64-encoded GZIP-compressed UTF-8 JSON array of payloads of the specified `payloadType`. The Base64-decoded GZIP payload must not exceed 5 MiB and the decompressed JSON must not exceed 50 MiB.
+- `payloadType` (string, required) — Type of the lineage payload. Currently, `OPEN_LINEAGE_RUN_EVENT` is supported. Allowed values: OPEN_LINEAGE_RUN_EVENT.
+- `producerName` (string, required) — User-friendly lineage producer name.
+
+**Example:**
+```json
+{
+  "lineagePayload": "<string>",
+  "payloadType": "OPEN_LINEAGE_RUN_EVENT",
+  "producerName": "<string>"
+}
+```
+---
+**Return:** [Back to Data-Lineage](#data-lineage) • [Top](#top)
+
+#### `aidp data-lineage list-import-logs`
+<a id="data-lineage-list-import-logs"></a>
+(Preview) Lists diagnostic logs associated with a lineage import.
+
+**Usage:**
+
+`aidp data-lineage list-import-logs <LINEAGE-IMPORT-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Path Arguments:**
+- `lineage-import-key` (string, required) — Generated lineage import key.
+**Options:**
+- `limit` (integer, optional) — Maximum number of lineage import logs to return in a single response.
+- `page` (string, optional) — The value of the opc-next-page response header from the previous list request.
+- `sort-order` (string, optional) — The sort order to use, either ascending (ASC) or descending (DESC). Allowed values are: "ASC", "DESC"
+- `sort-by` (string, optional) — Field used to order returned lineage import logs. Allowed values are: "timeCreated"
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Data-Lineage](#data-lineage) • [Top](#top)
+
+#### `aidp data-lineage list-import-run-events`
+<a id="data-lineage-list-import-run-events"></a>
+(Preview) Lists OpenLineage run events associated with a lineage import.
+
+**Usage:**
+
+`aidp data-lineage list-import-run-events <LINEAGE-IMPORT-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Path Arguments:**
+- `lineage-import-key` (string, required) — Generated lineage import key.
+**Options:**
+- `limit` (integer, optional) — Maximum number of lineage import run events to return in a single response.
+- `page` (string, optional) — The value of the opc-next-page response header from the previous list request.
+- `sort-order` (string, optional) — The sort order to use, either ascending (ASC) or descending (DESC). Allowed values are: "ASC", "DESC"
+- `sort-by` (string, optional) — Field used to order returned lineage import run events. Allowed values are: "eventTime"
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Data-Lineage](#data-lineage) • [Top](#top)
+
+#### `aidp data-lineage list-imports`
+<a id="data-lineage-list-imports"></a>
+(Preview) Lists lineage imports associated with an AI Data Platform.
+(Preview) Lists lineage imports associated with an AI Data Platform. Optional timeBegin and timeEnd filter timeCreated (the time the import was accepted) inclusively at millisecond precision. When both are provided, timeBegin must not be later than timeEnd. Use the same filters on subsequent pages.
+
+**Usage:**
+
+`aidp data-lineage list-imports --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Options:**
+- `lifecycle-state` (string, optional) — Filter imports by lifecycle state. Allowed values are: "ACCEPTED", "IN_PROGRESS", "SUCCEEDED", "COMPLETED_WITH_ERROR", "FAILED", "DELETING"
+- `producer-name-contains` (string, optional) — Filter imports by producer name substring.
+- `producer-uri` (string, optional) — Filter imports by producer URI.
+- `job-namespace` (string, optional) — Filter imports by OpenLineage job namespace.
+- `time-begin` (datetime, optional) — Inclusive lower bound on timeCreated in RFC 3339 format. If omitted, no lower time bound is applied.
+- `time-end` (datetime, optional) — Inclusive upper bound on timeCreated in RFC 3339 format. If omitted, no upper time bound is applied.
+- `limit` (integer, optional) — Maximum number of lineage import results to return in a single response.
+- `page` (string, optional) — The value of the opc-next-page response header from the previous list request.
+- `sort-order` (string, optional) — The sort order to use, either ascending (ASC) or descending (DESC). Allowed values are: "ASC", "DESC"
+- `sort-by` (string, optional) — Field used to order returned lineage imports. Allowed values are: "timeCreated"
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 ---
 **Return:** [Back to Data-Lineage](#data-lineage) • [Top](#top)
 
@@ -5247,6 +5634,7 @@ Experiments, experiment runs, registered models, and model deployments.
 - [mlops delete-model-version-tag](#mlops-delete-model-version-tag)
 - [mlops delete-registered-model](#mlops-delete-registered-model)
 - [mlops delete-registered-model-tag](#mlops-delete-registered-model-tag)
+- [mlops export-all-model-deployment-inferences](#mlops-export-all-model-deployment-inferences)
 - [mlops export-model-deployment-inferences](#mlops-export-model-deployment-inferences)
 - [mlops get-deployment-log](#mlops-get-deployment-log)
 - [mlops get-experiment-by-id](#mlops-get-experiment-by-id)
@@ -5426,7 +5814,7 @@ Experiments, experiment runs, registered models, and model deployments.
 **Request Body (`CreateModelDeploymentDetails`):**
 - `authDetails` (object, optional) —
 - `authType` (string, required) — Authentication mechanism for the deployment's query endpoint. Required. Allowed values: AIDP, OAUTH.
-- `computeKey` (string, required) — Compute key of the deployment. At most 255 characters and 255 UTF-8 bytes.
+- `computeKey` (string, required) — AI Compute key in the specified workspace. At most 255 characters and 255 UTF-8 bytes.
 - `deployment_targets` (array, required) — Deployment targets of the deployment.
 - `description` (string, optional) — Description of the deployment. At most 2000 characters and 2000 UTF-8 bytes.
 - `model_name` (string, required) — Name of the registered model. At most 256 characters and 256 UTF-8 bytes.
@@ -5491,7 +5879,7 @@ Experiments, experiment runs, registered models, and model deployments.
 
 #### `aidp mlops create-model-version`
 <a id="mlops-create-model-version"></a>
-(Preview) Creates a model version.
+(Preview) Creates a new registered model version from source artifacts accessible independently of a workspace.
 
 **Usage:**
 
@@ -5507,7 +5895,7 @@ Experiments, experiment runs, registered models, and model deployments.
 - `name` (string, required) — Register models under this name.
 - `run_id` (string, optional) — Run ID that generated the model version.
 - `run_link` (string, optional) — Direct link to the run that generated this version.
-- `source` (string, required) — URI indicating the location of the source model artifacts.
+- `source` (string, required) — Location or reference of the source model artifacts. Sources that resolve to workspace files, such as /Workspaces/<workspace-key>/<path>, require the workspace-scoped operation.
 - `tags` (array, optional) — Tags of model version.
 
 **Example:**
@@ -5581,7 +5969,7 @@ Experiments, experiment runs, registered models, and model deployments.
 
 #### `aidp mlops create-workspace-model-version`
 <a id="mlops-create-workspace-model-version"></a>
-(Preview) Creates a new model version in a specified workspace.
+(Preview) Creates a new registered model version using the specified workspace.
 
 **Usage:**
 
@@ -5599,7 +5987,7 @@ Experiments, experiment runs, registered models, and model deployments.
 - `name` (string, required) — Register models under this name.
 - `run_id` (string, optional) — Run ID that generated the model version.
 - `run_link` (string, optional) — Direct link to the run that generated this version.
-- `source` (string, required) — URI indicating the location of the source model artifacts.
+- `source` (string, required) — Location or reference of the source model artifacts. Sources that resolve to workspace files, such as /Workspaces/<workspace-key>/<path>, require the workspace-scoped operation.
 - `tags` (array, optional) — Tags of model version.
 
 **Example:**
@@ -5893,6 +6281,38 @@ Experiments, experiment runs, registered models, and model deployments.
 ---
 **Return:** [Back to Mlops](#mlops) • [Top](#top)
 
+#### `aidp mlops export-all-model-deployment-inferences`
+<a id="mlops-export-all-model-deployment-inferences"></a>
+(Preview) Starts an asynchronous export of every correlated inference invocation record in the requested publish-time window to a JSON file in a Volume, with no filtering.
+(Preview) Starts an asynchronous export of every correlated inference invocation record in the requested publish-time window to a JSON file in a Volume, with no filtering. The window defaults to the last 179 days and must not exceed 179 days; the inference log source rejects any start time 180 days or older. The export runs as a tracked asynchronous operation; a second export to the same destination while one is in progress is rejected with 409. A window holding more invocations than one export can process is rejected while the operation runs; narrow it and retry.
+
+**Usage:**
+
+`aidp mlops export-all-model-deployment-inferences <DEPLOYMENT-ID> --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+
+**Path Arguments:**
+- `deployment-id` (string, required) — The unique 32-character hexadecimal ID of the model deployment.
+**Options:**
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+
+**Request Body (`ExportAllInferenceInvocationsDetails`):**
+- `is_overwrite` (boolean, optional) — Whether an existing destination file may be replaced in place. Defaults to false, in which case the existing file is preserved and _copy is appended before the extension until the name is free; the resolved path is returned in the aidp-export-destination response header. The request is rejected only when the requested name and its first 10 generated alternatives are all taken.
+- `timeEnd` (datetime, optional) — End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future, and must be within the last 179 days. Body timestamps require millisecond precision. Example: 2026-12-31T00:00:00.000Z.
+- `timeStart` (datetime, optional) — Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 179 days before timeEnd, but no earlier than 179 days ago. Must be within the last 179 days, and the window must not exceed 179 days; the inference log source rejects any start time 180 days or older. Body timestamps require millisecond precision. Example: 2026-01-01T00:00:00.000Z.
+- `volume_location` (string, required) — Destination JSON file, as /Volumes/<catalog>/<schema>/<volume>/<path>.json. The caller must have write access to the destination volume. If the file already exists it is preserved and the export is written to a non-colliding name instead, unless is_overwrite is true. The path actually written is returned in the aidp-export-destination response header.
+
+**Example:**
+```json
+{
+  "is_overwrite": true,
+  "timeEnd": "<string>",
+  "timeStart": "<string>",
+  "volume_location": "<string>"
+}
+```
+---
+**Return:** [Back to Mlops](#mlops) • [Top](#top)
+
 #### `aidp mlops export-model-deployment-inferences`
 <a id="mlops-export-model-deployment-inferences"></a>
 (Preview) Starts an asynchronous export of the correlated inference invocation records in the requested publish-time window to a JSON file in a Volume.
@@ -5910,8 +6330,8 @@ Experiments, experiment runs, registered models, and model deployments.
 **Request Body (`ExportInferenceInvocationsDetails`):**
 - `filters` (object, optional) —
 - `is_overwrite` (boolean, optional) — Whether an existing destination file may be replaced in place. Defaults to false, in which case the existing file is preserved and _copy is appended before the extension until the name is free; the resolved path is returned in the aidp-export-destination response header. The request is rejected only when the requested name and its first 10 generated alternatives are all taken.
-- `timeEnd` (datetime, optional) — End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future. Body timestamps require millisecond precision. Example: 2026-10-01T00:00:00.000Z.
-- `timeStart` (datetime, optional) — Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 30 days before timeEnd. The window must not exceed 30 days; export a longer history as consecutive windows. Body timestamps require millisecond precision. Example: 2026-09-01T00:00:00.000Z.
+- `timeEnd` (datetime, optional) — End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future, and must be within the last 179 days. Body timestamps require millisecond precision. Example: 2026-10-01T00:00:00.000Z.
+- `timeStart` (datetime, optional) — Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 30 days before timeEnd, but no earlier than 179 days ago. The window must not exceed 30 days; export a longer history as consecutive windows, within the last 179 days the inference log source serves. Body timestamps require millisecond precision. Example: 2026-09-01T00:00:00.000Z.
 - `volume_location` (string, required) — Destination JSON file, as /Volumes/<catalog>/<schema>/<volume>/<path>.json. The caller must have write access to the destination volume. If the file already exists it is preserved and the export is written to a non-colliding name instead, unless is_overwrite is true. The path actually written is returned in the aidp-export-destination response header.
 
 **Example:**
@@ -7286,7 +7706,7 @@ Experiments, experiment runs, registered models, and model deployments.
 **Request Body (`UpdateModelDeploymentDetails`):**
 - `authDetails` (object, optional) —
 - `authType` (string, optional) — Authentication mechanism for the deployment's query endpoint. Required when authDetails is provided. Cannot be changed while the deployment is ACTIVE. Allowed values: AIDP, OAUTH.
-- `computeKey` (string, required) — Compute key of the deployment. At most 255 characters and 255 UTF-8 bytes.
+- `computeKey` (string, required) — AI Compute key in the specified workspace. At most 255 characters and 255 UTF-8 bytes.
 - `deployment_id` (string, required) — ID of the deployment.
 - `deployment_targets` (array, optional) — Model versions served by the deployment. Immutable through update (use roll-forward/roll-back); accepted here only when unchanged.
 - `description` (string, optional) — Description of the deployment. At most 2000 characters and 2000 UTF-8 bytes.
@@ -7599,7 +8019,7 @@ Creates a new session or returns an existing session if a session for the given 
 
 **Request Body (`CreateSessionDetails`):**
 - `agentFlowKey` (string, optional) — Key of the agent flow.
-- `cluster_id` (string, optional) — Cluster ID.
+- `cluster_id` (string, optional) — AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute.
 - `id` (string, optional) — UUID of the session.
 - `kernel` (object, optional) —
 - `name` (string, optional) — A user-friendly name for the session.
@@ -7749,7 +8169,7 @@ Returns a list of all available sessions.
 **Path Arguments:**
 - `workspace-key` (string, required) — The key of the Workspace
 **Options:**
-- `cluster-id` (string, optional) — Cluster ID attached to a session.
+- `cluster-id` (string, optional) — Compute key attached to a session.
 - `path` (string, optional) — Notebook file path attached to a session.
 - `agent-flow-key` (string, optional) — Agent flow key of the attached agent flow.
 - `limit` (integer, optional) — For list pagination. The maximum number of results per page, or items to return in a paginated "List" call. For important details about how pagination works, see List Pagination.
@@ -7823,7 +8243,7 @@ Patches a session with a given ID with the provided details. You can use this to
 ```
 
 **Request Body (`PatchSessionDetails`):**
-- `cluster_id` (string, optional) — Cluster ID.
+- `cluster_id` (string, optional) — AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute.
 - `id` (string, optional) — UUID of the session.
 - `kernel` (object, optional) —
 - `must_refresh_context` (boolean, optional) — Set as True, if a new execution context is needed.
@@ -7891,6 +8311,416 @@ Updates the contents of an existing notebook with the provided details or saves 
 ```
 ---
 **Return:** [Back to Notebook](#notebook) • [Top](#top)
+
+## <a id="notifications"></a>Notifications
+Notification destinations and notification rules.
+**Command Index:**
+- [notifications create-destination](#notifications-create-destination)
+- [notifications create-rule](#notifications-create-rule)
+- [notifications delete-destination](#notifications-delete-destination)
+- [notifications delete-rule](#notifications-delete-rule)
+- [notifications get-destination](#notifications-get-destination)
+- [notifications get-rule](#notifications-get-rule)
+- [notifications list-destinations](#notifications-list-destinations)
+- [notifications list-rules](#notifications-list-rules)
+- [notifications update-destination](#notifications-update-destination)
+- [notifications update-rule](#notifications-update-rule)
+### Commands
+
+#### `aidp notifications create-destination`
+<a id="notifications-create-destination"></a>
+Creates an Email, Slack, or In App notification destination.
+Creates an Email, Slack, or In App notification destination. IN_APP requires USER scope, an absent workspaceKey, and an empty destinationConfig object. Its recipient is the authenticated creator. Slack destinations accept an existing credential key in destinationConfig.webhookCredentialKey and require USE permission on that credential, including when created disabled. The key is not returned in responses. Creating a destination does not send a notification. To retry an uncertain result, reuse the same retry token for the same logical create. The token is scoped to the caller and AIDP. While the destination exists, repeating the token returns that destination as currently stored; the server does not compare or apply the repeated request body. Deleting the destination releases the token for reuse. Referenced Slack credentials are caller-managed and are not deleted with the destination.
+
+**Usage:**
+
+`aidp notifications create-destination --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+
+**Options:**
+- `opc-retry-token` (string, optional) — Optional create retry token, at most 200 UTF-8 bytes. Blank tokens are treated as absent. Tokens are scoped to the caller and AIDP. While the destination exists, reuse returns its current stored state without comparing or applying the repeated request body. Deleting the destination releases the token for reuse. Create retries never replace an existing Slack credential reference or modify the referenced credential.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+
+**Request Body (`CreateNotificationDestinationDetails`):**
+- `channelType` (string, required) — Immutable delivery channel. Allowed values: EMAIL, SLACK, IN_APP.
+- `description` (string, optional) — Optional description, limited to 1000 UTF-8 bytes.
+- `destinationConfig` (object, required) —
+- `displayName` (string, required) — User-visible name; duplicate names are allowed. Maximum 255 UTF-8 bytes.
+- `isEnabled` (boolean, optional) — Whether ordinary delivery may use the destination; defaults to true.
+- `visibilityScope` (string, optional) — Visibility scope; defaults to USER. Allowed values: USER, WORKSPACE, AIDP.
+- `workspaceKey` (string, optional) — Required owning workspace for WORKSPACE scope; must be absent for USER and AIDP.
+
+**Example:**
+```json
+{
+  "channelType": "EMAIL",
+  "description": "<string>",
+  "destinationConfig": {},
+  "displayName": "<string>",
+  "isEnabled": true,
+  "visibilityScope": "USER",
+  "workspaceKey": "<string>"
+}
+```
+
+**Request Body (`NotificationDestinationInputConfig`):**
+- `emailAddresses` (array, optional) — Email recipient addresses. Supply at least one syntactically valid address. Leading and trailing whitespace is removed, along with exact duplicates. Supplying this field on update replaces the complete recipient list.
+- `webhookCredentialKey` (string, optional) — Key of an existing DEFAULT SecretToken credential containing a webhookUrl secret. Supply a credential key, not the webhook URL. Creating a Slack destination requires USE permission on the supplied credential, including when the destination is disabled. Replacing the reference requires USE on the replacement credential. Re-enabling a disabled Slack destination requires USE on the effective credential, including the stored credential when this key is omitted. Renaming or disabling a destination without replacing its credential does not require credential USE. The credential contents are resolved at delivery time. Destination operations do not create, modify, or delete the credential. This key is not returned in destination responses.
+
+**Example:**
+```json
+{
+  "emailAddresses": [],
+  "webhookCredentialKey": "<string>"
+}
+```
+---
+**Return:** [Back to Notifications](#notifications) • [Top](#top)
+
+#### `aidp notifications create-rule`
+<a id="notifications-create-rule"></a>
+Creates a notification rule.
+Creates a notification rule. Workspace scope is optional. The caller owns the rule, and isEnabled defaults to true.
+
+**Usage:**
+
+`aidp notifications create-rule --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+
+**Options:**
+- `opc-retry-token` (string, optional) — Optional create retry token, at most 200 UTF-8 bytes. Blank tokens are treated as absent. Scoped to the data lake and workspace, or data-lake-wide scope when workspaceKey is absent. Reuse returns the existing rule without comparing request bodies. No time-based expiry; the association remains until the rule is deleted. Access must be authorized on retries too.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+
+**Request Body (`CreateNotificationRuleDetails`):**
+- `audienceType` (string, required) — Notification audience. ADMIN requires administrative authorization. Allowed values: USER, ADMIN.
+- `description` (string, optional) — Optional description, at most 1000 UTF-8 bytes. An empty string clears it on update.
+- `destinationKeys` (array, required) — References to configured destinations accessible to the caller under USER, WORKSPACE, or AIDP scope. Empty removes all destinations. Replaced in full on update. A referenced destination cannot be deleted, even when the rule is disabled.
+- `displayName` (string, required) — Nonblank display name, at most 255 UTF-8 bytes.
+- `isEnabled` (boolean, optional) — Whether the rule participates in notification matching. Defaults to true on creation.
+- `notificationType` (string, required) — Notification category. Allowed values: JOB, USAGE, THRESHOLD, RESOURCE.
+- `ruleDefinition` (object, required) —
+- `workspaceKey` (string, optional) — Workspace scope. Omitted or null for data-lake-wide scope. Immutable after creation.
+
+**Example:**
+```json
+{
+  "audienceType": "USER",
+  "description": "<string>",
+  "destinationKeys": [],
+  "displayName": "<string>",
+  "isEnabled": true,
+  "notificationType": "JOB",
+  "ruleDefinition": {},
+  "workspaceKey": "<string>"
+}
+```
+
+**Request Body (`NotificationRuleActionTrigger`):**
+- `operationStatuses` (array, optional) — Matching operation statuses from event metadata, including ERROR or WARNING for SYSTEM events. Omit to match all statuses for the operation.
+- `operationType` (string, required) — Operation identifier emitted by the notification producer, including SYSTEM for system-generated events. Validated for the selected resource types.
+
+**Example:**
+```json
+{
+  "operationStatuses": [],
+  "operationType": "<string>"
+}
+```
+
+**Request Body (`NotificationRuleDefinition`):**
+- `actionTriggers` (array, required) — Operations and optional statuses that trigger notification delivery.
+- `messageSettings` (object, optional) —
+- `resourceSelectors` (array, required) — Resources and optional child resources selected by the user.
+- `runDurationThresholdMinutes` (integer, optional) — Minimum runtime in minutes for selected workflow job runs; must be at least 15. Omit for event-based rules.
+
+**Example:**
+```json
+{
+  "actionTriggers": [],
+  "messageSettings": {},
+  "resourceSelectors": [],
+  "runDurationThresholdMinutes": 0
+}
+```
+
+**Request Body (`NotificationRuleMessageSettings`):**
+- `customMessage` (string, optional) — Custom text appended to the standard Email or Slack notification message. An omitted or blank value uses only the standard message. Distinct custom messages from rules matching the same destination are included once. The combined delivery message is limited to 4000 UTF-8 bytes and marked when truncated.
+
+**Example:**
+```json
+{
+  "customMessage": "<string>"
+}
+```
+
+**Request Body (`NotificationRuleResourceSelector`):**
+- `resourceKey` (string, optional) — Stable parent resource identifier in the authorized data lake. A WORKSPACE selector may omit this key to use the rule workspaceKey; an explicit key must match it. Keyless USER RESOURCE creation rules follow this selector's permission and scope requirements. Must be absent for LINEAGE_IMPORT.
+- `resourceName` (string, optional) — Current name of the selected workspace or catalog resolved by the server for responses. Null or omitted when deleted, inaccessible, or unavailable. Not required on create or update, never persisted, and not used for matching. Names of resources selected through subresource filters are not returned.
+- `resourceType` (string, required) — Parent resource category: WORKSPACE, CATALOG or PRIVATE_NETWORK_PROFILE. WORKSPACE and CATALOG support child filters. LINEAGE_IMPORT retains its owner-scoped instance selection described above.
+- `subResourceKeys` (array, optional) — Stable identifiers of selected sub-resources, such as job keys, cluster keys, or table keys; names are not identifiers. Workspace folders use relative/path. Catalog folders use schema.volume.relative/path; catalog volumes may use schema.volume. Compute SYSTEM rules require explicitly selected CLUSTER keys under WORKSPACE. Enabled Compute SYSTEM rules support at most 10 distinct clusters across all selectors. Other rules may omit this list to match all children of subResourceType, including children created later.
+- `subResourceType` (string, optional) — Child resource category, such as AGENT_FLOW, JOB, CLUSTER or FOLDER under WORKSPACE, or SCHEMA, TABLE, VOLUME or FOLDER under CATALOG. Requires resourceKey. Catalog folders are scoped through the schema and volume in subResourceKeys.
+
+**Example:**
+```json
+{
+  "resourceKey": "<string>",
+  "resourceName": "<string>",
+  "resourceType": "<string>",
+  "subResourceKeys": [],
+  "subResourceType": "<string>"
+}
+```
+---
+**Return:** [Back to Notifications](#notifications) • [Top](#top)
+
+#### `aidp notifications delete-destination`
+<a id="notifications-delete-destination"></a>
+Deletes a notification destination.
+Deletes a notification destination. A destination referenced by any notification rule, including a disabled rule, cannot be deleted; remove those references first. This operation accepts an optional If-Match header; when supplied, it must match the current ETag. Historical delivery records do not prevent deletion.
+
+**Usage:**
+
+`aidp notifications delete-destination <NOTIFICATION-DESTINATION-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Path Arguments:**
+- `notification-destination-key` (string, required) — The notification destination key.
+**Options:**
+- `if-match` (string, optional) — Optional ETag from create, get or update. If supplied on update or delete, a stale value returns 412. Omit this header to skip the client ETag precondition.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Notifications](#notifications) • [Top](#top)
+
+#### `aidp notifications delete-rule`
+<a id="notifications-delete-rule"></a>
+Permanently deletes an authorized rule and releases its retry token.
+Permanently deletes an authorized rule and releases its retry token. No client version or if-match header is required.
+
+**Usage:**
+
+`aidp notifications delete-rule <NOTIFICATION-RULE-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Path Arguments:**
+- `notification-rule-key` (string, required) — Notification rule key.
+**Options:**
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Notifications](#notifications) • [Top](#top)
+
+#### `aidp notifications get-destination`
+<a id="notifications-get-destination"></a>
+Gets a notification destination that the caller can access.
+Gets a notification destination that the caller can access. Email destinations include recipient addresses. Slack destinations indicate whether a webhook is configured but do not return the webhook URL.
+
+**Usage:**
+
+`aidp notifications get-destination <NOTIFICATION-DESTINATION-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Path Arguments:**
+- `notification-destination-key` (string, required) — The notification destination key.
+**Options:**
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Notifications](#notifications) • [Top](#top)
+
+#### `aidp notifications get-rule`
+<a id="notifications-get-rule"></a>
+Gets the complete authorized rule, including its version for subsequent updates.
+
+**Usage:**
+
+`aidp notifications get-rule <NOTIFICATION-RULE-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Path Arguments:**
+- `notification-rule-key` (string, required) — Notification rule key.
+**Options:**
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Notifications](#notifications) • [Top](#top)
+
+#### `aidp notifications list-destinations`
+<a id="notifications-list-destinations"></a>
+Lists notification destinations that the caller can access.
+Lists notification destinations that the caller can access. A selected workspace filters WORKSPACE destinations only. Results do not include Slack webhook URLs or Email recipient addresses. Access is checked for every page; restart pagination if the caller's access changes. If the caller can access more than 1000 workspaces, specify workspaceKey.
+
+**Usage:**
+
+`aidp notifications list-destinations --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Options:**
+- `workspace-key` (string, optional) — Optional selected workspace. It must be accessible to the caller and narrows only WORKSPACE destinations. USER-owned and AIDP destinations remain eligible. Without a selection, all authorized workspaces are included.
+- `visibility-scope` (string, optional) — Optional visibility-scope filter, applied within the caller's access. Allowed values are: "USER", "WORKSPACE", "AIDP"
+- `channel-type` (string, optional) — Optional delivery-channel filter. Allowed values are: "EMAIL", "SLACK"
+- `is-enabled` (boolean, optional) — Optional enabled-state filter.
+- `display-name` (string, optional) — Exact display-name filter.
+- `display-name-contains` (string, optional) — Case-insensitive display-name substring filter.
+- `limit` (integer, optional) — Maximum number of summaries returned in a page.
+- `sort-by` (string, optional) — Sort field; destination key is a deterministic tie breaker. Allowed values are: "timeCreated", "displayName"
+- `sort-order` (string, optional) — Defaults to DESC for timeCreated and ASC for displayName. Allowed values are: "ASC", "DESC"
+- `page` (string, optional) — For list pagination. The value of the opc-next-page response header from the previous "List" call. For important details about how pagination works, see List Pagination.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Notifications](#notifications) • [Top](#top)
+
+#### `aidp notifications list-rules`
+<a id="notifications-list-rules"></a>
+Lists authorized rules.
+Lists authorized rules. All supplied filters are combined with AND; pages and total counts reflect the matching rules. Results are ordered by timeCreated DESC with key DESC as a tie-breaker. Reuse the same filters when following page tokens. An omitted filter does not restrict that dimension.
+
+**Usage:**
+
+`aidp notifications list-rules --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Options:**
+- `notification-type` (string, optional) — Exact notification category filter. Allowed values are: "JOB", "USAGE", "THRESHOLD", "RESOURCE"
+- `resource-type` (string, optional) — Matches the parent resourceType in the resource selectors. For example, WORKSPACE matches workspace job and cluster rules. Does not match subResourceType implicitly.
+- `operation-type` (string, optional) — Matches an operationType in the action triggers.
+- `destination-type` (string, optional) — Matches rules referencing at least one destination of this channel type. Allowed values are: "IN_APP", "EMAIL", "SLACK"
+- `status` (string, optional) — ENABLED matches isEnabled=true; DISABLED matches isEnabled=false. This is not lifecycleState. Allowed values are: "ENABLED", "DISABLED"
+- `display-name-contains` (string, optional) — Case-insensitive literal substring filter for the rule display name.
+- `page` (string, optional) — For list pagination. The value of the opc-next-page response header from the previous "List" call. For important details about how pagination works, see List Pagination.
+- `limit` (integer, optional) — Maximum number of rules in a page.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Notifications](#notifications) • [Top](#top)
+
+#### `aidp notifications update-destination`
+<a id="notifications-update-destination"></a>
+Updates mutable fields of a notification destination.
+Updates mutable fields of a notification destination. Omitted or null fields are unchanged, and an empty description clears it. Channel, visibility scope, workspace, and owner cannot be changed. Supply webhookCredentialKey to replace the Slack credential reference; omitting it preserves the existing reference. Replacing a Slack credential requires USE permission on the replacement. Re-enabling a disabled Slack destination requires USE on the effective credential, including the stored credential when the key is omitted. Renaming or disabling without replacing the credential does not require credential USE. Referenced credentials are not modified or deleted. If-Match is optional; when supplied, it must match the current ETag.
+
+**Usage:**
+
+`aidp notifications update-destination <NOTIFICATION-DESTINATION-KEY> --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+
+**Path Arguments:**
+- `notification-destination-key` (string, required) — The notification destination key.
+**Options:**
+- `if-match` (string, optional) — Optional ETag from create, get or update. If supplied on update or delete, a stale value returns 412. Omit this header to skip the client ETag precondition.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+
+**Request Body (`UpdateNotificationDestinationConfig`):**
+- `emailAddresses` (array, optional) — Email recipient addresses. Supply at least one syntactically valid address. Leading and trailing whitespace is removed, along with exact duplicates. Supplying this field on update replaces the complete recipient list.
+- `webhookCredentialKey` (string, optional) — Key of an existing DEFAULT SecretToken credential containing a webhookUrl secret. Supply a credential key, not the webhook URL. Creating a Slack destination requires USE permission on the supplied credential, including when the destination is disabled. Replacing the reference requires USE on the replacement credential. Re-enabling a disabled Slack destination requires USE on the effective credential, including the stored credential when this key is omitted. Renaming or disabling a destination without replacing its credential does not require credential USE. The credential contents are resolved at delivery time. Destination operations do not create, modify, or delete the credential. This key is not returned in destination responses.
+
+**Example:**
+```json
+{
+  "emailAddresses": [],
+  "webhookCredentialKey": "<string>"
+}
+```
+
+**Request Body (`UpdateNotificationDestinationDetails`):**
+- `description` (string, optional) — Optional description, limited to 1000 UTF-8 bytes.
+- `destinationConfig` (object, optional) —
+- `displayName` (string, optional) — User-visible name; duplicate names are allowed. Maximum 255 UTF-8 bytes.
+- `isEnabled` (boolean, optional) — Whether ordinary delivery may use this destination.
+
+**Example:**
+```json
+{
+  "description": "<string>",
+  "destinationConfig": {},
+  "displayName": "<string>",
+  "isEnabled": true
+}
+```
+---
+**Return:** [Back to Notifications](#notifications) • [Top](#top)
+
+#### `aidp notifications update-rule`
+<a id="notifications-update-rule"></a>
+Updates an authorized rule.
+Updates an authorized rule. Body version is required; a stale version returns 412. Omitted mutable fields remain unchanged. Scope and ownership cannot change. Use isEnabled to enable or disable a rule. The authenticated caller supplies the audit identity.
+
+**Usage:**
+
+`aidp notifications update-rule <NOTIFICATION-RULE-KEY> --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+
+**Path Arguments:**
+- `notification-rule-key` (string, required) — Notification rule key.
+**Options:**
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+
+**Request Body (`NotificationRuleActionTrigger`):**
+- `operationStatuses` (array, optional) — Matching operation statuses from event metadata, including ERROR or WARNING for SYSTEM events. Omit to match all statuses for the operation.
+- `operationType` (string, required) — Operation identifier emitted by the notification producer, including SYSTEM for system-generated events. Validated for the selected resource types.
+
+**Example:**
+```json
+{
+  "operationStatuses": [],
+  "operationType": "<string>"
+}
+```
+
+**Request Body (`NotificationRuleDefinition`):**
+- `actionTriggers` (array, required) — Operations and optional statuses that trigger notification delivery.
+- `messageSettings` (object, optional) —
+- `resourceSelectors` (array, required) — Resources and optional child resources selected by the user.
+- `runDurationThresholdMinutes` (integer, optional) — Minimum runtime in minutes for selected workflow job runs; must be at least 15. Omit for event-based rules.
+
+**Example:**
+```json
+{
+  "actionTriggers": [],
+  "messageSettings": {},
+  "resourceSelectors": [],
+  "runDurationThresholdMinutes": 0
+}
+```
+
+**Request Body (`NotificationRuleMessageSettings`):**
+- `customMessage` (string, optional) — Custom text appended to the standard Email or Slack notification message. An omitted or blank value uses only the standard message. Distinct custom messages from rules matching the same destination are included once. The combined delivery message is limited to 4000 UTF-8 bytes and marked when truncated.
+
+**Example:**
+```json
+{
+  "customMessage": "<string>"
+}
+```
+
+**Request Body (`NotificationRuleResourceSelector`):**
+- `resourceKey` (string, optional) — Stable parent resource identifier in the authorized data lake. A WORKSPACE selector may omit this key to use the rule workspaceKey; an explicit key must match it. Keyless USER RESOURCE creation rules follow this selector's permission and scope requirements. Must be absent for LINEAGE_IMPORT.
+- `resourceName` (string, optional) — Current name of the selected workspace or catalog resolved by the server for responses. Null or omitted when deleted, inaccessible, or unavailable. Not required on create or update, never persisted, and not used for matching. Names of resources selected through subresource filters are not returned.
+- `resourceType` (string, required) — Parent resource category: WORKSPACE, CATALOG or PRIVATE_NETWORK_PROFILE. WORKSPACE and CATALOG support child filters. LINEAGE_IMPORT retains its owner-scoped instance selection described above.
+- `subResourceKeys` (array, optional) — Stable identifiers of selected sub-resources, such as job keys, cluster keys, or table keys; names are not identifiers. Workspace folders use relative/path. Catalog folders use schema.volume.relative/path; catalog volumes may use schema.volume. Compute SYSTEM rules require explicitly selected CLUSTER keys under WORKSPACE. Enabled Compute SYSTEM rules support at most 10 distinct clusters across all selectors. Other rules may omit this list to match all children of subResourceType, including children created later.
+- `subResourceType` (string, optional) — Child resource category, such as AGENT_FLOW, JOB, CLUSTER or FOLDER under WORKSPACE, or SCHEMA, TABLE, VOLUME or FOLDER under CATALOG. Requires resourceKey. Catalog folders are scoped through the schema and volume in subResourceKeys.
+
+**Example:**
+```json
+{
+  "resourceKey": "<string>",
+  "resourceName": "<string>",
+  "resourceType": "<string>",
+  "subResourceKeys": [],
+  "subResourceType": "<string>"
+}
+```
+
+**Request Body (`UpdateNotificationRuleDetails`):**
+- `audienceType` (string, optional) — Notification audience. ADMIN requires administrative authorization. Allowed values: USER, ADMIN.
+- `description` (string, optional) — Optional description, at most 1000 UTF-8 bytes. An empty string clears it on update.
+- `destinationKeys` (array, optional) — References to configured destinations accessible to the caller under USER, WORKSPACE, or AIDP scope. Empty removes all destinations. Replaced in full on update. A referenced destination cannot be deleted, even when the rule is disabled.
+- `displayName` (string, optional) — Nonblank display name, at most 255 UTF-8 bytes.
+- `isEnabled` (boolean, optional) — Whether the rule participates in notification matching. Defaults to true on creation.
+- `notificationType` (string, optional) — Notification category. Allowed values: JOB, USAGE, THRESHOLD, RESOURCE.
+- `ruleDefinition` (object, optional) —
+- `version` (integer, required) — Optimistic-locking version. Required in update requests; stale values return 412.
+
+**Example:**
+```json
+{
+  "audienceType": "USER",
+  "description": "<string>",
+  "destinationKeys": [],
+  "displayName": "<string>",
+  "isEnabled": true,
+  "notificationType": "JOB",
+  "ruleDefinition": {},
+  "version": 0
+}
+```
+---
+**Return:** [Back to Notifications](#notifications) • [Top](#top)
 
 ## <a id="private-network-profile"></a>Private Network Profile
 Private network profiles.
@@ -8240,22 +9070,26 @@ Updates a role with the provided information.
 **Return:** [Back to Role](#role) • [Top](#top)
 
 ## <a id="schema"></a>Schema
-Schemas, tables, views, and schema permissions.
+Schemas, tables, column masks, and views.
 **Command Index:**
 - [schema create](#schema-create)
+- [schema create-column-mask](#schema-create-column-mask)
 - [schema create-data-table](#schema-create-data-table)
 - [schema create-table](#schema-create-table)
 - [schema create-view](#schema-create-view)
 - [schema delete](#schema-delete)
+- [schema delete-column-mask](#schema-delete-column-mask)
 - [schema delete-table](#schema-delete-table)
 - [schema delete-view](#schema-delete-view)
 - [schema generate-temp-file-upload-target](#schema-generate-temp-file-upload-target)
 - [schema get](#schema-get)
+- [schema get-column-mask-by-column-name](#schema-get-column-mask-by-column-name)
 - [schema get-table](#schema-get-table)
 - [schema get-view](#schema-get-view)
 - [schema infer](#schema-infer)
 - [schema infer-with-preview](#schema-infer-with-preview)
 - [schema list](#schema-list)
+- [schema list-column-masks](#schema-list-column-masks)
 - [schema list-permissions](#schema-list-permissions)
 - [schema list-table-permissions](#schema-list-table-permissions)
 - [schema list-tables](#schema-list-tables)
@@ -8268,8 +9102,10 @@ Schemas, tables, views, and schema permissions.
 - [schema refresh-table](#schema-refresh-table)
 - [schema retrieve-par](#schema-retrieve-par)
 - [schema update](#schema-update)
+- [schema update-column-mask](#schema-update-column-mask)
 - [schema update-table](#schema-update-table)
 - [schema update-view](#schema-update-view)
+- [schema validate-column-mask](#schema-validate-column-mask)
 ### Commands
 
 #### `aidp schema create`
@@ -8298,6 +9134,105 @@ Creates a schema.
   "description": "<string>",
   "displayName": "<string>",
   "properties": {}
+}
+```
+---
+**Return:** [Back to Schema](#schema) • [Top](#top)
+
+#### `aidp schema create-column-mask`
+<a id="schema-create-column-mask"></a>
+Creates a Phase One guided mask for a column on a managed or external Standard Catalog table.
+Creates a Phase One guided mask for a column on a managed or external Standard Catalog table. The authenticated caller must have ADMIN permission on the table. A separate Validate call is optional. The candidate is validated before the policy write. Success means Ranger acknowledged the policy write. Query engines may refresh their policies afterward.
+
+**Usage:**
+
+`aidp schema create-column-mask <TABLE-KEY> --instance-id <AI-DATA-PLATFORM-ID> --opc-retry-token <opc-retry-token> --body <JSON>`
+
+**Path Arguments:**
+- `table-key` (string, required) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+**Options:**
+- `opc-retry-token` (string, required) — Identifies a request. Reuse the same token only when retrying the same request.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+
+**Request Body (`ColumnMaskAuthorizationCondition`):**
+- `allowedGroups` (array, required) — Identity-provider group identifiers whose members may receive the original value.
+- `allowedRoles` (array, required) — AIDP role keys whose members may receive the original value. Use the key returned by the Role APIs, not the displayName label. Each role must be visible to the author.
+
+**Example:**
+```json
+{
+  "allowedGroups": [],
+  "allowedRoles": []
+}
+```
+
+**Request Body (`CreateColumnMaskDetails`):**
+- `authorizationCondition` (object, required) —
+- `columnName` (string, required) — The canonical name of the protected column.
+- `definition` (object, required) —
+- `description` (string, required) — The purpose of the column mask.
+- `displayName` (string, required) — A user-friendly name for the column mask.
+
+**Example:**
+```json
+{
+  "authorizationCondition": {},
+  "columnName": "<string>",
+  "definition": {},
+  "description": "<string>",
+  "displayName": "<string>"
+}
+```
+
+**Request Body (`FullColumnMaskConfig`):**
+- `isLengthPreserved` (boolean, optional) — Whether the masked string preserves the source string length.
+- `maskCharacter` (string, optional) — One Unicode character for string masks; omitted defaults to *. Semicolons, control/format characters, and unpaired surrogates are rejected. The legacy numeric string "0" remains accepted when replacementValue is absent or "0". This field is not accepted for DATE, TIMESTAMP, TIMESTAMP_NTZ, BOOLEAN or BINARY. Responses may omit this field for the default character.
+- `replacementValue` (string, optional) — Complete literal for non-string FULL masks, supplied as a JSON string. Required for BINARY; optional for the other supported types. Validated against the authoritative column type before saving; never SQL. Omission uses numeric 0 (cast to the target type and decimal scale), DATE 1900-01-01, TIMESTAMP 1900-01-01T00:00:00.000000Z, TIMESTAMP_NTZ 1900-01-01T00:00:00.000000, or BOOLEAN false. Integers must fit their target range. DECIMAL must fit precision and scale without rounding. FLOAT and DOUBLE must be finite and must not underflow to zero. DATE uses YYYY-MM-DD. TIMESTAMP uses YYYY-MM-DDTHH:mm:ss with an explicit Z or numeric offset; TIMESTAMP_NTZ uses the same format without an offset. Timestamps allow at most six fractional digits. BOOLEAN accepts true or false. BINARY encodes the supplied text as UTF-8 bytes, including empty text; hex and base64 are not decoded. Empty literals for non-binary types, malformed or out-of-range typed literals, and JSON null replacements for BINARY are rejected. String masks must use maskCharacter instead. Responses may omit numeric zero.
+
+**String FULL mask:**
+```json
+{
+  "isLengthPreserved": true,
+  "maskCharacter": "*"
+}
+```
+
+**Non-string FULL mask (INTEGER example):**
+```json
+{
+  "replacementValue": "42"
+}
+```
+
+**Request Body (`MaskDefinition`):**
+- `fullMaskConfig` (object, optional) —
+- `partialMaskConfig` (object, optional) —
+- `schemaVersion` (string, required) — The column-mask definition schema version.
+- `type` (string, required) — The guided mask type. Allowed values: FULL, PARTIAL.
+
+**Example:**
+```json
+{
+  "fullMaskConfig": {},
+  "partialMaskConfig": {},
+  "schemaVersion": "<string>",
+  "type": "FULL"
+}
+```
+
+**Request Body (`PartialColumnMaskConfig`):**
+- `isLengthPreserved` (boolean, required) — Whether the partially masked string preserves the source string length.
+- `maskCharacter` (string, optional) — One Unicode character for the hidden string positions; omitted defaults to *. Semicolons, control/format characters, and unpaired surrogates are rejected. Custom characters are retained by management APIs and require matching query-engine support. Responses may omit this field for the default character.
+- `retainPosition` (string, required) — The side of the value whose characters remain visible. Allowed values: BEGINNING, END.
+- `retainedCharacterCount` (integer, required) — The number of characters that remain visible.
+
+**Example:**
+```json
+{
+  "isLengthPreserved": true,
+  "maskCharacter": "<string>",
+  "retainPosition": "BEGINNING",
+  "retainedCharacterCount": 0
 }
 ```
 ---
@@ -8584,6 +9519,25 @@ Deletes a schema.
 ---
 **Return:** [Back to Schema](#schema) • [Top](#top)
 
+#### `aidp schema delete-column-mask`
+<a id="schema-delete-column-mask"></a>
+Deletes the mask for the column selected by columnName.
+Deletes the mask for the column selected by columnName. The caller must have table ADMIN and supply the current mask ETag. Success means Ranger acknowledged the policy deletion. Query engines may refresh their policies afterward.
+
+**Usage:**
+
+`aidp schema delete-column-mask <TABLE-KEY> --instance-id <AI-DATA-PLATFORM-ID> --column-name <column-name> --if-match <if-match> --opc-retry-token <opc-retry-token>`
+
+**Path Arguments:**
+- `table-key` (string, required) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+**Options:**
+- `column-name` (string, required) — The raw target column name after strict UTF-8 percent-decoding. The service canonicalizes the decoded name using the catalog's identifier rules and rejects duplicate, ambiguous, or malformed encodings.
+- `if-match` (string, required) — The ETag of the current column-mask resource for optimistic concurrency control.
+- `opc-retry-token` (string, required) — Identifies a request. Reuse the same token only when retrying the same request.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Schema](#schema) • [Top](#top)
+
 #### `aidp schema delete-table`
 <a id="schema-delete-table"></a>
 Deletes a table.
@@ -8650,6 +9604,23 @@ Returns detailed information about a specified schema.
 - `should-skip-ocid-translation` (boolean, optional) — When true, skip user OCID translation and return raw OCIDs.
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 - `should-update-recent` (boolean, optional) — A flag to identify if the recent list should be updated.
+---
+**Return:** [Back to Schema](#schema) • [Top](#top)
+
+#### `aidp schema get-column-mask-by-column-name`
+<a id="schema-get-column-mask-by-column-name"></a>
+Gets the stored column-mask definition selected by columnName.
+Gets the stored column-mask definition selected by columnName. The caller must have table ADMIN to inspect the detailed masking policy.
+
+**Usage:**
+
+`aidp schema get-column-mask-by-column-name <TABLE-KEY> --instance-id <AI-DATA-PLATFORM-ID> --column-name <column-name>`
+
+**Path Arguments:**
+- `table-key` (string, required) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+**Options:**
+- `column-name` (string, required) — The raw target column name after strict UTF-8 percent-decoding. The service canonicalizes the decoded name using the catalog's identifier rules and rejects duplicate, ambiguous, or malformed encodings.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 ---
 **Return:** [Back to Schema](#schema) • [Top](#top)
 
@@ -8794,6 +9765,24 @@ Returns a list of schemas.
 ---
 **Return:** [Back to Schema](#schema) • [Top](#top)
 
+#### `aidp schema list-column-masks`
+<a id="schema-list-column-masks"></a>
+Lists stored column-mask summaries for a table.
+Lists stored column-mask summaries for a table. The caller must have table ADMIN.
+
+**Usage:**
+
+`aidp schema list-column-masks <TABLE-KEY> --instance-id <AI-DATA-PLATFORM-ID>`
+
+**Path Arguments:**
+- `table-key` (string, required) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+**Options:**
+- `limit` (integer, optional) — The maximum number of column masks returned in one page.
+- `page` (string, optional) — For list pagination. The value of the opc-next-page response header from the previous "List" call. For important details about how pagination works, see List Pagination.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Schema](#schema) • [Top](#top)
+
 #### `aidp schema list-permissions`
 <a id="schema-list-permissions"></a>
 Returns a list of permissions for a given schema.
@@ -8845,6 +9834,7 @@ Returns a list of tables in a schema.
 **Options:**
 - `catalog-key` (string, required) — The key of the catalog.
 - `should-skip-ocid-translation` (boolean, optional) — When true, skip user OCID translation and return raw OCIDs.
+- `should-skip-updated-time-check` (boolean, optional) — When true, returns stored table metadata without checking the latest table update time. The returned timeUpdated may not reflect the latest data changes. When false or omitted, existing table metadata retrieval behavior is preserved.
 - `schema-key` (string, required) — The fully qualified name of the Data Lake Schema in the format <catalog_name>.<schema_name>
 - `display-name` (string, optional) — A filter to return only resources that match the given display name exactly.
 - `table-type` (string, optional) — Filters the response by table type. When omitted, existing ListTables behavior is preserved. Allowed values are: "MANAGED", "EXTERNAL", "SYNONYM"
@@ -9165,7 +10155,8 @@ Refreshes a table through the crawler.
 
 #### `aidp schema retrieve-par`
 <a id="schema-retrieve-par"></a>
-Retrieves PAR for the entities created.
+Retrieves a pre-authenticated request for an authorized table without column-level security or masking.
+Retrieves a pre-authenticated request for an authorized table without column-level security or masking. Tables with either protection return 405, including for administrators and mask-exempt callers. If table protection cannot be verified, the request fails and no pre-authenticated request is created.
 
 **Usage:**
 
@@ -9174,6 +10165,7 @@ Retrieves PAR for the entities created.
 **Path Arguments:**
 - `table-key` (string, required) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
 **Options:**
+- `should-skip-ocid-translation` (boolean, optional) — When true, skip user OCID translation and return raw OCIDs.
 - `if-match` (string, optional) — For optimistic concurrency control. In the PUT or DELETE call for a resource, set the if-match parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 - `should-update-recent` (boolean, optional) — A flag to identify if the recent list should be updated.
@@ -9206,6 +10198,105 @@ Updates a schema.
   "description": "<string>",
   "displayName": "<string>",
   "properties": {}
+}
+```
+---
+**Return:** [Back to Schema](#schema) • [Top](#top)
+
+#### `aidp schema update-column-mask`
+<a id="schema-update-column-mask"></a>
+Replaces the mask for the column selected by columnName.
+Replaces the mask for the column selected by columnName. The caller must have table ADMIN and supply the current mask ETag. A separate Validate call is optional. The candidate is validated before the policy write. Success means Ranger acknowledged the policy write. Query engines may refresh their policies afterward.
+
+**Usage:**
+
+`aidp schema update-column-mask <TABLE-KEY> --instance-id <AI-DATA-PLATFORM-ID> --column-name <column-name> --if-match <if-match> --opc-retry-token <opc-retry-token> --body <JSON>`
+
+**Path Arguments:**
+- `table-key` (string, required) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+**Options:**
+- `column-name` (string, required) — The raw target column name after strict UTF-8 percent-decoding. The service canonicalizes the decoded name using the catalog's identifier rules and rejects duplicate, ambiguous, or malformed encodings.
+- `if-match` (string, required) — The ETag of the current column-mask resource for optimistic concurrency control.
+- `opc-retry-token` (string, required) — Identifies a request. Reuse the same token only when retrying the same request.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+
+**Request Body (`ColumnMaskAuthorizationCondition`):**
+- `allowedGroups` (array, required) — Identity-provider group identifiers whose members may receive the original value.
+- `allowedRoles` (array, required) — AIDP role keys whose members may receive the original value. Use the key returned by the Role APIs, not the displayName label. Each role must be visible to the author.
+
+**Example:**
+```json
+{
+  "allowedGroups": [],
+  "allowedRoles": []
+}
+```
+
+**Request Body (`FullColumnMaskConfig`):**
+- `isLengthPreserved` (boolean, optional) — Whether the masked string preserves the source string length.
+- `maskCharacter` (string, optional) — One Unicode character for string masks; omitted defaults to *. Semicolons, control/format characters, and unpaired surrogates are rejected. The legacy numeric string "0" remains accepted when replacementValue is absent or "0". This field is not accepted for DATE, TIMESTAMP, TIMESTAMP_NTZ, BOOLEAN or BINARY. Responses may omit this field for the default character.
+- `replacementValue` (string, optional) — Complete literal for non-string FULL masks, supplied as a JSON string. Required for BINARY; optional for the other supported types. Validated against the authoritative column type before saving; never SQL. Omission uses numeric 0 (cast to the target type and decimal scale), DATE 1900-01-01, TIMESTAMP 1900-01-01T00:00:00.000000Z, TIMESTAMP_NTZ 1900-01-01T00:00:00.000000, or BOOLEAN false. Integers must fit their target range. DECIMAL must fit precision and scale without rounding. FLOAT and DOUBLE must be finite and must not underflow to zero. DATE uses YYYY-MM-DD. TIMESTAMP uses YYYY-MM-DDTHH:mm:ss with an explicit Z or numeric offset; TIMESTAMP_NTZ uses the same format without an offset. Timestamps allow at most six fractional digits. BOOLEAN accepts true or false. BINARY encodes the supplied text as UTF-8 bytes, including empty text; hex and base64 are not decoded. Empty literals for non-binary types, malformed or out-of-range typed literals, and JSON null replacements for BINARY are rejected. String masks must use maskCharacter instead. Responses may omit numeric zero.
+
+**String FULL mask:**
+```json
+{
+  "isLengthPreserved": true,
+  "maskCharacter": "*"
+}
+```
+
+**Non-string FULL mask (INTEGER example):**
+```json
+{
+  "replacementValue": "42"
+}
+```
+
+**Request Body (`MaskDefinition`):**
+- `fullMaskConfig` (object, optional) —
+- `partialMaskConfig` (object, optional) —
+- `schemaVersion` (string, required) — The column-mask definition schema version.
+- `type` (string, required) — The guided mask type. Allowed values: FULL, PARTIAL.
+
+**Example:**
+```json
+{
+  "fullMaskConfig": {},
+  "partialMaskConfig": {},
+  "schemaVersion": "<string>",
+  "type": "FULL"
+}
+```
+
+**Request Body (`PartialColumnMaskConfig`):**
+- `isLengthPreserved` (boolean, required) — Whether the partially masked string preserves the source string length.
+- `maskCharacter` (string, optional) — One Unicode character for the hidden string positions; omitted defaults to *. Semicolons, control/format characters, and unpaired surrogates are rejected. Custom characters are retained by management APIs and require matching query-engine support. Responses may omit this field for the default character.
+- `retainPosition` (string, required) — The side of the value whose characters remain visible. Allowed values: BEGINNING, END.
+- `retainedCharacterCount` (integer, required) — The number of characters that remain visible.
+
+**Example:**
+```json
+{
+  "isLengthPreserved": true,
+  "maskCharacter": "<string>",
+  "retainPosition": "BEGINNING",
+  "retainedCharacterCount": 0
+}
+```
+
+**Request Body (`UpdateColumnMaskDetails`):**
+- `authorizationCondition` (object, required) —
+- `definition` (object, required) —
+- `description` (string, required) — The purpose of the column mask.
+- `displayName` (string, required) — A user-friendly name for the column mask.
+
+**Example:**
+```json
+{
+  "authorizationCondition": {},
+  "definition": {},
+  "description": "<string>",
+  "displayName": "<string>"
 }
 ```
 ---
@@ -9380,6 +10471,100 @@ Updates a view with given information.
   "dropViewProperties": [],
   "viewFields": [],
   "viewText": "<string>"
+}
+```
+---
+**Return:** [Back to Schema](#schema) • [Top](#top)
+
+#### `aidp schema validate-column-mask`
+<a id="schema-validate-column-mask"></a>
+Validates a Phase One guided full or partial mask.
+Validates a Phase One guided full or partial mask. Validation does not read target-table data and requires table ADMIN, not SELECT. Create and Update also validate the candidate before writing.
+
+**Usage:**
+
+`aidp schema validate-column-mask <TABLE-KEY> --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+
+**Path Arguments:**
+- `table-key` (string, required) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+**Options:**
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+
+**Request Body (`ColumnMaskAuthorizationCondition`):**
+- `allowedGroups` (array, required) — Identity-provider group identifiers whose members may receive the original value.
+- `allowedRoles` (array, required) — AIDP role keys whose members may receive the original value. Use the key returned by the Role APIs, not the displayName label. Each role must be visible to the author.
+
+**Example:**
+```json
+{
+  "allowedGroups": [],
+  "allowedRoles": []
+}
+```
+
+**Request Body (`FullColumnMaskConfig`):**
+- `isLengthPreserved` (boolean, optional) — Whether the masked string preserves the source string length.
+- `maskCharacter` (string, optional) — One Unicode character for string masks; omitted defaults to *. Semicolons, control/format characters, and unpaired surrogates are rejected. The legacy numeric string "0" remains accepted when replacementValue is absent or "0". This field is not accepted for DATE, TIMESTAMP, TIMESTAMP_NTZ, BOOLEAN or BINARY. Responses may omit this field for the default character.
+- `replacementValue` (string, optional) — Complete literal for non-string FULL masks, supplied as a JSON string. Required for BINARY; optional for the other supported types. Validated against the authoritative column type before saving; never SQL. Omission uses numeric 0 (cast to the target type and decimal scale), DATE 1900-01-01, TIMESTAMP 1900-01-01T00:00:00.000000Z, TIMESTAMP_NTZ 1900-01-01T00:00:00.000000, or BOOLEAN false. Integers must fit their target range. DECIMAL must fit precision and scale without rounding. FLOAT and DOUBLE must be finite and must not underflow to zero. DATE uses YYYY-MM-DD. TIMESTAMP uses YYYY-MM-DDTHH:mm:ss with an explicit Z or numeric offset; TIMESTAMP_NTZ uses the same format without an offset. Timestamps allow at most six fractional digits. BOOLEAN accepts true or false. BINARY encodes the supplied text as UTF-8 bytes, including empty text; hex and base64 are not decoded. Empty literals for non-binary types, malformed or out-of-range typed literals, and JSON null replacements for BINARY are rejected. String masks must use maskCharacter instead. Responses may omit numeric zero.
+
+**String FULL mask:**
+```json
+{
+  "isLengthPreserved": true,
+  "maskCharacter": "*"
+}
+```
+
+**Non-string FULL mask (INTEGER example):**
+```json
+{
+  "replacementValue": "42"
+}
+```
+
+**Request Body (`MaskDefinition`):**
+- `fullMaskConfig` (object, optional) —
+- `partialMaskConfig` (object, optional) —
+- `schemaVersion` (string, required) — The column-mask definition schema version.
+- `type` (string, required) — The guided mask type. Allowed values: FULL, PARTIAL.
+
+**Example:**
+```json
+{
+  "fullMaskConfig": {},
+  "partialMaskConfig": {},
+  "schemaVersion": "<string>",
+  "type": "FULL"
+}
+```
+
+**Request Body (`PartialColumnMaskConfig`):**
+- `isLengthPreserved` (boolean, required) — Whether the partially masked string preserves the source string length.
+- `maskCharacter` (string, optional) — One Unicode character for the hidden string positions; omitted defaults to *. Semicolons, control/format characters, and unpaired surrogates are rejected. Custom characters are retained by management APIs and require matching query-engine support. Responses may omit this field for the default character.
+- `retainPosition` (string, required) — The side of the value whose characters remain visible. Allowed values: BEGINNING, END.
+- `retainedCharacterCount` (integer, required) — The number of characters that remain visible.
+
+**Example:**
+```json
+{
+  "isLengthPreserved": true,
+  "maskCharacter": "<string>",
+  "retainPosition": "BEGINNING",
+  "retainedCharacterCount": 0
+}
+```
+
+**Request Body (`ValidateColumnMaskDetails`):**
+- `authorizationCondition` (object, required) —
+- `columnName` (string, required) — The canonical name of the protected column.
+- `definition` (object, required) —
+
+**Example:**
+```json
+{
+  "authorizationCondition": {},
+  "columnName": "<string>",
+  "definition": {}
 }
 ```
 ---
@@ -9647,7 +10832,9 @@ Files, volumes, directories, and volume permissions.
 - [volume delete-dir](#volume-delete-dir)
 - [volume delete-file](#volume-delete-file)
 - [volume download-file](#volume-download-file)
+- [volume download-file-by-path](#volume-download-file-by-path)
 - [volume download-file-with-par](#volume-download-file-with-par)
+- [volume download-file-with-par-by-path](#volume-download-file-with-par-by-path)
 - [volume get](#volume-get)
 - [volume list](#volume-list)
 - [volume list-files](#volume-list-files)
@@ -9659,6 +10846,7 @@ Files, volumes, directories, and volume permissions.
 - [volume upload-and-extract-volume-zip](#volume-upload-and-extract-volume-zip)
 - [volume upload-file](#volume-upload-file)
 - [volume upload-file-with-par](#volume-upload-file-with-par)
+- [volume upload-file-with-par-by-path](#volume-upload-file-with-par-by-path)
 - [volume zip-and-download-volume-folder](#volume-zip-and-download-volume-folder)
 ### Commands
 
@@ -9763,6 +10951,32 @@ Downloads a file from a volume.
 ---
 **Return:** [Back to Volume](#volume) • [Top](#top)
 
+#### `aidp volume download-file-by-path`
+<a id="volume-download-file-by-path"></a>
+Downloads a file from a volume.
+
+**Usage:**
+
+`aidp volume download-file-by-path <VOLUME-KEY> --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+
+**Path Arguments:**
+- `volume-key` (string, required) — The key of the volume.
+**Options:**
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `should-update-recent` (boolean, optional) — A flag to identify if the recent list should be updated.
+
+**Request Body (`DownloadFileByPathDetails`):**
+- `path` (string, required) — The file path, including Unicode characters. Send normal Unicode, not URL-encoded text. CR, LF and NUL are not allowed.
+
+**Example:**
+```json
+{
+  "path": "<string>"
+}
+```
+---
+**Return:** [Back to Volume](#volume) • [Top](#top)
+
 #### `aidp volume download-file-with-par`
 <a id="volume-download-file-with-par"></a>
 provide the par info for downloading the file for given path.
@@ -9778,6 +10992,33 @@ provide the par info for downloading the file for given path.
 - `path` (string, required) — The absolute path of the file or folder
 - `opc-retry-token` (string, optional) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+---
+**Return:** [Back to Volume](#volume) • [Top](#top)
+
+#### `aidp volume download-file-with-par-by-path`
+<a id="volume-download-file-with-par-by-path"></a>
+provide the par info for downloading the file for given path.
+
+**Usage:**
+
+`aidp volume download-file-with-par-by-path <VOLUME-KEY> --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+
+**Path Arguments:**
+- `volume-key` (string, required) — The key of the volume.
+**Options:**
+- `should-generate-new-par` (boolean, optional) — Flag to toggle to generate short living par
+- `opc-retry-token` (string, optional) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+
+**Request Body (`DownloadFileByPathDetails`):**
+- `path` (string, required) — The file path, including Unicode characters. Send normal Unicode, not URL-encoded text. CR, LF and NUL are not allowed.
+
+**Example:**
+```json
+{
+  "path": "<string>"
+}
+```
 ---
 **Return:** [Back to Volume](#volume) • [Top](#top)
 
@@ -10068,7 +11309,7 @@ Uploads a file to volume. If the file already exists, it is updated.
 #### `aidp volume upload-file-with-par`
 <a id="volume-upload-file-with-par"></a>
 Uploads a volume file by generating PAR.
-Uploads a volume file by generating PAR. If file exists, then it will be updated.
+Uploads a volume file by generating PAR. If file exists, then it will be updated. Supply the absolute file path in the path header.
 
 **Usage:**
 
@@ -10096,6 +11337,45 @@ Uploads a volume file by generating PAR. If file exists, then it will be updated
 {
   "action": "CREATE",
   "eTag": "<string>",
+  "size": 0,
+  "systemTags": {}
+}
+```
+---
+**Return:** [Back to Volume](#volume) • [Top](#top)
+
+#### `aidp volume upload-file-with-par-by-path`
+<a id="volume-upload-file-with-par-by-path"></a>
+Uploads a volume file by generating PAR.
+Uploads a volume file by generating PAR. If file exists, then it will be updated. Supply the absolute Unicode file path in the required JSON body path property.
+
+**Usage:**
+
+`aidp volume upload-file-with-par-by-path <VOLUME-KEY> --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+
+**Path Arguments:**
+- `volume-key` (string, required) — The key of the volume.
+**Options:**
+- `is-overwrite` (boolean, optional) — A boolean which decides if overwrite is allowed
+- `should-generate-new-par` (boolean, optional) — Flag to toggle to generate short living par
+- `should-create-recursively` (boolean, optional) — A boolean which decides if parent directories should be created recursively during upload.
+- `should-update-recent` (boolean, optional) — A flag to identify if the recent list should be updated.
+- `opc-retry-token` (string, optional) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+
+**Request Body (`UploadFileWithParByPathDetails`):**
+- `action` (string, optional) — Action type on create or close. Allowed values: CREATE, REFRESH, UPDATE.
+- `eTag` (string, optional) — Etag that needs to be updated.
+- `path` (string, required) — The absolute path of the file, including its name. Supports Unicode characters. Send normal Unicode, not URL-encoded text. CR, LF and NUL are not allowed.
+- `size` (integer, optional) — Size of the file needed when closed.
+- `systemTags` (object, optional) — System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud": {"free-tier-retained": "true"}}`
+
+**Example:**
+```json
+{
+  "action": "CREATE",
+  "eTag": "<string>",
+  "path": "<string>",
   "size": 0,
   "systemTags": {}
 }
@@ -10261,6 +11541,7 @@ Creates a job.
 - `continuous` (object, optional) —
 - `description` (string, optional) — A description for the job.
 - `gitConfig` (object, optional) —
+- `isJobRunQueuingEnabled` (boolean, optional) — Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs. Existing jobs with a missing or null setting remain disabled until explicitly enabled. Independent of task queueing on compute throttling configured by queue.isEnabled.
 - `jobClusters` (array, optional) — List of job cluster configurations.
 - `maxConcurrentRuns` (integer, optional) — Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000.
 - `name` (string, required) — A user-friendly name. Does not have to be unique, and is changeable.
@@ -10278,6 +11559,7 @@ Creates a job.
   "continuous": {},
   "description": "<string>",
   "gitConfig": {},
+  "isJobRunQueuingEnabled": true,
   "jobClusters": [],
   "maxConcurrentRuns": 0,
   "name": "<string>",
@@ -10400,8 +11682,9 @@ Creates a job.
 ```
 
 **Request Body (`JobCluster`):**
-- `clusterKey` (string, optional) — A unique identifier for the job cluster.
+- `clusterKey` (string, optional) — Workspace USER Spark compute key for customer jobs.
 - `clusterName` (string, optional) — A unique name for the job cluster.
+- `computeMode` (string, optional) — Select SERVERLESS for a Python, Notebook, or Jar task without customer-managed compute. This task-level selection cannot be combined with clusterKey, clusterName, or newCluster. When omitted, existing customer-managed compute selection is unchanged. Allowed values: SERVERLESS.
 - `newCluster` (object, optional) —
 
 **Example:**
@@ -10409,6 +11692,7 @@ Creates a job.
 {
   "clusterKey": "<string>",
   "clusterName": "<string>",
+  "computeMode": "SERVERLESS",
   "newCluster": {}
 }
 ```
@@ -11319,8 +12603,9 @@ Updates details for a job.
 ```
 
 **Request Body (`JobCluster`):**
-- `clusterKey` (string, optional) — A unique identifier for the job cluster.
+- `clusterKey` (string, optional) — Workspace USER Spark compute key for customer jobs.
 - `clusterName` (string, optional) — A unique name for the job cluster.
+- `computeMode` (string, optional) — Select SERVERLESS for a Python, Notebook, or Jar task without customer-managed compute. This task-level selection cannot be combined with clusterKey, clusterName, or newCluster. When omitted, existing customer-managed compute selection is unchanged. Allowed values: SERVERLESS.
 - `newCluster` (object, optional) —
 
 **Example:**
@@ -11328,6 +12613,7 @@ Updates details for a job.
 {
   "clusterKey": "<string>",
   "clusterName": "<string>",
+  "computeMode": "SERVERLESS",
   "newCluster": {}
 }
 ```
@@ -11520,8 +12806,9 @@ Updates details for a job.
 - `continuous` (object, optional) —
 - `description` (string, optional) — A description for the job.
 - `gitConfig` (object, optional) —
+- `isJobRunQueuingEnabled` (boolean, optional) — Whether job runs can wait for an available job concurrency slot. If omitted or null, the existing setting is retained; if no setting exists, false is used. Disabling queueing does not change already queued runs, which retain priority over new runs. Independent of task queueing on compute throttling configured by queue.isEnabled.
 - `jobClusters` (array, optional) — List of job cluster configurations.
-- `maxConcurrentRuns` (integer, optional) — Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000.
+- `maxConcurrentRuns` (integer, optional) — Indicates the number of executions for the same job that can be run concurrently. If omitted or null, the existing value is retained. If no existing value is available, 1 is used. An explicitly supplied value replaces the existing value. The maximum value cannot exceed 1000. A value of 0 causes new job runs to be SKIPPED.
 - `name` (string, required) — A user-friendly name. Does not have to be unique, and is changeable.
 - `parameters` (array, optional) — An optional list of parameters.
 - `path` (string, optional) — The path to store the job definition in.
@@ -11537,6 +12824,7 @@ Updates details for a job.
   "continuous": {},
   "description": "<string>",
   "gitConfig": {},
+  "isJobRunQueuingEnabled": true,
   "jobClusters": [],
   "maxConcurrentRuns": 0,
   "name": "<string>",
@@ -12002,6 +13290,7 @@ Workspace objects, workspace files, workspace object permissions, and and extrac
 - [workspace-object create](#workspace-object-create)
 - [workspace-object delete](#workspace-object-delete)
 - [workspace-object download-with-par](#workspace-object-download-with-par)
+- [workspace-object download-with-par-by-path](#workspace-object-download-with-par-by-path)
 - [workspace-object get](#workspace-object-get)
 - [workspace-object head](#workspace-object-head)
 - [workspace-object list](#workspace-object-list)
@@ -12012,6 +13301,7 @@ Workspace objects, workspace files, workspace object permissions, and and extrac
 - [workspace-object update](#workspace-object-update)
 - [workspace-object upload-and-extract-workspace-zip](#workspace-object-upload-and-extract-workspace-zip)
 - [workspace-object upload-with-par](#workspace-object-upload-with-par)
+- [workspace-object upload-with-par-by-path](#workspace-object-upload-with-par-by-path)
 - [workspace-object zip-and-download-workspace-folder](#workspace-object-zip-and-download-workspace-folder)
 ### Commands
 
@@ -12111,6 +13401,35 @@ Downloads a workspace file by providing the PAR info for downloading the file fo
 - `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 - `type` (string, optional) — The type of workspace object.
 - `should-update-recent` (boolean, optional) — A flag to identify if the recent list should be updated.
+---
+**Return:** [Back to Workspace-Object](#workspace-object) • [Top](#top)
+
+#### `aidp workspace-object download-with-par-by-path`
+<a id="workspace-object-download-with-par-by-path"></a>
+Downloads a workspace file by providing the PAR info for downloading the file for given path.
+
+**Usage:**
+
+`aidp workspace-object download-with-par-by-path <WORKSPACE-KEY> --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+
+**Path Arguments:**
+- `workspace-key` (string, required) — The key of the Workspace
+**Options:**
+- `should-generate-new-par` (boolean, optional) — Flag to toggle to generate short living par
+- `opc-retry-token` (string, optional) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `type` (string, optional) — The type of workspace object.
+- `should-update-recent` (boolean, optional) — A flag to identify if the recent list should be updated.
+
+**Request Body (`DownloadFileByPathDetails`):**
+- `path` (string, required) — The file path, including Unicode characters. Send normal Unicode, not URL-encoded text. CR, LF and NUL are not allowed.
+
+**Example:**
+```json
+{
+  "path": "<string>"
+}
+```
 ---
 **Return:** [Back to Workspace-Object](#workspace-object) • [Top](#top)
 
@@ -12417,6 +13736,47 @@ Creates a workspace file by generating PAR or updates the metadata by close file
 {
   "action": "CREATE",
   "eTag": "<string>",
+  "size": 0,
+  "systemTags": {}
+}
+```
+---
+**Return:** [Back to Workspace-Object](#workspace-object) • [Top](#top)
+
+#### `aidp workspace-object upload-with-par-by-path`
+<a id="workspace-object-upload-with-par-by-path"></a>
+Creates a workspace file by generating PAR or updates the metadata by close file.
+Creates a workspace file by generating PAR or updates the metadata by close file. If file exists, then it will be updated.
+
+**Usage:**
+
+`aidp workspace-object upload-with-par-by-path <WORKSPACE-KEY> --instance-id <AI-DATA-PLATFORM-ID> --body <JSON>`
+
+**Path Arguments:**
+- `workspace-key` (string, required) — The key of the Workspace
+**Options:**
+- `is-overwrite` (boolean, optional) — A boolean which decides if overwrite is allowed
+- `should-generate-new-par` (boolean, optional) — Flag to toggle to generate short living par
+- `should-create-recursively` (boolean, optional) — A boolean which decides if parent directories should be created recursively during upload.
+- `object-description` (string, optional) — The description of the workspace object
+- `should-update-recent` (boolean, optional) — A flag to identify if the recent list should be updated.
+- `opc-retry-token` (string, optional) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opc-request-id` (string, optional) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `type` (string, optional) — The type of workspace object.
+
+**Request Body (`UploadFileWithParByPathDetails`):**
+- `action` (string, optional) — Action type on create or close. Allowed values: CREATE, REFRESH, UPDATE.
+- `eTag` (string, optional) — Etag that needs to be updated.
+- `path` (string, required) — The absolute path of the file, including its name. Supports Unicode characters. Send normal Unicode, not URL-encoded text. CR, LF and NUL are not allowed.
+- `size` (integer, optional) — Size of the file needed when closed.
+- `systemTags` (object, optional) — System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud": {"free-tier-retained": "true"}}`
+
+**Example:**
+```json
+{
+  "action": "CREATE",
+  "eTag": "<string>",
+  "path": "<string>",
   "size": 0,
   "systemTags": {}
 }

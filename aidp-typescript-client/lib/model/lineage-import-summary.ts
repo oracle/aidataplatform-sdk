@@ -37,6 +37,10 @@ export interface LineageImportSummary {
     */
     'createdBy'?: string;
     /**
+    * Readable name of the principal that submitted the import, when available.
+    */
+    'createdByName'?: string;
+    /**
     * Current processing state of the lineage import.
     */
     'lifecycleState': model.LineageImportLifecycleState;
@@ -44,6 +48,7 @@ export interface LineageImportSummary {
 }
 
 export namespace LineageImportSummary {
+
 
 
 
@@ -64,6 +69,7 @@ export namespace LineageImportSummary {
 
 
 
+
         }};
 
         
@@ -74,6 +80,7 @@ export namespace LineageImportSummary {
     export function getDeserializedJsonObj(obj: LineageImportSummary): object {
         const jsonObj = {...obj, ...{
             
+
 
 
 

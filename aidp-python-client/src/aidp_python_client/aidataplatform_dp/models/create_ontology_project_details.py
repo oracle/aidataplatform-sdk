@@ -26,6 +26,14 @@ class CreateOntologyProjectDetails(object):
         Initializes a new CreateOntologyProjectDetails object with values from keyword arguments.
         The following keyword arguments are supported (corresponding to the getters/setters of this class):
 
+        :param copy_from_project_id:
+            The value to assign to the copy_from_project_id property of this CreateOntologyProjectDetails.
+        :type copy_from_project_id: str
+
+        :param git_checkout:
+            The value to assign to the git_checkout property of this CreateOntologyProjectDetails.
+        :type git_checkout: oci.aidataplatform_dp.models.OntologyProjectGitCheckoutDetails
+
         :param workspace_id:
             The value to assign to the workspace_id property of this CreateOntologyProjectDetails.
         :type workspace_id: str
@@ -89,6 +97,8 @@ class CreateOntologyProjectDetails(object):
 
         """
         self.swagger_types = {
+            'copy_from_project_id': 'str',
+            'git_checkout': 'OntologyProjectGitCheckoutDetails',
             'workspace_id': 'str',
             'key': 'str',
             'display_name': 'str',
@@ -106,6 +116,8 @@ class CreateOntologyProjectDetails(object):
             'target_connection': 'OntologyPublishTargetConnectionReference'
         }
         self.attribute_map = {
+            'copy_from_project_id': 'copyFromProjectId',
+            'git_checkout': 'gitCheckout',
             'workspace_id': 'workspaceId',
             'key': 'key',
             'display_name': 'displayName',
@@ -122,6 +134,8 @@ class CreateOntologyProjectDetails(object):
             'git_folder_path': 'gitFolderPath',
             'target_connection': 'targetConnection'
         }
+        self._copy_from_project_id = None
+        self._git_checkout = None
         self._workspace_id = None
         self._key = None
         self._display_name = None
@@ -137,6 +151,60 @@ class CreateOntologyProjectDetails(object):
         self._git_branch_name = None
         self._git_folder_path = None
         self._target_connection = None
+
+    @property
+    def copy_from_project_id(self):
+        """
+        Gets the copy_from_project_id of this CreateOntologyProjectDetails.
+        Optional ACTIVE VOLUME project in the same workspace to copy into this new GIT project.
+        Requires a new gitBranchName and either gitCheckout (OMS clones a dedicated working copy
+        under `.ontologies`) or gitRepositoryKey plus an unused gitFolderPath beneath that existing
+        working copy. The source is retained. The new project stays CREATING until the clone,
+        branch creation and commit/push succeed; failures leave it FAILED. Omit for ordinary
+        project creation.
+
+
+        :return: The copy_from_project_id of this CreateOntologyProjectDetails.
+        :rtype: str
+        """
+        return self._copy_from_project_id
+
+    @copy_from_project_id.setter
+    def copy_from_project_id(self, copy_from_project_id):
+        """
+        Sets the copy_from_project_id of this CreateOntologyProjectDetails.
+        Optional ACTIVE VOLUME project in the same workspace to copy into this new GIT project.
+        Requires a new gitBranchName and either gitCheckout (OMS clones a dedicated working copy
+        under `.ontologies`) or gitRepositoryKey plus an unused gitFolderPath beneath that existing
+        working copy. The source is retained. The new project stays CREATING until the clone,
+        branch creation and commit/push succeed; failures leave it FAILED. Omit for ordinary
+        project creation.
+
+
+        :param copy_from_project_id: The copy_from_project_id of this CreateOntologyProjectDetails.
+        :type: str
+        """
+        self._copy_from_project_id = copy_from_project_id
+
+    @property
+    def git_checkout(self):
+        """
+        Gets the git_checkout of this CreateOntologyProjectDetails.
+
+        :return: The git_checkout of this CreateOntologyProjectDetails.
+        :rtype: oci.aidataplatform_dp.models.OntologyProjectGitCheckoutDetails
+        """
+        return self._git_checkout
+
+    @git_checkout.setter
+    def git_checkout(self, git_checkout):
+        """
+        Sets the git_checkout of this CreateOntologyProjectDetails.
+
+        :param git_checkout: The git_checkout of this CreateOntologyProjectDetails.
+        :type: oci.aidataplatform_dp.models.OntologyProjectGitCheckoutDetails
+        """
+        self._git_checkout = git_checkout
 
     @property
     def workspace_id(self):

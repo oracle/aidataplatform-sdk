@@ -21,14 +21,14 @@ public final class PurgeBundleDetails  {
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
                 /**
-     * Target folder for the new bundle.
+     * Complete bundle root path in the workspace, such as /Workspace/team/demo.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("path")
 private String path;
 
         /**
-         * Target folder for the new bundle.
+         * Complete bundle root path in the workspace, such as /Workspace/team/demo.
          * @param path the value to set
          * @return this builder
          **/
@@ -67,14 +67,14 @@ return this;
 
 
         /**
-     * Target folder for the new bundle.
+     * Complete bundle root path in the workspace, such as /Workspace/team/demo.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("path")
     private final String path;
 
         /**
-     * Target folder for the new bundle.
+     * Complete bundle root path in the workspace, such as /Workspace/team/demo.
      * @return the value
      **/
     

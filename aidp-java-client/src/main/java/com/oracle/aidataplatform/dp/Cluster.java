@@ -79,7 +79,7 @@ public interface Cluster extends AutoCloseable {
     CreateClusterResponse createCluster(CreateClusterRequest request);
     
     /**
-     * Deletes a cluster from a workspace.
+     * Permanently deletes a cluster from a workspace. Requires ADMIN permission on the cluster.
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
      * @throws BmcException when an error occurs.

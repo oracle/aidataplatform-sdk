@@ -59,15 +59,14 @@ public interface DataLineage extends AutoCloseable {
     void useRealmSpecificEndpointTemplate(boolean realmSpecificEndpointTemplateEnabled);
 
     /**
-     * (Preview) Returns complete lineage for the provided anchor node in CSV format.
-* 
+     * (Preview) Deletes a lineage import asynchronously.
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
      * @throws BmcException when an error occurs.
      * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
      * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
      */
-    ExportLineageResponse exportLineage(ExportLineageRequest request);
+    DeleteLineageImportResponse deleteLineageImport(DeleteLineageImportRequest request);
     
     /**
      * (Preview) Returns lineage for a given entity object.
@@ -79,5 +78,65 @@ public interface DataLineage extends AutoCloseable {
      */
     FetchEntityLineageResponse fetchEntityLineage(FetchEntityLineageRequest request);
     
+    /**
+     * (Preview) Gets a lineage import by identifier.
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    GetLineageImportResponse getLineageImport(GetLineageImportRequest request);
+    
+    /**
+     * (Preview) Asynchronously imports lineage of the specified payload type. Currently, `OPEN_LINEAGE_RUN_EVENT` is supported.
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    ImportLineageResponse importLineage(ImportLineageRequest request);
+    
+    /**
+     * (Preview) Lists diagnostic logs associated with a lineage import.
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    ListLineageImportLogsResponse listLineageImportLogs(ListLineageImportLogsRequest request);
+    
+    /**
+     * (Preview) Lists OpenLineage run events associated with a lineage import.
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    ListLineageImportRunEventsResponse listLineageImportRunEvents(ListLineageImportRunEventsRequest request);
+    
+    /**
+     * (Preview) Lists lineage imports associated with an AI Data Platform. Optional timeBegin and timeEnd
+* filter timeCreated (the time the import was accepted) inclusively at millisecond
+* precision. When both are provided, timeBegin must not be later than timeEnd.
+* Use the same filters on subsequent pages.
+* 
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    ListLineageImportsResponse listLineageImports(ListLineageImportsRequest request);
+    
 
+    /**
+     * Gets the pre-configured waiters available for resources for this service.
+     *
+     * @return The service waiters.
+     */
+    DataLineageWaiters getWaiters();
 }

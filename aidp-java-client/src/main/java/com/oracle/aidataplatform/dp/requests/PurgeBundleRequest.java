@@ -5,7 +5,7 @@ package com.oracle.aidataplatform.dp.requests;
 import com.oracle.aidataplatform.dp.model.*;
 
 @jakarta.annotation.Generated(value = "OracleSDKGenerator", comments = "API Version: 20260430")
-public class PurgeBundleRequest extends com.oracle.bmc.requests.BmcRequest<com.oracle.aidataplatform.dp.model.PurgeBundleDetails> {
+public class PurgeBundleRequest extends com.oracle.bmc.requests.BmcRequest<java.lang.Void> {
 
         /**
      * The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
@@ -34,17 +34,19 @@ public class PurgeBundleRequest extends com.oracle.bmc.requests.BmcRequest<com.o
         return workspaceKey;
     }
         /**
-     * Request payload for bundle purge.
+     * The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+* 
      */
-    private com.oracle.aidataplatform.dp.model.PurgeBundleDetails purgeBundleDetails;
+    private String bundleKey;
 
     
 
         /**
-     * Request payload for bundle purge.
+     * The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+* 
      */
-    public com.oracle.aidataplatform.dp.model.PurgeBundleDetails getPurgeBundleDetails() {
-        return purgeBundleDetails;
+    public String getBundleKey() {
+        return bundleKey;
     }
         /**
      * A token that uniquely identifies a request so it can be retried in case of a timeout or
@@ -92,17 +94,7 @@ public class PurgeBundleRequest extends com.oracle.bmc.requests.BmcRequest<com.o
     }
     
 
-    /**
-     * Alternative accessor for the body parameter.
-     * @return body parameter
-     */
-    @Override
-    @com.oracle.bmc.InternalSdk
-    public com.oracle.aidataplatform.dp.model.PurgeBundleDetails getBody$() {
-        return purgeBundleDetails;
-    }
-
-    public static class Builder implements com.oracle.bmc.requests.BmcRequest.Builder<PurgeBundleRequest, com.oracle.aidataplatform.dp.model.PurgeBundleDetails> {
+    public static class Builder implements com.oracle.bmc.requests.BmcRequest.Builder<PurgeBundleRequest, java.lang.Void> {
         private com.oracle.bmc.http.client.RequestInterceptor invocationCallback = null;
         private com.oracle.bmc.retrier.RetryConfiguration retryConfiguration = null;
 
@@ -137,17 +129,19 @@ public class PurgeBundleRequest extends com.oracle.bmc.requests.BmcRequest<com.o
         }
 
             /**
-     * Request payload for bundle purge.
+     * The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+* 
      */
-        private com.oracle.aidataplatform.dp.model.PurgeBundleDetails purgeBundleDetails = null;
+        private String bundleKey = null;
 
         /**
-         * Request payload for bundle purge.
-         * @param purgeBundleDetails the value to set
+         * The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+* 
+         * @param bundleKey the value to set
          * @return this builder instance
          */
-        public Builder purgeBundleDetails(com.oracle.aidataplatform.dp.model.PurgeBundleDetails purgeBundleDetails) {
-            this.purgeBundleDetails = purgeBundleDetails;
+        public Builder bundleKey(String bundleKey) {
+            this.bundleKey = bundleKey;
             return this;
         }
 
@@ -225,7 +219,7 @@ public class PurgeBundleRequest extends com.oracle.bmc.requests.BmcRequest<com.o
          * @return this builder instance
          */
         public Builder copy(PurgeBundleRequest o) {
-            aiDataPlatformId(o.getAiDataPlatformId());workspaceKey(o.getWorkspaceKey());purgeBundleDetails(o.getPurgeBundleDetails());opcRetryToken(o.getOpcRetryToken());opcRequestId(o.getOpcRequestId());
+            aiDataPlatformId(o.getAiDataPlatformId());workspaceKey(o.getWorkspaceKey());bundleKey(o.getBundleKey());opcRetryToken(o.getOpcRetryToken());opcRequestId(o.getOpcRequestId());
             invocationCallback(o.getInvocationCallback());
             retryConfiguration(o.getRetryConfiguration());
             return this;
@@ -249,17 +243,6 @@ public class PurgeBundleRequest extends com.oracle.bmc.requests.BmcRequest<com.o
         }
 
         /**
-         * Alternative setter for the body parameter.
-         * @param body the body parameter
-         * @return this builder instance
-         */
-        @com.oracle.bmc.InternalSdk
-        public Builder body$(com.oracle.aidataplatform.dp.model.PurgeBundleDetails body) {
-            purgeBundleDetails(body);
-            return this;
-        }
-
-        /**
          * Build the instance of PurgeBundleRequest as configured by this builder
          *
          * Note that this method does not take calls to {@link Builder#invocationCallback(com.oracle.bmc.http.client.RequestInterceptor)} into account,
@@ -271,11 +254,11 @@ public class PurgeBundleRequest extends com.oracle.bmc.requests.BmcRequest<com.o
             PurgeBundleRequest request = new PurgeBundleRequest();
             request.aiDataPlatformId = aiDataPlatformId;
             request.workspaceKey = workspaceKey;
-            request.purgeBundleDetails = purgeBundleDetails;
+            request.bundleKey = bundleKey;
             request.opcRetryToken = opcRetryToken;
             request.opcRequestId = opcRequestId;
             return request;
-            // new PurgeBundleRequest(aiDataPlatformId, workspaceKey, purgeBundleDetails, opcRetryToken, opcRequestId);
+            // new PurgeBundleRequest(aiDataPlatformId, workspaceKey, bundleKey, opcRetryToken, opcRequestId);
         }
     }
 
@@ -287,7 +270,7 @@ public class PurgeBundleRequest extends com.oracle.bmc.requests.BmcRequest<com.o
         return new Builder()
             .aiDataPlatformId(aiDataPlatformId)
             .workspaceKey(workspaceKey)
-            .purgeBundleDetails(purgeBundleDetails)
+            .bundleKey(bundleKey)
             .opcRetryToken(opcRetryToken)
             .opcRequestId(opcRequestId);
     }
@@ -307,7 +290,7 @@ public class PurgeBundleRequest extends com.oracle.bmc.requests.BmcRequest<com.o
         sb.append("super=").append(super.toString());
         sb.append(",aiDataPlatformId=").append(String.valueOf(this.aiDataPlatformId));
         sb.append(",workspaceKey=").append(String.valueOf(this.workspaceKey));
-        sb.append(",purgeBundleDetails=").append(String.valueOf(this.purgeBundleDetails));
+        sb.append(",bundleKey=").append(String.valueOf(this.bundleKey));
         sb.append(",opcRetryToken=").append(String.valueOf(this.opcRetryToken));
         sb.append(",opcRequestId=").append(String.valueOf(this.opcRequestId));
         sb.append(")");
@@ -327,7 +310,7 @@ public class PurgeBundleRequest extends com.oracle.bmc.requests.BmcRequest<com.o
         return super.equals(o)
             && java.util.Objects.equals(this.aiDataPlatformId, other.aiDataPlatformId)
             && java.util.Objects.equals(this.workspaceKey, other.workspaceKey)
-            && java.util.Objects.equals(this.purgeBundleDetails, other.purgeBundleDetails)
+            && java.util.Objects.equals(this.bundleKey, other.bundleKey)
             && java.util.Objects.equals(this.opcRetryToken, other.opcRetryToken)
             && java.util.Objects.equals(this.opcRequestId, other.opcRequestId);
     }
@@ -338,7 +321,7 @@ public class PurgeBundleRequest extends com.oracle.bmc.requests.BmcRequest<com.o
         int result = super.hashCode();
         result = (result * PRIME) + (this.aiDataPlatformId == null ? 43 : this.aiDataPlatformId.hashCode());
         result = (result * PRIME) + (this.workspaceKey == null ? 43 : this.workspaceKey.hashCode());
-        result = (result * PRIME) + (this.purgeBundleDetails == null ? 43 : this.purgeBundleDetails.hashCode());
+        result = (result * PRIME) + (this.bundleKey == null ? 43 : this.bundleKey.hashCode());
         result = (result * PRIME) + (this.opcRetryToken == null ? 43 : this.opcRetryToken.hashCode());
         result = (result * PRIME) + (this.opcRequestId == null ? 43 : this.opcRequestId.hashCode());
         return result;

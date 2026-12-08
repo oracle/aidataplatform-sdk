@@ -5,15 +5,15 @@ package com.oracle.aidataplatform.dp.model;
 
 
 /**
- * Flat ontology entity JSON for design-time ontology editing.
+ * Flat ontology entity JSON for design-time ontology editing. SkosConcept creation optionally accepts inScheme, namespace, language, createScheme and topConcept. Explicit scheme setup is required when inScheme is unknown; namespace must end in slash or hash and contain the distinct term IRI. Existing term identities and undisplayed RDF are preserved on field edits.
 **/
 @jakarta.annotation.Generated(value = "OracleSDKGenerator", comments = "API Version: 20260430")
 @com.fasterxml.jackson.databind.annotation.JsonDeserialize(builder=OntologyEntity.Builder.class)
 
 public final class OntologyEntity  {
     @Deprecated
-    @java.beans.ConstructorProperties({"entityType", "compactIri", "iri", "path", "label", "comment", "description", "prefLabel", "definition", "scopeNotes", "altLabels", "synonyms", "versionInfo", "defaultPrefix", "prefix", "imports", "subClassOf", "equivalentClasses", "disjointWith", "relatedClasses", "entityRole", "grainKey", "measureGroup", "biSubjectArea", "biSubjectAreaTable", "propertyType", "dataType", "mappedColumn", "domain", "range", "cardinality", "subPropertyOf", "inverseOf", "owlCharacteristics", "properties", "constraints", "binding", "relationships", "joinBackedMapping"})
-    public OntologyEntity(String entityType, String compactIri, String iri, String path, String label, String comment, String description, String prefLabel, String definition, String scopeNotes, java.util.List<String> altLabels, java.util.List<String> synonyms, String versionInfo, String defaultPrefix, java.util.Map<String, String> prefix, java.util.List<String> imports, java.util.List<String> subClassOf, java.util.List<String> equivalentClasses, java.util.List<String> disjointWith, java.util.List<String> relatedClasses, String entityRole, java.util.List<String> grainKey, String measureGroup, String biSubjectArea, String biSubjectAreaTable, String propertyType, String dataType, String mappedColumn, String domain, String range, OntologyEntityCardinality cardinality, java.util.List<String> subPropertyOf, String inverseOf, java.util.List<String> owlCharacteristics, java.util.List<Object> properties, java.util.List<Object> constraints, java.util.List<Object> binding, java.util.List<Object> relationships, java.util.List<Object> joinBackedMapping) {
+    @java.beans.ConstructorProperties({"entityType", "compactIri", "iri", "path", "label", "comment", "description", "prefLabel", "inScheme", "namespace", "language", "createScheme", "topConcept", "definition", "scopeNotes", "altLabels", "synonyms", "versionInfo", "defaultPrefix", "prefix", "imports", "subClassOf", "equivalentClasses", "disjointWith", "relatedClasses", "entityRole", "grainKey", "measureGroup", "biSubjectArea", "biSubjectAreaTable", "propertyType", "dataType", "mappedColumn", "domain", "range", "cardinality", "subPropertyOf", "inverseOf", "owlCharacteristics", "properties", "constraints", "binding", "relationships", "joinBackedMapping"})
+    public OntologyEntity(String entityType, String compactIri, String iri, String path, String label, String comment, String description, String prefLabel, String inScheme, String namespace, String language, Boolean createScheme, Boolean topConcept, String definition, String scopeNotes, java.util.List<String> altLabels, java.util.List<String> synonyms, String versionInfo, String defaultPrefix, java.util.Map<String, String> prefix, java.util.List<String> imports, java.util.List<String> subClassOf, java.util.List<String> equivalentClasses, java.util.List<String> disjointWith, java.util.List<String> relatedClasses, String entityRole, java.util.List<String> grainKey, String measureGroup, String biSubjectArea, String biSubjectAreaTable, String propertyType, String dataType, String mappedColumn, String domain, String range, OntologyEntityCardinality cardinality, java.util.List<String> subPropertyOf, String inverseOf, java.util.List<String> owlCharacteristics, java.util.List<Object> properties, java.util.List<Object> constraints, java.util.List<Object> binding, java.util.List<Object> relationships, java.util.List<Object> joinBackedMapping) {
         super();
         this.entityType = entityType;
         this.compactIri = compactIri;
@@ -23,6 +23,11 @@ public final class OntologyEntity  {
         this.comment = comment;
         this.description = description;
         this.prefLabel = prefLabel;
+        this.inScheme = inScheme;
+        this.namespace = namespace;
+        this.language = language;
+        this.createScheme = createScheme;
+        this.topConcept = topConcept;
         this.definition = definition;
         this.scopeNotes = scopeNotes;
         this.altLabels = altLabels;
@@ -59,14 +64,14 @@ public final class OntologyEntity  {
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
                 /**
-     * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, and TriplesMap.
+     * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, TriplesMap, and SkosConcept.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("entityType")
 private String entityType;
 
         /**
-         * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, and TriplesMap.
+         * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, TriplesMap, and SkosConcept.
          * @param entityType the value to set
          * @return this builder
          **/
@@ -200,6 +205,96 @@ private String prefLabel;
 
 public Builder prefLabel(String prefLabel) {
     this.prefLabel = prefLabel;
+    return this;
+}
+            /**
+     * SKOS concept scheme IRI for a new concept. An unknown scheme requires createScheme to be true.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("inScheme")
+private String inScheme;
+
+        /**
+         * SKOS concept scheme IRI for a new concept. An unknown scheme requires createScheme to be true.
+         * @param inScheme the value to set
+         * @return this builder
+         **/
+        
+
+public Builder inScheme(String inScheme) {
+    this.inScheme = inScheme;
+    return this;
+}
+            /**
+     * Explicit namespace for a new SKOS concept. Must end in slash or hash and contain the distinct concept IRI.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("namespace")
+private String namespace;
+
+        /**
+         * Explicit namespace for a new SKOS concept. Must end in slash or hash and contain the distinct concept IRI.
+         * @param namespace the value to set
+         * @return this builder
+         **/
+        
+
+public Builder namespace(String namespace) {
+    this.namespace = namespace;
+    return this;
+}
+            /**
+     * Optional language tag for a new SKOS concept's labels and definition.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("language")
+private String language;
+
+        /**
+         * Optional language tag for a new SKOS concept's labels and definition.
+         * @param language the value to set
+         * @return this builder
+         **/
+        
+
+public Builder language(String language) {
+    this.language = language;
+    return this;
+}
+            /**
+     * Whether to create the specified concept scheme if it does not exist.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("createScheme")
+private Boolean createScheme;
+
+        /**
+         * Whether to create the specified concept scheme if it does not exist.
+         * @param createScheme the value to set
+         * @return this builder
+         **/
+        
+
+public Builder createScheme(Boolean createScheme) {
+    this.createScheme = createScheme;
+    return this;
+}
+            /**
+     * Whether the new SKOS concept is a top concept of the specified scheme.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("topConcept")
+private Boolean topConcept;
+
+        /**
+         * Whether the new SKOS concept is a top concept of the specified scheme.
+         * @param topConcept the value to set
+         * @return this builder
+         **/
+        
+
+public Builder topConcept(Boolean topConcept) {
+    this.topConcept = topConcept;
     return this;
 }
             /**
@@ -717,14 +812,14 @@ public Builder binding(java.util.List<Object> binding) {
     return this;
 }
             /**
-     * Relationship definitions associated with the class.
+     * Relationship definitions associated with the entity. For SkosConcept, iri identifies the SKOS match predicate and range identifies the linked resource.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("relationships")
 private java.util.List<Object> relationships;
 
         /**
-         * Relationship definitions associated with the class.
+         * Relationship definitions associated with the entity. For SkosConcept, iri identifies the SKOS match predicate and range identifies the linked resource.
          * @param relationships the value to set
          * @return this builder
          **/
@@ -763,6 +858,11 @@ public Builder joinBackedMapping(java.util.List<Object> joinBackedMapping) {
                 , this.comment
                 , this.description
                 , this.prefLabel
+                , this.inScheme
+                , this.namespace
+                , this.language
+                , this.createScheme
+                , this.topConcept
                 , this.definition
                 , this.scopeNotes
                 , this.altLabels
@@ -806,6 +906,11 @@ public Builder joinBackedMapping(java.util.List<Object> joinBackedMapping) {
     this.comment(model.getComment());
     this.description(model.getDescription());
     this.prefLabel(model.getPrefLabel());
+    this.inScheme(model.getInScheme());
+    this.namespace(model.getNamespace());
+    this.language(model.getLanguage());
+    this.createScheme(model.getCreateScheme());
+    this.topConcept(model.getTopConcept());
     this.definition(model.getDefinition());
     this.scopeNotes(model.getScopeNotes());
     this.altLabels(model.getAltLabels());
@@ -857,14 +962,14 @@ return this;
 
 
         /**
-     * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, and TriplesMap.
+     * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, TriplesMap, and SkosConcept.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("entityType")
     private final String entityType;
 
         /**
-     * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, and TriplesMap.
+     * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, TriplesMap, and SkosConcept.
      * @return the value
      **/
     
@@ -989,6 +1094,91 @@ return this;
     
     public String getPrefLabel() {
         return prefLabel;
+    }
+
+
+        /**
+     * SKOS concept scheme IRI for a new concept. An unknown scheme requires createScheme to be true.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("inScheme")
+    private final String inScheme;
+
+        /**
+     * SKOS concept scheme IRI for a new concept. An unknown scheme requires createScheme to be true.
+     * @return the value
+     **/
+    
+    public String getInScheme() {
+        return inScheme;
+    }
+
+
+        /**
+     * Explicit namespace for a new SKOS concept. Must end in slash or hash and contain the distinct concept IRI.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("namespace")
+    private final String namespace;
+
+        /**
+     * Explicit namespace for a new SKOS concept. Must end in slash or hash and contain the distinct concept IRI.
+     * @return the value
+     **/
+    
+    public String getNamespace() {
+        return namespace;
+    }
+
+
+        /**
+     * Optional language tag for a new SKOS concept's labels and definition.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("language")
+    private final String language;
+
+        /**
+     * Optional language tag for a new SKOS concept's labels and definition.
+     * @return the value
+     **/
+    
+    public String getLanguage() {
+        return language;
+    }
+
+
+        /**
+     * Whether to create the specified concept scheme if it does not exist.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("createScheme")
+    private final Boolean createScheme;
+
+        /**
+     * Whether to create the specified concept scheme if it does not exist.
+     * @return the value
+     **/
+    
+    public Boolean getCreateScheme() {
+        return createScheme;
+    }
+
+
+        /**
+     * Whether the new SKOS concept is a top concept of the specified scheme.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("topConcept")
+    private final Boolean topConcept;
+
+        /**
+     * Whether the new SKOS concept is a top concept of the specified scheme.
+     * @return the value
+     **/
+    
+    public Boolean getTopConcept() {
+        return topConcept;
     }
 
 
@@ -1479,14 +1669,14 @@ return this;
 
 
         /**
-     * Relationship definitions associated with the class.
+     * Relationship definitions associated with the entity. For SkosConcept, iri identifies the SKOS match predicate and range identifies the linked resource.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("relationships")
     private final java.util.List<Object> relationships;
 
         /**
-     * Relationship definitions associated with the class.
+     * Relationship definitions associated with the entity. For SkosConcept, iri identifies the SKOS match predicate and range identifies the linked resource.
      * @return the value
      **/
     
@@ -1532,6 +1722,11 @@ return this;
         sb.append(", comment=").append(String.valueOf(this.comment));
         sb.append(", description=").append(String.valueOf(this.description));
         sb.append(", prefLabel=").append(String.valueOf(this.prefLabel));
+        sb.append(", inScheme=").append(String.valueOf(this.inScheme));
+        sb.append(", namespace=").append(String.valueOf(this.namespace));
+        sb.append(", language=").append(String.valueOf(this.language));
+        sb.append(", createScheme=").append(String.valueOf(this.createScheme));
+        sb.append(", topConcept=").append(String.valueOf(this.topConcept));
         sb.append(", definition=").append(String.valueOf(this.definition));
         sb.append(", scopeNotes=").append(String.valueOf(this.scopeNotes));
         sb.append(", altLabels=").append(String.valueOf(this.altLabels));
@@ -1585,6 +1780,11 @@ return this;
             java.util.Objects.equals(this.comment, other.comment) &&
             java.util.Objects.equals(this.description, other.description) &&
             java.util.Objects.equals(this.prefLabel, other.prefLabel) &&
+            java.util.Objects.equals(this.inScheme, other.inScheme) &&
+            java.util.Objects.equals(this.namespace, other.namespace) &&
+            java.util.Objects.equals(this.language, other.language) &&
+            java.util.Objects.equals(this.createScheme, other.createScheme) &&
+            java.util.Objects.equals(this.topConcept, other.topConcept) &&
             java.util.Objects.equals(this.definition, other.definition) &&
             java.util.Objects.equals(this.scopeNotes, other.scopeNotes) &&
             java.util.Objects.equals(this.altLabels, other.altLabels) &&
@@ -1630,6 +1830,11 @@ return this;
         result = (result * PRIME) + (this.comment == null ? 43 : this.comment.hashCode());
         result = (result * PRIME) + (this.description == null ? 43 : this.description.hashCode());
         result = (result * PRIME) + (this.prefLabel == null ? 43 : this.prefLabel.hashCode());
+        result = (result * PRIME) + (this.inScheme == null ? 43 : this.inScheme.hashCode());
+        result = (result * PRIME) + (this.namespace == null ? 43 : this.namespace.hashCode());
+        result = (result * PRIME) + (this.language == null ? 43 : this.language.hashCode());
+        result = (result * PRIME) + (this.createScheme == null ? 43 : this.createScheme.hashCode());
+        result = (result * PRIME) + (this.topConcept == null ? 43 : this.topConcept.hashCode());
         result = (result * PRIME) + (this.definition == null ? 43 : this.definition.hashCode());
         result = (result * PRIME) + (this.scopeNotes == null ? 43 : this.scopeNotes.hashCode());
         result = (result * PRIME) + (this.altLabels == null ? 43 : this.altLabels.hashCode());

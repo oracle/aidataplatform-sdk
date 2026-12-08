@@ -32,6 +32,13 @@ public enum Operation implements com.oracle.bmc.http.internal.BmcEnum {
     Copy("COPY"),
     Deploy("DEPLOY"),
     Undeploy("UNDEPLOY"),
+    Import("IMPORT"),
+    Promote("PROMOTE"),
+    Archive("ARCHIVE"),
+    Activate("ACTIVATE"),
+    Deactivate("DEACTIVATE"),
+    Restore("RESTORE"),
+    HardDelete("HARD_DELETE"),
     
 
     /**

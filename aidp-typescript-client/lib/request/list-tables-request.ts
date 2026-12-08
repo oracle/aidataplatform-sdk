@@ -24,6 +24,10 @@ export interface ListTablesRequest extends common.BaseRequest {
  */
  'shouldSkipOcidTranslation'?: boolean;
 /**
+ * When true, returns stored table metadata without checking the latest table update time. The returned timeUpdated may not reflect the latest data changes. When false or omitted, existing table metadata retrieval behavior is preserved.
+ */
+ 'shouldSkipUpdatedTimeCheck'?: boolean;
+/**
  * A filter to return only resources that match the given display name exactly.
  */
  'displayName'?: string;

@@ -1,6 +1,6 @@
 {
   "name": "aidp-typescript-client",
-  "version": "5.1.1",
+  "version": "5.2.0",
   "description": "TypeScript SDK for the AI Data Platform Data Plane APIs.",
   "keywords": [
     "oracle",

@@ -608,7 +608,7 @@ class MLOpsClient(object):
 
     def create_model_version(self, ai_data_platform_id, create_model_version_details, **kwargs):
         """
-        (Preview) Creates a model version.
+        (Preview) Creates a new registered model version from source artifacts accessible independently of a workspace.
 
 
         :param str ai_data_platform_id: (required)
@@ -852,7 +852,7 @@ class MLOpsClient(object):
 
     def create_workspace_model_version(self, ai_data_platform_id, workspace_key, create_model_version_details, **kwargs):
         """
-        (Preview) Creates a new model version in a specified workspace.
+        (Preview) Creates a new registered model version using the specified workspace.
 
 
         :param str ai_data_platform_id: (required)
@@ -2182,6 +2182,120 @@ class MLOpsClient(object):
                 header_params=header_params,
                 body=delete_registered_model_tag_details,
                 response_type="DeleteRegisteredModelTagResponseDetails",
+                allow_control_chars=kwargs.get('allow_control_chars'),
+                enable_strict_url_encoding=kwargs.get('enable_strict_url_encoding'),
+                operation_name=operation_name,
+                api_reference_link=api_reference_link,
+                required_arguments=required_arguments)
+
+    def export_all_model_deployment_inferences(self, ai_data_platform_id, deployment_id, export_all_inference_invocations_details, **kwargs):
+        """
+        (Preview) Starts an asynchronous export of every correlated inference invocation record in the requested publish-time window to a JSON file in a Volume, with no filtering. The window defaults to the last 179 days and must not exceed 179 days; the inference log source rejects any start time 180 days or older. The export runs as a tracked asynchronous operation; a second export to the same destination while one is in progress is rejected with 409. A window holding more invocations than one export can process is rejected while the operation runs; narrow it and retry.
+
+
+        :param str ai_data_platform_id: (required)
+            The `OCID`__ of the AI Data Platform (Data Lake) instance.
+
+            __ https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+
+        :param str deployment_id: (required)
+            The unique 32-character hexadecimal ID of the model deployment.
+
+        :param oci.aidataplatform_dp.models.ExportAllInferenceInvocationsDetails export_all_inference_invocations_details: (required)
+            Destination and window for the export. No filters are applied.
+
+        :param str opc_request_id: (optional)
+            Unique Oracle-assigned identifier for the request. If you need to contact
+            Oracle about a particular request, please provide the request ID.
+            The only valid characters for request IDs are letters, numbers,
+            underscore, and dash.
+
+        :param obj retry_strategy: (optional)
+            A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level.
+
+            This should be one of the strategies available in the :py:mod:`~oci.retry` module. This operation uses :py:data:`~oci.retry.DEFAULT_RETRY_STRATEGY` as default if no retry strategy is provided.
+            The specifics of the default retry strategy are described `here <https://docs.oracle.com/en-us/iaas/tools/python/latest/sdk_behaviors/retries.html>`__.
+
+            To have this operation explicitly not perform any retries, pass an instance of :py:class:`~oci.retry.NoneRetryStrategy`.
+
+        :param bool allow_control_chars: (optional)
+            allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object.
+            By default, the response will not allow control characters in strings
+
+        :param bool enable_strict_url_encoding: (optional)
+            enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params.
+            By default, strict url encoding for path params is disabled
+
+        :return: A :class:`~oci.response.Response` object with data of type None
+        :rtype: :class:`~oci.response.Response`
+        """
+        # Required path and query arguments. These are in camelCase to replace values in service endpoints.
+        required_arguments = ['aiDataPlatformId', 'deploymentId']
+        resource_path = "/aiDataPlatforms/{aiDataPlatformId}/mlops/api/2.0/model-deployments/{deploymentId}/monitoring/inferences/actions/export-all"
+        method = "POST"
+        operation_name = "export_all_model_deployment_inferences"
+        api_reference_link = ""
+
+        # Don't accept unknown kwargs
+        expected_kwargs = [
+            "allow_control_chars",
+            "enable_strict_url_encoding",
+            "retry_strategy",
+            "opc_request_id"
+        ]
+        extra_kwargs = [_key for _key in six.iterkeys(kwargs) if _key not in expected_kwargs]
+        if extra_kwargs:
+            raise ValueError(
+                f"export_all_model_deployment_inferences got unknown kwargs: {extra_kwargs!r}")
+
+        path_params = {
+            "aiDataPlatformId": ai_data_platform_id,
+            "deploymentId": deployment_id
+        }
+
+        path_params = {k: v for (k, v) in six.iteritems(path_params) if v is not missing}
+
+        for (k, v) in six.iteritems(path_params):
+            if v is None or (isinstance(v, six.string_types) and len(v.strip()) == 0):
+                raise ValueError(f'Parameter {k} cannot be None, whitespace or empty string')
+
+        header_params = {
+            "accept": "application/json",
+            "content-type": "application/json",
+            "opc-request-id": kwargs.get("opc_request_id", missing)
+        }
+        header_params = {k: v for (k, v) in six.iteritems(header_params) if v is not missing and v is not None}
+
+        retry_strategy = self.base_client.get_preferred_retry_strategy(
+            operation_retry_strategy=kwargs.get('retry_strategy'),
+            client_retry_strategy=self.retry_strategy
+        )
+        if retry_strategy is None:
+            retry_strategy = retry.DEFAULT_RETRY_STRATEGY
+
+        if retry_strategy:
+            if not isinstance(retry_strategy, retry.NoneRetryStrategy):
+                self.base_client.add_opc_client_retries_header(header_params)
+                retry_strategy.add_circuit_breaker_callback(self.circuit_breaker_callback)
+            return retry_strategy.make_retrying_call(
+                self.base_client.call_api,
+                resource_path=resource_path,
+                method=method,
+                path_params=path_params,
+                header_params=header_params,
+                body=export_all_inference_invocations_details,
+                allow_control_chars=kwargs.get('allow_control_chars'),
+                enable_strict_url_encoding=kwargs.get('enable_strict_url_encoding'),
+                operation_name=operation_name,
+                api_reference_link=api_reference_link,
+                required_arguments=required_arguments)
+        else:
+            return self.base_client.call_api(
+                resource_path=resource_path,
+                method=method,
+                path_params=path_params,
+                header_params=header_params,
+                body=export_all_inference_invocations_details,
                 allow_control_chars=kwargs.get('allow_control_chars'),
                 enable_strict_url_encoding=kwargs.get('enable_strict_url_encoding'),
                 operation_name=operation_name,

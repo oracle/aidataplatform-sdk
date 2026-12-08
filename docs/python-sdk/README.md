@@ -24,6 +24,7 @@ least-privilege policies where available.
 - [Git (GitClient)](#git-gitclient)
 - [ML Ops (MLOpsClient)](#ml-ops-mlopsclient)
 - [Notebook (NotebookClient)](#notebook-notebookclient)
+- [Notifications (NotificationsClient)](#notifications-notificationsclient)
 - [Private Network Profile (PrivateNetworkProfileClient)](#private-network-profile-privatenetworkprofileclient)
 - [Role (RoleClient)](#role-roleclient)
 - [Schema (SchemaClient)](#schema-schemaclient)
@@ -100,7 +101,7 @@ Copies an agent.
 - `timeUpdated` (datetime) — Gets the time_updated of this Agent. The date and time the agent was updated.
 - `createdBy` (string) — Gets the created_by of this Agent. The OCID of the user/principal who created the agent.
 - `updatedBy` (string) — Gets the updated_by of this Agent. The ID of the user who last updated the schema.
-- `computeKey` (string) — Gets the compute_key of this Agent. The key of the agent compute associated with this agent.
+- `computeKey` (string) — Gets the compute_key of this Agent. AI Compute key for this agent in the specified workspace.
 - `diagram` (oci.aidataplatform_dp.models.AgentDiagram) — Gets the diagram of this Agent.
 - `guardrails` (oci.aidataplatform_dp.models.GuardrailsConfiguration) — Gets the guardrails of this Agent.
 - `sessionConfig` (oci.aidataplatform_dp.models.SessionConfiguration) — Gets the session_config of this Agent.
@@ -150,7 +151,7 @@ Creates an agent.
 - `timeUpdated` (datetime) — Gets the time_updated of this Agent. The date and time the agent was updated.
 - `createdBy` (string) — Gets the created_by of this Agent. The OCID of the user/principal who created the agent.
 - `updatedBy` (string) — Gets the updated_by of this Agent. The ID of the user who last updated the schema.
-- `computeKey` (string) — Gets the compute_key of this Agent. The key of the agent compute associated with this agent.
+- `computeKey` (string) — Gets the compute_key of this Agent. AI Compute key for this agent in the specified workspace.
 - `diagram` (oci.aidataplatform_dp.models.AgentDiagram) — Gets the diagram of this Agent.
 - `guardrails` (oci.aidataplatform_dp.models.GuardrailsConfiguration) — Gets the guardrails of this Agent.
 - `sessionConfig` (oci.aidataplatform_dp.models.SessionConfiguration) — Gets the session_config of this Agent.
@@ -249,7 +250,7 @@ Deploys a specified agent.
 - `createdBy` (string) — Gets the created_by of this AgentDeployment. The OCID of the user/principal who created the agent session.
 
 **Optional Response Fields:**
-- `agentComputeKey` (string) — Gets the agent_compute_key of this AgentDeployment. The Agent Compute Key where client can run or test the agent.
+- `agentComputeKey` (string) — Gets the agent_compute_key of this AgentDeployment. AI Compute key for running or testing the agent in the specified workspace.
 - `description` (string) — Gets the description of this AgentDeployment. deployment description.
 - `timeUpdated` (datetime) — Gets the time_updated of this AgentDeployment. The date and time the agent deployment was updated.
 - `updatedBy` (string) — Gets the updated_by of this AgentDeployment. The OCID of the user/principal who re-deployed the existing agent deployment.
@@ -299,7 +300,7 @@ Returns detailed information about an agent.
 - `timeUpdated` (datetime) — Gets the time_updated of this Agent. The date and time the agent was updated.
 - `createdBy` (string) — Gets the created_by of this Agent. The OCID of the user/principal who created the agent.
 - `updatedBy` (string) — Gets the updated_by of this Agent. The ID of the user who last updated the schema.
-- `computeKey` (string) — Gets the compute_key of this Agent. The key of the agent compute associated with this agent.
+- `computeKey` (string) — Gets the compute_key of this Agent. AI Compute key for this agent in the specified workspace.
 - `diagram` (oci.aidataplatform_dp.models.AgentDiagram) — Gets the diagram of this Agent.
 - `guardrails` (oci.aidataplatform_dp.models.GuardrailsConfiguration) — Gets the guardrails of this Agent.
 - `sessionConfig` (oci.aidataplatform_dp.models.SessionConfiguration) — Gets the session_config of this Agent.
@@ -337,7 +338,7 @@ Returns detailed information about an agent deployment.
 - `createdBy` (string) — Gets the created_by of this AgentDeployment. The OCID of the user/principal who created the agent session.
 
 **Optional Response Fields:**
-- `agentComputeKey` (string) — Gets the agent_compute_key of this AgentDeployment. The Agent Compute Key where client can run or test the agent.
+- `agentComputeKey` (string) — Gets the agent_compute_key of this AgentDeployment. AI Compute key for running or testing the agent in the specified workspace.
 - `description` (string) — Gets the description of this AgentDeployment. deployment description.
 - `timeUpdated` (datetime) — Gets the time_updated of this AgentDeployment. The date and time the agent deployment was updated.
 - `updatedBy` (string) — Gets the updated_by of this AgentDeployment. The OCID of the user/principal who re-deployed the existing agent deployment.
@@ -370,7 +371,7 @@ Returns detailed information about an agent session.
 - `agentKey` (string) — Gets the agent_key of this AgentSession. The Agent key for which the session is started.
 - `endpointUrl` (string) — Gets the endpoint_url of this AgentSession. The endpointUrl where the client should connect to communicate with the agent.
 - `lifecycleState` (string) — Gets the lifecycle_state of this AgentSession. LifecycleState of an Agent Session or Deployment. Allowed values for this property are: "CREATING", "ACTIVE", "INACTIVE", "FAILED", "DELETED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
-- `agentComputeKey` (string) — Gets the agent_compute_key of this AgentSession. The Agent Compute Key where client can run or test the agent.
+- `agentComputeKey` (string) — Gets the agent_compute_key of this AgentSession. AI Compute key for running or testing the agent in the specified workspace.
 
 **Optional Response Fields:**
 - `timeCreated` (datetime) — Gets the time_created of this AgentSession. The date and time the Agent session was created.
@@ -431,7 +432,7 @@ Returns a list of all deployments of an agent.
 - `time_created_greater_than_or_equal_to` (datetime) — Fetch objects from repository that were created after or at the exact timestamp provided in parameter
 - `time_created_less_than_or_equal_to` (datetime) — Fetch objects from repository that were created before or at the exact timestamp provided in parameter.
 - `sort_by` (string) — The field to sort by. You can provide only one sort order. Default order for `timeCreated` is descending. Default order for `displayName` is ascending. Allowed values are: "timeCreated", "displayName"
-- `compute_key` (list[str]) — Compute key.
+- `compute_key` (list[str]) — AI Compute keys.
 - `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 - `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
 - `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
@@ -530,7 +531,8 @@ Returns a list of agents in a schema.
 - `workspace_key` (string) — The key of the Workspace
 
 **Optional Parameters:**
-- `compute_key` (string) — Compute key.
+- `compute_key` (string) — AI Compute key.
+- `deployment_type` (string) — Returns only agents with a deployment of the specified type, regardless of deployment lifecycle state. If omitted, agents are not filtered by deployment type. Allowed values are: "TEST", "PROD", "CODE"
 - `display_name` (string) — A filter to return only resources that match the given display name exactly.
 - `display_name_contains` (string) — A filter to return only resources that have a display name containing the text provided.
 - `limit` (number) — For list pagination. The maximum number of results per page, or items to return in a paginated "List" call. For important details about how pagination works, see `List Pagination`.  https://docs.cloud.oracle.com/iaas/Content/API/Concepts/usingapi.htm#nine
@@ -625,7 +627,7 @@ Redeploys an agent.
 - `createdBy` (string) — Gets the created_by of this AgentDeployment. The OCID of the user/principal who created the agent session.
 
 **Optional Response Fields:**
-- `agentComputeKey` (string) — Gets the agent_compute_key of this AgentDeployment. The Agent Compute Key where client can run or test the agent.
+- `agentComputeKey` (string) — Gets the agent_compute_key of this AgentDeployment. AI Compute key for running or testing the agent in the specified workspace.
 - `description` (string) — Gets the description of this AgentDeployment. deployment description.
 - `timeUpdated` (datetime) — Gets the time_updated of this AgentDeployment. The date and time the agent deployment was updated.
 - `updatedBy` (string) — Gets the updated_by of this AgentDeployment. The OCID of the user/principal who re-deployed the existing agent deployment.
@@ -677,7 +679,7 @@ Updates an agent with provided details.
 - `timeUpdated` (datetime) — Gets the time_updated of this Agent. The date and time the agent was updated.
 - `createdBy` (string) — Gets the created_by of this Agent. The OCID of the user/principal who created the agent.
 - `updatedBy` (string) — Gets the updated_by of this Agent. The ID of the user who last updated the schema.
-- `computeKey` (string) — Gets the compute_key of this Agent. The key of the agent compute associated with this agent.
+- `computeKey` (string) — Gets the compute_key of this Agent. AI Compute key for this agent in the specified workspace.
 - `diagram` (oci.aidataplatform_dp.models.AgentDiagram) — Gets the diagram of this Agent.
 - `guardrails` (oci.aidataplatform_dp.models.GuardrailsConfiguration) — Gets the guardrails of this Agent.
 - `sessionConfig` (oci.aidataplatform_dp.models.SessionConfiguration) — Gets the session_config of this Agent.
@@ -718,7 +720,7 @@ Updates the deployment metadata for an agent.
 - `createdBy` (string) — Gets the created_by of this AgentDeployment. The OCID of the user/principal who created the agent session.
 
 **Optional Response Fields:**
-- `agentComputeKey` (string) — Gets the agent_compute_key of this AgentDeployment. The Agent Compute Key where client can run or test the agent.
+- `agentComputeKey` (string) — Gets the agent_compute_key of this AgentDeployment. AI Compute key for running or testing the agent in the specified workspace.
 - `description` (string) — Gets the description of this AgentDeployment. deployment description.
 - `timeUpdated` (datetime) — Gets the time_updated of this AgentDeployment. The date and time the agent deployment was updated.
 - `updatedBy` (string) — Gets the updated_by of this AgentDeployment. The OCID of the user/principal who re-deployed the existing agent deployment.
@@ -777,8 +779,8 @@ Cancels a supported asynchronous operation created by the caller. Support depend
 
 **Response Fields:**
 - `key` (string) — Gets the key of this AsyncOperation. The unique key that identifies an async operation
-- `resourceType` (string) — Gets the resource_type of this AsyncOperation. The resource type of the async operation. Allowed values for this property are: "UNKNOWN", "CATALOG", "SCHEMA", "TABLE", "VIEW", "VOLUME", "VOLUME_FILE", "WORKSPACE", "WORKSPACE_OBJECT", "CLUSTER", "AI_COMPUTE", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "AGENT", "GIT_OPERATION", "BUNDLE_OPERATION", "MODEL_DEPLOYMENT", "PRIVATE_NETWORK_PROFILE", "LINEAGE_IMPORT", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
-- `actionType` (string) — Gets the action_type of this AsyncOperation. The action type of the async operation. Allowed values for this property are: "UNKNOWN", "CREATE_CATALOG", "UPDATE_CATALOG", "DELETE_CATALOG", "TEST_CONNECTION_CATALOG", "TEST_AGENT_MEMORY_CONNECTION", "CREATE_USER_SCHEMA_IN_CATALOG", "CREATE_SCHEMA", "DELETE_SCHEMA", "CREATE_TABLE", "UPDATE_TABLE", "DELETE_TABLE", "CREATE_VOLUME", "DELETE_VOLUME", "COPY_VOLUME_FILE", "UPLOAD_AND_EXTRACT_ZIP", "ZIP_AND_DOWNLOAD_FOLDER", "MOVE_VOLUME_FILE", "DELETE_VOLUME_FILE", "DELETE_VOLUME_FOLDER", "LOAD_MODELS_IN_CATALOG", "IMPORT_LINEAGE", "DELETE_LINEAGE_IMPORT", "CREATE_WORKSPACE", "UPDATE_WORKSPACE", "DELETE_WORKSPACE", "CREATE_CLUSTER", "UPDATE_CLUSTER", "START_CLUSTER", "STOP_CLUSTER", "RESTART_CLUSTER", "PATCH_CLUSTER_LIBRARIES", "DELETE_CLUSTER", "MANAGE_EXTRACTED_ENTITIES", "REFRESH_ENTITY", "DOWNLOAD_CLUSTER_LOG", "MIGRATE_EXTERNAL_CATALOG", "UPDATE_KNOWLEDGE_BASE", "DELETE_KNOWLEDGE_BASE", "CREATE_KNOWLEDGE_BASE", "DELETE_KNOWLEDGE_BASE_JOB", "CREATE_KNOWLEDGE_BASE_JOB", "CREATE_KNOWLEDGE_BASE_JOB_RUN", "DEPLOY_AGENT", "CREATE_GIT_FOLDER", "UPDATE_GIT_REPOSITORY", "CREATE_BUNDLE", "BUNDLE_DEPLOY", "BUNDLE_PUBLISH", "BUNDLE_PURGE", "BUNDLE_SYNC", "MARK_AS_BUNDLE", "GIT_COMMIT_PUSH", "GIT_CREATE_BRANCH", "GIT_CHECKOUT_BRANCH", "GIT_OPERATION_PULL", "GIT_OPERATION_MERGE", "GIT_OPERATION_REBASE", "GIT_OPERATION_RESET", "GIT_OPERATION_RESET_STATE", "ACTIVATE_MODEL_DEPLOYMENT", "DEACTIVATE_MODEL_DEPLOYMENT", "ROLL_FORWARD_MODEL_DEPLOYMENT", "ROLL_BACK_MODEL_DEPLOYMENT", "EXPORT_MODEL_DEPLOYMENT_INFERENCES", "CREATE_PRIVATE_NETWORK_PROFILE", "DELETE_PRIVATE_NETWORK_PROFILE", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `resourceType` (string) — Gets the resource_type of this AsyncOperation. The resource type of the async operation. Allowed values for this property are: "UNKNOWN", "CATALOG", "SCHEMA", "TABLE", "COLUMN_MASK", "VIEW", "VOLUME", "VOLUME_FILE", "WORKSPACE", "WORKSPACE_OBJECT", "CLUSTER", "AI_COMPUTE", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "AGENT", "GIT_OPERATION", "BUNDLE_OPERATION", "MODEL_DEPLOYMENT", "PRIVATE_NETWORK_PROFILE", "LINEAGE_IMPORT", "ONTOLOGY_PROJECT", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `actionType` (string) — Gets the action_type of this AsyncOperation. The action type of the async operation. Allowed values for this property are: "UNKNOWN", "CREATE_CATALOG", "UPDATE_CATALOG", "DELETE_CATALOG", "TEST_CONNECTION_CATALOG", "TEST_AGENT_MEMORY_CONNECTION", "CREATE_USER_SCHEMA_IN_CATALOG", "CREATE_SCHEMA", "DELETE_SCHEMA", "CREATE_TABLE", "UPDATE_TABLE", "DELETE_TABLE", "CREATE_COLUMN_MASK", "UPDATE_COLUMN_MASK", "DELETE_COLUMN_MASK", "VALIDATE_COLUMN_MASK", "CREATE_VOLUME", "DELETE_VOLUME", "COPY_VOLUME_FILE", "UPLOAD_AND_EXTRACT_ZIP", "ZIP_AND_DOWNLOAD_FOLDER", "MOVE_VOLUME_FILE", "DELETE_VOLUME_FILE", "DELETE_VOLUME_FOLDER", "LOAD_MODELS_IN_CATALOG", "IMPORT_LINEAGE", "DELETE_LINEAGE_IMPORT", "CREATE_WORKSPACE", "UPDATE_WORKSPACE", "DELETE_WORKSPACE", "CREATE_CLUSTER", "UPDATE_CLUSTER", "START_CLUSTER", "STOP_CLUSTER", "RESTART_CLUSTER", "PATCH_CLUSTER_LIBRARIES", "DELETE_CLUSTER", "MANAGE_EXTRACTED_ENTITIES", "REFRESH_ENTITY", "DOWNLOAD_CLUSTER_LOG", "MIGRATE_EXTERNAL_CATALOG", "UPDATE_KNOWLEDGE_BASE", "DELETE_KNOWLEDGE_BASE", "CREATE_KNOWLEDGE_BASE", "DELETE_KNOWLEDGE_BASE_JOB", "CREATE_KNOWLEDGE_BASE_JOB", "CREATE_KNOWLEDGE_BASE_JOB_RUN", "DEPLOY_AGENT", "CREATE_GIT_FOLDER", "UPDATE_GIT_REPOSITORY", "CREATE_BUNDLE", "BUNDLE_DEPLOY", "BUNDLE_PUBLISH", "BUNDLE_PURGE", "BUNDLE_SYNC", "MARK_AS_BUNDLE", "GIT_COMMIT_PUSH", "GIT_CREATE_BRANCH", "GIT_CHECKOUT_BRANCH", "GIT_OPERATION_PULL", "GIT_OPERATION_MERGE", "GIT_OPERATION_REBASE", "GIT_OPERATION_RESET", "GIT_OPERATION_RESET_STATE", "ACTIVATE_MODEL_DEPLOYMENT", "DEACTIVATE_MODEL_DEPLOYMENT", "ROLL_FORWARD_MODEL_DEPLOYMENT", "ROLL_BACK_MODEL_DEPLOYMENT", "EXPORT_MODEL_DEPLOYMENT_INFERENCES", "EXPORT_ALL_MODEL_DEPLOYMENT_INFERENCES", "CREATE_PRIVATE_NETWORK_PROFILE", "DELETE_PRIVATE_NETWORK_PROFILE", "PUBLISH_ONTOLOGY", "UNPUBLISH_ONTOLOGY", "CREATE_ONTOLOGY", "UPLOAD_ONTOLOGY", "IMPORT_ONTOLOGY", "DISCOVER_ONTOLOGY", "CREATE_DISCOVERY_ONTOLOGY", "VALIDATE_ONTOLOGY", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 - `resourceName` (string) — Gets the resource_name of this AsyncOperation. The fully qualified name of the Data Lake resource. Example: For table, it is <catalog_name>.<schema_name>.<table_name>. For Cluster, it is <workspace_key>.<cluster_key>. For Git folder creation, this is the operation resource name; the Git repository key is stored separately as system:repoKey in folder metadata.
 - `timeStarted` (datetime) — Gets the time_started of this AsyncOperation. The date and time the Async operation was started, in the format defined by `RFC 3339`. Example: `2016-08-25T21:10:29.600Z`  https://tools.ietf.org/html/rfc3339
 - `status` (string) — Gets the status of this AsyncOperation. The state of the Table. Allowed values for this property are: "IN_PROGRESS", "SUCCEEDED", "FAILED", "CANCELED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
@@ -811,8 +813,8 @@ Get detailed information for a particular async operation
 
 **Response Fields:**
 - `key` (string) — Gets the key of this AsyncOperation. The unique key that identifies an async operation
-- `resourceType` (string) — Gets the resource_type of this AsyncOperation. The resource type of the async operation. Allowed values for this property are: "UNKNOWN", "CATALOG", "SCHEMA", "TABLE", "VIEW", "VOLUME", "VOLUME_FILE", "WORKSPACE", "WORKSPACE_OBJECT", "CLUSTER", "AI_COMPUTE", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "AGENT", "GIT_OPERATION", "BUNDLE_OPERATION", "MODEL_DEPLOYMENT", "PRIVATE_NETWORK_PROFILE", "LINEAGE_IMPORT", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
-- `actionType` (string) — Gets the action_type of this AsyncOperation. The action type of the async operation. Allowed values for this property are: "UNKNOWN", "CREATE_CATALOG", "UPDATE_CATALOG", "DELETE_CATALOG", "TEST_CONNECTION_CATALOG", "TEST_AGENT_MEMORY_CONNECTION", "CREATE_USER_SCHEMA_IN_CATALOG", "CREATE_SCHEMA", "DELETE_SCHEMA", "CREATE_TABLE", "UPDATE_TABLE", "DELETE_TABLE", "CREATE_VOLUME", "DELETE_VOLUME", "COPY_VOLUME_FILE", "UPLOAD_AND_EXTRACT_ZIP", "ZIP_AND_DOWNLOAD_FOLDER", "MOVE_VOLUME_FILE", "DELETE_VOLUME_FILE", "DELETE_VOLUME_FOLDER", "LOAD_MODELS_IN_CATALOG", "IMPORT_LINEAGE", "DELETE_LINEAGE_IMPORT", "CREATE_WORKSPACE", "UPDATE_WORKSPACE", "DELETE_WORKSPACE", "CREATE_CLUSTER", "UPDATE_CLUSTER", "START_CLUSTER", "STOP_CLUSTER", "RESTART_CLUSTER", "PATCH_CLUSTER_LIBRARIES", "DELETE_CLUSTER", "MANAGE_EXTRACTED_ENTITIES", "REFRESH_ENTITY", "DOWNLOAD_CLUSTER_LOG", "MIGRATE_EXTERNAL_CATALOG", "UPDATE_KNOWLEDGE_BASE", "DELETE_KNOWLEDGE_BASE", "CREATE_KNOWLEDGE_BASE", "DELETE_KNOWLEDGE_BASE_JOB", "CREATE_KNOWLEDGE_BASE_JOB", "CREATE_KNOWLEDGE_BASE_JOB_RUN", "DEPLOY_AGENT", "CREATE_GIT_FOLDER", "UPDATE_GIT_REPOSITORY", "CREATE_BUNDLE", "BUNDLE_DEPLOY", "BUNDLE_PUBLISH", "BUNDLE_PURGE", "BUNDLE_SYNC", "MARK_AS_BUNDLE", "GIT_COMMIT_PUSH", "GIT_CREATE_BRANCH", "GIT_CHECKOUT_BRANCH", "GIT_OPERATION_PULL", "GIT_OPERATION_MERGE", "GIT_OPERATION_REBASE", "GIT_OPERATION_RESET", "GIT_OPERATION_RESET_STATE", "ACTIVATE_MODEL_DEPLOYMENT", "DEACTIVATE_MODEL_DEPLOYMENT", "ROLL_FORWARD_MODEL_DEPLOYMENT", "ROLL_BACK_MODEL_DEPLOYMENT", "EXPORT_MODEL_DEPLOYMENT_INFERENCES", "CREATE_PRIVATE_NETWORK_PROFILE", "DELETE_PRIVATE_NETWORK_PROFILE", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `resourceType` (string) — Gets the resource_type of this AsyncOperation. The resource type of the async operation. Allowed values for this property are: "UNKNOWN", "CATALOG", "SCHEMA", "TABLE", "COLUMN_MASK", "VIEW", "VOLUME", "VOLUME_FILE", "WORKSPACE", "WORKSPACE_OBJECT", "CLUSTER", "AI_COMPUTE", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "AGENT", "GIT_OPERATION", "BUNDLE_OPERATION", "MODEL_DEPLOYMENT", "PRIVATE_NETWORK_PROFILE", "LINEAGE_IMPORT", "ONTOLOGY_PROJECT", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `actionType` (string) — Gets the action_type of this AsyncOperation. The action type of the async operation. Allowed values for this property are: "UNKNOWN", "CREATE_CATALOG", "UPDATE_CATALOG", "DELETE_CATALOG", "TEST_CONNECTION_CATALOG", "TEST_AGENT_MEMORY_CONNECTION", "CREATE_USER_SCHEMA_IN_CATALOG", "CREATE_SCHEMA", "DELETE_SCHEMA", "CREATE_TABLE", "UPDATE_TABLE", "DELETE_TABLE", "CREATE_COLUMN_MASK", "UPDATE_COLUMN_MASK", "DELETE_COLUMN_MASK", "VALIDATE_COLUMN_MASK", "CREATE_VOLUME", "DELETE_VOLUME", "COPY_VOLUME_FILE", "UPLOAD_AND_EXTRACT_ZIP", "ZIP_AND_DOWNLOAD_FOLDER", "MOVE_VOLUME_FILE", "DELETE_VOLUME_FILE", "DELETE_VOLUME_FOLDER", "LOAD_MODELS_IN_CATALOG", "IMPORT_LINEAGE", "DELETE_LINEAGE_IMPORT", "CREATE_WORKSPACE", "UPDATE_WORKSPACE", "DELETE_WORKSPACE", "CREATE_CLUSTER", "UPDATE_CLUSTER", "START_CLUSTER", "STOP_CLUSTER", "RESTART_CLUSTER", "PATCH_CLUSTER_LIBRARIES", "DELETE_CLUSTER", "MANAGE_EXTRACTED_ENTITIES", "REFRESH_ENTITY", "DOWNLOAD_CLUSTER_LOG", "MIGRATE_EXTERNAL_CATALOG", "UPDATE_KNOWLEDGE_BASE", "DELETE_KNOWLEDGE_BASE", "CREATE_KNOWLEDGE_BASE", "DELETE_KNOWLEDGE_BASE_JOB", "CREATE_KNOWLEDGE_BASE_JOB", "CREATE_KNOWLEDGE_BASE_JOB_RUN", "DEPLOY_AGENT", "CREATE_GIT_FOLDER", "UPDATE_GIT_REPOSITORY", "CREATE_BUNDLE", "BUNDLE_DEPLOY", "BUNDLE_PUBLISH", "BUNDLE_PURGE", "BUNDLE_SYNC", "MARK_AS_BUNDLE", "GIT_COMMIT_PUSH", "GIT_CREATE_BRANCH", "GIT_CHECKOUT_BRANCH", "GIT_OPERATION_PULL", "GIT_OPERATION_MERGE", "GIT_OPERATION_REBASE", "GIT_OPERATION_RESET", "GIT_OPERATION_RESET_STATE", "ACTIVATE_MODEL_DEPLOYMENT", "DEACTIVATE_MODEL_DEPLOYMENT", "ROLL_FORWARD_MODEL_DEPLOYMENT", "ROLL_BACK_MODEL_DEPLOYMENT", "EXPORT_MODEL_DEPLOYMENT_INFERENCES", "EXPORT_ALL_MODEL_DEPLOYMENT_INFERENCES", "CREATE_PRIVATE_NETWORK_PROFILE", "DELETE_PRIVATE_NETWORK_PROFILE", "PUBLISH_ONTOLOGY", "UNPUBLISH_ONTOLOGY", "CREATE_ONTOLOGY", "UPLOAD_ONTOLOGY", "IMPORT_ONTOLOGY", "DISCOVER_ONTOLOGY", "CREATE_DISCOVERY_ONTOLOGY", "VALIDATE_ONTOLOGY", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 - `resourceName` (string) — Gets the resource_name of this AsyncOperation. The fully qualified name of the Data Lake resource. Example: For table, it is <catalog_name>.<schema_name>.<table_name>. For Cluster, it is <workspace_key>.<cluster_key>. For Git folder creation, this is the operation resource name; the Git repository key is stored separately as system:repoKey in folder metadata.
 - `timeStarted` (datetime) — Gets the time_started of this AsyncOperation. The date and time the Async operation was started, in the format defined by `RFC 3339`. Example: `2016-08-25T21:10:29.600Z`  https://tools.ietf.org/html/rfc3339
 - `status` (string) — Gets the status of this AsyncOperation. The state of the Table. Allowed values for this property are: "IN_PROGRESS", "SUCCEEDED", "FAILED", "CANCELED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
@@ -906,19 +908,23 @@ Searches audit logs.
 **Operations:**
 - [`create_bundle`](#create-bundle)
 - [`create_bundle_action`](#create-bundle-action)
-- [`deploy_bundle`](#deploy-bundle)
+- [`delete_bundle`](#delete-bundle)
 - [`deploy_bundle_action`](#deploy-bundle-action)
-- [`fetch_bundle_deployment_status`](#fetch-bundle-deployment-status)
 - [`fetch_bundle_deployment_status_action`](#fetch-bundle-deployment-status-action)
 - [`fetch_bundle_publish_status_action`](#fetch-bundle-publish-status-action)
+- [`get_bundle`](#get-bundle)
+- [`get_bundle_publish_status`](#get-bundle-publish-status)
+- [`list_bundles`](#list-bundles)
+- [`publish_bundle`](#publish-bundle)
 - [`publish_bundle_action`](#publish-bundle-action)
 - [`purge_bundle`](#purge-bundle)
 - [`purge_bundle_action`](#purge-bundle-action)
 - [`sync_bundle`](#sync-bundle)
 - [`sync_bundle_action`](#sync-bundle-action)
+- [`update_bundle`](#update-bundle)
 
 ### <a id="create-bundle"></a>`create_bundle`
-(Deprecated)
+(Preview) Creates a bundle folder named name inside the parent folder specified by path. For example, path /Workspace/team and name demo create /Workspace/team/demo. The 202 response contains the stable bundle key and an aidp-async-operation-key header. Poll GetAsyncOperation with that operation key until SUCCEEDED before using the bundle. Save the bundle key for later reads and actions; moving the folder within this workspace preserves its key. Reuse the same retry token and request body when retrying this request. Requires ADMIN access to the parent folder.
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
@@ -932,12 +938,23 @@ Searches audit logs.
 - `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
 - `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
 
-**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type None
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.Bundle
+
+**Response Fields:**
+- `key` (string) — Gets the key of this Bundle. Stable bundle key returned by create or list. A move within the workspace preserves the key; a copy has its own key.
+
+**Optional Response Fields:**
+- `path` (string) — Gets the path of this Bundle. Current complete bundle root path, such as /Workspace/team/demo.
+- `name` (string) — Gets the name of this Bundle. Name from the bundle manifest.
+- `description` (string) — Gets the description of this Bundle. Description from the bundle manifest.
+- `lifecycleState` (string) — Gets the lifecycle_state of this Bundle. Package lifecycle state. ACTIVE means ready for use, not necessarily published. Publish, purge, sync, and metadata updates are UPDATING; failures are reported through the async operation. Allowed values for this property are: "CREATING", "ACTIVE", "UPDATING", "DELETING", "DELETED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `operationalStatus` (string) — Gets the operational_status of this Bundle. Detailed package state. READY means no package operation is in progress and does not imply publication. Allowed values for this property are: "READY", "CREATING", "UPDATING", "PUBLISHING", "PURGING", "SYNCING", "DELETING", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `timeCreated` (datetime) — Gets the time_created of this Bundle. Time the bundle was created.
 
 **Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
 
 ### <a id="create-bundle-action"></a>`create_bundle_action`
-(Preview) Creates a new bundle. This operation is asynchronous. The service validates the request, starts bundle creation, and returns an async operation key in the response headers. Use the async operation APIs to track completion. Typical use cases: - capture selected workspace resources into a version-controlled bundle - prepare a bundle for later deployment or promotion - establish a bundle root that can later be inspected, updated, or deployed Request notes: - `path` identifies the parent folder in the workspace volume where the bundle should be created - `name` identifies the bundle folder name - `bundledResources` identifies which workspace resources should be included
+(Deprecated) Creates a new bundle. This operation is asynchronous. The service validates the request, starts bundle creation, and returns an async operation key in the response headers. Use the async operation APIs to track completion. Typical use cases: - capture selected workspace resources into a version-controlled bundle - prepare a bundle for later deployment or promotion - establish a bundle root that can later be inspected, updated, or deployed Request notes: - `path` identifies the parent folder in the workspace volume where the bundle should be created - `name` identifies the bundle folder name - `bundledResources` identifies which workspace resources should be included
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
@@ -955,13 +972,13 @@ Searches audit logs.
 
 **Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
 
-### <a id="deploy-bundle"></a>`deploy_bundle`
-(Deprecated)
+### <a id="delete-bundle"></a>`delete_bundle`
+(Preview) Deletes a ready bundle package when no bundle operation is active. Published jobs and agents remain. To remove them as well, purge the bundle and wait for the purge operation to succeed before deleting the package. The deleted key is no longer available through GetBundle or ListBundles. Requires ADMIN access to the bundle folder.
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
 - `workspace_key` (string) — The key of the Workspace
-- `deploy_bundle_details` (oci.aidataplatform_dp.models.DeployBundleDetails) — Request payload for bundle deploy.
+- `bundle_key` (string) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
 
 **Optional Parameters:**
 - `opc_retry_token` (string) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
@@ -975,7 +992,7 @@ Searches audit logs.
 **Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
 
 ### <a id="deploy-bundle-action"></a>`deploy_bundle_action`
-Deprecated compatibility API. Use `publish` for new callers.
+(Deprecated) Use the keyed publish API at POST /bundles/{bundleKey}/actions/publish in this workspace. Find bundleKey with ListBundles using the path filter.
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
@@ -993,36 +1010,8 @@ Deprecated compatibility API. Use `publish` for new callers.
 
 **Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
 
-### <a id="fetch-bundle-deployment-status"></a>`fetch_bundle_deployment_status`
-(Deprecated)
-
-**Required Parameters:**
-- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
-- `workspace_key` (string) — The key of the Workspace
-- `fetch_bundle_deployment_status_details` (oci.aidataplatform_dp.models.FetchBundleDeploymentStatusDetails) — Request payload for FetchBundleDeploymentStatusDetails.
-
-**Optional Parameters:**
-- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
-- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
-- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
-- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
-
-**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.BundleDeploymentStatus
-
-**Response Fields:**
-- `status` (string) — Gets the status of this BundleDeploymentStatus. Overall status of the last deployment. Allowed values for this property are: "SUCCEEDED", "FAILED", "IN_PROGRESS", "NOT_DEPLOYED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
-- `timeStarted` (datetime) — Gets the time_started of this BundleDeploymentStatus. The deployment start time
-- `timeCompleted` (datetime) — Gets the time_completed of this BundleDeploymentStatus. The deployment end time
-
-**Optional Response Fields:**
-- `message` (string) — Gets the message of this BundleDeploymentStatus. Optional summary message for the last deployment.
-- `publish` (oci.aidataplatform_dp.models.BundlePublishLocation) — Gets the publish of this BundleDeploymentStatus.
-- `resources` (list[oci.aidataplatform_dp.models.BundleDeployedResource]) — Gets the resources of this BundleDeploymentStatus. List of resources from the last deployment.
-
-**Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
-
 ### <a id="fetch-bundle-deployment-status-action"></a>`fetch_bundle_deployment_status_action`
-Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
+(Deprecated) Use GetBundlePublishStatus at GET /bundles/{bundleKey}/actions/getPublishStatus in this workspace. Find bundleKey with ListBundles using the path filter.
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
@@ -1039,10 +1028,10 @@ Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
 
 **Response Fields:**
 - `status` (string) — Gets the status of this BundleDeploymentStatus. Overall status of the last deployment. Allowed values for this property are: "SUCCEEDED", "FAILED", "IN_PROGRESS", "NOT_DEPLOYED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
-- `timeStarted` (datetime) — Gets the time_started of this BundleDeploymentStatus. The deployment start time
-- `timeCompleted` (datetime) — Gets the time_completed of this BundleDeploymentStatus. The deployment end time
 
 **Optional Response Fields:**
+- `timeStarted` (datetime) — Gets the time_started of this BundleDeploymentStatus. Operation start time when known; omitted when no operation has started.
+- `timeCompleted` (datetime) — Gets the time_completed of this BundleDeploymentStatus. Operation completion time when known; omitted until the operation finishes.
 - `message` (string) — Gets the message of this BundleDeploymentStatus. Optional summary message for the last deployment.
 - `publish` (oci.aidataplatform_dp.models.BundlePublishLocation) — Gets the publish of this BundleDeploymentStatus.
 - `resources` (list[oci.aidataplatform_dp.models.BundleDeployedResource]) — Gets the resources of this BundleDeploymentStatus. List of resources from the last deployment.
@@ -1050,7 +1039,7 @@ Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
 **Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
 
 ### <a id="fetch-bundle-publish-status-action"></a>`fetch_bundle_publish_status_action`
-(Preview) Returns the latest publish summary.
+(Deprecated) Returns the latest publish summary.
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
@@ -1067,18 +1056,118 @@ Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
 
 **Response Fields:**
 - `status` (string) — Gets the status of this BundlePublishStatus. Publish status. Allowed values for this property are: "SUCCEEDED", "FAILED", "IN_PROGRESS", "NOT_PUBLISHED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
-- `timeStarted` (datetime) — Gets the time_started of this BundlePublishStatus. Publish start time.
-- `timeCompleted` (datetime) — Gets the time_completed of this BundlePublishStatus. Publish end time.
 
 **Optional Response Fields:**
+- `timeStarted` (datetime) — Gets the time_started of this BundlePublishStatus. Operation start time when known; omitted when no operation has started.
+- `timeCompleted` (datetime) — Gets the time_completed of this BundlePublishStatus. Operation completion time when known; omitted until the operation finishes.
 - `message` (string) — Gets the message of this BundlePublishStatus. Publish summary.
 - `publish` (oci.aidataplatform_dp.models.BundlePublishLocation) — Gets the publish of this BundlePublishStatus.
 - `resources` (list[oci.aidataplatform_dp.models.BundlePublishedResource]) — Gets the resources of this BundlePublishStatus. Published resources.
 
 **Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
 
+### <a id="get-bundle"></a>`get_bundle`
+(Preview) Returns bundle metadata and its current root path. Use the key returned by CreateBundle or ListBundles. A move within this workspace preserves the key; a copy has a separate key. ACTIVE means the package is ready for use, not that publication succeeded. Use GetBundlePublishStatus to inspect publication. Requires READ access to the bundle folder.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `workspace_key` (string) — The key of the Workspace
+- `bundle_key` (string) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+
+**Optional Parameters:**
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.Bundle
+
+**Response Fields:**
+- `key` (string) — Gets the key of this Bundle. Stable bundle key returned by create or list. A move within the workspace preserves the key; a copy has its own key.
+
+**Optional Response Fields:**
+- `path` (string) — Gets the path of this Bundle. Current complete bundle root path, such as /Workspace/team/demo.
+- `name` (string) — Gets the name of this Bundle. Name from the bundle manifest.
+- `description` (string) — Gets the description of this Bundle. Description from the bundle manifest.
+- `lifecycleState` (string) — Gets the lifecycle_state of this Bundle. Package lifecycle state. ACTIVE means ready for use, not necessarily published. Publish, purge, sync, and metadata updates are UPDATING; failures are reported through the async operation. Allowed values for this property are: "CREATING", "ACTIVE", "UPDATING", "DELETING", "DELETED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `operationalStatus` (string) — Gets the operational_status of this Bundle. Detailed package state. READY means no package operation is in progress and does not imply publication. Allowed values for this property are: "READY", "CREATING", "UPDATING", "PUBLISHING", "PURGING", "SYNCING", "DELETING", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `timeCreated` (datetime) — Gets the time_created of this Bundle. Time the bundle was created.
+
+**Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
+
+### <a id="get-bundle-publish-status"></a>`get_bundle_publish_status`
+(Preview) Returns the latest publish or purge status and recorded resource keys. NOT_PUBLISHED means no publish or purge operation has been recorded, or the latest purge succeeded. This status is independent of the package lifecycleState. Poll the async operation returned by publish or purge to track that specific request. Requires MANAGE access to the bundle folder.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `workspace_key` (string) — The key of the Workspace
+- `bundle_key` (string) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+
+**Optional Parameters:**
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.BundlePublishStatus
+
+**Response Fields:**
+- `status` (string) — Gets the status of this BundlePublishStatus. Publish status. Allowed values for this property are: "SUCCEEDED", "FAILED", "IN_PROGRESS", "NOT_PUBLISHED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+
+**Optional Response Fields:**
+- `timeStarted` (datetime) — Gets the time_started of this BundlePublishStatus. Operation start time when known; omitted when no operation has started.
+- `timeCompleted` (datetime) — Gets the time_completed of this BundlePublishStatus. Operation completion time when known; omitted until the operation finishes.
+- `message` (string) — Gets the message of this BundlePublishStatus. Publish summary.
+- `publish` (oci.aidataplatform_dp.models.BundlePublishLocation) — Gets the publish of this BundlePublishStatus.
+- `resources` (list[oci.aidataplatform_dp.models.BundlePublishedResource]) — Gets the resources of this BundlePublishStatus. Published resources.
+
+**Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
+
+### <a id="list-bundles"></a>`list_bundles`
+(Preview) Returns bundles you can read in this workspace. Continue with opc-next-page until that header is absent, even when a page has no items. Match the returned path to find the key for an existing bundle; keep that key for subsequent operations.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `workspace_key` (string) — The key of the Workspace
+
+**Optional Parameters:**
+- `path` (string) — Return bundles at this path or directly inside it, for example /Workspace/team. Use isRecursive=true to include all descendants. Omit path to list all visible bundles. Keep path and isRecursive unchanged when following a page token.
+- `is_recursive` (boolean) — Include all bundles beneath path, at any depth. Has no effect when path is omitted.
+- `limit` (number) — Maximum number of visible bundles in this page, from 1 to 100; defaults to 50. Follow opc-next-page even if this page has no items.
+- `page` (string) — For list pagination. The value of the opc-next-page response header from the previous "List" call. For important details about how pagination works, see `List Pagination`.  https://docs.cloud.oracle.com/iaas/Content/API/Concepts/usingapi.htm#nine
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.BundleCollection
+
+**Response Fields:**
+- `items` (list[oci.aidataplatform_dp.models.BundleSummary]) — Gets the items of this BundleCollection. Bundles visible to the caller.
+
+**Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
+
+### <a id="publish-bundle"></a>`publish_bundle`
+(Preview) Creates or updates jobs and agents from the bundle contents. The 202 response accepts background work; poll GetAsyncOperation with aidp-async-operation-key until SUCCEEDED. Then use GetBundlePublishStatus to inspect the published resource keys. ACTIVE package state alone does not prove publication succeeded. Requires MANAGE access to the bundle folder. For a retry of the same request, reuse its retry token and bundle key.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `workspace_key` (string) — The key of the Workspace
+- `bundle_key` (string) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+
+**Optional Parameters:**
+- `opc_retry_token` (string) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type None
+
+**Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
+
 ### <a id="publish-bundle-action"></a>`publish_bundle_action`
-(Preview) Publishes the specified bundle, creating or updating jobs and agent flows according to the bundle manifest. Returns an async job key for tracking publish progress. This operation is asynchronous. The request is accepted for background execution and returns an async operation key in the response headers. Publishing typically uses: - the bundle manifest at the bundle root - top-level resource descriptors in the bundle - dependency descriptors referenced by those top-level resources - default or override variable values when present Use this operation when you want to apply the bundle contents into the target workspace state. Request notes: - `path` identifies the bundle root folder in the workspace volume
+(Deprecated) Publishes the specified bundle, creating or updating jobs and agent flows according to the bundle manifest. Returns an async job key for tracking publish progress. This operation is asynchronous. The request is accepted for background execution and returns an async operation key in the response headers. Publishing typically uses: - the bundle manifest at the bundle root - top-level resource descriptors in the bundle - dependency descriptors referenced by those top-level resources - default or override variable values when present Use this operation when you want to apply the bundle contents into the target workspace state. Request notes: - `path` identifies the bundle root folder in the workspace volume
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
@@ -1097,12 +1186,12 @@ Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
 **Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
 
 ### <a id="purge-bundle"></a>`purge_bundle`
-(Deprecated)
+(Preview) Removes resources published from this bundle and keeps the bundle package files. The 202 response accepts background work; poll GetAsyncOperation with aidp-async-operation-key until SUCCEEDED before deleting or publishing the package again. If the operation fails, inspect its error before retrying. Requires ADMIN access to the bundle folder. For a retry of the same request, reuse its retry token and bundle key.
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
 - `workspace_key` (string) — The key of the Workspace
-- `purge_bundle_details` (oci.aidataplatform_dp.models.PurgeBundleDetails) — Request payload for bundle purge.
+- `bundle_key` (string) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
 
 **Optional Parameters:**
 - `opc_retry_token` (string) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
@@ -1116,7 +1205,7 @@ Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
 **Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
 
 ### <a id="purge-bundle-action"></a>`purge_bundle_action`
-(Preview) Tears down all resources deployed by the specified bundle in the workspace. This operation is intended to tear down resources that were created or managed through bundle deployment. It does not delete the bundle files themselves from the workspace volume. This operation is asynchronous. The service accepts the purge request, starts the background teardown workflow, and returns async operation headers. Typical use cases: - remove resources that were previously deployed from a bundle - clean up a workspace before re-deploying or retiring a bundle Request notes: - `path` identifies the bundle root folder in the workspace volume
+(Deprecated) Tears down all resources deployed by the specified bundle in the workspace. This operation is intended to tear down resources that were created or managed through bundle deployment. It does not delete the bundle files themselves from the workspace volume. This operation is asynchronous. The service accepts the purge request, starts the background teardown workflow, and returns async operation headers. Typical use cases: - remove resources that were previously deployed from a bundle - clean up a workspace before re-deploying or retiring a bundle Request notes: - `path` identifies the bundle root folder in the workspace volume
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
@@ -1135,7 +1224,26 @@ Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
 **Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
 
 ### <a id="sync-bundle"></a>`sync_bundle`
-(Deprecated)
+(Preview) Refreshes this bundle from its original source jobs and agents. Sync pulls source changes into the package; it does not publish the package. Sync is supported only in the AIDP instance and workspace where the bundle was created and requires accessible source resources. A bundle copied to another workspace can be published there but cannot sync from its former workspace. Existing environment overrides are preserved. The 202 response accepts background work; poll GetAsyncOperation with aidp-async-operation-key until SUCCEEDED. Requires ADMIN access to the bundle folder. For a retry of the same request, reuse its retry token and bundle key.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `workspace_key` (string) — The key of the Workspace
+- `bundle_key` (string) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+
+**Optional Parameters:**
+- `opc_retry_token` (string) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type None
+
+**Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
+
+### <a id="sync-bundle-action"></a>`sync_bundle_action`
+(Deprecated) Synchronizes the code, descriptors, and mapping in the bundle by reconciling the contents with the resource origins. Returns an async job key for tracking sync progress. This operation is intended for cases where the bundle should be refreshed to reflect newer source changes while preserving the bundle structure and identity. This operation is asynchronous and returns async operation headers when accepted. Typical use cases: - refresh bundle contents after upstream workspace resources have changed - reconcile descriptor or artifact content with current resource origins - preserve local bundle overrides while pulling in source resource updates - keep a bundle current before promoting it Request notes: - `path` identifies the bundle root folder in the workspace volume - the bundle must contain a valid `aidp_workbench.yaml` - the bundle must contain `.aidp/resource_origins.yaml` - origin metadata must refer to the same AIDP/Data Lake and workspace as the request
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
@@ -1153,22 +1261,33 @@ Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
 
 **Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
 
-### <a id="sync-bundle-action"></a>`sync_bundle_action`
-(Preview) Synchronizes the code, descriptors, and mapping in the bundle by reconciling the contents with the resource origins. Returns an async job key for tracking sync progress. This operation is intended for cases where the bundle should be refreshed to reflect newer source changes while preserving the bundle structure and identity. This operation is asynchronous and returns async operation headers when accepted. Typical use cases: - refresh bundle contents after upstream workspace resources have changed - reconcile descriptor or artifact content with current resource origins - preserve local bundle overrides while pulling in source resource updates - keep a bundle current before promoting it Request notes: - `path` identifies the bundle root folder in the workspace volume - the bundle must contain a valid `aidp_workbench.yaml` - the bundle must contain `.aidp/resource_origins.yaml` - origin metadata must refer to the same AIDP/Data Lake and workspace as the request
+### <a id="update-bundle"></a>`update_bundle`
+(Preview) Updates the bundle name or description and optionally moves its folder. Name changes update bundle metadata; path identifies the complete destination root, not its parent. For example, path /Workspace/shared/demo moves the folder to that exact path while preserving the bundle key. Omitted fields retain their values. Requires MANAGE access for metadata changes and ADMIN access to the source and destination for a move. Bundle APIs do not support caller If-Match preconditions.
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
 - `workspace_key` (string) — The key of the Workspace
-- `sync_bundle_details` (oci.aidataplatform_dp.models.SyncBundleDetails) — Request payload for bundle sync.
+- `bundle_key` (string) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+- `update_bundle_details` (oci.aidataplatform_dp.models.UpdateBundleDetails) — UpdateBundleDetails payload.
 
 **Optional Parameters:**
-- `opc_retry_token` (string) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
 - `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 - `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
 - `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
 - `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
 
-**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type None
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.Bundle
+
+**Response Fields:**
+- `key` (string) — Gets the key of this Bundle. Stable bundle key returned by create or list. A move within the workspace preserves the key; a copy has its own key.
+
+**Optional Response Fields:**
+- `path` (string) — Gets the path of this Bundle. Current complete bundle root path, such as /Workspace/team/demo.
+- `name` (string) — Gets the name of this Bundle. Name from the bundle manifest.
+- `description` (string) — Gets the description of this Bundle. Description from the bundle manifest.
+- `lifecycleState` (string) — Gets the lifecycle_state of this Bundle. Package lifecycle state. ACTIVE means ready for use, not necessarily published. Publish, purge, sync, and metadata updates are UPDATING; failures are reported through the async operation. Allowed values for this property are: "CREATING", "ACTIVE", "UPDATING", "DELETING", "DELETED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `operationalStatus` (string) — Gets the operational_status of this Bundle. Detailed package state. READY means no package operation is in progress and does not imply publication. Allowed values for this property are: "READY", "CREATING", "UPDATING", "PUBLISHING", "PURGING", "SYNCING", "DELETING", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `timeCreated` (datetime) — Gets the time_created of this Bundle. Time the bundle was created.
 
 **Return:** [Back to Bundle (BundleClient)](#bundle-bundleclient) • [Top](#top)
 
@@ -1204,7 +1323,7 @@ Tests the connection to an external catalog.
 **Return:** [Back to Catalog (CatalogClient)](#catalog-catalogclient) • [Top](#top)
 
 ### <a id="create-catalog"></a>`create_catalog`
-Creates a catalog with the given ID.
+Creates a catalog asynchronously in the AI Data Platform with the given ID. For an EXTERNAL catalog, set isTestConnectionEnabled to test the connection before creation. Poll the async operation identified by the response headers for completion and connection-test failures.
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
@@ -1269,7 +1388,7 @@ Gets detailed information about a catalog with a given catalog key.
 - `description` (string) — Gets the description of this Catalog. Short description of the catalog.
 - `catalogGuid` (string) — Gets the catalog_guid of this Catalog. Unique identifier for catalog.
 - `catalogType` (string) — Gets the catalog_type of this Catalog. Type of catalog. Allowed values for this property are: "EXTERNAL", "INTERNAL", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
-- `sourceType` (string) — Gets the source_type of this Catalog. External catalog source type. Allowed values for this property are: "ADW", "ALH", "KAFKA", "ATP", "ORACLE", "EXADATA", "MYSQL", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DB2", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `sourceType` (string) — Gets the source_type of this Catalog. External catalog source type. Allowed values for this property are: "ADW", "ALH", "KAFKA", "ATP", "ORACLE", "EXADATA", "MYSQL", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DB2", "ORACLE_ANALYTICS", "DATABRICKS_UNITY_CATALOG", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 - `connectionDetails` (oci.aidataplatform_dp.models.CatalogConnectionDetails) — Gets the connection_details of this Catalog.
 - `lifecycleState` (string) — Gets the lifecycle_state of this Catalog. The current status of the catalog. Allowed values for this property are: "ACTIVE", "CREATING", "DELETING", "UPDATING", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 - `lifecycleStateDetails` (string) — Gets the lifecycle_state_details of this Catalog. A message describing the current state in more detail. For example, it can be used to provide actionable information for a resource in Failed state.
@@ -1456,7 +1575,7 @@ Creates a new cluster with the provided details.
 
 **Response Fields:**
 - `key` (string) — Gets the key of this Cluster. Cluster key.
-- `displayName` (string) — Gets the display_name of this Cluster. Cluster name.
+- `displayName` (string) — Gets the display_name of this Cluster. Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 - `timeCreated` (datetime) — Gets the time_created of this Cluster. Date and time the cluster was created.
 - `state` (string) — Gets the state of this Cluster. Common lifecycle states for resources in a compute cluster. ACCEPTED        - The resource create request has been accepted. CREATING        - The resource is being created and might not be usable until the entire metadata is defined. ACTIVE          - The resource is valid and available for access. DELETING        - The resource is being deleted, and might require a deep clean of any children. DELETED         - The resource has been deleted, and isn't available. FAILED          - The resource is in a failed state due to validation or other errors. STOPPING        - The resource is being stopped. STOPPED         - The resource has been stopped. UPDATING        - The resource is being updated and might not be usable until all changes are commited. STARTING        - The resource is being started. RESTARTING      - The resource is being restarted. Allowed values for this property are: "ACCEPTED", "CREATING", "ACTIVE", "DELETING", "DELETED", "FAILED", "STOPPING", "STOPPED", "UPDATING", "RESTARTING", "STARTING", "NETWORK_CONFIGURATION_ATTACH_IN_PROGRESS", "NETWORK_CONFIGURATION_ATTACH_SUCCESSFUL", "NETWORK_CONFIGURATION_ATTACH_FAILED", "NETWORK_CONFIGURATION_DETACH_IN_PROGRESS", "NETWORK_CONFIGURATION_DETACH_SUCCESSFUL", "NETWORK_CONFIGURATION_DETACH_FAILED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 
@@ -1479,7 +1598,7 @@ Creates a new cluster with the provided details.
 **Return:** [Back to Cluster (ClusterClient)](#cluster-clusterclient) • [Top](#top)
 
 ### <a id="delete-cluster"></a>`delete_cluster`
-Deletes a cluster from a workspace.
+Permanently deletes a cluster from a workspace. Requires ADMIN permission on the cluster.
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
@@ -1556,7 +1675,7 @@ Returns detailed information about a cluster.
 
 **Response Fields:**
 - `key` (string) — Gets the key of this Cluster. Cluster key.
-- `displayName` (string) — Gets the display_name of this Cluster. Cluster name.
+- `displayName` (string) — Gets the display_name of this Cluster. Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 - `timeCreated` (datetime) — Gets the time_created of this Cluster. Date and time the cluster was created.
 - `state` (string) — Gets the state of this Cluster. Common lifecycle states for resources in a compute cluster. ACCEPTED        - The resource create request has been accepted. CREATING        - The resource is being created and might not be usable until the entire metadata is defined. ACTIVE          - The resource is valid and available for access. DELETING        - The resource is being deleted, and might require a deep clean of any children. DELETED         - The resource has been deleted, and isn't available. FAILED          - The resource is in a failed state due to validation or other errors. STOPPING        - The resource is being stopped. STOPPED         - The resource has been stopped. UPDATING        - The resource is being updated and might not be usable until all changes are commited. STARTING        - The resource is being started. RESTARTING      - The resource is being restarted. Allowed values for this property are: "ACCEPTED", "CREATING", "ACTIVE", "DELETING", "DELETED", "FAILED", "STOPPING", "STOPPED", "UPDATING", "RESTARTING", "STARTING", "NETWORK_CONFIGURATION_ATTACH_IN_PROGRESS", "NETWORK_CONFIGURATION_ATTACH_SUCCESSFUL", "NETWORK_CONFIGURATION_ATTACH_FAILED", "NETWORK_CONFIGURATION_DETACH_IN_PROGRESS", "NETWORK_CONFIGURATION_DETACH_SUCCESSFUL", "NETWORK_CONFIGURATION_DETACH_FAILED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 
@@ -1815,7 +1934,7 @@ Restarts a running cluster.
 
 **Response Fields:**
 - `key` (string) — Gets the key of this Cluster. Cluster key.
-- `displayName` (string) — Gets the display_name of this Cluster. Cluster name.
+- `displayName` (string) — Gets the display_name of this Cluster. Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 - `timeCreated` (datetime) — Gets the time_created of this Cluster. Date and time the cluster was created.
 - `state` (string) — Gets the state of this Cluster. Common lifecycle states for resources in a compute cluster. ACCEPTED        - The resource create request has been accepted. CREATING        - The resource is being created and might not be usable until the entire metadata is defined. ACTIVE          - The resource is valid and available for access. DELETING        - The resource is being deleted, and might require a deep clean of any children. DELETED         - The resource has been deleted, and isn't available. FAILED          - The resource is in a failed state due to validation or other errors. STOPPING        - The resource is being stopped. STOPPED         - The resource has been stopped. UPDATING        - The resource is being updated and might not be usable until all changes are commited. STARTING        - The resource is being started. RESTARTING      - The resource is being restarted. Allowed values for this property are: "ACCEPTED", "CREATING", "ACTIVE", "DELETING", "DELETED", "FAILED", "STOPPING", "STOPPED", "UPDATING", "RESTARTING", "STARTING", "NETWORK_CONFIGURATION_ATTACH_IN_PROGRESS", "NETWORK_CONFIGURATION_ATTACH_SUCCESSFUL", "NETWORK_CONFIGURATION_ATTACH_FAILED", "NETWORK_CONFIGURATION_DETACH_IN_PROGRESS", "NETWORK_CONFIGURATION_DETACH_SUCCESSFUL", "NETWORK_CONFIGURATION_DETACH_FAILED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 
@@ -1908,7 +2027,7 @@ Starts a cluster that has halted operation.
 
 **Response Fields:**
 - `key` (string) — Gets the key of this Cluster. Cluster key.
-- `displayName` (string) — Gets the display_name of this Cluster. Cluster name.
+- `displayName` (string) — Gets the display_name of this Cluster. Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 - `timeCreated` (datetime) — Gets the time_created of this Cluster. Date and time the cluster was created.
 - `state` (string) — Gets the state of this Cluster. Common lifecycle states for resources in a compute cluster. ACCEPTED        - The resource create request has been accepted. CREATING        - The resource is being created and might not be usable until the entire metadata is defined. ACTIVE          - The resource is valid and available for access. DELETING        - The resource is being deleted, and might require a deep clean of any children. DELETED         - The resource has been deleted, and isn't available. FAILED          - The resource is in a failed state due to validation or other errors. STOPPING        - The resource is being stopped. STOPPED         - The resource has been stopped. UPDATING        - The resource is being updated and might not be usable until all changes are commited. STARTING        - The resource is being started. RESTARTING      - The resource is being restarted. Allowed values for this property are: "ACCEPTED", "CREATING", "ACTIVE", "DELETING", "DELETED", "FAILED", "STOPPING", "STOPPED", "UPDATING", "RESTARTING", "STARTING", "NETWORK_CONFIGURATION_ATTACH_IN_PROGRESS", "NETWORK_CONFIGURATION_ATTACH_SUCCESSFUL", "NETWORK_CONFIGURATION_ATTACH_FAILED", "NETWORK_CONFIGURATION_DETACH_IN_PROGRESS", "NETWORK_CONFIGURATION_DETACH_SUCCESSFUL", "NETWORK_CONFIGURATION_DETACH_FAILED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 
@@ -1951,7 +2070,7 @@ Stops an active cluster.
 
 **Response Fields:**
 - `key` (string) — Gets the key of this Cluster. Cluster key.
-- `displayName` (string) — Gets the display_name of this Cluster. Cluster name.
+- `displayName` (string) — Gets the display_name of this Cluster. Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 - `timeCreated` (datetime) — Gets the time_created of this Cluster. Date and time the cluster was created.
 - `state` (string) — Gets the state of this Cluster. Common lifecycle states for resources in a compute cluster. ACCEPTED        - The resource create request has been accepted. CREATING        - The resource is being created and might not be usable until the entire metadata is defined. ACTIVE          - The resource is valid and available for access. DELETING        - The resource is being deleted, and might require a deep clean of any children. DELETED         - The resource has been deleted, and isn't available. FAILED          - The resource is in a failed state due to validation or other errors. STOPPING        - The resource is being stopped. STOPPED         - The resource has been stopped. UPDATING        - The resource is being updated and might not be usable until all changes are commited. STARTING        - The resource is being started. RESTARTING      - The resource is being restarted. Allowed values for this property are: "ACCEPTED", "CREATING", "ACTIVE", "DELETING", "DELETED", "FAILED", "STOPPING", "STOPPED", "UPDATING", "RESTARTING", "STARTING", "NETWORK_CONFIGURATION_ATTACH_IN_PROGRESS", "NETWORK_CONFIGURATION_ATTACH_SUCCESSFUL", "NETWORK_CONFIGURATION_ATTACH_FAILED", "NETWORK_CONFIGURATION_DETACH_IN_PROGRESS", "NETWORK_CONFIGURATION_DETACH_SUCCESSFUL", "NETWORK_CONFIGURATION_DETACH_FAILED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 
@@ -2018,7 +2137,7 @@ Update the details of a given cluster.
 
 **Response Fields:**
 - `key` (string) — Gets the key of this Cluster. Cluster key.
-- `displayName` (string) — Gets the display_name of this Cluster. Cluster name.
+- `displayName` (string) — Gets the display_name of this Cluster. Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 - `timeCreated` (datetime) — Gets the time_created of this Cluster. Date and time the cluster was created.
 - `state` (string) — Gets the state of this Cluster. Common lifecycle states for resources in a compute cluster. ACCEPTED        - The resource create request has been accepted. CREATING        - The resource is being created and might not be usable until the entire metadata is defined. ACTIVE          - The resource is valid and available for access. DELETING        - The resource is being deleted, and might require a deep clean of any children. DELETED         - The resource has been deleted, and isn't available. FAILED          - The resource is in a failed state due to validation or other errors. STOPPING        - The resource is being stopped. STOPPED         - The resource has been stopped. UPDATING        - The resource is being updated and might not be usable until all changes are commited. STARTING        - The resource is being started. RESTARTING      - The resource is being restarted. Allowed values for this property are: "ACCEPTED", "CREATING", "ACTIVE", "DELETING", "DELETED", "FAILED", "STOPPING", "STOPPED", "UPDATING", "RESTARTING", "STARTING", "NETWORK_CONFIGURATION_ATTACH_IN_PROGRESS", "NETWORK_CONFIGURATION_ATTACH_SUCCESSFUL", "NETWORK_CONFIGURATION_ATTACH_FAILED", "NETWORK_CONFIGURATION_DETACH_IN_PROGRESS", "NETWORK_CONFIGURATION_DETACH_SUCCESSFUL", "NETWORK_CONFIGURATION_DETACH_FAILED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 
@@ -2107,7 +2226,7 @@ Gets detailed information about credential with a given credential key.
 - `displayName` (string) — Gets the display_name of this Credential. A user-friendly name for the credential object. This value does not have to be unique and can be changed. Must start with a letter and contain only letters, numbers, or underscores. Avoid entering confidential information.
 
 **Optional Response Fields:**
-- `type` (string) — Gets the type of this Credential. The type of credential stored. Allowed values are defined in CredentialType. Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `type` (string) — Gets the type of this Credential. The type of credential stored. Allowed values are defined in CredentialType. Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 - `credentialDetails` (oci.aidataplatform_dp.models.CredentialDetails) — Gets the credential_details of this Credential.
 - `credentialDescription` (string) — Gets the credential_description of this Credential. A brief summary of the credential object and its purpose.
 - `lifecycleState` (string) — Gets the lifecycle_state of this Credential. The current state of the credential object. Allowed values are defined in CredentialLifecycleState. Allowed values for this property are: "ACTIVE", "CREATING", "UPDATING", "DELETING", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
@@ -2133,7 +2252,7 @@ Returns a list of credentials.
 - `page` (string) — For list pagination. The value of the opc-next-page response header from the previous "List" call. For important details about how pagination works, see `List Pagination`.  https://docs.cloud.oracle.com/iaas/Content/API/Concepts/usingapi.htm#nine
 - `sort_order` (string) — The sort order to use, either ascending (`ASC`) or descending (`DESC`). Allowed values are: "ASC", "DESC"
 - `sort_by` (string) — The field to sort by. Only one sort order may be provided. Default order for timeCreated is descending. Default order for displayName is ascending. Allowed values are: "timeCreated", "name"
-- `credential_type` (string) — The type of the Credential Allowed values are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"
+- `credential_type` (string) — The type of the Credential Allowed values are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"
 - `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 - `should_update_recent` (boolean) — A flag to identify if the recent list should be updated.
 - `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
@@ -2169,25 +2288,28 @@ Updates a credential object. The operation completes synchronously; callers can 
 
 ## <a id="data-lineage-datalineageclient"></a>Data Lineage (DataLineageClient)
 **Operations:**
-- [`export_lineage`](#export-lineage)
+- [`delete_lineage_import`](#delete-lineage-import)
 - [`fetch_entity_lineage`](#fetch-entity-lineage)
+- [`get_lineage_import`](#get-lineage-import)
+- [`import_lineage`](#import-lineage)
+- [`list_lineage_import_logs`](#list-lineage-import-logs)
+- [`list_lineage_import_run_events`](#list-lineage-import-run-events)
+- [`list_lineage_imports`](#list-lineage-imports)
 
-### <a id="export-lineage"></a>`export_lineage`
-(Preview) Returns complete lineage for the provided anchor node in CSV format.
+### <a id="delete-lineage-import"></a>`delete_lineage_import`
+(Preview) Deletes a lineage import asynchronously.
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
-- `export_lineage_details` (oci.aidataplatform_dp.models.ExportLineageDetails) — The information needed to export lineage.
+- `lineage_import_key` (string) — Generated lineage import key.
 
 **Optional Parameters:**
-- `opc_retry_token` (string) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
 - `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
-- `if_match` (string) — For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.
 - `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
 - `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
 - `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
 
-**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type stream
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type None
 
 **Return:** [Back to Data Lineage (DataLineageClient)](#data-lineage-datalineageclient) • [Top](#top)
 
@@ -2213,6 +2335,131 @@ Updates a credential object. The operation completes synchronously; callers can 
 **Response Fields:**
 - `nodes` (list[oci.aidataplatform_dp.models.LineageObject]) — Gets the nodes of this EntityLineage. Set of links that are involved in the lineage.
 - `links` (list[oci.aidataplatform_dp.models.LineageRelationship]) — Gets the links of this EntityLineage. Set of links between the objects in the 'objects' set.
+
+**Return:** [Back to Data Lineage (DataLineageClient)](#data-lineage-datalineageclient) • [Top](#top)
+
+### <a id="get-lineage-import"></a>`get_lineage_import`
+(Preview) Gets a lineage import by identifier.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `lineage_import_key` (string) — Generated lineage import key.
+
+**Optional Parameters:**
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.LineageImport
+
+**Response Fields:**
+- `key` (string) — Gets the key of this LineageImport. Generated lineage import key.
+- `producerName` (string) — Gets the producer_name of this LineageImport. Name of the producer that emitted the lineage event.
+- `timeCreated` (datetime) — Gets the time_created of this LineageImport. Time the import was accepted.
+- `lifecycleState` (string) — Gets the lifecycle_state of this LineageImport. Current processing state of the lineage import. Allowed values for this property are: "ACCEPTED", "IN_PROGRESS", "SUCCEEDED", "COMPLETED_WITH_ERROR", "FAILED", "DELETING", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+
+**Optional Response Fields:**
+- `producerUri` (string) — Gets the producer_uri of this LineageImport. URI of the lineage producer.
+- `jobNamespace` (string) — Gets the job_namespace of this LineageImport. Namespace of the OpenLineage job.
+- `timeFinished` (datetime) — Gets the time_finished of this LineageImport. Time import processing completed.
+- `createdBy` (string) — Gets the created_by of this LineageImport. Principal that submitted the import.
+- `createdByName` (string) — Gets the created_by_name of this LineageImport. Readable name of the principal that submitted the import, when available.
+
+**Return:** [Back to Data Lineage (DataLineageClient)](#data-lineage-datalineageclient) • [Top](#top)
+
+### <a id="import-lineage"></a>`import_lineage`
+(Preview) Asynchronously imports lineage of the specified payload type. Currently, `OPEN_LINEAGE_RUN_EVENT` is supported.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `import_lineage_details` (oci.aidataplatform_dp.models.ImportLineageDetails) — Details of the lineage payload to import.
+
+**Optional Parameters:**
+- `opc_retry_token` (string) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type None
+
+**Return:** [Back to Data Lineage (DataLineageClient)](#data-lineage-datalineageclient) • [Top](#top)
+
+### <a id="list-lineage-import-logs"></a>`list_lineage_import_logs`
+(Preview) Lists diagnostic logs associated with a lineage import.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `lineage_import_key` (string) — Generated lineage import key.
+
+**Optional Parameters:**
+- `limit` (number) — Maximum number of lineage import logs to return in a single response.
+- `page` (string) — The value of the `opc-next-page` response header from the previous list request.
+- `sort_order` (string) — The sort order to use, either ascending (`ASC`) or descending (`DESC`). Allowed values are: "ASC", "DESC"
+- `sort_by` (string) — Field used to order returned lineage import logs. Allowed values are: "timeCreated"
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.LineageImportLogCollection
+
+**Response Fields:**
+- `items` (list[oci.aidataplatform_dp.models.LineageImportLogSummary]) — Gets the items of this LineageImportLogCollection. Log entries in the current page.
+
+**Return:** [Back to Data Lineage (DataLineageClient)](#data-lineage-datalineageclient) • [Top](#top)
+
+### <a id="list-lineage-import-run-events"></a>`list_lineage_import_run_events`
+(Preview) Lists OpenLineage run events associated with a lineage import.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `lineage_import_key` (string) — Generated lineage import key.
+
+**Optional Parameters:**
+- `limit` (number) — Maximum number of lineage import run events to return in a single response.
+- `page` (string) — The value of the `opc-next-page` response header from the previous list request.
+- `sort_order` (string) — The sort order to use, either ascending (`ASC`) or descending (`DESC`). Allowed values are: "ASC", "DESC"
+- `sort_by` (string) — Field used to order returned lineage import run events. Allowed values are: "eventTime"
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.LineageImportRunEventCollection
+
+**Response Fields:**
+- `items` (list[oci.aidataplatform_dp.models.LineageImportRunEventSummary]) — Gets the items of this LineageImportRunEventCollection. Run events in the current page.
+
+**Return:** [Back to Data Lineage (DataLineageClient)](#data-lineage-datalineageclient) • [Top](#top)
+
+### <a id="list-lineage-imports"></a>`list_lineage_imports`
+(Preview) Lists lineage imports associated with an AI Data Platform. Optional timeBegin and timeEnd filter timeCreated (the time the import was accepted) inclusively at millisecond precision. When both are provided, timeBegin must not be later than timeEnd. Use the same filters on subsequent pages.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+
+**Optional Parameters:**
+- `lifecycle_state` (string) — Filter imports by lifecycle state. Allowed values are: "ACCEPTED", "IN_PROGRESS", "SUCCEEDED", "COMPLETED_WITH_ERROR", "FAILED", "DELETING"
+- `producer_name_contains` (string) — Filter imports by producer name substring.
+- `producer_uri` (string) — Filter imports by producer URI.
+- `job_namespace` (string) — Filter imports by OpenLineage job namespace.
+- `time_begin` (datetime) — Inclusive lower bound on timeCreated in RFC 3339 format. If omitted, no lower time bound is applied.
+- `time_end` (datetime) — Inclusive upper bound on timeCreated in RFC 3339 format. If omitted, no upper time bound is applied.
+- `limit` (number) — Maximum number of lineage import results to return in a single response.
+- `page` (string) — The value of the `opc-next-page` response header from the previous list request.
+- `sort_order` (string) — The sort order to use, either ascending (`ASC`) or descending (`DESC`). Allowed values are: "ASC", "DESC"
+- `sort_by` (string) — Field used to order returned lineage imports. Allowed values are: "timeCreated"
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.LineageImportCollection
+
+**Response Fields:**
+- `items` (list[oci.aidataplatform_dp.models.LineageImportSummary]) — Gets the items of this LineageImportCollection. Lineage imports in the current page.
 
 **Return:** [Back to Data Lineage (DataLineageClient)](#data-lineage-datalineageclient) • [Top](#top)
 
@@ -3149,6 +3396,7 @@ Update a Delta Share with the provided metadata.
 - [`delete_model_version_tag`](#delete-model-version-tag)
 - [`delete_registered_model`](#delete-registered-model)
 - [`delete_registered_model_tag`](#delete-registered-model-tag)
+- [`export_all_model_deployment_inferences`](#export-all-model-deployment-inferences)
 - [`export_model_deployment_inferences`](#export-model-deployment-inferences)
 - [`get_deployment_log`](#get-deployment-log)
 - [`get_experiment_by_id`](#get-experiment-by-id)
@@ -3284,7 +3532,7 @@ Update a Delta Share with the provided metadata.
 - `model_name` (string) — Gets the model_name of this ModelDeployment. Name of the registered model.
 - `deployment_targets` (list[oci.aidataplatform_dp.models.DeploymentTarget]) — Gets the deployment_targets of this ModelDeployment. Deployment targets of the deployment.
 - `workspaceKey` (string) — Gets the workspace_key of this ModelDeployment. Workspace key of the deployment.
-- `computeKey` (string) — Gets the compute_key of this ModelDeployment. Compute key of the deployment.
+- `computeKey` (string) — Gets the compute_key of this ModelDeployment. AI Compute key for model serving in the deployment workspace.
 - `status` (string) — Gets the status of this ModelDeployment. Status of the deployment. Allowed values for this property are: "INACTIVE", "ACTIVATING", "ACTIVE", "DEACTIVATING", "UPDATING", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 - `created_time` (string) — Gets the created_time of this ModelDeployment. Unix timestamp in milliseconds of when the deployment was created.
 - `updated_time` (string) — Gets the updated_time of this ModelDeployment. Unix timestamp in milliseconds of when the deployment was updated.
@@ -3304,7 +3552,7 @@ Update a Delta Share with the provided metadata.
 **Return:** [Back to ML Ops (MLOpsClient)](#ml-ops-mlopsclient) • [Top](#top)
 
 ### <a id="create-model-version"></a>`create_model_version`
-(Preview) Creates a model version.
+(Preview) Creates a new registered model version from source artifacts accessible independently of a workspace.
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
@@ -3346,7 +3594,7 @@ Update a Delta Share with the provided metadata.
 **Return:** [Back to ML Ops (MLOpsClient)](#ml-ops-mlopsclient) • [Top](#top)
 
 ### <a id="create-workspace-model-version"></a>`create_workspace_model_version`
-(Preview) Creates a new model version in a specified workspace.
+(Preview) Creates a new registered model version using the specified workspace.
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
@@ -3549,6 +3797,24 @@ Update a Delta Share with the provided metadata.
 
 **Return:** [Back to ML Ops (MLOpsClient)](#ml-ops-mlopsclient) • [Top](#top)
 
+### <a id="export-all-model-deployment-inferences"></a>`export_all_model_deployment_inferences`
+(Preview) Starts an asynchronous export of every correlated inference invocation record in the requested publish-time window to a JSON file in a Volume, with no filtering. The window defaults to the last 179 days and must not exceed 179 days; the inference log source rejects any start time 180 days or older. The export runs as a tracked asynchronous operation; a second export to the same destination while one is in progress is rejected with 409. A window holding more invocations than one export can process is rejected while the operation runs; narrow it and retry.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `deployment_id` (string) — The unique 32-character hexadecimal ID of the model deployment.
+- `export_all_inference_invocations_details` (oci.aidataplatform_dp.models.ExportAllInferenceInvocationsDetails) — Destination and window for the export. No filters are applied.
+
+**Optional Parameters:**
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type None
+
+**Return:** [Back to ML Ops (MLOpsClient)](#ml-ops-mlopsclient) • [Top](#top)
+
 ### <a id="export-model-deployment-inferences"></a>`export_model_deployment_inferences`
 (Preview) Starts an asynchronous export of the correlated inference invocation records in the requested publish-time window to a JSON file in a Volume. The window defaults to the last 30 days and must not exceed 30 days; export a longer history as consecutive windows. The export runs as a tracked asynchronous operation; a second export to the same destination while one is in progress is rejected with 409.
 
@@ -3704,7 +3970,7 @@ Update a Delta Share with the provided metadata.
 - `model_name` (string) — Gets the model_name of this ModelDeployment. Name of the registered model.
 - `deployment_targets` (list[oci.aidataplatform_dp.models.DeploymentTarget]) — Gets the deployment_targets of this ModelDeployment. Deployment targets of the deployment.
 - `workspaceKey` (string) — Gets the workspace_key of this ModelDeployment. Workspace key of the deployment.
-- `computeKey` (string) — Gets the compute_key of this ModelDeployment. Compute key of the deployment.
+- `computeKey` (string) — Gets the compute_key of this ModelDeployment. AI Compute key for model serving in the deployment workspace.
 - `status` (string) — Gets the status of this ModelDeployment. Status of the deployment. Allowed values for this property are: "INACTIVE", "ACTIVATING", "ACTIVE", "DEACTIVATING", "UPDATING", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 - `created_time` (string) — Gets the created_time of this ModelDeployment. Unix timestamp in milliseconds of when the deployment was created.
 - `updated_time` (string) — Gets the updated_time of this ModelDeployment. Unix timestamp in milliseconds of when the deployment was updated.
@@ -4568,7 +4834,7 @@ Update a Delta Share with the provided metadata.
 - `model_name` (string) — Gets the model_name of this ModelDeployment. Name of the registered model.
 - `deployment_targets` (list[oci.aidataplatform_dp.models.DeploymentTarget]) — Gets the deployment_targets of this ModelDeployment. Deployment targets of the deployment.
 - `workspaceKey` (string) — Gets the workspace_key of this ModelDeployment. Workspace key of the deployment.
-- `computeKey` (string) — Gets the compute_key of this ModelDeployment. Compute key of the deployment.
+- `computeKey` (string) — Gets the compute_key of this ModelDeployment. AI Compute key for model serving in the deployment workspace.
 - `status` (string) — Gets the status of this ModelDeployment. Status of the deployment. Allowed values for this property are: "INACTIVE", "ACTIVATING", "ACTIVE", "DEACTIVATING", "UPDATING", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 - `created_time` (string) — Gets the created_time of this ModelDeployment. Unix timestamp in milliseconds of when the deployment was created.
 - `updated_time` (string) — Gets the updated_time of this ModelDeployment. Unix timestamp in milliseconds of when the deployment was updated.
@@ -4766,7 +5032,7 @@ Creates a new session or returns an existing session if a session for the given 
 **Optional Response Fields:**
 - `path` (string) — Gets the path of this Session. Path to notebook session. For example, /data/test.ipynb
 - `type` (string) — Gets the type of this Session. Notebook session type. Allowed values for this property are: "notebook", "file", "agentflow", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
-- `cluster_id` (string) — Gets the cluster_id of this Session. Cluster ID.
+- `cluster_id` (string) — Gets the cluster_id of this Session. AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute.
 - `kernel` (oci.aidataplatform_dp.models.Kernel) — Gets the kernel of this Session.
 - `agentFlowKey` (string) — Gets the agent_flow_key of this Session. Agent Flow Key of an agent flow.
 - `lifecycleState` (string) — Gets the lifecycle_state of this Session. lifecycleState of a Notebook Session. Allowed values for this property are: "CREATING", "ACTIVE", "FAILED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
@@ -4904,7 +5170,7 @@ Returns session details for a given session ID.
 **Optional Response Fields:**
 - `path` (string) — Gets the path of this Session. Path to notebook session. For example, /data/test.ipynb
 - `type` (string) — Gets the type of this Session. Notebook session type. Allowed values for this property are: "notebook", "file", "agentflow", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
-- `cluster_id` (string) — Gets the cluster_id of this Session. Cluster ID.
+- `cluster_id` (string) — Gets the cluster_id of this Session. AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute.
 - `kernel` (oci.aidataplatform_dp.models.Kernel) — Gets the kernel of this Session.
 - `agentFlowKey` (string) — Gets the agent_flow_key of this Session. Agent Flow Key of an agent flow.
 - `lifecycleState` (string) — Gets the lifecycle_state of this Session. lifecycleState of a Notebook Session. Allowed values for this property are: "CREATING", "ACTIVE", "FAILED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
@@ -4919,7 +5185,7 @@ Returns a list of all available sessions.
 - `workspace_key` (string) — The key of the Workspace
 
 **Optional Parameters:**
-- `cluster_id` (string) — Cluster ID attached to a session.
+- `cluster_id` (string) — Compute key attached to a session.
 - `path` (string) — Notebook file path attached to a session.
 - `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 - `agent_flow_key` (string) — Agent flow key of the attached agent flow.
@@ -5006,7 +5272,7 @@ Patches a session with a given ID with the provided details. You can use this to
 **Optional Response Fields:**
 - `path` (string) — Gets the path of this Session. Path to notebook session. For example, /data/test.ipynb
 - `type` (string) — Gets the type of this Session. Notebook session type. Allowed values for this property are: "notebook", "file", "agentflow", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
-- `cluster_id` (string) — Gets the cluster_id of this Session. Cluster ID.
+- `cluster_id` (string) — Gets the cluster_id of this Session. AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute.
 - `kernel` (oci.aidataplatform_dp.models.Kernel) — Gets the kernel of this Session.
 - `agentFlowKey` (string) — Gets the agent_flow_key of this Session. Agent Flow Key of an agent flow.
 - `lifecycleState` (string) — Gets the lifecycle_state of this Session. lifecycleState of a Notebook Session. Allowed values for this property are: "CREATING", "ACTIVE", "FAILED", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
@@ -5055,6 +5321,334 @@ Updates the contents of an existing notebook with the provided details or saves 
 - `sha256` (string) — Gets the sha256 of this Content. SHA-256 digest of the complete decoded notebook content for a chunked upload.
 
 **Return:** [Back to Notebook (NotebookClient)](#notebook-notebookclient) • [Top](#top)
+
+## <a id="notifications-notificationsclient"></a>Notifications (NotificationsClient)
+**Operations:**
+- [`create_notification_destination`](#create-notification-destination)
+- [`create_notification_rule`](#create-notification-rule)
+- [`delete_notification_destination`](#delete-notification-destination)
+- [`delete_notification_rule`](#delete-notification-rule)
+- [`get_notification_destination`](#get-notification-destination)
+- [`get_notification_rule`](#get-notification-rule)
+- [`list_notification_destinations`](#list-notification-destinations)
+- [`list_notification_rules`](#list-notification-rules)
+- [`update_notification_destination`](#update-notification-destination)
+- [`update_notification_rule`](#update-notification-rule)
+
+### <a id="create-notification-destination"></a>`create_notification_destination`
+Creates an Email, Slack, or In App notification destination. IN_APP requires USER scope, an absent workspaceKey, and an empty destinationConfig object. Its recipient is the authenticated creator. Slack destinations accept an existing credential key in destinationConfig.webhookCredentialKey and require USE permission on that credential, including when created disabled. The key is not returned in responses. Creating a destination does not send a notification. To retry an uncertain result, reuse the same retry token for the same logical create. The token is scoped to the caller and AIDP. While the destination exists, repeating the token returns that destination as currently stored; the server does not compare or apply the repeated request body. Deleting the destination releases the token for reuse. Referenced Slack credentials are caller-managed and are not deleted with the destination.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `create_notification_destination_details` (oci.aidataplatform_dp.models.CreateNotificationDestinationDetails) — Details for the notification destination to create.
+
+**Optional Parameters:**
+- `opc_retry_token` (string) — Optional create retry token, at most 200 UTF-8 bytes. Blank tokens are treated as absent. Tokens are scoped to the caller and AIDP. While the destination exists, reuse returns its current stored state without comparing or applying the repeated request body. Deleting the destination releases the token for reuse. Create retries never replace an existing Slack credential reference or modify the referenced credential.
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.NotificationDestination
+
+**Response Fields:**
+- `key` (string) — Gets the key of this NotificationDestination. Immutable destination key.
+- `displayName` (string) — Gets the display_name of this NotificationDestination. User-visible name; duplicate names are allowed. Maximum 255 UTF-8 bytes.
+- `channelType` (string) — Gets the channel_type of this NotificationDestination. Immutable delivery channel. Allowed values for this property are: "EMAIL", "SLACK", "IN_APP", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `visibilityScope` (string) — Gets the visibility_scope of this NotificationDestination. Immutable visibility scope. Allowed values for this property are: "USER", "WORKSPACE", "AIDP", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `ownerUserId` (string) — Gets the owner_user_id of this NotificationDestination. Identifier of the authenticated creator who owns the destination, derived by API Handler. For IN_APP, this is also the recipient; callers cannot select another user.
+- `destinationConfig` (oci.aidataplatform_dp.models.NotificationDestinationConfig) — Gets the destination_config of this NotificationDestination.
+- `isEnabled` (boolean) — Gets the is_enabled of this NotificationDestination. Whether ordinary delivery may use this destination.
+- `createdBy` (string) — Gets the created_by of this NotificationDestination. Identifier of the user who created the destination.
+- `version` (number) — Gets the version of this NotificationDestination. Destination version. Use the ETag response header for conditional requests.
+- `timeCreated` (datetime) — Gets the time_created of this NotificationDestination. Creation time in RFC 3339 format.
+
+**Optional Response Fields:**
+- `description` (string) — Gets the description of this NotificationDestination. Optional description, limited to 1000 UTF-8 bytes.
+- `workspaceKey` (string) — Gets the workspace_key of this NotificationDestination. Required owning workspace for WORKSPACE scope; must be absent for USER and AIDP.
+- `updatedBy` (string) — Gets the updated_by of this NotificationDestination. Identifier of the user who last updated the destination.
+- `timeUpdated` (datetime) — Gets the time_updated of this NotificationDestination. Last update time in RFC 3339 format.
+
+**Return:** [Back to Notifications (NotificationsClient)](#notifications-notificationsclient) • [Top](#top)
+
+### <a id="create-notification-rule"></a>`create_notification_rule`
+Creates a notification rule. Workspace scope is optional. The caller owns the rule, and isEnabled defaults to true.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `create_notification_rule_details` (oci.aidataplatform_dp.models.CreateNotificationRuleDetails) — Notification rule configuration.
+
+**Optional Parameters:**
+- `opc_retry_token` (string) — Optional create retry token, at most 200 UTF-8 bytes. Blank tokens are treated as absent. Scoped to the data lake and workspace, or data-lake-wide scope when workspaceKey is absent. Reuse returns the existing rule without comparing request bodies. No time-based expiry; the association remains until the rule is deleted. Access must be authorized on retries too.
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.NotificationRule
+
+**Response Fields:**
+- `key` (string) — Gets the key of this NotificationRule. Server-generated notification rule key.
+- `dataLakeId` (string) — Gets the data_lake_id of this NotificationRule. OCID of the data lake containing the rule.
+- `displayName` (string) — Gets the display_name of this NotificationRule. Nonblank display name, at most 255 UTF-8 bytes.
+- `ownerUserId` (string) — Gets the owner_user_id of this NotificationRule. Owner identity derived from the authenticated caller at creation.
+- `notificationType` (string) — Gets the notification_type of this NotificationRule. Notification category. Allowed values for this property are: "JOB", "USAGE", "THRESHOLD", "RESOURCE", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `audienceType` (string) — Gets the audience_type of this NotificationRule. Notification audience. ADMIN requires administrative authorization. Allowed values for this property are: "USER", "ADMIN", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `ruleDefinition` (oci.aidataplatform_dp.models.NotificationRuleDefinition) — Gets the rule_definition of this NotificationRule.
+- `destinationKeys` (list[str]) — Gets the destination_keys of this NotificationRule. References to configured destinations accessible to the caller under USER, WORKSPACE, or AIDP scope. Empty removes all destinations. Replaced in full on update. A referenced destination cannot be deleted, even when the rule is disabled.
+- `isEnabled` (boolean) — Gets the is_enabled of this NotificationRule. Whether the rule participates in notification matching. Defaults to true on creation.
+- `lifecycleState` (string) — Gets the lifecycle_state of this NotificationRule. Server-managed persistence state. Disabled rules remain ACTIVE. Allowed values for this property are: "ACTIVE", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `version` (number) — Gets the version of this NotificationRule. Optimistic-locking version. Required in update requests; stale values return 412.
+- `timeCreated` (datetime) — Gets the time_created of this NotificationRule. Creation timestamp in RFC 3339 format.
+- `timeUpdated` (datetime) — Gets the time_updated of this NotificationRule. Last modification timestamp in RFC 3339 format.
+
+**Optional Response Fields:**
+- `workspaceKey` (string) — Gets the workspace_key of this NotificationRule. Workspace scope. Omitted or null for data-lake-wide scope. Immutable after creation.
+- `description` (string) — Gets the description of this NotificationRule. Optional description, at most 1000 UTF-8 bytes. An empty string clears it on update.
+- `createdBy` (string) — Gets the created_by of this NotificationRule. Creating user identity assigned by the server.
+- `updatedBy` (string) — Gets the updated_by of this NotificationRule. Last updating user identity assigned by the server.
+
+**Return:** [Back to Notifications (NotificationsClient)](#notifications-notificationsclient) • [Top](#top)
+
+### <a id="delete-notification-destination"></a>`delete_notification_destination`
+Deletes a notification destination. A destination referenced by any notification rule, including a disabled rule, cannot be deleted; remove those references first. This operation accepts an optional If-Match header; when supplied, it must match the current ETag. Historical delivery records do not prevent deletion.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `notification_destination_key` (string) — The notification destination key.
+
+**Optional Parameters:**
+- `if_match` (string) — Optional ETag from create, get or update. If supplied on update or delete, a stale value returns 412. Omit this header to skip the client ETag precondition.
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type None
+
+**Return:** [Back to Notifications (NotificationsClient)](#notifications-notificationsclient) • [Top](#top)
+
+### <a id="delete-notification-rule"></a>`delete_notification_rule`
+Permanently deletes an authorized rule and releases its retry token. No client version or if-match header is required.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `notification_rule_key` (string) — Notification rule key.
+
+**Optional Parameters:**
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type None
+
+**Return:** [Back to Notifications (NotificationsClient)](#notifications-notificationsclient) • [Top](#top)
+
+### <a id="get-notification-destination"></a>`get_notification_destination`
+Gets a notification destination that the caller can access. Email destinations include recipient addresses. Slack destinations indicate whether a webhook is configured but do not return the webhook URL.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `notification_destination_key` (string) — The notification destination key.
+
+**Optional Parameters:**
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.NotificationDestination
+
+**Response Fields:**
+- `key` (string) — Gets the key of this NotificationDestination. Immutable destination key.
+- `displayName` (string) — Gets the display_name of this NotificationDestination. User-visible name; duplicate names are allowed. Maximum 255 UTF-8 bytes.
+- `channelType` (string) — Gets the channel_type of this NotificationDestination. Immutable delivery channel. Allowed values for this property are: "EMAIL", "SLACK", "IN_APP", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `visibilityScope` (string) — Gets the visibility_scope of this NotificationDestination. Immutable visibility scope. Allowed values for this property are: "USER", "WORKSPACE", "AIDP", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `ownerUserId` (string) — Gets the owner_user_id of this NotificationDestination. Identifier of the authenticated creator who owns the destination, derived by API Handler. For IN_APP, this is also the recipient; callers cannot select another user.
+- `destinationConfig` (oci.aidataplatform_dp.models.NotificationDestinationConfig) — Gets the destination_config of this NotificationDestination.
+- `isEnabled` (boolean) — Gets the is_enabled of this NotificationDestination. Whether ordinary delivery may use this destination.
+- `createdBy` (string) — Gets the created_by of this NotificationDestination. Identifier of the user who created the destination.
+- `version` (number) — Gets the version of this NotificationDestination. Destination version. Use the ETag response header for conditional requests.
+- `timeCreated` (datetime) — Gets the time_created of this NotificationDestination. Creation time in RFC 3339 format.
+
+**Optional Response Fields:**
+- `description` (string) — Gets the description of this NotificationDestination. Optional description, limited to 1000 UTF-8 bytes.
+- `workspaceKey` (string) — Gets the workspace_key of this NotificationDestination. Required owning workspace for WORKSPACE scope; must be absent for USER and AIDP.
+- `updatedBy` (string) — Gets the updated_by of this NotificationDestination. Identifier of the user who last updated the destination.
+- `timeUpdated` (datetime) — Gets the time_updated of this NotificationDestination. Last update time in RFC 3339 format.
+
+**Return:** [Back to Notifications (NotificationsClient)](#notifications-notificationsclient) • [Top](#top)
+
+### <a id="get-notification-rule"></a>`get_notification_rule`
+Gets the complete authorized rule, including its version for subsequent updates.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `notification_rule_key` (string) — Notification rule key.
+
+**Optional Parameters:**
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.NotificationRule
+
+**Response Fields:**
+- `key` (string) — Gets the key of this NotificationRule. Server-generated notification rule key.
+- `dataLakeId` (string) — Gets the data_lake_id of this NotificationRule. OCID of the data lake containing the rule.
+- `displayName` (string) — Gets the display_name of this NotificationRule. Nonblank display name, at most 255 UTF-8 bytes.
+- `ownerUserId` (string) — Gets the owner_user_id of this NotificationRule. Owner identity derived from the authenticated caller at creation.
+- `notificationType` (string) — Gets the notification_type of this NotificationRule. Notification category. Allowed values for this property are: "JOB", "USAGE", "THRESHOLD", "RESOURCE", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `audienceType` (string) — Gets the audience_type of this NotificationRule. Notification audience. ADMIN requires administrative authorization. Allowed values for this property are: "USER", "ADMIN", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `ruleDefinition` (oci.aidataplatform_dp.models.NotificationRuleDefinition) — Gets the rule_definition of this NotificationRule.
+- `destinationKeys` (list[str]) — Gets the destination_keys of this NotificationRule. References to configured destinations accessible to the caller under USER, WORKSPACE, or AIDP scope. Empty removes all destinations. Replaced in full on update. A referenced destination cannot be deleted, even when the rule is disabled.
+- `isEnabled` (boolean) — Gets the is_enabled of this NotificationRule. Whether the rule participates in notification matching. Defaults to true on creation.
+- `lifecycleState` (string) — Gets the lifecycle_state of this NotificationRule. Server-managed persistence state. Disabled rules remain ACTIVE. Allowed values for this property are: "ACTIVE", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `version` (number) — Gets the version of this NotificationRule. Optimistic-locking version. Required in update requests; stale values return 412.
+- `timeCreated` (datetime) — Gets the time_created of this NotificationRule. Creation timestamp in RFC 3339 format.
+- `timeUpdated` (datetime) — Gets the time_updated of this NotificationRule. Last modification timestamp in RFC 3339 format.
+
+**Optional Response Fields:**
+- `workspaceKey` (string) — Gets the workspace_key of this NotificationRule. Workspace scope. Omitted or null for data-lake-wide scope. Immutable after creation.
+- `description` (string) — Gets the description of this NotificationRule. Optional description, at most 1000 UTF-8 bytes. An empty string clears it on update.
+- `createdBy` (string) — Gets the created_by of this NotificationRule. Creating user identity assigned by the server.
+- `updatedBy` (string) — Gets the updated_by of this NotificationRule. Last updating user identity assigned by the server.
+
+**Return:** [Back to Notifications (NotificationsClient)](#notifications-notificationsclient) • [Top](#top)
+
+### <a id="list-notification-destinations"></a>`list_notification_destinations`
+Lists notification destinations that the caller can access. A selected workspace filters WORKSPACE destinations only. Results do not include Slack webhook URLs or Email recipient addresses. Access is checked for every page; restart pagination if the caller's access changes. If the caller can access more than 1000 workspaces, specify workspaceKey.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+
+**Optional Parameters:**
+- `workspace_key` (string) — Optional selected workspace. It must be accessible to the caller and narrows only WORKSPACE destinations. USER-owned and AIDP destinations remain eligible. Without a selection, all authorized workspaces are included.
+- `visibility_scope` (string) — Optional visibility-scope filter, applied within the caller's access. Allowed values are: "USER", "WORKSPACE", "AIDP"
+- `channel_type` (string) — Optional delivery-channel filter. Allowed values are: "EMAIL", "SLACK"
+- `is_enabled` (boolean) — Optional enabled-state filter.
+- `display_name` (string) — Exact display-name filter.
+- `display_name_contains` (string) — Case-insensitive display-name substring filter.
+- `limit` (number) — Maximum number of summaries returned in a page.
+- `sort_by` (string) — Sort field; destination key is a deterministic tie breaker. Allowed values are: "timeCreated", "displayName"
+- `sort_order` (string) — Defaults to DESC for timeCreated and ASC for displayName. Allowed values are: "ASC", "DESC"
+- `page` (string) — For list pagination. The value of the opc-next-page response header from the previous "List" call. For important details about how pagination works, see `List Pagination`.  https://docs.cloud.oracle.com/iaas/Content/API/Concepts/usingapi.htm#nine
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.NotificationDestinationCollection
+
+**Response Fields:**
+- `items` (list[oci.aidataplatform_dp.models.NotificationDestinationSummary]) — Gets the items of this NotificationDestinationCollection. Destination summaries in the current page.
+
+**Return:** [Back to Notifications (NotificationsClient)](#notifications-notificationsclient) • [Top](#top)
+
+### <a id="list-notification-rules"></a>`list_notification_rules`
+Lists authorized rules. All supplied filters are combined with AND; pages and total counts reflect the matching rules. Results are ordered by timeCreated DESC with key DESC as a tie-breaker. Reuse the same filters when following page tokens. An omitted filter does not restrict that dimension.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+
+**Optional Parameters:**
+- `notification_type` (string) — Exact notification category filter. Allowed values are: "JOB", "USAGE", "THRESHOLD", "RESOURCE"
+- `resource_type` (string) — Matches the parent resourceType in the resource selectors. For example, WORKSPACE matches workspace job and cluster rules. Does not match subResourceType implicitly.
+- `operation_type` (string) — Matches an operationType in the action triggers.
+- `destination_type` (string) — Matches rules referencing at least one destination of this channel type. Allowed values are: "IN_APP", "EMAIL", "SLACK"
+- `status` (string) — ENABLED matches isEnabled=true; DISABLED matches isEnabled=false. This is not lifecycleState. Allowed values are: "ENABLED", "DISABLED"
+- `display_name_contains` (string) — Case-insensitive literal substring filter for the rule display name.
+- `page` (string) — For list pagination. The value of the opc-next-page response header from the previous "List" call. For important details about how pagination works, see `List Pagination`.  https://docs.cloud.oracle.com/iaas/Content/API/Concepts/usingapi.htm#nine
+- `limit` (number) — Maximum number of rules in a page.
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.NotificationRuleCollection
+
+**Response Fields:**
+- `items` (list[oci.aidataplatform_dp.models.NotificationRuleSummary]) — Gets the items of this NotificationRuleCollection. Notification rule summaries.
+
+**Return:** [Back to Notifications (NotificationsClient)](#notifications-notificationsclient) • [Top](#top)
+
+### <a id="update-notification-destination"></a>`update_notification_destination`
+Updates mutable fields of a notification destination. Omitted or null fields are unchanged, and an empty description clears it. Channel, visibility scope, workspace, and owner cannot be changed. Supply webhookCredentialKey to replace the Slack credential reference; omitting it preserves the existing reference. Replacing a Slack credential requires USE permission on the replacement. Re-enabling a disabled Slack destination requires USE on the effective credential, including the stored credential when the key is omitted. Renaming or disabling without replacing the credential does not require credential USE. Referenced credentials are not modified or deleted. If-Match is optional; when supplied, it must match the current ETag.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `notification_destination_key` (string) — The notification destination key.
+- `update_notification_destination_details` (oci.aidataplatform_dp.models.UpdateNotificationDestinationDetails) — Details for the notification destination update.
+
+**Optional Parameters:**
+- `if_match` (string) — Optional ETag from create, get or update. If supplied on update or delete, a stale value returns 412. Omit this header to skip the client ETag precondition.
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.NotificationDestination
+
+**Response Fields:**
+- `key` (string) — Gets the key of this NotificationDestination. Immutable destination key.
+- `displayName` (string) — Gets the display_name of this NotificationDestination. User-visible name; duplicate names are allowed. Maximum 255 UTF-8 bytes.
+- `channelType` (string) — Gets the channel_type of this NotificationDestination. Immutable delivery channel. Allowed values for this property are: "EMAIL", "SLACK", "IN_APP", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `visibilityScope` (string) — Gets the visibility_scope of this NotificationDestination. Immutable visibility scope. Allowed values for this property are: "USER", "WORKSPACE", "AIDP", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `ownerUserId` (string) — Gets the owner_user_id of this NotificationDestination. Identifier of the authenticated creator who owns the destination, derived by API Handler. For IN_APP, this is also the recipient; callers cannot select another user.
+- `destinationConfig` (oci.aidataplatform_dp.models.NotificationDestinationConfig) — Gets the destination_config of this NotificationDestination.
+- `isEnabled` (boolean) — Gets the is_enabled of this NotificationDestination. Whether ordinary delivery may use this destination.
+- `createdBy` (string) — Gets the created_by of this NotificationDestination. Identifier of the user who created the destination.
+- `version` (number) — Gets the version of this NotificationDestination. Destination version. Use the ETag response header for conditional requests.
+- `timeCreated` (datetime) — Gets the time_created of this NotificationDestination. Creation time in RFC 3339 format.
+
+**Optional Response Fields:**
+- `description` (string) — Gets the description of this NotificationDestination. Optional description, limited to 1000 UTF-8 bytes.
+- `workspaceKey` (string) — Gets the workspace_key of this NotificationDestination. Required owning workspace for WORKSPACE scope; must be absent for USER and AIDP.
+- `updatedBy` (string) — Gets the updated_by of this NotificationDestination. Identifier of the user who last updated the destination.
+- `timeUpdated` (datetime) — Gets the time_updated of this NotificationDestination. Last update time in RFC 3339 format.
+
+**Return:** [Back to Notifications (NotificationsClient)](#notifications-notificationsclient) • [Top](#top)
+
+### <a id="update-notification-rule"></a>`update_notification_rule`
+Updates an authorized rule. Body version is required; a stale version returns 412. Omitted mutable fields remain unchanged. Scope and ownership cannot change. Use isEnabled to enable or disable a rule. The authenticated caller supplies the audit identity.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `notification_rule_key` (string) — Notification rule key.
+- `update_notification_rule_details` (oci.aidataplatform_dp.models.UpdateNotificationRuleDetails) — Notification rule configuration.
+
+**Optional Parameters:**
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.NotificationRule
+
+**Response Fields:**
+- `key` (string) — Gets the key of this NotificationRule. Server-generated notification rule key.
+- `dataLakeId` (string) — Gets the data_lake_id of this NotificationRule. OCID of the data lake containing the rule.
+- `displayName` (string) — Gets the display_name of this NotificationRule. Nonblank display name, at most 255 UTF-8 bytes.
+- `ownerUserId` (string) — Gets the owner_user_id of this NotificationRule. Owner identity derived from the authenticated caller at creation.
+- `notificationType` (string) — Gets the notification_type of this NotificationRule. Notification category. Allowed values for this property are: "JOB", "USAGE", "THRESHOLD", "RESOURCE", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `audienceType` (string) — Gets the audience_type of this NotificationRule. Notification audience. ADMIN requires administrative authorization. Allowed values for this property are: "USER", "ADMIN", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `ruleDefinition` (oci.aidataplatform_dp.models.NotificationRuleDefinition) — Gets the rule_definition of this NotificationRule.
+- `destinationKeys` (list[str]) — Gets the destination_keys of this NotificationRule. References to configured destinations accessible to the caller under USER, WORKSPACE, or AIDP scope. Empty removes all destinations. Replaced in full on update. A referenced destination cannot be deleted, even when the rule is disabled.
+- `isEnabled` (boolean) — Gets the is_enabled of this NotificationRule. Whether the rule participates in notification matching. Defaults to true on creation.
+- `lifecycleState` (string) — Gets the lifecycle_state of this NotificationRule. Server-managed persistence state. Disabled rules remain ACTIVE. Allowed values for this property are: "ACTIVE", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `version` (number) — Gets the version of this NotificationRule. Optimistic-locking version. Required in update requests; stale values return 412.
+- `timeCreated` (datetime) — Gets the time_created of this NotificationRule. Creation timestamp in RFC 3339 format.
+- `timeUpdated` (datetime) — Gets the time_updated of this NotificationRule. Last modification timestamp in RFC 3339 format.
+
+**Optional Response Fields:**
+- `workspaceKey` (string) — Gets the workspace_key of this NotificationRule. Workspace scope. Omitted or null for data-lake-wide scope. Immutable after creation.
+- `description` (string) — Gets the description of this NotificationRule. Optional description, at most 1000 UTF-8 bytes. An empty string clears it on update.
+- `createdBy` (string) — Gets the created_by of this NotificationRule. Creating user identity assigned by the server.
+- `updatedBy` (string) — Gets the updated_by of this NotificationRule. Last updating user identity assigned by the server.
+
+**Return:** [Back to Notifications (NotificationsClient)](#notifications-notificationsclient) • [Top](#top)
 
 ## <a id="private-network-profile-privatenetworkprofileclient"></a>Private Network Profile (PrivateNetworkProfileClient)
 **Operations:**
@@ -5443,17 +6037,21 @@ Updates a role with the provided information.
 
 ## <a id="schema-schemaclient"></a>Schema (SchemaClient)
 **Operations:**
+- [`create_column_mask`](#create-column-mask)
 - [`create_data_table`](#create-data-table)
 - [`create_schema`](#create-schema)
 - [`create_table`](#create-table)
 - [`create_view`](#create-view)
+- [`delete_column_mask`](#delete-column-mask)
 - [`delete_schema`](#delete-schema)
 - [`delete_table`](#delete-table)
 - [`delete_view`](#delete-view)
 - [`generate_temp_file_upload_target`](#generate-temp-file-upload-target)
+- [`get_column_mask_by_column_name`](#get-column-mask-by-column-name)
 - [`get_schema`](#get-schema)
 - [`get_table`](#get-table)
 - [`get_view`](#get-view)
+- [`list_column_masks`](#list-column-masks)
 - [`list_schema_permissions`](#list-schema-permissions)
 - [`list_schemas`](#list-schemas)
 - [`list_table_permissions`](#list-table-permissions)
@@ -5468,9 +6066,30 @@ Updates a role with the provided information.
 - [`refresh_schema`](#refresh-schema)
 - [`refresh_table`](#refresh-table)
 - [`retrieve_par`](#retrieve-par)
+- [`update_column_mask`](#update-column-mask)
 - [`update_schema`](#update-schema)
 - [`update_table`](#update-table)
 - [`update_view`](#update-view)
+- [`validate_column_mask`](#validate-column-mask)
+
+### <a id="create-column-mask"></a>`create_column_mask`
+Creates a Phase One guided mask for a column on a managed or external Standard Catalog table. The authenticated caller must have ADMIN permission on the table. A separate Validate call is optional. The candidate is validated before the policy write. Success means Ranger acknowledged the policy write. Query engines may refresh their policies afterward.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `table_key` (string) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+- `create_column_mask_details` (oci.aidataplatform_dp.models.CreateColumnMaskDetails) — The column-mask candidate to validate and create.
+- `opc_retry_token` (string) — Identifies a request. Reuse the same token only when retrying the same request.
+
+**Optional Parameters:**
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type None
+
+**Return:** [Back to Schema (SchemaClient)](#schema-schemaclient) • [Top](#top)
 
 ### <a id="create-data-table"></a>`create_data_table`
 Creates a managed table with data loaded from a sample file.
@@ -5566,6 +6185,26 @@ Creates a view.
 
 **Return:** [Back to Schema (SchemaClient)](#schema-schemaclient) • [Top](#top)
 
+### <a id="delete-column-mask"></a>`delete_column_mask`
+Deletes the mask for the column selected by `columnName`. The caller must have table ADMIN and supply the current mask ETag. Success means Ranger acknowledged the policy deletion. Query engines may refresh their policies afterward.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `table_key` (string) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+- `column_name` (string) — The raw target column name after strict UTF-8 percent-decoding. The service canonicalizes the decoded name using the catalog's identifier rules and rejects duplicate, ambiguous, or malformed encodings.
+- `if_match` (string) — The ETag of the current column-mask resource for optimistic concurrency control.
+- `opc_retry_token` (string) — Identifies a request. Reuse the same token only when retrying the same request.
+
+**Optional Parameters:**
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type None
+
+**Return:** [Back to Schema (SchemaClient)](#schema-schemaclient) • [Top](#top)
+
 ### <a id="delete-schema"></a>`delete_schema`
 Deletes a schema.
 
@@ -5649,6 +6288,33 @@ Generates a URI for uploading a sample file to a temporary folder in a schema.
 
 **Return:** [Back to Schema (SchemaClient)](#schema-schemaclient) • [Top](#top)
 
+### <a id="get-column-mask-by-column-name"></a>`get_column_mask_by_column_name`
+Gets the stored column-mask definition selected by `columnName`. The caller must have table ADMIN to inspect the detailed masking policy.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `table_key` (string) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+- `column_name` (string) — The raw target column name after strict UTF-8 percent-decoding. The service canonicalizes the decoded name using the catalog's identifier rules and rejects duplicate, ambiguous, or malformed encodings.
+
+**Optional Parameters:**
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.ColumnMask
+
+**Response Fields:**
+- `key` (string) — Gets the key of this ColumnMask. The opaque, stable mask identity returned by the authoritative policy writer.
+- `displayName` (string) — Gets the display_name of this ColumnMask. A user-friendly name for the column mask.
+- `description` (string) — Gets the description of this ColumnMask. The purpose of the column mask.
+- `target` (oci.aidataplatform_dp.models.ColumnMaskTarget) — Gets the target of this ColumnMask.
+- `definition` (oci.aidataplatform_dp.models.MaskDefinition) — Gets the definition of this ColumnMask.
+- `authorizationCondition` (oci.aidataplatform_dp.models.ColumnMaskAuthorizationCondition) — Gets the authorization_condition of this ColumnMask.
+- `version` (number) — Gets the version of this ColumnMask. The authoritative policy version used for optimistic concurrency.
+
+**Return:** [Back to Schema (SchemaClient)](#schema-schemaclient) • [Top](#top)
+
 ### <a id="get-schema"></a>`get_schema`
 Returns detailed information about a specified schema.
 
@@ -5667,7 +6333,7 @@ Returns detailed information about a specified schema.
 **Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.Schema
 
 **Response Fields:**
-- `entityType` (string) — Gets the entity_type of this Schema. An enum to decide the type of the derived model. Allowed values for this property are: "ADW", "ALH", "STANDARD", "KAFKA_TOPIC", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `entityType` (string) — Gets the entity_type of this Schema. An enum to decide the type of the derived model. Allowed values for this property are: "ADW", "ALH", "STANDARD", "KAFKA_TOPIC", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DATABRICKS_UNITY_CATALOG", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 - `key` (string) — Gets the key of this Schema. The fully qualified name of the schema in the format <catalog_name>.<schema_name>.
 - `displayName` (string) — Gets the display_name of this Schema. Schema name.
 
@@ -5703,7 +6369,7 @@ Returns detailed information about a table.
 **Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.Table
 
 **Response Fields:**
-- `entityType` (string) — Gets the entity_type of this Table. An enum to decide the type of the derived model Allowed values for this property are: "ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `entityType` (string) — Gets the entity_type of this Table. An enum to decide the type of the derived model Allowed values for this property are: "ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DATABRICKS_UNITY_CATALOG", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 - `displayName` (string) — Gets the display_name of this Table. Table name.
 
 **Optional Response Fields:**
@@ -5760,6 +6426,28 @@ Returns information about a view.
 - `viewProperties` (list[oci.aidataplatform_dp.models.ViewProperty]) — Gets the view_properties of this View. View Properties.
 - `lifecycleState` (string) — Gets the lifecycle_state of this View. The state of the view. Allowed values for this property are: "ACTIVE", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 - `lifecycleStateDetails` (string) — Gets the lifecycle_state_details of this View. A message describing the current state in more detail. For example, it can be used to provide actionable information for a resource in Failed state.
+
+**Return:** [Back to Schema (SchemaClient)](#schema-schemaclient) • [Top](#top)
+
+### <a id="list-column-masks"></a>`list_column_masks`
+Lists stored column-mask summaries for a table. The caller must have table ADMIN.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `table_key` (string) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+
+**Optional Parameters:**
+- `limit` (number) — The maximum number of column masks returned in one page.
+- `page` (string) — For list pagination. The value of the opc-next-page response header from the previous "List" call. For important details about how pagination works, see `List Pagination`.  https://docs.cloud.oracle.com/iaas/Content/API/Concepts/usingapi.htm#nine
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.ColumnMaskCollection
+
+**Response Fields:**
+- `items` (list[oci.aidataplatform_dp.models.ColumnMaskSummary]) — Gets the items of this ColumnMaskCollection. Column-mask summaries in this page.
 
 **Return:** [Back to Schema (SchemaClient)](#schema-schemaclient) • [Top](#top)
 
@@ -5849,6 +6537,7 @@ Returns a list of tables in a schema.
 
 **Optional Parameters:**
 - `should_skip_ocid_translation` (boolean) — When true, skip user OCID translation and return raw OCIDs.
+- `should_skip_updated_time_check` (boolean) — When true, returns stored table metadata without checking the latest table update time. The returned timeUpdated may not reflect the latest data changes. When false or omitted, existing table metadata retrieval behavior is preserved.
 - `display_name` (string) — A filter to return only resources that match the given display name exactly.
 - `table_type` (string) — Filters the response by table type. When omitted, existing ListTables behavior is preserved. Allowed values are: "MANAGED", "EXTERNAL", "SYNONYM"
 - `limit` (number) — For list pagination. The maximum number of results per page, or items to return in a paginated "List" call. For important details about how pagination works, see `List Pagination`.  https://docs.cloud.oracle.com/iaas/Content/API/Concepts/usingapi.htm#nine
@@ -6064,13 +6753,14 @@ Refreshes a table through the crawler.
 **Return:** [Back to Schema (SchemaClient)](#schema-schemaclient) • [Top](#top)
 
 ### <a id="retrieve-par"></a>`retrieve_par`
-Retrieves PAR for the entities created.
+Retrieves a pre-authenticated request for an authorized table without column-level security or masking. Tables with either protection return 405, including for administrators and mask-exempt callers. If table protection cannot be verified, the request fails and no pre-authenticated request is created.
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
 - `table_key` (string) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
 
 **Optional Parameters:**
+- `should_skip_ocid_translation` (boolean) — When true, skip user OCID translation and return raw OCIDs.
 - `if_match` (string) — For optimistic concurrency control. In the PUT or DELETE call for a resource, set the `if-match` parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.
 - `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 - `should_update_recent` (boolean) — A flag to identify if the recent list should be updated.
@@ -6085,6 +6775,27 @@ Retrieves PAR for the entities created.
 - `tableKey` (string) — Gets the table_key of this ParDetails. The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
 - `timeExpires` (datetime) — Gets the time_expires of this ParDetails. The date and time the table was updated.
 - `parAccessType` (string) — Gets the par_access_type of this ParDetails. The operation that can be performed on this resource. Allowed values for this property are: "OBJECT_READ", "OBJECT_WRITE", "OBJECT_READ_WRITE", "ANY_OBJECT_WRITE", "ANY_OBJECT_READ", "ANY_OBJECT_READ_WRITE", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+
+**Return:** [Back to Schema (SchemaClient)](#schema-schemaclient) • [Top](#top)
+
+### <a id="update-column-mask"></a>`update_column_mask`
+Replaces the mask for the column selected by `columnName`. The caller must have table ADMIN and supply the current mask ETag. A separate Validate call is optional. The candidate is validated before the policy write. Success means Ranger acknowledged the policy write. Query engines may refresh their policies afterward.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `table_key` (string) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+- `column_name` (string) — The raw target column name after strict UTF-8 percent-decoding. The service canonicalizes the decoded name using the catalog's identifier rules and rejects duplicate, ambiguous, or malformed encodings.
+- `update_column_mask_details` (oci.aidataplatform_dp.models.UpdateColumnMaskDetails) — The complete mutable column-mask properties to validate and replace.
+- `if_match` (string) — The ETag of the current column-mask resource for optimistic concurrency control.
+- `opc_retry_token` (string) — Identifies a request. Reuse the same token only when retrying the same request.
+
+**Optional Parameters:**
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type None
 
 **Return:** [Back to Schema (SchemaClient)](#schema-schemaclient) • [Top](#top)
 
@@ -6107,7 +6818,7 @@ Updates a schema.
 **Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.Schema
 
 **Response Fields:**
-- `entityType` (string) — Gets the entity_type of this Schema. An enum to decide the type of the derived model. Allowed values for this property are: "ADW", "ALH", "STANDARD", "KAFKA_TOPIC", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+- `entityType` (string) — Gets the entity_type of this Schema. An enum to decide the type of the derived model. Allowed values for this property are: "ADW", "ALH", "STANDARD", "KAFKA_TOPIC", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DATABRICKS_UNITY_CATALOG", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 - `key` (string) — Gets the key of this Schema. The fully qualified name of the schema in the format <catalog_name>.<schema_name>.
 - `displayName` (string) — Gets the display_name of this Schema. Schema name.
 
@@ -6180,6 +6891,24 @@ Updates a view with given information.
 - `viewProperties` (list[oci.aidataplatform_dp.models.ViewProperty]) — Gets the view_properties of this View. View Properties.
 - `lifecycleState` (string) — Gets the lifecycle_state of this View. The state of the view. Allowed values for this property are: "ACTIVE", 'UNKNOWN_ENUM_VALUE'. Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 - `lifecycleStateDetails` (string) — Gets the lifecycle_state_details of this View. A message describing the current state in more detail. For example, it can be used to provide actionable information for a resource in Failed state.
+
+**Return:** [Back to Schema (SchemaClient)](#schema-schemaclient) • [Top](#top)
+
+### <a id="validate-column-mask"></a>`validate_column_mask`
+Validates a Phase One guided full or partial mask. Validation does not read target-table data and requires table ADMIN, not SELECT. Create and Update also validate the candidate before writing.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `table_key` (string) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+- `validate_column_mask_details` (oci.aidataplatform_dp.models.ValidateColumnMaskDetails) — The prospective guided mask to validate.
+
+**Optional Parameters:**
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type None
 
 **Return:** [Back to Schema (SchemaClient)](#schema-schemaclient) • [Top](#top)
 
@@ -6320,7 +7049,9 @@ Updates a view with given information.
 - [`delete_file`](#delete-file)
 - [`delete_volume`](#delete-volume)
 - [`download_file`](#download-file)
+- [`download_file_by_path`](#download-file-by-path)
 - [`download_file_with_par`](#download-file-with-par)
+- [`download_file_with_par_by_path`](#download-file-with-par-by-path)
 - [`get_volume`](#get-volume)
 - [`list_files`](#list-files)
 - [`list_volume_permissions`](#list-volume-permissions)
@@ -6332,6 +7063,7 @@ Updates a view with given information.
 - [`upload_and_extract_volume_zip`](#upload-and-extract-volume-zip)
 - [`upload_file`](#upload-file)
 - [`upload_file_with_par`](#upload-file-with-par)
+- [`upload_file_with_par_by_path`](#upload-file-with-par-by-path)
 - [`zip_and_download_volume_folder`](#zip-and-download-volume-folder)
 
 ### <a id="create-volume"></a>`create_volume`
@@ -6446,6 +7178,25 @@ Downloads a file from a volume.
 
 **Return:** [Back to Volume (VolumeClient)](#volume-volumeclient) • [Top](#top)
 
+### <a id="download-file-by-path"></a>`download_file_by_path`
+Downloads a file from a volume.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `volume_key` (string) — The key of the volume.
+- `download_file_by_path_details` (oci.aidataplatform_dp.models.DownloadFileByPathDetails) — Required Unicode download path in the JSON body.
+
+**Optional Parameters:**
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `should_update_recent` (boolean) — A flag to identify if the recent list should be updated.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type stream
+
+**Return:** [Back to Volume (VolumeClient)](#volume-volumeclient) • [Top](#top)
+
 ### <a id="download-file-with-par"></a>`download_file_with_par`
 provide the par info for downloading the file for given path.
 
@@ -6453,6 +7204,40 @@ provide the par info for downloading the file for given path.
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
 - `volume_key` (string) — The key of the volume.
 - `path` (string) — The absolute path of the file or folder
+
+**Optional Parameters:**
+- `should_generate_new_par` (boolean) — Flag to toggle to generate short living par
+- `opc_retry_token` (string) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.DownloadFileWithParResult
+
+**Response Fields:**
+- `eTag` (string) — Gets the e_tag of this DownloadFileWithParResult. Etag after creating or closing a file.
+- `locationUri` (string) — Gets the location_uri of this DownloadFileWithParResult. The object storage URI which has bucket and namespace information.
+- `size` (number) — Gets the size of this DownloadFileWithParResult. File size in bytes.
+
+**Optional Response Fields:**
+- `parUrl` (string) — Gets the par_url of this DownloadFileWithParResult. String representing the PAR URL.
+- `createdBy` (string) — Gets the created_by of this DownloadFileWithParResult. The user who created the file.
+- `updatedBy` (string) — Gets the updated_by of this DownloadFileWithParResult. The user who last updated the file.
+- `createdTime` (string) — Gets the created_time of this DownloadFileWithParResult. The time at which the file was created.
+- `updatedTime` (string) — Gets the updated_time of this DownloadFileWithParResult. The last modified time of the file.
+- `description` (string) — Gets the description of this DownloadFileWithParResult. The file description.
+- `systemTags` (dict(str, dict(str, object))) — Gets the system_tags of this DownloadFileWithParResult. System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud": {"free-tier-retained": "true"}}`
+
+**Return:** [Back to Volume (VolumeClient)](#volume-volumeclient) • [Top](#top)
+
+### <a id="download-file-with-par-by-path"></a>`download_file_with_par_by_path`
+provide the par info for downloading the file for given path.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `volume_key` (string) — The key of the volume.
+- `download_file_by_path_details` (oci.aidataplatform_dp.models.DownloadFileByPathDetails) — Required Unicode download path in the JSON body.
 
 **Optional Parameters:**
 - `should_generate_new_par` (boolean) — Flag to toggle to generate short living par
@@ -6748,13 +7533,50 @@ Uploads a file to volume. If the file already exists, it is updated.
 **Return:** [Back to Volume (VolumeClient)](#volume-volumeclient) • [Top](#top)
 
 ### <a id="upload-file-with-par"></a>`upload_file_with_par`
-Uploads a volume file by generating PAR. If file exists, then it will be updated.
+Uploads a volume file by generating PAR. If file exists, then it will be updated. Supply the absolute file path in the path header.
 
 **Required Parameters:**
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
 - `volume_key` (string) — The key of the volume.
 - `upload_file_with_par_details` (oci.aidataplatform_dp.models.UploadFileWithParDetails) — Contents of the file to upload.
 - `path` (string) — The absolute path of the file or folder
+
+**Optional Parameters:**
+- `is_overwrite` (boolean) — A boolean which decides if overwrite is allowed
+- `should_generate_new_par` (boolean) — Flag to toggle to generate short living par
+- `should_create_recursively` (boolean) — A boolean which decides if parent directories should be created recursively during upload.
+- `should_update_recent` (boolean) — A flag to identify if the recent list should be updated.
+- `opc_retry_token` (string) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.UploadFileWithParResult
+
+**Response Fields:**
+- `eTag` (string) — Gets the e_tag of this UploadFileWithParResult. Etag after creating or closing a file.
+- `locationUri` (string) — Gets the location_uri of this UploadFileWithParResult. The object storage URI which has bucket and namespace information.
+
+**Optional Response Fields:**
+- `parUrl` (string) — Gets the par_url of this UploadFileWithParResult. String representing the PAR URL.
+- `size` (number) — Gets the size of this UploadFileWithParResult. File size in bytes.
+- `createdBy` (string) — Gets the created_by of this UploadFileWithParResult. The user who created the file.
+- `updatedBy` (string) — Gets the updated_by of this UploadFileWithParResult. The user who last updated the file.
+- `createdTime` (string) — Gets the created_time of this UploadFileWithParResult. The time at which the file was created.
+- `updatedTime` (string) — Gets the updated_time of this UploadFileWithParResult. The last modified time of the file.
+- `description` (string) — Gets the description of this UploadFileWithParResult. The file description.
+- `systemTags` (dict(str, dict(str, object))) — Gets the system_tags of this UploadFileWithParResult. System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud": {"free-tier-retained": "true"}}`
+
+**Return:** [Back to Volume (VolumeClient)](#volume-volumeclient) • [Top](#top)
+
+### <a id="upload-file-with-par-by-path"></a>`upload_file_with_par_by_path`
+Uploads a volume file by generating PAR. If file exists, then it will be updated. Supply the absolute Unicode file path in the required JSON body path property.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `volume_key` (string) — The key of the volume.
+- `upload_file_with_par_by_path_details` (oci.aidataplatform_dp.models.UploadFileWithParByPathDetails) — Contents of the file to upload.
 
 **Optional Parameters:**
 - `is_overwrite` (boolean) — A boolean which decides if overwrite is allowed
@@ -6867,6 +7689,7 @@ Cancels a job run.
 - `maxConcurrentRuns` (number) — Gets the max_concurrent_runs of this JobRun. Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000.
 - `gitConfig` (oci.aidataplatform_dp.models.GitConfig) — Gets the git_config of this JobRun.
 - `queue` (oci.aidataplatform_dp.models.Queue) — Gets the queue of this JobRun.
+- `isJobRunQueuingEnabled` (boolean) — Gets the is_job_run_queuing_enabled of this JobRun. Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false.
 - `originalAttemptRunId` (string) — Gets the original_attempt_run_id of this JobRun. The OCID of the job.
 - `state` (oci.aidataplatform_dp.models.State) — Gets the state of this JobRun.
 - `schedule` (oci.aidataplatform_dp.models.Schedule) — Gets the schedule of this JobRun.
@@ -6951,6 +7774,7 @@ Creates a job.
 - `maxConcurrentRuns` (number) — Gets the max_concurrent_runs of this Job. Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000.
 - `gitConfig` (oci.aidataplatform_dp.models.GitConfig) — Gets the git_config of this Job.
 - `queue` (oci.aidataplatform_dp.models.Queue) — Gets the queue of this Job.
+- `isJobRunQueuingEnabled` (boolean) — Gets the is_job_run_queuing_enabled of this Job. Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs. Existing jobs with a missing or null setting remain disabled until explicitly enabled. Independent of task queueing on compute throttling configured by queue.isEnabled.
 - `path` (string) — Gets the path of this Job. The path to store the job definition in.
 - `jobClusters` (list[oci.aidataplatform_dp.models.JobCluster]) — Gets the job_clusters of this Job. List of job cluster configurations.
 - `tasks` (list[oci.aidataplatform_dp.models.Task]) — Gets the tasks of this Job. List of tasks in a job.
@@ -6995,6 +7819,7 @@ Creates a job run.
 - `maxConcurrentRuns` (number) — Gets the max_concurrent_runs of this JobRun. Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000.
 - `gitConfig` (oci.aidataplatform_dp.models.GitConfig) — Gets the git_config of this JobRun.
 - `queue` (oci.aidataplatform_dp.models.Queue) — Gets the queue of this JobRun.
+- `isJobRunQueuingEnabled` (boolean) — Gets the is_job_run_queuing_enabled of this JobRun. Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false.
 - `originalAttemptRunId` (string) — Gets the original_attempt_run_id of this JobRun. The OCID of the job.
 - `state` (oci.aidataplatform_dp.models.State) — Gets the state of this JobRun.
 - `schedule` (oci.aidataplatform_dp.models.Schedule) — Gets the schedule of this JobRun.
@@ -7153,6 +7978,7 @@ Returns detailed information about a given job.
 - `maxConcurrentRuns` (number) — Gets the max_concurrent_runs of this Job. Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000.
 - `gitConfig` (oci.aidataplatform_dp.models.GitConfig) — Gets the git_config of this Job.
 - `queue` (oci.aidataplatform_dp.models.Queue) — Gets the queue of this Job.
+- `isJobRunQueuingEnabled` (boolean) — Gets the is_job_run_queuing_enabled of this Job. Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs. Existing jobs with a missing or null setting remain disabled until explicitly enabled. Independent of task queueing on compute throttling configured by queue.isEnabled.
 - `path` (string) — Gets the path of this Job. The path to store the job definition in.
 - `jobClusters` (list[oci.aidataplatform_dp.models.JobCluster]) — Gets the job_clusters of this Job. List of job cluster configurations.
 - `tasks` (list[oci.aidataplatform_dp.models.Task]) — Gets the tasks of this Job. List of tasks in a job.
@@ -7198,6 +8024,7 @@ Returns detailed information about a given job run.
 - `maxConcurrentRuns` (number) — Gets the max_concurrent_runs of this JobRun. Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000.
 - `gitConfig` (oci.aidataplatform_dp.models.GitConfig) — Gets the git_config of this JobRun.
 - `queue` (oci.aidataplatform_dp.models.Queue) — Gets the queue of this JobRun.
+- `isJobRunQueuingEnabled` (boolean) — Gets the is_job_run_queuing_enabled of this JobRun. Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false.
 - `originalAttemptRunId` (string) — Gets the original_attempt_run_id of this JobRun. The OCID of the job.
 - `state` (oci.aidataplatform_dp.models.State) — Gets the state of this JobRun.
 - `schedule` (oci.aidataplatform_dp.models.Schedule) — Gets the schedule of this JobRun.
@@ -7497,6 +8324,7 @@ Repairs and reruns a root job run. Nested job runs can be repaired only through 
 - `maxConcurrentRuns` (number) — Gets the max_concurrent_runs of this JobRun. Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000.
 - `gitConfig` (oci.aidataplatform_dp.models.GitConfig) — Gets the git_config of this JobRun.
 - `queue` (oci.aidataplatform_dp.models.Queue) — Gets the queue of this JobRun.
+- `isJobRunQueuingEnabled` (boolean) — Gets the is_job_run_queuing_enabled of this JobRun. Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false.
 - `originalAttemptRunId` (string) — Gets the original_attempt_run_id of this JobRun. The OCID of the job.
 - `state` (oci.aidataplatform_dp.models.State) — Gets the state of this JobRun.
 - `schedule` (oci.aidataplatform_dp.models.Schedule) — Gets the schedule of this JobRun.
@@ -7562,6 +8390,7 @@ Updates details for a job.
 - `maxConcurrentRuns` (number) — Gets the max_concurrent_runs of this Job. Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000.
 - `gitConfig` (oci.aidataplatform_dp.models.GitConfig) — Gets the git_config of this Job.
 - `queue` (oci.aidataplatform_dp.models.Queue) — Gets the queue of this Job.
+- `isJobRunQueuingEnabled` (boolean) — Gets the is_job_run_queuing_enabled of this Job. Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs. Existing jobs with a missing or null setting remain disabled until explicitly enabled. Independent of task queueing on compute throttling configured by queue.isEnabled.
 - `path` (string) — Gets the path of this Job. The path to store the job definition in.
 - `jobClusters` (list[oci.aidataplatform_dp.models.JobCluster]) — Gets the job_clusters of this Job. List of job cluster configurations.
 - `tasks` (list[oci.aidataplatform_dp.models.Task]) — Gets the tasks of this Job. List of tasks in a job.
@@ -7921,6 +8750,7 @@ Updates the status of a workspace.
 - [`create_workspace_object`](#create-workspace-object)
 - [`delete_workspace_object`](#delete-workspace-object)
 - [`download_workspace_object_with_par`](#download-workspace-object-with-par)
+- [`download_workspace_object_with_par_by_path`](#download-workspace-object-with-par-by-path)
 - [`get_workspace_object`](#get-workspace-object)
 - [`head_workspace_object`](#head-workspace-object)
 - [`list_workspace_object_permissions`](#list-workspace-object-permissions)
@@ -7931,6 +8761,7 @@ Updates the status of a workspace.
 - [`update_workspace_object`](#update-workspace-object)
 - [`upload_and_extract_workspace_zip`](#upload-and-extract-workspace-zip)
 - [`upload_workspace_object_with_par`](#upload-workspace-object-with-par)
+- [`upload_workspace_object_with_par_by_path`](#upload-workspace-object-with-par-by-path)
 - [`zip_and_download_workspace_folder`](#zip-and-download-workspace-folder)
 
 ### <a id="copy-workspace-object"></a>`copy_workspace_object`
@@ -8017,6 +8848,42 @@ Downloads a workspace file by providing the PAR info for downloading the file fo
 - `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
 - `workspace_key` (string) — The key of the Workspace
 - `path` (string) — The absolute path of the file or folder
+
+**Optional Parameters:**
+- `should_generate_new_par` (boolean) — Flag to toggle to generate short living par
+- `opc_retry_token` (string) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `type` (string) — The type of workspace object.
+- `should_update_recent` (boolean) — A flag to identify if the recent list should be updated.
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.DownloadFileWithParResult
+
+**Response Fields:**
+- `eTag` (string) — Gets the e_tag of this DownloadFileWithParResult. Etag after creating or closing a file.
+- `locationUri` (string) — Gets the location_uri of this DownloadFileWithParResult. The object storage URI which has bucket and namespace information.
+- `size` (number) — Gets the size of this DownloadFileWithParResult. File size in bytes.
+
+**Optional Response Fields:**
+- `parUrl` (string) — Gets the par_url of this DownloadFileWithParResult. String representing the PAR URL.
+- `createdBy` (string) — Gets the created_by of this DownloadFileWithParResult. The user who created the file.
+- `updatedBy` (string) — Gets the updated_by of this DownloadFileWithParResult. The user who last updated the file.
+- `createdTime` (string) — Gets the created_time of this DownloadFileWithParResult. The time at which the file was created.
+- `updatedTime` (string) — Gets the updated_time of this DownloadFileWithParResult. The last modified time of the file.
+- `description` (string) — Gets the description of this DownloadFileWithParResult. The file description.
+- `systemTags` (dict(str, dict(str, object))) — Gets the system_tags of this DownloadFileWithParResult. System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud": {"free-tier-retained": "true"}}`
+
+**Return:** [Back to Workspace Object (WorkspaceObjectClient)](#workspace-object-workspaceobjectclient) • [Top](#top)
+
+### <a id="download-workspace-object-with-par-by-path"></a>`download_workspace_object_with_par_by_path`
+Downloads a workspace file by providing the PAR info for downloading the file for given path.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `workspace_key` (string) — The key of the Workspace
+- `download_file_by_path_details` (oci.aidataplatform_dp.models.DownloadFileByPathDetails) — Required Unicode download path in the JSON body.
 
 **Optional Parameters:**
 - `should_generate_new_par` (boolean) — Flag to toggle to generate short living par
@@ -8281,6 +9148,45 @@ Creates a workspace file by generating PAR or updates the metadata by close file
 - `workspace_key` (string) — The key of the Workspace
 - `upload_file_with_par_details` (oci.aidataplatform_dp.models.UploadFileWithParDetails) — Contents of the file to upload.
 - `path` (string) — The absolute path of the file or folder
+
+**Optional Parameters:**
+- `is_overwrite` (boolean) — A boolean which decides if overwrite is allowed
+- `should_generate_new_par` (boolean) — Flag to toggle to generate short living par
+- `should_create_recursively` (boolean) — A boolean which decides if parent directories should be created recursively during upload.
+- `should_update_recent` (boolean) — A flag to identify if the recent list should be updated.
+- `opc_retry_token` (string) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opc_request_id` (string) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `type` (string) — The type of workspace object.
+- `object_description` (string) — The description of the workspace object
+- `retry_strategy` (obj) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allow_control_chars` (boolean) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enable_strict_url_encoding` (boolean) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `oci.response.Response` — A oci.response.Response object with data of type oci.aidataplatform_dp.models.UploadFileWithParResult
+
+**Response Fields:**
+- `eTag` (string) — Gets the e_tag of this UploadFileWithParResult. Etag after creating or closing a file.
+- `locationUri` (string) — Gets the location_uri of this UploadFileWithParResult. The object storage URI which has bucket and namespace information.
+
+**Optional Response Fields:**
+- `parUrl` (string) — Gets the par_url of this UploadFileWithParResult. String representing the PAR URL.
+- `size` (number) — Gets the size of this UploadFileWithParResult. File size in bytes.
+- `createdBy` (string) — Gets the created_by of this UploadFileWithParResult. The user who created the file.
+- `updatedBy` (string) — Gets the updated_by of this UploadFileWithParResult. The user who last updated the file.
+- `createdTime` (string) — Gets the created_time of this UploadFileWithParResult. The time at which the file was created.
+- `updatedTime` (string) — Gets the updated_time of this UploadFileWithParResult. The last modified time of the file.
+- `description` (string) — Gets the description of this UploadFileWithParResult. The file description.
+- `systemTags` (dict(str, dict(str, object))) — Gets the system_tags of this UploadFileWithParResult. System tags for this resource. Each key is predefined and scoped to a namespace. Example: `{"orcl-cloud": {"free-tier-retained": "true"}}`
+
+**Return:** [Back to Workspace Object (WorkspaceObjectClient)](#workspace-object-workspaceobjectclient) • [Top](#top)
+
+### <a id="upload-workspace-object-with-par-by-path"></a>`upload_workspace_object_with_par_by_path`
+Creates a workspace file by generating PAR or updates the metadata by close file. If file exists, then it will be updated.
+
+**Required Parameters:**
+- `ai_data_platform_id` (string) — The `OCID` of the AI Data Platform (Data Lake) instance.  https://docs.cloud.oracle.com/iaas/Content/General/Concepts/identifiers.htm
+- `workspace_key` (string) — The key of the Workspace
+- `upload_file_with_par_by_path_details` (oci.aidataplatform_dp.models.UploadFileWithParByPathDetails) — Contents of the file to upload.
 
 **Optional Parameters:**
 - `is_overwrite` (boolean) — A boolean which decides if overwrite is allowed

@@ -109,6 +109,19 @@ public interface WorkspaceObjectAsync extends AutoCloseable {
     java.util.concurrent.Future<DownloadWorkspaceObjectWithParResponse> downloadWorkspaceObjectWithPar(DownloadWorkspaceObjectWithParRequest request, com.oracle.bmc.responses.AsyncHandler<DownloadWorkspaceObjectWithParRequest, DownloadWorkspaceObjectWithParResponse> handler);
     
     /**
+     * Downloads a workspace file by providing the PAR info for downloading the file for given path.
+* 
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<DownloadWorkspaceObjectWithParByPathResponse> downloadWorkspaceObjectWithParByPath(DownloadWorkspaceObjectWithParByPathRequest request, com.oracle.bmc.responses.AsyncHandler<DownloadWorkspaceObjectWithParByPathRequest, DownloadWorkspaceObjectWithParByPathResponse> handler);
+    
+    /**
      * Returns detailed information about a workspace object.
      * 
      * @param request The request object containing the details to send
@@ -233,6 +246,19 @@ public interface WorkspaceObjectAsync extends AutoCloseable {
      *         both places as the underlying stream may only be consumed once.
      */
     java.util.concurrent.Future<UploadWorkspaceObjectWithParResponse> uploadWorkspaceObjectWithPar(UploadWorkspaceObjectWithParRequest request, com.oracle.bmc.responses.AsyncHandler<UploadWorkspaceObjectWithParRequest, UploadWorkspaceObjectWithParResponse> handler);
+    
+    /**
+     * Creates a workspace file by generating PAR or updates the metadata by close file. If file exists, then it will be updated.
+* 
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<UploadWorkspaceObjectWithParByPathResponse> uploadWorkspaceObjectWithParByPath(UploadWorkspaceObjectWithParByPathRequest request, com.oracle.bmc.responses.AsyncHandler<UploadWorkspaceObjectWithParByPathRequest, UploadWorkspaceObjectWithParByPathResponse> handler);
     
     /**
      * Starts asynchronous creation of a ZIP archive for a workspace folder. The response includes a PAR URL for downloading the archive after the operation succeeds.

@@ -5,7 +5,7 @@ package com.oracle.aidataplatform.dp.model;
 
 
 /**
- * Summary of the most recent completed bundle deployment.
+ * Summary of the most recent bundle deployment.
 * 
 **/
 @jakarta.annotation.Generated(value = "OracleSDKGenerator", comments = "API Version: 20260430")
@@ -45,14 +45,14 @@ public Builder status(Status status) {
     return this;
 }
             /**
-     * The deployment start time
+     * Operation start time when known; omitted when no operation has started.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("timeStarted")
 private java.util.Date timeStarted;
 
         /**
-         * The deployment start time
+         * Operation start time when known; omitted when no operation has started.
          * @param timeStarted the value to set
          * @return this builder
          **/
@@ -63,14 +63,14 @@ public Builder timeStarted(java.util.Date timeStarted) {
     return this;
 }
             /**
-     * The deployment end time
+     * Operation completion time when known; omitted until the operation finishes.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("timeCompleted")
 private java.util.Date timeCompleted;
 
         /**
-         * The deployment end time
+         * Operation completion time when known; omitted until the operation finishes.
          * @param timeCompleted the value to set
          * @return this builder
          **/
@@ -229,14 +229,14 @@ return this;
 
 
         /**
-     * The deployment start time
+     * Operation start time when known; omitted when no operation has started.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("timeStarted")
     private final java.util.Date timeStarted;
 
         /**
-     * The deployment start time
+     * Operation start time when known; omitted when no operation has started.
      * @return the value
      **/
     
@@ -246,14 +246,14 @@ return this;
 
 
         /**
-     * The deployment end time
+     * Operation completion time when known; omitted until the operation finishes.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("timeCompleted")
     private final java.util.Date timeCompleted;
 
         /**
-     * The deployment end time
+     * Operation completion time when known; omitted until the operation finishes.
      * @return the value
      **/
     

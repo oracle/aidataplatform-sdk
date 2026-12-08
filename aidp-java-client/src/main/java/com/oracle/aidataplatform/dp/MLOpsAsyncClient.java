@@ -647,6 +647,40 @@ return clientCall(request, DeleteRegisteredModelTagResponse::builder)
 
     @Override
     
+    public java.util.concurrent.Future<ExportAllModelDeploymentInferencesResponse> exportAllModelDeploymentInferences(ExportAllModelDeploymentInferencesRequest request, final com.oracle.bmc.responses.AsyncHandler<ExportAllModelDeploymentInferencesRequest, ExportAllModelDeploymentInferencesResponse> handler) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getDeploymentId(), "deploymentId must not be blank");
+        Objects.requireNonNull(request.getExportAllInferenceInvocationsDetails(), "exportAllInferenceInvocationsDetails is required");
+        
+
+
+return clientCall(request, ExportAllModelDeploymentInferencesResponse::builder)
+        .logger(LOG, "exportAllModelDeploymentInferences")
+        .serviceDetails("MLOps", "ExportAllModelDeploymentInferences", "")
+        .method(com.oracle.bmc.http.client.Method.POST)
+        .requestBuilder(ExportAllModelDeploymentInferencesRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("mlops").appendPathParam("api").appendPathParam("2.0").appendPathParam("model-deployments").appendPathParam(request.getDeploymentId()).appendPathParam("monitoring").appendPathParam("inferences").appendPathParam("actions").appendPathParam("export-all")
+        .accept("application/json")
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        
+        .hasBody()
+                .handleResponseHeaderString("aidp-async-operation-key", 
+            ExportAllModelDeploymentInferencesResponse.Builder::aidpAsyncOperationKey)
+                .handleResponseHeaderString("opc-request-id", 
+            ExportAllModelDeploymentInferencesResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("aidp-export-destination", 
+            ExportAllModelDeploymentInferencesResponse.Builder::aidpExportDestination)
+.callAsync(handler);
+    }
+
+    @Override
+    
     public java.util.concurrent.Future<ExportModelDeploymentInferencesResponse> exportModelDeploymentInferences(ExportModelDeploymentInferencesRequest request, final com.oracle.bmc.responses.AsyncHandler<ExportModelDeploymentInferencesRequest, ExportModelDeploymentInferencesResponse> handler) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");

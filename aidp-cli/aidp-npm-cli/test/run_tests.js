@@ -21,6 +21,15 @@ const manifestJson = require("../dist/operation_manifest.json");
 const packageRoot = path.resolve(__dirname, "..");
 
 const generatorSource = fs.readFileSync(path.join(packageRoot, "scripts", "generate_manifest.js"), "utf8");
+const manifestGenerator = require("../scripts/generate_manifest");
+assert.strictEqual(manifestGenerator.shortCommandName("bundle", "archive-bundle"), "archive");
+assert.strictEqual(manifestGenerator.shortCommandName("agent", "archive-agent"), "archive-agent");
+const conflictingCommands = [
+  { name: "archive-bundle", sdkMethodName: "archiveBundle" },
+  { name: "archive", sdkMethodName: "archive" }
+];
+manifestGenerator.applyShortCommandNames("bundle", conflictingCommands);
+assert.deepStrictEqual(conflictingCommands.map((command) => command.name), ["archive-bundle", "archive"]);
 assert.ok(!generatorSource.includes("api.public"));
 assert.ok(!generatorSource.includes('require("yaml")'));
 
@@ -46,7 +55,76 @@ const mlops = discovery.findCommandGroup(manifest, "mlops");
 assert.ok(mlops);
 assert.ok(manifest.commandGroups.some((group) => group.name === "mlops"));
 assert.ok(!manifest.commandGroups.some((group) => group.name === "ml-ops"));
-assert.ok(discovery.findCommandGroup(manifest, "bundle"));
+const bundle = discovery.findCommandGroup(manifest, "bundle");
+assert.ok(bundle);
+for (const verb of ["publish", "sync"]) {
+  assert.strictEqual(discovery.findCommand(bundle, verb + "-bundle"), discovery.findCommand(bundle, verb));
+}
+const workspaceBundleActions = {
+  "create-action": "createBundle",
+  "deploy-action": "deployBundle",
+  "fetch-deployment-status-action": "getBundleDeploymentStatus",
+  "fetch-publish-status-action": "getBundlePublishStatus",
+  "publish-bundle-action": "publishBundle",
+  "purge-action": "purgeBundle",
+  "sync-bundle-action": "syncBundle"
+};
+assert.deepStrictEqual(bundle.commands.map((c) => c.name).sort(), [
+  "create", "delete", "get", "get-publish-status", "list", "publish", "purge",
+  "sync", "update",
+  ...Object.keys(workspaceBundleActions)
+].sort());
+const workspaceRoot = "/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}";
+const bundleRoot = workspaceRoot + "/bundles";
+for (const command of bundle.commands) {
+  assert.ok(!command.fields.some((field) => field.cliName === "if-match"), command.name);
+  if (workspaceBundleActions[command.name]) {
+    assert.strictEqual(command.path, workspaceRoot + "/actions/" + workspaceBundleActions[command.name]);
+    assert.strictEqual(command.httpMethod, "POST");
+    assert.ok(command.description.startsWith("(Deprecated)"), command.name);
+    assert.ok(!command.fields.some((field) => field.name === "bundleKey"), command.name);
+    const bodyField = command.fields.find((field) => field.in === "body");
+    assert.ok(bodyField && bodyField.required, command.name);
+    const body = { path: "/Workspace/team/demo" };
+    if (command.name === "create-action") {
+      Object.assign(body, { path: "/Workspace/team", name: "demo", bundledResources: [] });
+    }
+    const invocation = commandArgs.parseCommandOptions(bundle, command, [
+      "workspace", "--instance-id", "ocid1.test", "--body", JSON.stringify(body)
+    ], args.parseGlobalOptions([]).globals);
+    assert.deepStrictEqual(invocation.request[bodyField.name], body);
+    assert.ok(!("bundleKey" in invocation.request));
+  } else if (["create", "list"].includes(command.name)) {
+    assert.strictEqual(command.path, bundleRoot);
+  } else {
+    assert.ok(command.path.startsWith(bundleRoot + "/{bundleKey}"), command.name);
+    assert.ok(command.fields.some((field) => field.name === "bundleKey" && field.required), command.name);
+  }
+}
+for (const legacy of ["deploy", "publish-action", "sync-action"]) {
+  assert.ok(!discovery.findCommand(bundle, legacy), legacy);
+}
+const agent = discovery.findCommandGroup(manifest, "agent");
+assert.ok(discovery.findCommand(agent, "validate-agent"));
+assert.ok(!agent.commands.some((command) => command.name === "validate"));
+const createBundle = discovery.findCommand(bundle, "create");
+assert.strictEqual(createBundle.httpMethod, "POST");
+const bundleInvocation = commandArgs.parseCommandOptions(bundle, createBundle, [
+  "workspace", "--instance-id", "ocid1.test", "--body",
+  '{"name":"bundle","path":"/Workspace/git","bundledResources":[{"resourceType":"JOB","resourceKey":"job"}]}'
+], args.parseGlobalOptions([]).globals);
+assert.strictEqual(bundleInvocation.request.workspaceKey, "workspace");
+assert.strictEqual(bundleInvocation.request.aiDataPlatformId, "ocid1.test");
+assert.strictEqual(bundleInvocation.request.createBundleDetails.bundledResources[0].resourceKey, "job");
+for (const action of ["resolve-variables", "set-variables", "set-target-name"]) {
+  assert.ok(!discovery.findCommand(bundle, action), action);
+  assert.ok(!discovery.findCommand(bundle, action + "-action"), action);
+}
+for (const name of ["publish", "purge", "sync", "delete"]) {
+  assert.throws(() => commandArgs.parseCommandOptions(bundle, discovery.findCommand(bundle, name), [
+    "workspace", "bundle", "--instance-id", "ocid1.test", "--if-match", "stale"
+  ], args.parseGlobalOptions([]).globals));
+}
 assert.ok(discovery.findCommandGroup(manifest, "cluster"));
 const notebook = discovery.findCommandGroup(manifest, "notebook");
 assert.ok(notebook);

@@ -12,6 +12,10 @@ export interface OntologyGraphPreviewEdge {
     'label': string;
     'sourceId': string;
     'targetId': string;
+    /**
+    * Canonical full IRI of the asserted predicate or object property; omitted when unavailable in legacy graph data.
+    */
+    'propertyIri'?: string;
 
 }
 
@@ -21,9 +25,11 @@ export namespace OntologyGraphPreviewEdge {
 
 
 
+
     export function getJsonObj(obj: OntologyGraphPreviewEdge): object {
         const jsonObj = {...obj, ...{
             
+
 
 
 
@@ -38,6 +44,7 @@ export namespace OntologyGraphPreviewEdge {
     export function getDeserializedJsonObj(obj: OntologyGraphPreviewEdge): object {
         const jsonObj = {...obj, ...{
             
+
 
 
 

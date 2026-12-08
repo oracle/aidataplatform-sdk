@@ -58,8 +58,7 @@ public interface DataLineageAsync extends AutoCloseable {
     void useRealmSpecificEndpointTemplate(boolean realmSpecificEndpointTemplateEnabled);
 
     /**
-     * (Preview) Returns complete lineage for the provided anchor node in CSV format.
-* 
+     * (Preview) Deletes a lineage import asynchronously.
      * 
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.
@@ -68,7 +67,7 @@ public interface DataLineageAsync extends AutoCloseable {
      *         types of responses (like java.io.InputStream) may not be able to be read in 
      *         both places as the underlying stream may only be consumed once.
      */
-    java.util.concurrent.Future<ExportLineageResponse> exportLineage(ExportLineageRequest request, com.oracle.bmc.responses.AsyncHandler<ExportLineageRequest, ExportLineageResponse> handler);
+    java.util.concurrent.Future<DeleteLineageImportResponse> deleteLineageImport(DeleteLineageImportRequest request, com.oracle.bmc.responses.AsyncHandler<DeleteLineageImportRequest, DeleteLineageImportResponse> handler);
     
     /**
      * (Preview) Returns lineage for a given entity object.
@@ -81,5 +80,69 @@ public interface DataLineageAsync extends AutoCloseable {
      *         both places as the underlying stream may only be consumed once.
      */
     java.util.concurrent.Future<FetchEntityLineageResponse> fetchEntityLineage(FetchEntityLineageRequest request, com.oracle.bmc.responses.AsyncHandler<FetchEntityLineageRequest, FetchEntityLineageResponse> handler);
+    
+    /**
+     * (Preview) Gets a lineage import by identifier.
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<GetLineageImportResponse> getLineageImport(GetLineageImportRequest request, com.oracle.bmc.responses.AsyncHandler<GetLineageImportRequest, GetLineageImportResponse> handler);
+    
+    /**
+     * (Preview) Asynchronously imports lineage of the specified payload type. Currently, `OPEN_LINEAGE_RUN_EVENT` is supported.
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<ImportLineageResponse> importLineage(ImportLineageRequest request, com.oracle.bmc.responses.AsyncHandler<ImportLineageRequest, ImportLineageResponse> handler);
+    
+    /**
+     * (Preview) Lists diagnostic logs associated with a lineage import.
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<ListLineageImportLogsResponse> listLineageImportLogs(ListLineageImportLogsRequest request, com.oracle.bmc.responses.AsyncHandler<ListLineageImportLogsRequest, ListLineageImportLogsResponse> handler);
+    
+    /**
+     * (Preview) Lists OpenLineage run events associated with a lineage import.
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<ListLineageImportRunEventsResponse> listLineageImportRunEvents(ListLineageImportRunEventsRequest request, com.oracle.bmc.responses.AsyncHandler<ListLineageImportRunEventsRequest, ListLineageImportRunEventsResponse> handler);
+    
+    /**
+     * (Preview) Lists lineage imports associated with an AI Data Platform. Optional timeBegin and timeEnd
+* filter timeCreated (the time the import was accepted) inclusively at millisecond
+* precision. When both are provided, timeBegin must not be later than timeEnd.
+* Use the same filters on subsequent pages.
+* 
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<ListLineageImportsResponse> listLineageImports(ListLineageImportsRequest request, com.oracle.bmc.responses.AsyncHandler<ListLineageImportsRequest, ListLineageImportsResponse> handler);
     
 }

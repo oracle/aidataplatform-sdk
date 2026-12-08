@@ -9,9 +9,23 @@ import common = require("oci-common");
 */
 export interface NotifyClusterEventHandlerDetails {
     /**
-    * A unique name for the job cluster.
+    * Unique name of the customer-managed job cluster. Required for customer-managed
+* compute and legacy cluster events. Optional for serverless driver-recovery
+* notifications that supply computeClusterId. The model keeps this field optional
+* so generated clients can construct an OCID-only serverless notification;
+* the notification API validates the conditional identifier requirement.
+* 
     */
-    'clusterName': string;
+    'clusterName'?: string;
+    /**
+    * Physical Data Flow compute-cluster OCID supplied only for serverless compute
+* in internal driver-failure notifications. Customer-managed compute continues
+* to use clusterName and the workspace-local cluster-key lookup. Optional in
+* the shared model; must be nonblank when supplied. An OCID-only serverless
+* driver-recovery notification may omit clusterName.
+* 
+    */
+    'computeClusterId'?: string;
     /**
     * Phase
     */
@@ -25,6 +39,7 @@ export interface NotifyClusterEventHandlerDetails {
 }
 
 export namespace NotifyClusterEventHandlerDetails {
+
 
 
     export enum Phase {
@@ -65,6 +80,7 @@ export namespace NotifyClusterEventHandlerDetails {
 
 
 
+
                 'clusterEvent': obj.clusterEvent ?
                 
                 
@@ -79,6 +95,7 @@ export namespace NotifyClusterEventHandlerDetails {
     export function getDeserializedJsonObj(obj: NotifyClusterEventHandlerDetails): object {
         const jsonObj = {...obj, ...{
             
+
 
 
 

@@ -29,6 +29,13 @@ export interface CreateJobDetails {
     'gitConfig'?: model.GitConfig;
     'queue'?: model.Queue;
     /**
+    * Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs.
+* Existing jobs with a missing or null setting remain disabled until explicitly enabled.
+* Independent of task queueing on compute throttling configured by queue.isEnabled.
+* 
+    */
+    'isJobRunQueuingEnabled'?: boolean;
+    /**
     * List of job cluster configurations.
     */
     'jobClusters'?: Array<model.JobCluster>;
@@ -66,6 +73,7 @@ export namespace CreateJobDetails {
 
 
 
+
     export function getJsonObj(obj: CreateJobDetails): object {
         const jsonObj = {...obj, ...{
             
@@ -89,6 +97,7 @@ export namespace CreateJobDetails {
                 
                 
                 model.Queue.getJsonObj(obj.queue) : undefined,
+
                 'jobClusters': obj.jobClusters ?
                 
                 obj.jobClusters.map((item)=>{return model.JobCluster.getJsonObj(item)})
@@ -136,6 +145,7 @@ export namespace CreateJobDetails {
                 
                 
                 model.Queue.getDeserializedJsonObj(obj.queue) : undefined,
+
                     'jobClusters': obj.jobClusters ?
                 
                 obj.jobClusters.map((item)=>{return model.JobCluster.getDeserializedJsonObj(item)})

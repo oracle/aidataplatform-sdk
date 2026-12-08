@@ -337,7 +337,7 @@ class ModelDeployment(object):
     def compute_key(self):
         """
         **[Required]** Gets the compute_key of this ModelDeployment.
-        Compute key of the deployment.
+        AI Compute key for model serving in the deployment workspace.
 
 
         :return: The compute_key of this ModelDeployment.
@@ -349,7 +349,7 @@ class ModelDeployment(object):
     def compute_key(self, compute_key):
         """
         Sets the compute_key of this ModelDeployment.
-        Compute key of the deployment.
+        AI Compute key for model serving in the deployment workspace.
 
 
         :param compute_key: The compute_key of this ModelDeployment.

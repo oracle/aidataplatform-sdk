@@ -120,6 +120,18 @@ public interface VolumeAsync extends AutoCloseable {
     java.util.concurrent.Future<DownloadFileResponse> downloadFile(DownloadFileRequest request, com.oracle.bmc.responses.AsyncHandler<DownloadFileRequest, DownloadFileResponse> handler);
     
     /**
+     * Downloads a file from a volume.
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<DownloadFileByPathResponse> downloadFileByPath(DownloadFileByPathRequest request, com.oracle.bmc.responses.AsyncHandler<DownloadFileByPathRequest, DownloadFileByPathResponse> handler);
+    
+    /**
      * provide the par info for downloading the file for given path.
 * 
      * 
@@ -131,6 +143,19 @@ public interface VolumeAsync extends AutoCloseable {
      *         both places as the underlying stream may only be consumed once.
      */
     java.util.concurrent.Future<DownloadFileWithParResponse> downloadFileWithPar(DownloadFileWithParRequest request, com.oracle.bmc.responses.AsyncHandler<DownloadFileWithParRequest, DownloadFileWithParResponse> handler);
+    
+    /**
+     * provide the par info for downloading the file for given path.
+* 
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<DownloadFileWithParByPathResponse> downloadFileWithParByPath(DownloadFileWithParByPathRequest request, com.oracle.bmc.responses.AsyncHandler<DownloadFileWithParByPathRequest, DownloadFileWithParByPathResponse> handler);
     
     /**
      * Returns detailed information about a volume.
@@ -260,6 +285,7 @@ public interface VolumeAsync extends AutoCloseable {
     
     /**
      * Uploads a volume file by generating PAR. If file exists, then it will be updated.
+* Supply the absolute file path in the path header.
 * 
      * 
      * @param request The request object containing the details to send
@@ -270,6 +296,20 @@ public interface VolumeAsync extends AutoCloseable {
      *         both places as the underlying stream may only be consumed once.
      */
     java.util.concurrent.Future<UploadFileWithParResponse> uploadFileWithPar(UploadFileWithParRequest request, com.oracle.bmc.responses.AsyncHandler<UploadFileWithParRequest, UploadFileWithParResponse> handler);
+    
+    /**
+     * Uploads a volume file by generating PAR. If file exists, then it will be updated.
+* Supply the absolute Unicode file path in the required JSON body path property.
+* 
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<UploadFileWithParByPathResponse> uploadFileWithParByPath(UploadFileWithParByPathRequest request, com.oracle.bmc.responses.AsyncHandler<UploadFileWithParByPathRequest, UploadFileWithParByPathResponse> handler);
     
     /**
      * Starts asynchronous creation of a ZIP archive for a volume folder. The response includes a PAR URL for downloading the archive after the operation succeeds.

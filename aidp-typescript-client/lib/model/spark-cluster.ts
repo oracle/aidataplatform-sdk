@@ -8,6 +8,10 @@ import common = require("oci-common");
 * User-created cluster.
 */
 export interface SparkCluster extends model.Cluster {
+    /**
+    * Whether Spark acceleration is enabled for this cluster.
+    */
+    'isAcceleratedCluster'?: boolean;
     'workerConfig'?: model.WorkerConfig;
     'clusterRuntimeConfig'?: model.SparkRuntimeConfig;
     'loggingConfig'?: model.OciLogging;
@@ -60,9 +64,11 @@ export namespace SparkCluster {
 
 
 
+
     export function getJsonObj(obj: SparkCluster, isParentJsonObj?: boolean): object {
         const jsonObj = {...isParentJsonObj? obj : model.Cluster.getJsonObj(obj) as SparkCluster, ...{
             
+
                 'workerConfig': obj.workerConfig ?
                 
                 
@@ -100,6 +106,7 @@ export namespace SparkCluster {
     export function getDeserializedJsonObj(obj: SparkCluster, isParentJsonObj?: boolean): object {
         const jsonObj = {...isParentJsonObj? obj : model.Cluster.getDeserializedJsonObj(obj) as SparkCluster, ...{
             
+
                     'workerConfig': obj.workerConfig ?
                 
                 

@@ -20,7 +20,7 @@ export interface UpdateDataLakeCredentialDetails {
     * The type of credential stored. Allowed values are defined in CredentialType.
     */
     'type'?: model.CredentialType;
-    'credentialDetails'?: model.ServiceAccountCredentialDetails| model.SecretTokenCredentialDetails| model.VaultReferenceCredentialDetails;
+    'credentialDetails'?: model.ServiceAccountCredentialDetails| model.OAuthCredentialDetails| model.SecretTokenCredentialDetails| model.VaultReferenceCredentialDetails;
 
 }
 

@@ -29,7 +29,7 @@ export interface AgentSession {
     */
     'lifecycleState': model.DeploymentLifecycleState;
     /**
-    * The Agent Compute Key where client can run or test the agent.
+    * AI Compute key for running or testing the agent in the specified workspace.
     */
     'agentComputeKey': string;
     /**

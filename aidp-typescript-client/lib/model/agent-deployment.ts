@@ -21,7 +21,7 @@ export interface AgentDeployment {
     */
     'agentKey': string;
     /**
-    * The key of the agent compute associated with this agent.
+    * AI Compute key for this agent in the specified workspace.
     */
     'agentComputeKey'?: string;
     /**

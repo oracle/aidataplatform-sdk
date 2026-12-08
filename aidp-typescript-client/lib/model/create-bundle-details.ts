@@ -9,7 +9,7 @@ import common = require("oci-common");
 */
 export interface CreateBundleDetails {
     /**
-    * Name for the new bundle.
+    * Name for the new bundle and its folder. Use letters, digits and underscores, up to 128 characters.
     */
     'name': string;
     /**
@@ -17,7 +17,7 @@ export interface CreateBundleDetails {
     */
     'description'?: string;
     /**
-    * Target folder for the new bundle.
+    * Parent folder for the new bundle, such as /Workspace/team. Creation appends name; path /Workspace/team and name demo create /Workspace/team/demo.
     */
     'path': string;
     /**
@@ -26,6 +26,10 @@ export interface CreateBundleDetails {
 * 
     */
     'bundledResources'?: Array<model.BundledResource>;
+    /**
+    * Whether compute definitions are included in the bundle or attached through target variables at publish time. ATTACH_LATER requires the external-compute feature to be enabled; omitted or INCLUDE_DEFINITIONS preserves existing packaging.
+    */
+    'computeHandling'?: CreateBundleDetails.ComputeHandling;
 
 }
 
@@ -33,6 +37,14 @@ export namespace CreateBundleDetails {
 
 
 
+
+
+    export enum ComputeHandling {
+    
+    IncludeDefinitions = "INCLUDE_DEFINITIONS",
+    AttachLater = "ATTACH_LATER"
+
+}
 
 
     export function getJsonObj(obj: CreateBundleDetails): object {
@@ -46,6 +58,7 @@ export namespace CreateBundleDetails {
                 obj.bundledResources.map((item)=>{return model.BundledResource.getJsonObj(item)})
                 
                  : undefined,
+
         }};
 
         
@@ -64,6 +77,7 @@ export namespace CreateBundleDetails {
                 obj.bundledResources.map((item)=>{return model.BundledResource.getDeserializedJsonObj(item)})
                 
                  : undefined,
+
          }};
 
         

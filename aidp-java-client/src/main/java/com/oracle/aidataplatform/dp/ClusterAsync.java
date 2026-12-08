@@ -82,7 +82,7 @@ public interface ClusterAsync extends AutoCloseable {
     java.util.concurrent.Future<CreateClusterResponse> createCluster(CreateClusterRequest request, com.oracle.bmc.responses.AsyncHandler<CreateClusterRequest, CreateClusterResponse> handler);
     
     /**
-     * Deletes a cluster from a workspace.
+     * Permanently deletes a cluster from a workspace. Requires ADMIN permission on the cluster.
      * 
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.

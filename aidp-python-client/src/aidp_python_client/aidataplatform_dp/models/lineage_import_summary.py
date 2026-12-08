@@ -70,9 +70,14 @@ class LineageImportSummary(object):
             The value to assign to the created_by property of this LineageImportSummary.
         :type created_by: str
 
+        :param created_by_name:
+            The value to assign to the created_by_name property of this LineageImportSummary.
+        :type created_by_name: str
+
         :param lifecycle_state:
             The value to assign to the lifecycle_state property of this LineageImportSummary.
-            Allowed values for this property are: "ACCEPTED", "IN_PROGRESS", "SUCCEEDED", "COMPLETED_WITH_ERROR", "FAILED", "DELETING"
+            Allowed values for this property are: "ACCEPTED", "IN_PROGRESS", "SUCCEEDED", "COMPLETED_WITH_ERROR", "FAILED", "DELETING", 'UNKNOWN_ENUM_VALUE'.
+            Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
         :type lifecycle_state: str
 
         """
@@ -84,6 +89,7 @@ class LineageImportSummary(object):
             'time_created': 'datetime',
             'time_finished': 'datetime',
             'created_by': 'str',
+            'created_by_name': 'str',
             'lifecycle_state': 'str'
         }
         self.attribute_map = {
@@ -94,6 +100,7 @@ class LineageImportSummary(object):
             'time_created': 'timeCreated',
             'time_finished': 'timeFinished',
             'created_by': 'createdBy',
+            'created_by_name': 'createdByName',
             'lifecycle_state': 'lifecycleState'
         }
         self._key = None
@@ -103,6 +110,7 @@ class LineageImportSummary(object):
         self._time_created = None
         self._time_finished = None
         self._created_by = None
+        self._created_by_name = None
         self._lifecycle_state = None
 
     @property
@@ -274,12 +282,37 @@ class LineageImportSummary(object):
         self._created_by = created_by
 
     @property
+    def created_by_name(self):
+        """
+        Gets the created_by_name of this LineageImportSummary.
+        Readable name of the principal that submitted the import, when available.
+
+
+        :return: The created_by_name of this LineageImportSummary.
+        :rtype: str
+        """
+        return self._created_by_name
+
+    @created_by_name.setter
+    def created_by_name(self, created_by_name):
+        """
+        Sets the created_by_name of this LineageImportSummary.
+        Readable name of the principal that submitted the import, when available.
+
+
+        :param created_by_name: The created_by_name of this LineageImportSummary.
+        :type: str
+        """
+        self._created_by_name = created_by_name
+
+    @property
     def lifecycle_state(self):
         """
         **[Required]** Gets the lifecycle_state of this LineageImportSummary.
         Current processing state of the lineage import.
 
-        Allowed values for this property are: "ACCEPTED", "IN_PROGRESS", "SUCCEEDED", "COMPLETED_WITH_ERROR", "FAILED", "DELETING"
+        Allowed values for this property are: "ACCEPTED", "IN_PROGRESS", "SUCCEEDED", "COMPLETED_WITH_ERROR", "FAILED", "DELETING", 'UNKNOWN_ENUM_VALUE'.
+        Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 
 
         :return: The lifecycle_state of this LineageImportSummary.
@@ -299,9 +332,7 @@ class LineageImportSummary(object):
         """
         allowed_values = ["ACCEPTED", "IN_PROGRESS", "SUCCEEDED", "COMPLETED_WITH_ERROR", "FAILED", "DELETING"]
         if not value_allowed_none_or_none_sentinel(lifecycle_state, allowed_values):
-            raise ValueError(
-                f"Invalid value for `lifecycle_state`, must be None or one of {allowed_values}"
-            )
+            lifecycle_state = 'UNKNOWN_ENUM_VALUE'
         self._lifecycle_state = lifecycle_state
 
     def __repr__(self):

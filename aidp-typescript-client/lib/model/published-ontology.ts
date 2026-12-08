@@ -32,6 +32,7 @@ export interface PublishedOntology {
     * Ontology identity requested at publish time; omitted for legacy project-key publishes.
     */
     'publishedOntologyName'?: string;
+    'engineDeployment'?: model.OntologyEngineDeployment;
     /**
     * Runtime publish target used by the deployed ontology.
     */
@@ -60,10 +61,16 @@ export interface PublishedOntology {
     * Principal that most recently published the ontology project.
     */
     'publishedBy'?: string;
+    /**
+    * Workspace folder path holding the ontology project content; for git-backed projects this mirrors the git folder path.
+    */
+    'workspaceBasePath'?: string;
 
 }
 
 export namespace PublishedOntology {
+
+
 
 
 
@@ -87,6 +94,11 @@ export namespace PublishedOntology {
 
 
 
+                'engineDeployment': obj.engineDeployment ?
+                
+                
+                model.OntologyEngineDeployment.getJsonObj(obj.engineDeployment) : undefined,
+
 
 
 
@@ -109,6 +121,11 @@ export namespace PublishedOntology {
 
 
 
+
+                    'engineDeployment': obj.engineDeployment ?
+                
+                
+                model.OntologyEngineDeployment.getDeserializedJsonObj(obj.engineDeployment) : undefined,
 
 
 

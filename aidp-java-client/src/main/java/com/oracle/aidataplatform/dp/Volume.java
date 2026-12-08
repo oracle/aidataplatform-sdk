@@ -111,6 +111,16 @@ public interface Volume extends AutoCloseable {
     DownloadFileResponse downloadFile(DownloadFileRequest request);
     
     /**
+     * Downloads a file from a volume.
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    DownloadFileByPathResponse downloadFileByPath(DownloadFileByPathRequest request);
+    
+    /**
      * provide the par info for downloading the file for given path.
 * 
      * @param request The request object containing the details to send
@@ -120,6 +130,17 @@ public interface Volume extends AutoCloseable {
      * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
      */
     DownloadFileWithParResponse downloadFileWithPar(DownloadFileWithParRequest request);
+    
+    /**
+     * provide the par info for downloading the file for given path.
+* 
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    DownloadFileWithParByPathResponse downloadFileWithParByPath(DownloadFileWithParByPathRequest request);
     
     /**
      * Returns detailed information about a volume.
@@ -256,6 +277,7 @@ public interface Volume extends AutoCloseable {
     
     /**
      * Uploads a volume file by generating PAR. If file exists, then it will be updated.
+* Supply the absolute file path in the path header.
 * 
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -264,6 +286,18 @@ public interface Volume extends AutoCloseable {
      * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
      */
     UploadFileWithParResponse uploadFileWithPar(UploadFileWithParRequest request);
+    
+    /**
+     * Uploads a volume file by generating PAR. If file exists, then it will be updated.
+* Supply the absolute Unicode file path in the required JSON body path property.
+* 
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    UploadFileWithParByPathResponse uploadFileWithParByPath(UploadFileWithParByPathRequest request);
     
     /**
      * Starts asynchronous creation of a ZIP archive for a volume folder. The response includes a PAR URL for downloading the archive after the operation succeeds.

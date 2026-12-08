@@ -60,6 +60,19 @@ public class ListTablesRequest extends com.oracle.bmc.requests.BmcRequest<java.l
         return shouldSkipOcidTranslation;
     }
         /**
+     * When true, returns stored table metadata without checking the latest table update time. The returned timeUpdated may not reflect the latest data changes. When false or omitted, existing table metadata retrieval behavior is preserved.
+     */
+    private Boolean shouldSkipUpdatedTimeCheck;
+
+    
+
+        /**
+     * When true, returns stored table metadata without checking the latest table update time. The returned timeUpdated may not reflect the latest data changes. When false or omitted, existing table metadata retrieval behavior is preserved.
+     */
+    public Boolean getShouldSkipUpdatedTimeCheck() {
+        return shouldSkipUpdatedTimeCheck;
+    }
+        /**
      * A filter to return only resources that match the given display name exactly.
      */
     private String displayName;
@@ -274,6 +287,21 @@ public class ListTablesRequest extends com.oracle.bmc.requests.BmcRequest<java.l
         }
 
             /**
+     * When true, returns stored table metadata without checking the latest table update time. The returned timeUpdated may not reflect the latest data changes. When false or omitted, existing table metadata retrieval behavior is preserved.
+     */
+        private Boolean shouldSkipUpdatedTimeCheck = null;
+
+        /**
+         * When true, returns stored table metadata without checking the latest table update time. The returned timeUpdated may not reflect the latest data changes. When false or omitted, existing table metadata retrieval behavior is preserved.
+         * @param shouldSkipUpdatedTimeCheck the value to set
+         * @return this builder instance
+         */
+        public Builder shouldSkipUpdatedTimeCheck(Boolean shouldSkipUpdatedTimeCheck) {
+            this.shouldSkipUpdatedTimeCheck = shouldSkipUpdatedTimeCheck;
+            return this;
+        }
+
+            /**
      * A filter to return only resources that match the given display name exactly.
      */
         private String displayName = null;
@@ -424,7 +452,7 @@ public class ListTablesRequest extends com.oracle.bmc.requests.BmcRequest<java.l
          * @return this builder instance
          */
         public Builder copy(ListTablesRequest o) {
-            aiDataPlatformId(o.getAiDataPlatformId());catalogKey(o.getCatalogKey());schemaKey(o.getSchemaKey());shouldSkipOcidTranslation(o.getShouldSkipOcidTranslation());displayName(o.getDisplayName());tableType(o.getTableType());limit(o.getLimit());page(o.getPage());sortOrder(o.getSortOrder());sortBy(o.getSortBy());opcRequestId(o.getOpcRequestId());
+            aiDataPlatformId(o.getAiDataPlatformId());catalogKey(o.getCatalogKey());schemaKey(o.getSchemaKey());shouldSkipOcidTranslation(o.getShouldSkipOcidTranslation());shouldSkipUpdatedTimeCheck(o.getShouldSkipUpdatedTimeCheck());displayName(o.getDisplayName());tableType(o.getTableType());limit(o.getLimit());page(o.getPage());sortOrder(o.getSortOrder());sortBy(o.getSortBy());opcRequestId(o.getOpcRequestId());
             invocationCallback(o.getInvocationCallback());
             retryConfiguration(o.getRetryConfiguration());
             return this;
@@ -461,6 +489,7 @@ public class ListTablesRequest extends com.oracle.bmc.requests.BmcRequest<java.l
             request.catalogKey = catalogKey;
             request.schemaKey = schemaKey;
             request.shouldSkipOcidTranslation = shouldSkipOcidTranslation;
+            request.shouldSkipUpdatedTimeCheck = shouldSkipUpdatedTimeCheck;
             request.displayName = displayName;
             request.tableType = tableType;
             request.limit = limit;
@@ -469,7 +498,7 @@ public class ListTablesRequest extends com.oracle.bmc.requests.BmcRequest<java.l
             request.sortBy = sortBy;
             request.opcRequestId = opcRequestId;
             return request;
-            // new ListTablesRequest(aiDataPlatformId, catalogKey, schemaKey, shouldSkipOcidTranslation, displayName, tableType, limit, page, sortOrder, sortBy, opcRequestId);
+            // new ListTablesRequest(aiDataPlatformId, catalogKey, schemaKey, shouldSkipOcidTranslation, shouldSkipUpdatedTimeCheck, displayName, tableType, limit, page, sortOrder, sortBy, opcRequestId);
         }
     }
 
@@ -483,6 +512,7 @@ public class ListTablesRequest extends com.oracle.bmc.requests.BmcRequest<java.l
             .catalogKey(catalogKey)
             .schemaKey(schemaKey)
             .shouldSkipOcidTranslation(shouldSkipOcidTranslation)
+            .shouldSkipUpdatedTimeCheck(shouldSkipUpdatedTimeCheck)
             .displayName(displayName)
             .tableType(tableType)
             .limit(limit)
@@ -509,6 +539,7 @@ public class ListTablesRequest extends com.oracle.bmc.requests.BmcRequest<java.l
         sb.append(",catalogKey=").append(String.valueOf(this.catalogKey));
         sb.append(",schemaKey=").append(String.valueOf(this.schemaKey));
         sb.append(",shouldSkipOcidTranslation=").append(String.valueOf(this.shouldSkipOcidTranslation));
+        sb.append(",shouldSkipUpdatedTimeCheck=").append(String.valueOf(this.shouldSkipUpdatedTimeCheck));
         sb.append(",displayName=").append(String.valueOf(this.displayName));
         sb.append(",tableType=").append(String.valueOf(this.tableType));
         sb.append(",limit=").append(String.valueOf(this.limit));
@@ -535,6 +566,7 @@ public class ListTablesRequest extends com.oracle.bmc.requests.BmcRequest<java.l
             && java.util.Objects.equals(this.catalogKey, other.catalogKey)
             && java.util.Objects.equals(this.schemaKey, other.schemaKey)
             && java.util.Objects.equals(this.shouldSkipOcidTranslation, other.shouldSkipOcidTranslation)
+            && java.util.Objects.equals(this.shouldSkipUpdatedTimeCheck, other.shouldSkipUpdatedTimeCheck)
             && java.util.Objects.equals(this.displayName, other.displayName)
             && java.util.Objects.equals(this.tableType, other.tableType)
             && java.util.Objects.equals(this.limit, other.limit)
@@ -552,6 +584,7 @@ public class ListTablesRequest extends com.oracle.bmc.requests.BmcRequest<java.l
         result = (result * PRIME) + (this.catalogKey == null ? 43 : this.catalogKey.hashCode());
         result = (result * PRIME) + (this.schemaKey == null ? 43 : this.schemaKey.hashCode());
         result = (result * PRIME) + (this.shouldSkipOcidTranslation == null ? 43 : this.shouldSkipOcidTranslation.hashCode());
+        result = (result * PRIME) + (this.shouldSkipUpdatedTimeCheck == null ? 43 : this.shouldSkipUpdatedTimeCheck.hashCode());
         result = (result * PRIME) + (this.displayName == null ? 43 : this.displayName.hashCode());
         result = (result * PRIME) + (this.tableType == null ? 43 : this.tableType.hashCode());
         result = (result * PRIME) + (this.limit == null ? 43 : this.limit.hashCode());

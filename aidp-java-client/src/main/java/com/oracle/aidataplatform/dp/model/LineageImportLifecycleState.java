@@ -14,9 +14,15 @@ public enum LineageImportLifecycleState implements com.oracle.bmc.http.internal.
     CompletedWithError("COMPLETED_WITH_ERROR"),
     Failed("FAILED"),
     Deleting("DELETING"),
-    ;
-
     
+
+    /**
+     * This value is used if a service returns a value for this enum that is not recognized by this
+     * version of the SDK.
+     */
+    UnknownEnumValue(null);
+
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(LineageImportLifecycleState.class);
 
     private final String value;
     private static java.util.Map<String, LineageImportLifecycleState> map;
@@ -24,8 +30,9 @@ public enum LineageImportLifecycleState implements com.oracle.bmc.http.internal.
     static {
         map = new java.util.HashMap<>();
         for (LineageImportLifecycleState v : LineageImportLifecycleState.values()) {
+            if (v != UnknownEnumValue) {
                 map.put(v.getValue(), v);
-            
+            }
         }
     }
 
@@ -43,6 +50,7 @@ public enum LineageImportLifecycleState implements com.oracle.bmc.http.internal.
         if (map.containsKey(key)) {
             return map.get(key);
         }
-        throw new IllegalArgumentException("Invalid LineageImportLifecycleState: " + key);
+        LOG.warn("Received unknown value '{}' for enum 'LineageImportLifecycleState', returning UnknownEnumValue", key);
+        return UnknownEnumValue;
     }
 }

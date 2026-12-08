@@ -333,14 +333,14 @@ public Builder lifecycleDetails(String lifecycleDetails) {
     return this;
 }
             /**
-     * The key of the agent compute associated with this agent.
+     * AI Compute key for this agent in the specified workspace.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("computeKey")
 private String computeKey;
 
         /**
-         * The key of the agent compute associated with this agent.
+         * AI Compute key for this agent in the specified workspace.
          * @param computeKey the value to set
          * @return this builder
          **/
@@ -812,14 +812,14 @@ return this;
 
 
         /**
-     * The key of the agent compute associated with this agent.
+     * AI Compute key for this agent in the specified workspace.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("computeKey")
     private final String computeKey;
 
         /**
-     * The key of the agent compute associated with this agent.
+     * AI Compute key for this agent in the specified workspace.
      * @return the value
      **/
     

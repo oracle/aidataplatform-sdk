@@ -5,20 +5,20 @@ import common = require("oci-common");
 
 
 /**
-* Worker configuration.
+* Worker configuration. Spark cluster creation requires workerConfig with workerShape, minWorkerCount, and maxWorkerCount. Individual fields may be omitted on update.
 */
 export interface WorkerConfig {
     /**
-    * Shape of the compute cluster worker instance.
+    * Worker shape. Spark cluster creation requires workerConfig with this field, minWorkerCount, and maxWorkerCount. May be omitted on update.
     */
     'workerShape'?: string;
     'workerShapeConfig'?: model.ShapeConfig;
     /**
-    * Minimum number of workers. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
+    * Minimum worker count. Required and at least 1 for Spark cluster creation. May be omitted on update. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
     */
     'minWorkerCount'?: number;
     /**
-    * Maximum number of workers. When this property is specified, the cluster is auto-scaled. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
+    * Maximum worker count. Required for Spark cluster creation. The configured maximum must be at least the configured minimum. May be omitted on update. Equal counts use fixed capacity; different counts define the autoscaling range. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
     */
     'maxWorkerCount'?: number;
 

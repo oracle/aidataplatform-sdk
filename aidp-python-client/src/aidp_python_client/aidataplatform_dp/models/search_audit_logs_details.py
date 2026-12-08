@@ -113,6 +113,50 @@ class SearchAuditLogsDetails(object):
     #: This constant has a value of "AGENT"
     OBJECT_TYPE_AGENT = "AGENT"
 
+    #: A constant which can be used with the object_type property of a SearchAuditLogsDetails.
+    #: This constant has a value of "DIAGENT"
+    OBJECT_TYPE_DIAGENT = "DIAGENT"
+
+    #: A constant which can be used with the object_type property of a SearchAuditLogsDetails.
+    #: This constant has a value of "LINEAGE_IMPORT"
+    OBJECT_TYPE_LINEAGE_IMPORT = "LINEAGE_IMPORT"
+
+    #: A constant which can be used with the object_type property of a SearchAuditLogsDetails.
+    #: This constant has a value of "MODEL"
+    OBJECT_TYPE_MODEL = "MODEL"
+
+    #: A constant which can be used with the object_type property of a SearchAuditLogsDetails.
+    #: This constant has a value of "MODEL_VERSION"
+    OBJECT_TYPE_MODEL_VERSION = "MODEL_VERSION"
+
+    #: A constant which can be used with the object_type property of a SearchAuditLogsDetails.
+    #: This constant has a value of "MODEL_DEPLOYMENT"
+    OBJECT_TYPE_MODEL_DEPLOYMENT = "MODEL_DEPLOYMENT"
+
+    #: A constant which can be used with the object_type property of a SearchAuditLogsDetails.
+    #: This constant has a value of "MODEL_ENDPOINT"
+    OBJECT_TYPE_MODEL_ENDPOINT = "MODEL_ENDPOINT"
+
+    #: A constant which can be used with the object_type property of a SearchAuditLogsDetails.
+    #: This constant has a value of "EXPERIMENT"
+    OBJECT_TYPE_EXPERIMENT = "EXPERIMENT"
+
+    #: A constant which can be used with the object_type property of a SearchAuditLogsDetails.
+    #: This constant has a value of "RUN"
+    OBJECT_TYPE_RUN = "RUN"
+
+    #: A constant which can be used with the object_type property of a SearchAuditLogsDetails.
+    #: This constant has a value of "MLOPS_ARTIFACT"
+    OBJECT_TYPE_MLOPS_ARTIFACT = "MLOPS_ARTIFACT"
+
+    #: A constant which can be used with the object_type property of a SearchAuditLogsDetails.
+    #: This constant has a value of "SHARE"
+    OBJECT_TYPE_SHARE = "SHARE"
+
+    #: A constant which can be used with the object_type property of a SearchAuditLogsDetails.
+    #: This constant has a value of "RECIPIENT"
+    OBJECT_TYPE_RECIPIENT = "RECIPIENT"
+
     #: A constant which can be used with the operation property of a SearchAuditLogsDetails.
     #: This constant has a value of "CREATE"
     OPERATION_CREATE = "CREATE"
@@ -209,6 +253,34 @@ class SearchAuditLogsDetails(object):
     #: This constant has a value of "UNDEPLOY"
     OPERATION_UNDEPLOY = "UNDEPLOY"
 
+    #: A constant which can be used with the operation property of a SearchAuditLogsDetails.
+    #: This constant has a value of "IMPORT"
+    OPERATION_IMPORT = "IMPORT"
+
+    #: A constant which can be used with the operation property of a SearchAuditLogsDetails.
+    #: This constant has a value of "PROMOTE"
+    OPERATION_PROMOTE = "PROMOTE"
+
+    #: A constant which can be used with the operation property of a SearchAuditLogsDetails.
+    #: This constant has a value of "ARCHIVE"
+    OPERATION_ARCHIVE = "ARCHIVE"
+
+    #: A constant which can be used with the operation property of a SearchAuditLogsDetails.
+    #: This constant has a value of "ACTIVATE"
+    OPERATION_ACTIVATE = "ACTIVATE"
+
+    #: A constant which can be used with the operation property of a SearchAuditLogsDetails.
+    #: This constant has a value of "DEACTIVATE"
+    OPERATION_DEACTIVATE = "DEACTIVATE"
+
+    #: A constant which can be used with the operation property of a SearchAuditLogsDetails.
+    #: This constant has a value of "RESTORE"
+    OPERATION_RESTORE = "RESTORE"
+
+    #: A constant which can be used with the operation property of a SearchAuditLogsDetails.
+    #: This constant has a value of "HARD_DELETE"
+    OPERATION_HARD_DELETE = "HARD_DELETE"
+
     #: A constant which can be used with the status property of a SearchAuditLogsDetails.
     #: This constant has a value of "SUCCEEDED"
     STATUS_SUCCEEDED = "SUCCEEDED"
@@ -216,6 +288,14 @@ class SearchAuditLogsDetails(object):
     #: A constant which can be used with the status property of a SearchAuditLogsDetails.
     #: This constant has a value of "FAILED"
     STATUS_FAILED = "FAILED"
+
+    #: A constant which can be used with the status property of a SearchAuditLogsDetails.
+    #: This constant has a value of "ACCEPTED"
+    STATUS_ACCEPTED = "ACCEPTED"
+
+    #: A constant which can be used with the status property of a SearchAuditLogsDetails.
+    #: This constant has a value of "CANCELLED"
+    STATUS_CANCELLED = "CANCELLED"
 
     #: A constant which can be used with the sort_by property of a SearchAuditLogsDetails.
     #: This constant has a value of "startedBy"
@@ -264,7 +344,7 @@ class SearchAuditLogsDetails(object):
 
         :param object_type:
             The value to assign to the object_type property of this SearchAuditLogsDetails.
-            Allowed values for this property are: "DATA_LAKE", "ROLE", "CATALOG", "SCHEMA", "TABLE", "VOLUME", "VIEW", "WORKSPACE", "WORKSPACE_FILE", "WORKSPACE_FOLDER", "COMPUTE", "FOLDER", "FILE", "AUTO_POPULATE", "VOLUME_FILE", "VOLUME_FOLDER", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "KNOWLEDGE_BASE_OWNERSHIP", "VECTOR_STORE_CREDENTIALS", "AUDIT_LOG", "WORKFLOW", "CREDENTIAL", "AGENT"
+            Allowed values for this property are: "DATA_LAKE", "ROLE", "CATALOG", "SCHEMA", "TABLE", "VOLUME", "VIEW", "WORKSPACE", "WORKSPACE_FILE", "WORKSPACE_FOLDER", "COMPUTE", "FOLDER", "FILE", "AUTO_POPULATE", "VOLUME_FILE", "VOLUME_FOLDER", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "KNOWLEDGE_BASE_OWNERSHIP", "VECTOR_STORE_CREDENTIALS", "AUDIT_LOG", "WORKFLOW", "CREDENTIAL", "AGENT", "DIAGENT", "LINEAGE_IMPORT", "MODEL", "MODEL_VERSION", "MODEL_DEPLOYMENT", "MODEL_ENDPOINT", "EXPERIMENT", "RUN", "MLOPS_ARTIFACT", "SHARE", "RECIPIENT"
         :type object_type: str
 
         :param object_name:
@@ -273,12 +353,12 @@ class SearchAuditLogsDetails(object):
 
         :param operation:
             The value to assign to the operation property of this SearchAuditLogsDetails.
-            Allowed values for this property are: "CREATE", "UPDATE", "DELETE", "VIEW", "GRANT", "REVOKE", "ATTACH", "DETACH", "VIEW_LOGS", "RENAME", "TERMINATE", "MOVE", "EXECUTE", "MANAGE_ACCESS", "QUERY", "SQL_STATEMENT", "MANAGE", "READ", "WRITE", "START", "STOP", "COPY", "DEPLOY", "UNDEPLOY"
+            Allowed values for this property are: "CREATE", "UPDATE", "DELETE", "VIEW", "GRANT", "REVOKE", "ATTACH", "DETACH", "VIEW_LOGS", "RENAME", "TERMINATE", "MOVE", "EXECUTE", "MANAGE_ACCESS", "QUERY", "SQL_STATEMENT", "MANAGE", "READ", "WRITE", "START", "STOP", "COPY", "DEPLOY", "UNDEPLOY", "IMPORT", "PROMOTE", "ARCHIVE", "ACTIVATE", "DEACTIVATE", "RESTORE", "HARD_DELETE"
         :type operation: str
 
         :param status:
             The value to assign to the status property of this SearchAuditLogsDetails.
-            Allowed values for this property are: "SUCCEEDED", "FAILED"
+            Allowed values for this property are: "SUCCEEDED", "FAILED", "ACCEPTED", "CANCELLED"
         :type status: str
 
         :param started_by:
@@ -389,7 +469,7 @@ class SearchAuditLogsDetails(object):
         Gets the object_type of this SearchAuditLogsDetails.
         Type of object.
 
-        Allowed values for this property are: "DATA_LAKE", "ROLE", "CATALOG", "SCHEMA", "TABLE", "VOLUME", "VIEW", "WORKSPACE", "WORKSPACE_FILE", "WORKSPACE_FOLDER", "COMPUTE", "FOLDER", "FILE", "AUTO_POPULATE", "VOLUME_FILE", "VOLUME_FOLDER", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "KNOWLEDGE_BASE_OWNERSHIP", "VECTOR_STORE_CREDENTIALS", "AUDIT_LOG", "WORKFLOW", "CREDENTIAL", "AGENT"
+        Allowed values for this property are: "DATA_LAKE", "ROLE", "CATALOG", "SCHEMA", "TABLE", "VOLUME", "VIEW", "WORKSPACE", "WORKSPACE_FILE", "WORKSPACE_FOLDER", "COMPUTE", "FOLDER", "FILE", "AUTO_POPULATE", "VOLUME_FILE", "VOLUME_FOLDER", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "KNOWLEDGE_BASE_OWNERSHIP", "VECTOR_STORE_CREDENTIALS", "AUDIT_LOG", "WORKFLOW", "CREDENTIAL", "AGENT", "DIAGENT", "LINEAGE_IMPORT", "MODEL", "MODEL_VERSION", "MODEL_DEPLOYMENT", "MODEL_ENDPOINT", "EXPERIMENT", "RUN", "MLOPS_ARTIFACT", "SHARE", "RECIPIENT"
 
 
         :return: The object_type of this SearchAuditLogsDetails.
@@ -407,7 +487,7 @@ class SearchAuditLogsDetails(object):
         :param object_type: The object_type of this SearchAuditLogsDetails.
         :type: str
         """
-        allowed_values = ["DATA_LAKE", "ROLE", "CATALOG", "SCHEMA", "TABLE", "VOLUME", "VIEW", "WORKSPACE", "WORKSPACE_FILE", "WORKSPACE_FOLDER", "COMPUTE", "FOLDER", "FILE", "AUTO_POPULATE", "VOLUME_FILE", "VOLUME_FOLDER", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "KNOWLEDGE_BASE_OWNERSHIP", "VECTOR_STORE_CREDENTIALS", "AUDIT_LOG", "WORKFLOW", "CREDENTIAL", "AGENT"]
+        allowed_values = ["DATA_LAKE", "ROLE", "CATALOG", "SCHEMA", "TABLE", "VOLUME", "VIEW", "WORKSPACE", "WORKSPACE_FILE", "WORKSPACE_FOLDER", "COMPUTE", "FOLDER", "FILE", "AUTO_POPULATE", "VOLUME_FILE", "VOLUME_FOLDER", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "KNOWLEDGE_BASE_OWNERSHIP", "VECTOR_STORE_CREDENTIALS", "AUDIT_LOG", "WORKFLOW", "CREDENTIAL", "AGENT", "DIAGENT", "LINEAGE_IMPORT", "MODEL", "MODEL_VERSION", "MODEL_DEPLOYMENT", "MODEL_ENDPOINT", "EXPERIMENT", "RUN", "MLOPS_ARTIFACT", "SHARE", "RECIPIENT"]
         if not value_allowed_none_or_none_sentinel(object_type, allowed_values):
             raise ValueError(
                 f"Invalid value for `object_type`, must be None or one of {allowed_values}"
@@ -444,7 +524,7 @@ class SearchAuditLogsDetails(object):
         Gets the operation of this SearchAuditLogsDetails.
         Type of operation.
 
-        Allowed values for this property are: "CREATE", "UPDATE", "DELETE", "VIEW", "GRANT", "REVOKE", "ATTACH", "DETACH", "VIEW_LOGS", "RENAME", "TERMINATE", "MOVE", "EXECUTE", "MANAGE_ACCESS", "QUERY", "SQL_STATEMENT", "MANAGE", "READ", "WRITE", "START", "STOP", "COPY", "DEPLOY", "UNDEPLOY"
+        Allowed values for this property are: "CREATE", "UPDATE", "DELETE", "VIEW", "GRANT", "REVOKE", "ATTACH", "DETACH", "VIEW_LOGS", "RENAME", "TERMINATE", "MOVE", "EXECUTE", "MANAGE_ACCESS", "QUERY", "SQL_STATEMENT", "MANAGE", "READ", "WRITE", "START", "STOP", "COPY", "DEPLOY", "UNDEPLOY", "IMPORT", "PROMOTE", "ARCHIVE", "ACTIVATE", "DEACTIVATE", "RESTORE", "HARD_DELETE"
 
 
         :return: The operation of this SearchAuditLogsDetails.
@@ -462,7 +542,7 @@ class SearchAuditLogsDetails(object):
         :param operation: The operation of this SearchAuditLogsDetails.
         :type: str
         """
-        allowed_values = ["CREATE", "UPDATE", "DELETE", "VIEW", "GRANT", "REVOKE", "ATTACH", "DETACH", "VIEW_LOGS", "RENAME", "TERMINATE", "MOVE", "EXECUTE", "MANAGE_ACCESS", "QUERY", "SQL_STATEMENT", "MANAGE", "READ", "WRITE", "START", "STOP", "COPY", "DEPLOY", "UNDEPLOY"]
+        allowed_values = ["CREATE", "UPDATE", "DELETE", "VIEW", "GRANT", "REVOKE", "ATTACH", "DETACH", "VIEW_LOGS", "RENAME", "TERMINATE", "MOVE", "EXECUTE", "MANAGE_ACCESS", "QUERY", "SQL_STATEMENT", "MANAGE", "READ", "WRITE", "START", "STOP", "COPY", "DEPLOY", "UNDEPLOY", "IMPORT", "PROMOTE", "ARCHIVE", "ACTIVATE", "DEACTIVATE", "RESTORE", "HARD_DELETE"]
         if not value_allowed_none_or_none_sentinel(operation, allowed_values):
             raise ValueError(
                 f"Invalid value for `operation`, must be None or one of {allowed_values}"
@@ -475,7 +555,7 @@ class SearchAuditLogsDetails(object):
         Gets the status of this SearchAuditLogsDetails.
         Status of log.
 
-        Allowed values for this property are: "SUCCEEDED", "FAILED"
+        Allowed values for this property are: "SUCCEEDED", "FAILED", "ACCEPTED", "CANCELLED"
 
 
         :return: The status of this SearchAuditLogsDetails.
@@ -493,7 +573,7 @@ class SearchAuditLogsDetails(object):
         :param status: The status of this SearchAuditLogsDetails.
         :type: str
         """
-        allowed_values = ["SUCCEEDED", "FAILED"]
+        allowed_values = ["SUCCEEDED", "FAILED", "ACCEPTED", "CANCELLED"]
         if not value_allowed_none_or_none_sentinel(status, allowed_values):
             raise ValueError(
                 f"Invalid value for `status`, must be None or one of {allowed_values}"

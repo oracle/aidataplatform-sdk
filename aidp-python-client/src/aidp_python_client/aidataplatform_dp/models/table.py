@@ -50,12 +50,24 @@ class Table(object):
     ENTITY_TYPE_AZURE_SQLSERVER = "AZURE_SQLSERVER"
 
     #: A constant which can be used with the entity_type property of a Table.
+    #: This constant has a value of "SQLSERVER"
+    ENTITY_TYPE_SQLSERVER = "SQLSERVER"
+
+    #: A constant which can be used with the entity_type property of a Table.
+    #: This constant has a value of "POSTGRESQL"
+    ENTITY_TYPE_POSTGRESQL = "POSTGRESQL"
+
+    #: A constant which can be used with the entity_type property of a Table.
     #: This constant has a value of "SNOWFLAKE"
     ENTITY_TYPE_SNOWFLAKE = "SNOWFLAKE"
 
     #: A constant which can be used with the entity_type property of a Table.
     #: This constant has a value of "GOOGLE_BIGQUERY"
     ENTITY_TYPE_GOOGLE_BIGQUERY = "GOOGLE_BIGQUERY"
+
+    #: A constant which can be used with the entity_type property of a Table.
+    #: This constant has a value of "DATABRICKS_UNITY_CATALOG"
+    ENTITY_TYPE_DATABRICKS_UNITY_CATALOG = "DATABRICKS_UNITY_CATALOG"
 
     #: A constant which can be used with the entity_type property of a Table.
     #: This constant has a value of "ORACLE_ANALYTICS"
@@ -98,20 +110,23 @@ class Table(object):
         * :class:`~oci.aidataplatform_dp.models.AdwTable`
         * :class:`~oci.aidataplatform_dp.models.AlhTable`
         * :class:`~oci.aidataplatform_dp.models.MysqlTable`
+        * :class:`~oci.aidataplatform_dp.models.SqlServerTable`
         * :class:`~oci.aidataplatform_dp.models.GoogleBigqueryTable`
-        * :class:`~oci.aidataplatform_dp.models.SqlServerOnAzureTable`
         * :class:`~oci.aidataplatform_dp.models.StandardTable`
         * :class:`~oci.aidataplatform_dp.models.Db2Table`
         * :class:`~oci.aidataplatform_dp.models.ExadataTable`
-        * :class:`~oci.aidataplatform_dp.models.AtpTable`
         * :class:`~oci.aidataplatform_dp.models.OacTable`
+        * :class:`~oci.aidataplatform_dp.models.PostgresqlTable`
+        * :class:`~oci.aidataplatform_dp.models.SqlServerOnAzureTable`
+        * :class:`~oci.aidataplatform_dp.models.AtpTable`
+        * :class:`~oci.aidataplatform_dp.models.DatabricksUnityCatalogTable`
         * :class:`~oci.aidataplatform_dp.models.SnowflakeTable`
 
         The following keyword arguments are supported (corresponding to the getters/setters of this class):
 
         :param entity_type:
             The value to assign to the entity_type property of this Table.
-            Allowed values for this property are: "ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'.
+            Allowed values for this property are: "ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DATABRICKS_UNITY_CATALOG", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'.
             Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
         :type entity_type: str
 
@@ -274,11 +289,11 @@ class Table(object):
         if type == 'MYSQL':
             return 'MysqlTable'
 
+        if type == 'SQLSERVER':
+            return 'SqlServerTable'
+
         if type == 'GOOGLE_BIGQUERY':
             return 'GoogleBigqueryTable'
-
-        if type == 'AZURE_SQLSERVER':
-            return 'SqlServerOnAzureTable'
 
         if type == 'STANDARD':
             return 'StandardTable'
@@ -289,11 +304,20 @@ class Table(object):
         if type == 'EXADATA':
             return 'ExadataTable'
 
+        if type == 'ORACLE_ANALYTICS':
+            return 'OacTable'
+
+        if type == 'POSTGRESQL':
+            return 'PostgresqlTable'
+
+        if type == 'AZURE_SQLSERVER':
+            return 'SqlServerOnAzureTable'
+
         if type == 'ATP':
             return 'AtpTable'
 
-        if type == 'ORACLE_ANALYTICS':
-            return 'OacTable'
+        if type == 'DATABRICKS_UNITY_CATALOG':
+            return 'DatabricksUnityCatalogTable'
 
         if type == 'SNOWFLAKE':
             return 'SnowflakeTable'
@@ -306,7 +330,7 @@ class Table(object):
         **[Required]** Gets the entity_type of this Table.
         An enum to decide the type of the derived model
 
-        Allowed values for this property are: "ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'.
+        Allowed values for this property are: "ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DATABRICKS_UNITY_CATALOG", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'.
         Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 
 
@@ -325,7 +349,7 @@ class Table(object):
         :param entity_type: The entity_type of this Table.
         :type: str
         """
-        allowed_values = ["ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "ORACLE_ANALYTICS"]
+        allowed_values = ["ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DATABRICKS_UNITY_CATALOG", "ORACLE_ANALYTICS"]
         if not value_allowed_none_or_none_sentinel(entity_type, allowed_values):
             entity_type = 'UNKNOWN_ENUM_VALUE'
         self._entity_type = entity_type

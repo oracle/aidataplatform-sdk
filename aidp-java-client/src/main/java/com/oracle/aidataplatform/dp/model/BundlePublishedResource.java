@@ -12,12 +12,13 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class BundlePublishedResource  {
     @Deprecated
-    @java.beans.ConstructorProperties({"type", "key", "name"})
-    public BundlePublishedResource(Type type, String key, String name) {
+    @java.beans.ConstructorProperties({"type", "key", "name", "computes"})
+    public BundlePublishedResource(Type type, String key, String name, java.util.List<BundleComputeReference> computes) {
         super();
         this.type = type;
         this.key = key;
         this.name = name;
+        this.computes = computes;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -76,12 +77,31 @@ public Builder name(String name) {
     this.name = name;
     return this;
 }
+            /**
+     * Compute identities, names and types captured for this resource when the latest publish attempt succeeds. Not populated for unsuccessful attempts; an earlier successful publish is not substituted. Names reflect the captured snapshot, not subsequent compute renames.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("computes")
+private java.util.List<BundleComputeReference> computes;
+
+        /**
+         * Compute identities, names and types captured for this resource when the latest publish attempt succeeds. Not populated for unsuccessful attempts; an earlier successful publish is not substituted. Names reflect the captured snapshot, not subsequent compute renames.
+         * @param computes the value to set
+         * @return this builder
+         **/
+        
+
+public Builder computes(java.util.List<BundleComputeReference> computes) {
+    this.computes = computes;
+    return this;
+}
 
 
         public BundlePublishedResource build() {
             BundlePublishedResource model = new BundlePublishedResource(this.type
                 , this.key
-                , this.name);            return model;
+                , this.name
+                , this.computes);            return model;
         }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
@@ -89,6 +109,7 @@ public Builder name(String name) {
                 this.type(model.getType());
     this.key(model.getKey());
     this.name(model.getName());
+    this.computes(model.getComputes());
 return this;
         }
     }
@@ -203,6 +224,23 @@ return this;
         return name;
     }
 
+
+        /**
+     * Compute identities, names and types captured for this resource when the latest publish attempt succeeds. Not populated for unsuccessful attempts; an earlier successful publish is not substituted. Names reflect the captured snapshot, not subsequent compute renames.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("computes")
+    private final java.util.List<BundleComputeReference> computes;
+
+        /**
+     * Compute identities, names and types captured for this resource when the latest publish attempt succeeds. Not populated for unsuccessful attempts; an earlier successful publish is not substituted. Names reflect the captured snapshot, not subsequent compute renames.
+     * @return the value
+     **/
+    
+    public java.util.List<BundleComputeReference> getComputes() {
+        return computes;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -219,6 +257,7 @@ return this;
         sb.append("type=").append(String.valueOf(this.type));
         sb.append(", key=").append(String.valueOf(this.key));
         sb.append(", name=").append(String.valueOf(this.name));
+        sb.append(", computes=").append(String.valueOf(this.computes));
         sb.append(")");
         return sb.toString();
     }
@@ -235,7 +274,8 @@ return this;
         BundlePublishedResource other = (BundlePublishedResource) o;
         return java.util.Objects.equals(this.type, other.type) &&
             java.util.Objects.equals(this.key, other.key) &&
-            java.util.Objects.equals(this.name, other.name);
+            java.util.Objects.equals(this.name, other.name) &&
+            java.util.Objects.equals(this.computes, other.computes);
     }
 
     @Override
@@ -245,6 +285,7 @@ return this;
         result = (result * PRIME) + (this.type == null ? 43 : this.type.hashCode());
         result = (result * PRIME) + (this.key == null ? 43 : this.key.hashCode());
         result = (result * PRIME) + (this.name == null ? 43 : this.name.hashCode());
+        result = (result * PRIME) + (this.computes == null ? 43 : this.computes.hashCode());
         return result;
     }
 
