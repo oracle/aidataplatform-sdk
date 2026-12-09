@@ -5,7 +5,7 @@ package com.oracle.aidataplatform.dp.model;
 
 
 /**
- * Driver configuration.
+ * Driver configuration. Spark cluster creation requires driverConfig with driverShape. Individual fields may be omitted on update.
 **/
 @jakarta.annotation.Generated(value = "OracleSDKGenerator", comments = "API Version: 20260430")
 @com.fasterxml.jackson.databind.annotation.JsonDeserialize(builder=DriverConfig.Builder.class)
@@ -41,14 +41,14 @@ public Builder driverNodeType(String driverNodeType) {
     return this;
 }
             /**
-     * Shape of compute cluster driver instance. Example - VM.Standard2.x, VM.Standard.E3.Flex
+     * Driver shape. Spark cluster creation requires driverConfig with this field. May be omitted on update. Example - VM.Standard2.x, VM.Standard.E3.Flex
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("driverShape")
 private String driverShape;
 
         /**
-         * Shape of compute cluster driver instance. Example - VM.Standard2.x, VM.Standard.E3.Flex
+         * Driver shape. Spark cluster creation requires driverConfig with this field. May be omitted on update. Example - VM.Standard2.x, VM.Standard.E3.Flex
          * @param driverShape the value to set
          * @return this builder
          **/
@@ -118,14 +118,14 @@ return this;
 
 
         /**
-     * Shape of compute cluster driver instance. Example - VM.Standard2.x, VM.Standard.E3.Flex
+     * Driver shape. Spark cluster creation requires driverConfig with this field. May be omitted on update. Example - VM.Standard2.x, VM.Standard.E3.Flex
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("driverShape")
     private final String driverShape;
 
         /**
-     * Shape of compute cluster driver instance. Example - VM.Standard2.x, VM.Standard.E3.Flex
+     * Driver shape. Spark cluster creation requires driverConfig with this field. May be omitted on update. Example - VM.Standard2.x, VM.Standard.E3.Flex
      * @return the value
      **/
     

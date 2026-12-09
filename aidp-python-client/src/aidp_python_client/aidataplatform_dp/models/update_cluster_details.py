@@ -124,7 +124,7 @@ class UpdateClusterDetails(object):
     def display_name(self):
         """
         Gets the display_name of this UpdateClusterDetails.
-        Cluster name.
+        Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 
 
         :return: The display_name of this UpdateClusterDetails.
@@ -136,7 +136,7 @@ class UpdateClusterDetails(object):
     def display_name(self, display_name):
         """
         Sets the display_name of this UpdateClusterDetails.
-        Cluster name.
+        Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 
 
         :param display_name: The display_name of this UpdateClusterDetails.

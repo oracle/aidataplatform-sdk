@@ -12,8 +12,8 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class CredentialV2Summary  {
     @Deprecated
-    @java.beans.ConstructorProperties({"key", "displayName", "description", "credentialType", "timeCreated", "createdBy", "timeUpdated", "updatedBy", "lifeCycleState"})
-    public CredentialV2Summary(String key, String displayName, String description, CredentialType credentialType, java.util.Date timeCreated, String createdBy, java.util.Date timeUpdated, String updatedBy, CredentialV2LifeCycleState lifeCycleState) {
+    @java.beans.ConstructorProperties({"key", "displayName", "description", "credentialType", "timeCreated", "createdBy", "timeUpdated", "updatedBy", "lifeCycleState", "oauthFlowConfigDetails"})
+    public CredentialV2Summary(String key, String displayName, String description, CredentialType credentialType, java.util.Date timeCreated, String createdBy, java.util.Date timeUpdated, String updatedBy, CredentialV2LifeCycleState lifeCycleState, OAuthFlowConfigDetails oauthFlowConfigDetails) {
         super();
         this.key = key;
         this.displayName = displayName;
@@ -24,6 +24,7 @@ public final class CredentialV2Summary  {
         this.timeUpdated = timeUpdated;
         this.updatedBy = updatedBy;
         this.lifeCycleState = lifeCycleState;
+        this.oauthFlowConfigDetails = oauthFlowConfigDetails;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -190,6 +191,16 @@ public Builder lifeCycleState(CredentialV2LifeCycleState lifeCycleState) {
     this.lifeCycleState = lifeCycleState;
     return this;
 }
+        
+@com.fasterxml.jackson.annotation.JsonProperty("oauthFlowConfigDetails")
+private OAuthFlowConfigDetails oauthFlowConfigDetails;
+
+
+
+public Builder oauthFlowConfigDetails(OAuthFlowConfigDetails oauthFlowConfigDetails) {
+    this.oauthFlowConfigDetails = oauthFlowConfigDetails;
+    return this;
+}
 
 
         public CredentialV2Summary build() {
@@ -201,7 +212,8 @@ public Builder lifeCycleState(CredentialV2LifeCycleState lifeCycleState) {
                 , this.createdBy
                 , this.timeUpdated
                 , this.updatedBy
-                , this.lifeCycleState);            return model;
+                , this.lifeCycleState
+                , this.oauthFlowConfigDetails);            return model;
         }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
@@ -215,6 +227,7 @@ public Builder lifeCycleState(CredentialV2LifeCycleState lifeCycleState) {
     this.timeUpdated(model.getTimeUpdated());
     this.updatedBy(model.getUpdatedBy());
     this.lifeCycleState(model.getLifeCycleState());
+    this.oauthFlowConfigDetails(model.getOauthFlowConfigDetails());
 return this;
         }
     }
@@ -386,6 +399,16 @@ return this;
         return lifeCycleState;
     }
 
+
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("oauthFlowConfigDetails")
+    private final OAuthFlowConfigDetails oauthFlowConfigDetails;
+
+    
+    public OAuthFlowConfigDetails getOauthFlowConfigDetails() {
+        return oauthFlowConfigDetails;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -408,6 +431,7 @@ return this;
         sb.append(", timeUpdated=").append(String.valueOf(this.timeUpdated));
         sb.append(", updatedBy=").append(String.valueOf(this.updatedBy));
         sb.append(", lifeCycleState=").append(String.valueOf(this.lifeCycleState));
+        sb.append(", oauthFlowConfigDetails=").append(String.valueOf(this.oauthFlowConfigDetails));
         sb.append(")");
         return sb.toString();
     }
@@ -430,7 +454,8 @@ return this;
             java.util.Objects.equals(this.createdBy, other.createdBy) &&
             java.util.Objects.equals(this.timeUpdated, other.timeUpdated) &&
             java.util.Objects.equals(this.updatedBy, other.updatedBy) &&
-            java.util.Objects.equals(this.lifeCycleState, other.lifeCycleState);
+            java.util.Objects.equals(this.lifeCycleState, other.lifeCycleState) &&
+            java.util.Objects.equals(this.oauthFlowConfigDetails, other.oauthFlowConfigDetails);
     }
 
     @Override
@@ -446,6 +471,7 @@ return this;
         result = (result * PRIME) + (this.timeUpdated == null ? 43 : this.timeUpdated.hashCode());
         result = (result * PRIME) + (this.updatedBy == null ? 43 : this.updatedBy.hashCode());
         result = (result * PRIME) + (this.lifeCycleState == null ? 43 : this.lifeCycleState.hashCode());
+        result = (result * PRIME) + (this.oauthFlowConfigDetails == null ? 43 : this.oauthFlowConfigDetails.hashCode());
         return result;
     }
 

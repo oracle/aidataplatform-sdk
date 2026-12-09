@@ -129,6 +129,17 @@ public interface WorkspaceObject extends AutoCloseable {
     DownloadWorkspaceObjectWithParResponse downloadWorkspaceObjectWithPar(DownloadWorkspaceObjectWithParRequest request);
     
     /**
+     * Downloads a workspace file by providing the PAR info for downloading the file for given path.
+* 
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    DownloadWorkspaceObjectWithParByPathResponse downloadWorkspaceObjectWithParByPath(DownloadWorkspaceObjectWithParByPathRequest request);
+    
+    /**
      * Returns detailed information about a workspace object.
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -260,6 +271,17 @@ public interface WorkspaceObject extends AutoCloseable {
      * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
      */
     UploadWorkspaceObjectWithParResponse uploadWorkspaceObjectWithPar(UploadWorkspaceObjectWithParRequest request);
+    
+    /**
+     * Creates a workspace file by generating PAR or updates the metadata by close file. If file exists, then it will be updated.
+* 
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    UploadWorkspaceObjectWithParByPathResponse uploadWorkspaceObjectWithParByPath(UploadWorkspaceObjectWithParByPathRequest request);
     
     /**
      * Starts asynchronous creation of a ZIP archive for a workspace folder. The response includes a PAR URL for downloading the archive after the operation succeeds.

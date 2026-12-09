@@ -5,7 +5,7 @@ package com.oracle.aidataplatform.dp.model;
 
 
 /**
- * Spark cluster details for creation
+ * Spark cluster details for update.
 **/
 @jakarta.annotation.Generated(value = "OracleSDKGenerator", comments = "API Version: 20260430")
 @com.fasterxml.jackson.databind.annotation.JsonDeserialize(builder=UpdateSparkClusterDetails.Builder.class)
@@ -40,6 +40,24 @@ private String nodeType;
 
 public Builder nodeType(String nodeType) {
     this.nodeType = nodeType;
+    return this;
+}
+            /**
+     * For Spark 3.5.0, set to true to enable acceleration when enabled for the tenant, or false to disable it. Omit to leave the current setting unchanged. Spark 4.1.3 always disables acceleration, including when this field is omitted, which restarts an accelerated cluster.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("isAcceleratedCluster")
+private Boolean isAcceleratedCluster;
+
+        /**
+         * For Spark 3.5.0, set to true to enable acceleration when enabled for the tenant, or false to disable it. Omit to leave the current setting unchanged. Spark 4.1.3 always disables acceleration, including when this field is omitted, which restarts an accelerated cluster.
+         * @param isAcceleratedCluster the value to set
+         * @return this builder
+         **/
+        
+
+public Builder isAcceleratedCluster(Boolean isAcceleratedCluster) {
+    this.isAcceleratedCluster = isAcceleratedCluster;
     return this;
 }
         
@@ -107,6 +125,7 @@ public Builder subscription(SubscriptionDetails subscription) {
                 , this.description
                 , this.driverConfig
                 , this.nodeType
+                , this.isAcceleratedCluster
                 , this.workerConfig
                 , this.clusterRuntimeConfig
                 , this.loggingConfig
@@ -120,6 +139,7 @@ public Builder subscription(SubscriptionDetails subscription) {
     this.description(model.getDescription());
     this.driverConfig(model.getDriverConfig());
     this.nodeType(model.getNodeType());
+    this.isAcceleratedCluster(model.getIsAcceleratedCluster());
     this.workerConfig(model.getWorkerConfig());
     this.clusterRuntimeConfig(model.getClusterRuntimeConfig());
     this.loggingConfig(model.getLoggingConfig());
@@ -143,13 +163,31 @@ return this;
 
     
     @Deprecated
-    public UpdateSparkClusterDetails(String displayName, String description, DriverConfig driverConfig, String nodeType, WorkerConfig workerConfig, ClusterRuntimeConfig clusterRuntimeConfig, LoggingConfig loggingConfig, Integer autoTerminationMinutes, SubscriptionDetails subscription) {
+    public UpdateSparkClusterDetails(String displayName, String description, DriverConfig driverConfig, String nodeType, Boolean isAcceleratedCluster, WorkerConfig workerConfig, ClusterRuntimeConfig clusterRuntimeConfig, LoggingConfig loggingConfig, Integer autoTerminationMinutes, SubscriptionDetails subscription) {
     super(displayName, description, driverConfig, nodeType);
+        this.isAcceleratedCluster = isAcceleratedCluster;
         this.workerConfig = workerConfig;
         this.clusterRuntimeConfig = clusterRuntimeConfig;
         this.loggingConfig = loggingConfig;
         this.autoTerminationMinutes = autoTerminationMinutes;
         this.subscription = subscription;
+    }
+
+
+        /**
+     * For Spark 3.5.0, set to true to enable acceleration when enabled for the tenant, or false to disable it. Omit to leave the current setting unchanged. Spark 4.1.3 always disables acceleration, including when this field is omitted, which restarts an accelerated cluster.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("isAcceleratedCluster")
+    private final Boolean isAcceleratedCluster;
+
+        /**
+     * For Spark 3.5.0, set to true to enable acceleration when enabled for the tenant, or false to disable it. Omit to leave the current setting unchanged. Spark 4.1.3 always disables acceleration, including when this field is omitted, which restarts an accelerated cluster.
+     * @return the value
+     **/
+    
+    public Boolean getIsAcceleratedCluster() {
+        return isAcceleratedCluster;
     }
 
 
@@ -223,6 +261,7 @@ return this;
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("UpdateSparkClusterDetails(");
         sb.append("super=").append(super.toString(includeByteArrayContents));
+        sb.append(", isAcceleratedCluster=").append(String.valueOf(this.isAcceleratedCluster));
         sb.append(", workerConfig=").append(String.valueOf(this.workerConfig));
         sb.append(", clusterRuntimeConfig=").append(String.valueOf(this.clusterRuntimeConfig));
         sb.append(", loggingConfig=").append(String.valueOf(this.loggingConfig));
@@ -242,7 +281,8 @@ return this;
         }
 
         UpdateSparkClusterDetails other = (UpdateSparkClusterDetails) o;
-        return java.util.Objects.equals(this.workerConfig, other.workerConfig) &&
+        return java.util.Objects.equals(this.isAcceleratedCluster, other.isAcceleratedCluster) &&
+            java.util.Objects.equals(this.workerConfig, other.workerConfig) &&
             java.util.Objects.equals(this.clusterRuntimeConfig, other.clusterRuntimeConfig) &&
             java.util.Objects.equals(this.loggingConfig, other.loggingConfig) &&
             java.util.Objects.equals(this.autoTerminationMinutes, other.autoTerminationMinutes) &&
@@ -254,6 +294,7 @@ return this;
     public int hashCode() {
         final int PRIME = 59;
         int result = super.hashCode();
+        result = (result * PRIME) + (this.isAcceleratedCluster == null ? 43 : this.isAcceleratedCluster.hashCode());
         result = (result * PRIME) + (this.workerConfig == null ? 43 : this.workerConfig.hashCode());
         result = (result * PRIME) + (this.clusterRuntimeConfig == null ? 43 : this.clusterRuntimeConfig.hashCode());
         result = (result * PRIME) + (this.loggingConfig == null ? 43 : this.loggingConfig.hashCode());

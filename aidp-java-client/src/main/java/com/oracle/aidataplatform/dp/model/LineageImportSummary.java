@@ -12,8 +12,8 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class LineageImportSummary  {
     @Deprecated
-    @java.beans.ConstructorProperties({"key", "producerName", "producerUri", "jobNamespace", "timeCreated", "timeFinished", "createdBy", "lifecycleState"})
-    public LineageImportSummary(String key, String producerName, String producerUri, String jobNamespace, java.util.Date timeCreated, java.util.Date timeFinished, String createdBy, LineageImportLifecycleState lifecycleState) {
+    @java.beans.ConstructorProperties({"key", "producerName", "producerUri", "jobNamespace", "timeCreated", "timeFinished", "createdBy", "createdByName", "lifecycleState"})
+    public LineageImportSummary(String key, String producerName, String producerUri, String jobNamespace, java.util.Date timeCreated, java.util.Date timeFinished, String createdBy, String createdByName, LineageImportLifecycleState lifecycleState) {
         super();
         this.key = key;
         this.producerName = producerName;
@@ -22,6 +22,7 @@ public final class LineageImportSummary  {
         this.timeCreated = timeCreated;
         this.timeFinished = timeFinished;
         this.createdBy = createdBy;
+        this.createdByName = createdByName;
         this.lifecycleState = lifecycleState;
     }
 
@@ -154,6 +155,24 @@ public Builder createdBy(String createdBy) {
     return this;
 }
             /**
+     * Readable name of the principal that submitted the import, when available.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("createdByName")
+private String createdByName;
+
+        /**
+         * Readable name of the principal that submitted the import, when available.
+         * @param createdByName the value to set
+         * @return this builder
+         **/
+        
+
+public Builder createdByName(String createdByName) {
+    this.createdByName = createdByName;
+    return this;
+}
+            /**
      * Current processing state of the lineage import.
      **/
     
@@ -181,6 +200,7 @@ public Builder lifecycleState(LineageImportLifecycleState lifecycleState) {
                 , this.timeCreated
                 , this.timeFinished
                 , this.createdBy
+                , this.createdByName
                 , this.lifecycleState);            return model;
         }
 
@@ -193,6 +213,7 @@ public Builder lifecycleState(LineageImportLifecycleState lifecycleState) {
     this.timeCreated(model.getTimeCreated());
     this.timeFinished(model.getTimeFinished());
     this.createdBy(model.getCreatedBy());
+    this.createdByName(model.getCreatedByName());
     this.lifecycleState(model.getLifecycleState());
 return this;
         }
@@ -331,6 +352,23 @@ return this;
         return createdBy;
     }
 
+
+        /**
+     * Readable name of the principal that submitted the import, when available.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("createdByName")
+    private final String createdByName;
+
+        /**
+     * Readable name of the principal that submitted the import, when available.
+     * @return the value
+     **/
+    
+    public String getCreatedByName() {
+        return createdByName;
+    }
+
     
         /**
      * Current processing state of the lineage import.
@@ -368,6 +406,7 @@ return this;
         sb.append(", timeCreated=").append(String.valueOf(this.timeCreated));
         sb.append(", timeFinished=").append(String.valueOf(this.timeFinished));
         sb.append(", createdBy=").append(String.valueOf(this.createdBy));
+        sb.append(", createdByName=").append(String.valueOf(this.createdByName));
         sb.append(", lifecycleState=").append(String.valueOf(this.lifecycleState));
         sb.append(")");
         return sb.toString();
@@ -390,6 +429,7 @@ return this;
             java.util.Objects.equals(this.timeCreated, other.timeCreated) &&
             java.util.Objects.equals(this.timeFinished, other.timeFinished) &&
             java.util.Objects.equals(this.createdBy, other.createdBy) &&
+            java.util.Objects.equals(this.createdByName, other.createdByName) &&
             java.util.Objects.equals(this.lifecycleState, other.lifecycleState);
     }
 
@@ -404,6 +444,7 @@ return this;
         result = (result * PRIME) + (this.timeCreated == null ? 43 : this.timeCreated.hashCode());
         result = (result * PRIME) + (this.timeFinished == null ? 43 : this.timeFinished.hashCode());
         result = (result * PRIME) + (this.createdBy == null ? 43 : this.createdBy.hashCode());
+        result = (result * PRIME) + (this.createdByName == null ? 43 : this.createdByName.hashCode());
         result = (result * PRIME) + (this.lifecycleState == null ? 43 : this.lifecycleState.hashCode());
         return result;
     }

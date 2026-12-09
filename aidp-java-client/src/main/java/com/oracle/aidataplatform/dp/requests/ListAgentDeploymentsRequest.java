@@ -213,14 +213,14 @@ public class ListAgentDeploymentsRequest extends com.oracle.bmc.requests.BmcRequ
         return sortBy;
     }
         /**
-     * Compute key.
+     * AI Compute keys.
      */
     private java.util.List<String> computeKey;
 
     
 
         /**
-     * Compute key.
+     * AI Compute keys.
      */
     public java.util.List<String> getComputeKey() {
         return computeKey;
@@ -454,12 +454,12 @@ public class ListAgentDeploymentsRequest extends com.oracle.bmc.requests.BmcRequ
         }
 
             /**
-     * Compute key.
+     * AI Compute keys.
      */
         private java.util.List<String> computeKey = null;
 
         /**
-         * Compute key.
+         * AI Compute keys.
          * @param computeKey the value to set
          * @return this builder instance
          */
@@ -469,7 +469,7 @@ public class ListAgentDeploymentsRequest extends com.oracle.bmc.requests.BmcRequ
         }
 
         /**
-         * Singular setter. Compute key.
+         * Singular setter. AI Compute keys.
          * @param singularValue the singular value to set
          * @return this builder instance
          */

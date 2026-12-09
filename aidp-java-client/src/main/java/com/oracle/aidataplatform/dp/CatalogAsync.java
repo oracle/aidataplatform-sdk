@@ -70,7 +70,7 @@ public interface CatalogAsync extends AutoCloseable {
     java.util.concurrent.Future<CatalogTestConnectionResponse> catalogTestConnection(CatalogTestConnectionRequest request, com.oracle.bmc.responses.AsyncHandler<CatalogTestConnectionRequest, CatalogTestConnectionResponse> handler);
     
     /**
-     * Creates a catalog with the given ID.
+     * Creates a catalog asynchronously in the AI Data Platform with the given ID. For an EXTERNAL catalog, set isTestConnectionEnabled to test the connection before creation. Poll the async operation identified by the response headers for completion and connection-test failures.
      * 
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.

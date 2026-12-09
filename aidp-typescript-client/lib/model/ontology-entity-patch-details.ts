@@ -9,11 +9,11 @@ import common = require("oci-common");
 */
 export interface OntologyEntityPatchDetails {
     /**
-    * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, and TriplesMap.
+    * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, TriplesMap, and SkosConcept.
     */
     'entityType': string;
     /**
-    * JSON Patch-style operations scoped to flat entity property paths such as /label or /synonyms/0.
+    * Field operations. Glossary edits change only submitted fields and preserve unrelated RDF statements.
     */
     'payload': Array<model.OntologyEntityPatchOperation>;
 

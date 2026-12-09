@@ -11,6 +11,10 @@ export interface OntologyProjectFileContent {
     'path': string;
     'content': string;
     'contentType'?: string;
+    /**
+    * Entity tag to send back in If-Match on a conditional write.
+    */
+    'etag'?: string;
 
 }
 
@@ -19,9 +23,11 @@ export namespace OntologyProjectFileContent {
 
 
 
+
     export function getJsonObj(obj: OntologyProjectFileContent): object {
         const jsonObj = {...obj, ...{
             
+
 
 
 
@@ -35,6 +41,7 @@ export namespace OntologyProjectFileContent {
     export function getDeserializedJsonObj(obj: OntologyProjectFileContent): object {
         const jsonObj = {...obj, ...{
             
+
 
 
 

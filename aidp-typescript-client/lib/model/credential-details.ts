@@ -28,6 +28,8 @@ export namespace CredentialDetails {
             switch (obj.credentialType) {
                 case "SERVICE_ACCOUNT":
                     return model.ServiceAccountCredentialDetails.getJsonObj(<model.ServiceAccountCredentialDetails>(<object>jsonObj), true);
+                case "OAUTH":
+                    return model.OAuthCredentialDetails.getJsonObj(<model.OAuthCredentialDetails>(<object>jsonObj), true);
                 case "SECRET_TOKEN":
                     return model.SecretTokenCredentialDetails.getJsonObj(<model.SecretTokenCredentialDetails>(<object>jsonObj), true);
                 case "VAULT_REFERENCE":
@@ -51,6 +53,8 @@ export namespace CredentialDetails {
             switch (obj.credentialType) {
                 case "SERVICE_ACCOUNT":
                     return model.ServiceAccountCredentialDetails.getDeserializedJsonObj(<model.ServiceAccountCredentialDetails>(<object>jsonObj), true);
+                case "OAUTH":
+                    return model.OAuthCredentialDetails.getDeserializedJsonObj(<model.OAuthCredentialDetails>(<object>jsonObj), true);
                 case "SECRET_TOKEN":
                     return model.SecretTokenCredentialDetails.getDeserializedJsonObj(<model.SecretTokenCredentialDetails>(<object>jsonObj), true);
                 case "VAULT_REFERENCE":

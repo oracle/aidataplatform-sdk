@@ -108,15 +108,18 @@ return clientCall(request, CreateBundleResponse::builder)
                 .appendHeader("opc-request-id", request.getOpcRequestId())
         
         .hasBody()
+            .handleBody(com.oracle.aidataplatform.dp.model.Bundle.class, CreateBundleResponse.Builder::bundle)
                 .handleResponseHeaderString("opc-request-id", 
             CreateBundleResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("etag", 
+            CreateBundleResponse.Builder::etag)
                 .handleResponseHeaderString("aidp-async-operation-key", 
             CreateBundleResponse.Builder::aidpAsyncOperationKey)
 .callAsync(handler);
     }
 
     @Override
-    
+    @Deprecated
     public java.util.concurrent.Future<CreateBundleActionResponse> createBundleAction(CreateBundleActionRequest request, final com.oracle.bmc.responses.AsyncHandler<CreateBundleActionRequest, CreateBundleActionResponse> handler) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
@@ -151,40 +154,38 @@ return clientCall(request, CreateBundleActionResponse::builder)
 
     @Override
     
-    public java.util.concurrent.Future<DeployBundleResponse> deployBundle(DeployBundleRequest request, final com.oracle.bmc.responses.AsyncHandler<DeployBundleRequest, DeployBundleResponse> handler) {
+    public java.util.concurrent.Future<DeleteBundleResponse> deleteBundle(DeleteBundleRequest request, final com.oracle.bmc.responses.AsyncHandler<DeleteBundleRequest, DeleteBundleResponse> handler) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
         
         Validate.notBlank(request.getWorkspaceKey(), "workspaceKey must not be blank");
-        Objects.requireNonNull(request.getDeployBundleDetails(), "deployBundleDetails is required");
         
+        Validate.notBlank(request.getBundleKey(), "bundleKey must not be blank");
 
 
-return clientCall(request, DeployBundleResponse::builder)
-        .logger(LOG, "deployBundle")
-        .serviceDetails("Bundle", "DeployBundle", "")
-        .method(com.oracle.bmc.http.client.Method.POST)
-        .requestBuilder(DeployBundleRequest::builder)
+return clientCall(request, DeleteBundleResponse::builder)
+        .logger(LOG, "deleteBundle")
+        .serviceDetails("Bundle", "DeleteBundle", "")
+        .method(com.oracle.bmc.http.client.Method.DELETE)
+        .requestBuilder(DeleteBundleRequest::builder)
         
         
         .basePath("/20260430")
-        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("workspaces").appendPathParam(request.getWorkspaceKey()).appendPathParam("bundles").appendPathParam("actions").appendPathParam("deploy")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("workspaces").appendPathParam(request.getWorkspaceKey()).appendPathParam("bundles").appendPathParam(request.getBundleKey())
         .accept("application/json")
                 
                 .appendHeader("opc-retry-token", request.getOpcRetryToken())
                 
                 .appendHeader("opc-request-id", request.getOpcRequestId())
         
-        .hasBody()
+        
                 .handleResponseHeaderString("opc-request-id", 
-            DeployBundleResponse.Builder::opcRequestId)
-                .handleResponseHeaderString("aidp-async-operation-key", 
-            DeployBundleResponse.Builder::aidpAsyncOperationKey)
+            DeleteBundleResponse.Builder::opcRequestId)
 .callAsync(handler);
     }
 
     @Override
-    
+    @Deprecated
     public java.util.concurrent.Future<DeployBundleActionResponse> deployBundleAction(DeployBundleActionRequest request, final com.oracle.bmc.responses.AsyncHandler<DeployBundleActionRequest, DeployBundleActionResponse> handler) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
@@ -218,38 +219,7 @@ return clientCall(request, DeployBundleActionResponse::builder)
     }
 
     @Override
-    
-    public java.util.concurrent.Future<FetchBundleDeploymentStatusResponse> fetchBundleDeploymentStatus(FetchBundleDeploymentStatusRequest request, final com.oracle.bmc.responses.AsyncHandler<FetchBundleDeploymentStatusRequest, FetchBundleDeploymentStatusResponse> handler) {
-                
-        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
-        
-        Validate.notBlank(request.getWorkspaceKey(), "workspaceKey must not be blank");
-        Objects.requireNonNull(request.getFetchBundleDeploymentStatusDetails(), "fetchBundleDeploymentStatusDetails is required");
-        
-
-
-return clientCall(request, FetchBundleDeploymentStatusResponse::builder)
-        .logger(LOG, "fetchBundleDeploymentStatus")
-        .serviceDetails("Bundle", "FetchBundleDeploymentStatus", "")
-        .method(com.oracle.bmc.http.client.Method.POST)
-        .requestBuilder(FetchBundleDeploymentStatusRequest::builder)
-        
-        
-        .basePath("/20260430")
-        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("workspaces").appendPathParam(request.getWorkspaceKey()).appendPathParam("bundles").appendPathParam("actions").appendPathParam("getDeploymentStatus")
-        .accept("application/json")
-                
-                .appendHeader("opc-request-id", request.getOpcRequestId())
-        
-        .hasBody()
-            .handleBody(com.oracle.aidataplatform.dp.model.BundleDeploymentStatus.class, FetchBundleDeploymentStatusResponse.Builder::bundleDeploymentStatus)
-                .handleResponseHeaderString("opc-request-id", 
-            FetchBundleDeploymentStatusResponse.Builder::opcRequestId)
-.callAsync(handler);
-    }
-
-    @Override
-    
+    @Deprecated
     public java.util.concurrent.Future<FetchBundleDeploymentStatusActionResponse> fetchBundleDeploymentStatusAction(FetchBundleDeploymentStatusActionRequest request, final com.oracle.bmc.responses.AsyncHandler<FetchBundleDeploymentStatusActionRequest, FetchBundleDeploymentStatusActionResponse> handler) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
@@ -280,7 +250,7 @@ return clientCall(request, FetchBundleDeploymentStatusActionResponse::builder)
     }
 
     @Override
-    
+    @Deprecated
     public java.util.concurrent.Future<FetchBundlePublishStatusActionResponse> fetchBundlePublishStatusAction(FetchBundlePublishStatusActionRequest request, final com.oracle.bmc.responses.AsyncHandler<FetchBundlePublishStatusActionRequest, FetchBundlePublishStatusActionResponse> handler) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
@@ -312,6 +282,151 @@ return clientCall(request, FetchBundlePublishStatusActionResponse::builder)
 
     @Override
     
+    public java.util.concurrent.Future<GetBundleResponse> getBundle(GetBundleRequest request, final com.oracle.bmc.responses.AsyncHandler<GetBundleRequest, GetBundleResponse> handler) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getWorkspaceKey(), "workspaceKey must not be blank");
+        
+        Validate.notBlank(request.getBundleKey(), "bundleKey must not be blank");
+
+
+return clientCall(request, GetBundleResponse::builder)
+        .logger(LOG, "getBundle")
+        .serviceDetails("Bundle", "GetBundle", "")
+        .method(com.oracle.bmc.http.client.Method.GET)
+        .requestBuilder(GetBundleRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("workspaces").appendPathParam(request.getWorkspaceKey()).appendPathParam("bundles").appendPathParam(request.getBundleKey())
+        .accept("application/json")
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        
+        
+            .handleBody(com.oracle.aidataplatform.dp.model.Bundle.class, GetBundleResponse.Builder::bundle)
+                .handleResponseHeaderString("opc-request-id", 
+            GetBundleResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("etag", 
+            GetBundleResponse.Builder::etag)
+.callAsync(handler);
+    }
+
+    @Override
+    
+    public java.util.concurrent.Future<GetBundlePublishStatusResponse> getBundlePublishStatus(GetBundlePublishStatusRequest request, final com.oracle.bmc.responses.AsyncHandler<GetBundlePublishStatusRequest, GetBundlePublishStatusResponse> handler) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getWorkspaceKey(), "workspaceKey must not be blank");
+        
+        Validate.notBlank(request.getBundleKey(), "bundleKey must not be blank");
+
+
+return clientCall(request, GetBundlePublishStatusResponse::builder)
+        .logger(LOG, "getBundlePublishStatus")
+        .serviceDetails("Bundle", "GetBundlePublishStatus", "")
+        .method(com.oracle.bmc.http.client.Method.GET)
+        .requestBuilder(GetBundlePublishStatusRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("workspaces").appendPathParam(request.getWorkspaceKey()).appendPathParam("bundles").appendPathParam(request.getBundleKey()).appendPathParam("actions").appendPathParam("getPublishStatus")
+        .accept("application/json")
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        
+        
+            .handleBody(com.oracle.aidataplatform.dp.model.BundlePublishStatus.class, GetBundlePublishStatusResponse.Builder::bundlePublishStatus)
+                .handleResponseHeaderString("opc-request-id", 
+            GetBundlePublishStatusResponse.Builder::opcRequestId)
+.callAsync(handler);
+    }
+
+    @Override
+    
+    public java.util.concurrent.Future<ListBundlesResponse> listBundles(ListBundlesRequest request, final com.oracle.bmc.responses.AsyncHandler<ListBundlesRequest, ListBundlesResponse> handler) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getWorkspaceKey(), "workspaceKey must not be blank");
+
+
+return clientCall(request, ListBundlesResponse::builder)
+        .logger(LOG, "listBundles")
+        .serviceDetails("Bundle", "ListBundles", "")
+        .method(com.oracle.bmc.http.client.Method.GET)
+        .requestBuilder(ListBundlesRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("workspaces").appendPathParam(request.getWorkspaceKey()).appendPathParam("bundles")
+            
+                
+                    
+                    .appendQueryParam("path", request.getPath())
+            
+                
+                    
+                    .appendQueryParam("isRecursive", request.getIsRecursive())
+            
+                
+                    
+                    .appendQueryParam("limit", request.getLimit())
+            
+                
+                    
+                    .appendQueryParam("page", request.getPage())
+        .accept("application/json")
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        
+        
+            .handleBody(com.oracle.aidataplatform.dp.model.BundleCollection.class, ListBundlesResponse.Builder::bundleCollection)
+                .handleResponseHeaderString("opc-request-id", 
+            ListBundlesResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("opc-next-page", 
+            ListBundlesResponse.Builder::opcNextPage)
+.callAsync(handler);
+    }
+
+    @Override
+    
+    public java.util.concurrent.Future<PublishBundleResponse> publishBundle(PublishBundleRequest request, final com.oracle.bmc.responses.AsyncHandler<PublishBundleRequest, PublishBundleResponse> handler) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getWorkspaceKey(), "workspaceKey must not be blank");
+        
+        Validate.notBlank(request.getBundleKey(), "bundleKey must not be blank");
+
+
+return clientCall(request, PublishBundleResponse::builder)
+        .logger(LOG, "publishBundle")
+        .serviceDetails("Bundle", "PublishBundle", "")
+        .method(com.oracle.bmc.http.client.Method.POST)
+        .requestBuilder(PublishBundleRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("workspaces").appendPathParam(request.getWorkspaceKey()).appendPathParam("bundles").appendPathParam(request.getBundleKey()).appendPathParam("actions").appendPathParam("publish")
+        .accept("application/json")
+                
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        
+        
+                .handleResponseHeaderString("opc-request-id", 
+            PublishBundleResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("aidp-async-operation-key", 
+            PublishBundleResponse.Builder::aidpAsyncOperationKey)
+.callAsync(handler);
+    }
+
+    @Override
+    @Deprecated
     public java.util.concurrent.Future<PublishBundleActionResponse> publishBundleAction(PublishBundleActionRequest request, final com.oracle.bmc.responses.AsyncHandler<PublishBundleActionRequest, PublishBundleActionResponse> handler) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
@@ -351,8 +466,8 @@ return clientCall(request, PublishBundleActionResponse::builder)
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
         
         Validate.notBlank(request.getWorkspaceKey(), "workspaceKey must not be blank");
-        Objects.requireNonNull(request.getPurgeBundleDetails(), "purgeBundleDetails is required");
         
+        Validate.notBlank(request.getBundleKey(), "bundleKey must not be blank");
 
 
 return clientCall(request, PurgeBundleResponse::builder)
@@ -363,14 +478,14 @@ return clientCall(request, PurgeBundleResponse::builder)
         
         
         .basePath("/20260430")
-        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("workspaces").appendPathParam(request.getWorkspaceKey()).appendPathParam("bundles").appendPathParam("actions").appendPathParam("purge")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("workspaces").appendPathParam(request.getWorkspaceKey()).appendPathParam("bundles").appendPathParam(request.getBundleKey()).appendPathParam("actions").appendPathParam("purge")
         .accept("application/json")
                 
                 .appendHeader("opc-retry-token", request.getOpcRetryToken())
                 
                 .appendHeader("opc-request-id", request.getOpcRequestId())
         
-        .hasBody()
+        
                 .handleResponseHeaderString("opc-request-id", 
             PurgeBundleResponse.Builder::opcRequestId)
                 .handleResponseHeaderString("aidp-async-operation-key", 
@@ -379,7 +494,7 @@ return clientCall(request, PurgeBundleResponse::builder)
     }
 
     @Override
-    
+    @Deprecated
     public java.util.concurrent.Future<PurgeBundleActionResponse> purgeBundleAction(PurgeBundleActionRequest request, final com.oracle.bmc.responses.AsyncHandler<PurgeBundleActionRequest, PurgeBundleActionResponse> handler) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
@@ -419,8 +534,8 @@ return clientCall(request, PurgeBundleActionResponse::builder)
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
         
         Validate.notBlank(request.getWorkspaceKey(), "workspaceKey must not be blank");
-        Objects.requireNonNull(request.getSyncBundleDetails(), "syncBundleDetails is required");
         
+        Validate.notBlank(request.getBundleKey(), "bundleKey must not be blank");
 
 
 return clientCall(request, SyncBundleResponse::builder)
@@ -431,14 +546,14 @@ return clientCall(request, SyncBundleResponse::builder)
         
         
         .basePath("/20260430")
-        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("workspaces").appendPathParam(request.getWorkspaceKey()).appendPathParam("bundles").appendPathParam("actions").appendPathParam("sync")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("workspaces").appendPathParam(request.getWorkspaceKey()).appendPathParam("bundles").appendPathParam(request.getBundleKey()).appendPathParam("actions").appendPathParam("sync")
         .accept("application/json")
                 
                 .appendHeader("opc-retry-token", request.getOpcRetryToken())
                 
                 .appendHeader("opc-request-id", request.getOpcRequestId())
         
-        .hasBody()
+        
                 .handleResponseHeaderString("opc-request-id", 
             SyncBundleResponse.Builder::opcRequestId)
                 .handleResponseHeaderString("aidp-async-operation-key", 
@@ -447,7 +562,7 @@ return clientCall(request, SyncBundleResponse::builder)
     }
 
     @Override
-    
+    @Deprecated
     public java.util.concurrent.Future<SyncBundleActionResponse> syncBundleAction(SyncBundleActionRequest request, final com.oracle.bmc.responses.AsyncHandler<SyncBundleActionRequest, SyncBundleActionResponse> handler) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
@@ -477,6 +592,41 @@ return clientCall(request, SyncBundleActionResponse::builder)
             SyncBundleActionResponse.Builder::opcRequestId)
                 .handleResponseHeaderString("aidp-async-operation-key", 
             SyncBundleActionResponse.Builder::aidpAsyncOperationKey)
+.callAsync(handler);
+    }
+
+    @Override
+    
+    public java.util.concurrent.Future<UpdateBundleResponse> updateBundle(UpdateBundleRequest request, final com.oracle.bmc.responses.AsyncHandler<UpdateBundleRequest, UpdateBundleResponse> handler) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getWorkspaceKey(), "workspaceKey must not be blank");
+        
+        Validate.notBlank(request.getBundleKey(), "bundleKey must not be blank");
+        Objects.requireNonNull(request.getUpdateBundleDetails(), "updateBundleDetails is required");
+        
+
+
+return clientCall(request, UpdateBundleResponse::builder)
+        .logger(LOG, "updateBundle")
+        .serviceDetails("Bundle", "UpdateBundle", "")
+        .method(com.oracle.bmc.http.client.Method.PUT)
+        .requestBuilder(UpdateBundleRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("workspaces").appendPathParam(request.getWorkspaceKey()).appendPathParam("bundles").appendPathParam(request.getBundleKey())
+        .accept("application/json")
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        
+        .hasBody()
+            .handleBody(com.oracle.aidataplatform.dp.model.Bundle.class, UpdateBundleResponse.Builder::bundle)
+                .handleResponseHeaderString("opc-request-id", 
+            UpdateBundleResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("etag", 
+            UpdateBundleResponse.Builder::etag)
 .callAsync(handler);
     }
 

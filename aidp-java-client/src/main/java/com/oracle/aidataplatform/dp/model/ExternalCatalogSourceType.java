@@ -16,10 +16,13 @@ public enum ExternalCatalogSourceType implements com.oracle.bmc.http.internal.Bm
     Exadata("EXADATA"),
     Mysql("MYSQL"),
     AzureSqlserver("AZURE_SQLSERVER"),
+    Sqlserver("SQLSERVER"),
+    Postgresql("POSTGRESQL"),
     Snowflake("SNOWFLAKE"),
     GoogleBigquery("GOOGLE_BIGQUERY"),
     Db2("DB2"),
     OracleAnalytics("ORACLE_ANALYTICS"),
+    DatabricksUnityCatalog("DATABRICKS_UNITY_CATALOG"),
     
 
     /**

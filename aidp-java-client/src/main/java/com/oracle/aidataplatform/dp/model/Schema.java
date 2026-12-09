@@ -25,7 +25,10 @@ package com.oracle.aidataplatform.dp.model;
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = OracleSchema.class, name = "ORACLE"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = AlhSchema.class, name = "ALH"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = AdwSchema.class, name = "ADW"),
+    @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = SqlServerSchema.class, name = "SQLSERVER"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = AtpSchema.class, name = "ATP"),
+    @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = PostgresqlSchema.class, name = "POSTGRESQL"),
+    @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = DatabricksUnityCatalogSchema.class, name = "DATABRICKS_UNITY_CATALOG"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = ExadataSchema.class, name = "EXADATA"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = GoogleBigquerySchema.class, name = "GOOGLE_BIGQUERY")
 })

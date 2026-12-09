@@ -29,10 +29,15 @@ export interface CreateCatalogDetails {
     */
     'properties'?: { [key: string]: string; };
     'connectionDetails'?: model.CreateConnectionDetails;
+    /**
+    * Whether to test the connection before creating an EXTERNAL catalog. When true, requires active default compute when the request is accepted and when the test runs. Accepted requests return HTTP 202; connection validation and creation use the same async operation. Poll that operation for completion and connection-test failures. A failed connection test prevents catalog creation and harvesting. Omitted or false preserves the existing creation behavior. Ignored for INTERNAL catalogs.
+    */
+    'isTestConnectionEnabled'?: boolean;
 
 }
 
 export namespace CreateCatalogDetails {
+
 
 
 
@@ -52,6 +57,7 @@ export namespace CreateCatalogDetails {
                 
                 
                 model.CreateConnectionDetails.getJsonObj(obj.connectionDetails) : undefined,
+
         }};
 
         
@@ -71,6 +77,7 @@ export namespace CreateCatalogDetails {
                 
                 
                 model.CreateConnectionDetails.getDeserializedJsonObj(obj.connectionDetails) : undefined,
+
          }};
 
         

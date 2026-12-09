@@ -16,8 +16,8 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class Job  {
     @Deprecated
-    @java.beans.ConstructorProperties({"key", "createdBy", "createdByName", "updatedBy", "updatedByName", "runAs", "name", "description", "schedule", "continuous", "maxConcurrentRuns", "gitConfig", "queue", "path", "jobClusters", "tasks", "timeCreated", "timeUpdated", "parameters", "timeoutSeconds"})
-    public Job(String key, String createdBy, String createdByName, String updatedBy, String updatedByName, String runAs, String name, String description, Schedule schedule, Continuous continuous, Integer maxConcurrentRuns, GitConfig gitConfig, Queue queue, String path, java.util.List<JobCluster> jobClusters, java.util.List<Task> tasks, java.util.Date timeCreated, java.util.Date timeUpdated, java.util.List<Parameter> parameters, Integer timeoutSeconds) {
+    @java.beans.ConstructorProperties({"key", "createdBy", "createdByName", "updatedBy", "updatedByName", "runAs", "name", "description", "schedule", "continuous", "maxConcurrentRuns", "gitConfig", "queue", "isJobRunQueuingEnabled", "path", "jobClusters", "tasks", "timeCreated", "timeUpdated", "parameters", "timeoutSeconds"})
+    public Job(String key, String createdBy, String createdByName, String updatedBy, String updatedByName, String runAs, String name, String description, Schedule schedule, Continuous continuous, Integer maxConcurrentRuns, GitConfig gitConfig, Queue queue, Boolean isJobRunQueuingEnabled, String path, java.util.List<JobCluster> jobClusters, java.util.List<Task> tasks, java.util.Date timeCreated, java.util.Date timeUpdated, java.util.List<Parameter> parameters, Integer timeoutSeconds) {
         super();
         this.key = key;
         this.createdBy = createdBy;
@@ -32,6 +32,7 @@ public final class Job  {
         this.maxConcurrentRuns = maxConcurrentRuns;
         this.gitConfig = gitConfig;
         this.queue = queue;
+        this.isJobRunQueuingEnabled = isJobRunQueuingEnabled;
         this.path = path;
         this.jobClusters = jobClusters;
         this.tasks = tasks;
@@ -246,6 +247,30 @@ public Builder queue(Queue queue) {
     return this;
 }
             /**
+     * Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs.
+* Existing jobs with a missing or null setting remain disabled until explicitly enabled.
+* Independent of task queueing on compute throttling configured by queue.isEnabled.
+* 
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("isJobRunQueuingEnabled")
+private Boolean isJobRunQueuingEnabled;
+
+        /**
+         * Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs.
+* Existing jobs with a missing or null setting remain disabled until explicitly enabled.
+* Independent of task queueing on compute throttling configured by queue.isEnabled.
+* 
+         * @param isJobRunQueuingEnabled the value to set
+         * @return this builder
+         **/
+        
+
+public Builder isJobRunQueuingEnabled(Boolean isJobRunQueuingEnabled) {
+    this.isJobRunQueuingEnabled = isJobRunQueuingEnabled;
+    return this;
+}
+            /**
      * The path to store the job definition in.
      **/
     
@@ -395,6 +420,7 @@ public Builder timeoutSeconds(Integer timeoutSeconds) {
                 , this.maxConcurrentRuns
                 , this.gitConfig
                 , this.queue
+                , this.isJobRunQueuingEnabled
                 , this.path
                 , this.jobClusters
                 , this.tasks
@@ -419,6 +445,7 @@ public Builder timeoutSeconds(Integer timeoutSeconds) {
     this.maxConcurrentRuns(model.getMaxConcurrentRuns());
     this.gitConfig(model.getGitConfig());
     this.queue(model.getQueue());
+    this.isJobRunQueuingEnabled(model.getIsJobRunQueuingEnabled());
     this.path(model.getPath());
     this.jobClusters(model.getJobClusters());
     this.tasks(model.getTasks());
@@ -639,6 +666,29 @@ return this;
 
 
         /**
+     * Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs.
+* Existing jobs with a missing or null setting remain disabled until explicitly enabled.
+* Independent of task queueing on compute throttling configured by queue.isEnabled.
+* 
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("isJobRunQueuingEnabled")
+    private final Boolean isJobRunQueuingEnabled;
+
+        /**
+     * Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs.
+* Existing jobs with a missing or null setting remain disabled until explicitly enabled.
+* Independent of task queueing on compute throttling configured by queue.isEnabled.
+* 
+     * @return the value
+     **/
+    
+    public Boolean getIsJobRunQueuingEnabled() {
+        return isJobRunQueuingEnabled;
+    }
+
+
+        /**
      * The path to store the job definition in.
      **/
     
@@ -790,6 +840,7 @@ return this;
         sb.append(", maxConcurrentRuns=").append(String.valueOf(this.maxConcurrentRuns));
         sb.append(", gitConfig=").append(String.valueOf(this.gitConfig));
         sb.append(", queue=").append(String.valueOf(this.queue));
+        sb.append(", isJobRunQueuingEnabled=").append(String.valueOf(this.isJobRunQueuingEnabled));
         sb.append(", path=").append(String.valueOf(this.path));
         sb.append(", jobClusters=").append(String.valueOf(this.jobClusters));
         sb.append(", tasks=").append(String.valueOf(this.tasks));
@@ -824,6 +875,7 @@ return this;
             java.util.Objects.equals(this.maxConcurrentRuns, other.maxConcurrentRuns) &&
             java.util.Objects.equals(this.gitConfig, other.gitConfig) &&
             java.util.Objects.equals(this.queue, other.queue) &&
+            java.util.Objects.equals(this.isJobRunQueuingEnabled, other.isJobRunQueuingEnabled) &&
             java.util.Objects.equals(this.path, other.path) &&
             java.util.Objects.equals(this.jobClusters, other.jobClusters) &&
             java.util.Objects.equals(this.tasks, other.tasks) &&
@@ -850,6 +902,7 @@ return this;
         result = (result * PRIME) + (this.maxConcurrentRuns == null ? 43 : this.maxConcurrentRuns.hashCode());
         result = (result * PRIME) + (this.gitConfig == null ? 43 : this.gitConfig.hashCode());
         result = (result * PRIME) + (this.queue == null ? 43 : this.queue.hashCode());
+        result = (result * PRIME) + (this.isJobRunQueuingEnabled == null ? 43 : this.isJobRunQueuingEnabled.hashCode());
         result = (result * PRIME) + (this.path == null ? 43 : this.path.hashCode());
         result = (result * PRIME) + (this.jobClusters == null ? 43 : this.jobClusters.hashCode());
         result = (result * PRIME) + (this.tasks == null ? 43 : this.tasks.hashCode());

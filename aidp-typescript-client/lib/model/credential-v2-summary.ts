@@ -44,10 +44,12 @@ export interface CredentialV2Summary {
     * The current state of the credential object. Allowed values are defined in CredentialLifeCycleState.
     */
     'lifeCycleState'?: model.CredentialV2LifeCycleState;
+    'oauthFlowConfigDetails'?: model.OAuthClientCredentialsFlowConfigDetails| model.OAuthAuthorizationCodeFlowConfigDetails| model.OAuthDeviceCodeFlowConfigDetails;
 
 }
 
 export namespace CredentialV2Summary {
+
 
 
 
@@ -70,6 +72,10 @@ export namespace CredentialV2Summary {
 
 
 
+                'oauthFlowConfigDetails': obj.oauthFlowConfigDetails ?
+                
+                
+                model.OAuthFlowConfigDetails.getJsonObj(obj.oauthFlowConfigDetails) : undefined,
         }};
 
         
@@ -89,6 +95,10 @@ export namespace CredentialV2Summary {
 
 
 
+                    'oauthFlowConfigDetails': obj.oauthFlowConfigDetails ?
+                
+                
+                model.OAuthFlowConfigDetails.getDeserializedJsonObj(obj.oauthFlowConfigDetails) : undefined,
          }};
 
         

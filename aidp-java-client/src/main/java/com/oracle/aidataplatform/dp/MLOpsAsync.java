@@ -106,7 +106,8 @@ public interface MLOpsAsync extends AutoCloseable {
     java.util.concurrent.Future<CreateModelDeploymentResponse> createModelDeployment(CreateModelDeploymentRequest request, com.oracle.bmc.responses.AsyncHandler<CreateModelDeploymentRequest, CreateModelDeploymentResponse> handler);
     
     /**
-     * (Preview) Creates a model version.
+     * (Preview) Creates a new registered model version from source artifacts accessible independently of a workspace.
+* 
      * 
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.
@@ -130,7 +131,7 @@ public interface MLOpsAsync extends AutoCloseable {
     java.util.concurrent.Future<CreateRegisteredModelResponse> createRegisteredModel(CreateRegisteredModelRequest request, com.oracle.bmc.responses.AsyncHandler<CreateRegisteredModelRequest, CreateRegisteredModelResponse> handler);
     
     /**
-     * (Preview) Creates a new model version in a specified workspace.
+     * (Preview) Creates a new registered model version using the specified workspace.
      * 
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.
@@ -260,6 +261,18 @@ public interface MLOpsAsync extends AutoCloseable {
      *         both places as the underlying stream may only be consumed once.
      */
     java.util.concurrent.Future<DeleteRegisteredModelTagResponse> deleteRegisteredModelTag(DeleteRegisteredModelTagRequest request, com.oracle.bmc.responses.AsyncHandler<DeleteRegisteredModelTagRequest, DeleteRegisteredModelTagResponse> handler);
+    
+    /**
+     * (Preview) Starts an asynchronous export of every correlated inference invocation record in the requested publish-time window to a JSON file in a Volume, with no filtering. The window defaults to the last 179 days and must not exceed 179 days; the inference log source rejects any start time 180 days or older. The export runs as a tracked asynchronous operation; a second export to the same destination while one is in progress is rejected with 409. A window holding more invocations than one export can process is rejected while the operation runs; narrow it and retry.
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<ExportAllModelDeploymentInferencesResponse> exportAllModelDeploymentInferences(ExportAllModelDeploymentInferencesRequest request, com.oracle.bmc.responses.AsyncHandler<ExportAllModelDeploymentInferencesRequest, ExportAllModelDeploymentInferencesResponse> handler);
     
     /**
      * (Preview) Starts an asynchronous export of the correlated inference invocation records in the requested publish-time window to a JSON file in a Volume. The window defaults to the last 30 days and must not exceed 30 days; export a longer history as consecutive windows. The export runs as a tracked asynchronous operation; a second export to the same destination while one is in progress is rejected with 409.

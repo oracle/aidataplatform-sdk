@@ -12,6 +12,7 @@ public enum AsyncOperationResourceType implements com.oracle.bmc.http.internal.B
     Catalog("CATALOG"),
     Schema("SCHEMA"),
     Table("TABLE"),
+    ColumnMask("COLUMN_MASK"),
     View("VIEW"),
     Volume("VOLUME"),
     VolumeFile("VOLUME_FILE"),
@@ -28,6 +29,7 @@ public enum AsyncOperationResourceType implements com.oracle.bmc.http.internal.B
     ModelDeployment("MODEL_DEPLOYMENT"),
     PrivateNetworkProfile("PRIVATE_NETWORK_PROFILE"),
     LineageImport("LINEAGE_IMPORT"),
+    OntologyProject("ONTOLOGY_PROJECT"),
     
 
     /**

@@ -21,7 +21,7 @@ export interface SqlToolConfiguration {
     */
     'schemaKey'?: string;
     /**
-    * Required for SPARK queries; identifies the Spark compute target that runs the statement.
+    * Workspace Spark compute key required for SPARK queries.
     */
     'sparkComputeKey'?: string;
     /**

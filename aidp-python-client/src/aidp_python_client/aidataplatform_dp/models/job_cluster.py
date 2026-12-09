@@ -13,10 +13,20 @@ class JobCluster(object):
     The cluster configuration that can be shared by tasks in the job.
     """
 
+    #: A constant which can be used with the compute_mode property of a JobCluster.
+    #: This constant has a value of "SERVERLESS"
+    COMPUTE_MODE_SERVERLESS = "SERVERLESS"
+
     def __init__(self, **kwargs):
         """
         Initializes a new JobCluster object with values from keyword arguments.
         The following keyword arguments are supported (corresponding to the getters/setters of this class):
+
+        :param compute_mode:
+            The value to assign to the compute_mode property of this JobCluster.
+            Allowed values for this property are: "SERVERLESS", 'UNKNOWN_ENUM_VALUE'.
+            Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+        :type compute_mode: str
 
         :param cluster_key:
             The value to assign to the cluster_key property of this JobCluster.
@@ -32,24 +42,61 @@ class JobCluster(object):
 
         """
         self.swagger_types = {
+            'compute_mode': 'str',
             'cluster_key': 'str',
             'cluster_name': 'str',
             'new_cluster': 'NewClusterConfiguration'
         }
         self.attribute_map = {
+            'compute_mode': 'computeMode',
             'cluster_key': 'clusterKey',
             'cluster_name': 'clusterName',
             'new_cluster': 'newCluster'
         }
+        self._compute_mode = None
         self._cluster_key = None
         self._cluster_name = None
         self._new_cluster = None
 
     @property
+    def compute_mode(self):
+        """
+        Gets the compute_mode of this JobCluster.
+        Select SERVERLESS for a Python, Notebook, or Jar task without customer-managed compute.
+        This task-level selection cannot be combined with clusterKey, clusterName, or newCluster.
+        When omitted, existing customer-managed compute selection is unchanged.
+
+        Allowed values for this property are: "SERVERLESS", 'UNKNOWN_ENUM_VALUE'.
+        Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
+
+
+        :return: The compute_mode of this JobCluster.
+        :rtype: str
+        """
+        return self._compute_mode
+
+    @compute_mode.setter
+    def compute_mode(self, compute_mode):
+        """
+        Sets the compute_mode of this JobCluster.
+        Select SERVERLESS for a Python, Notebook, or Jar task without customer-managed compute.
+        This task-level selection cannot be combined with clusterKey, clusterName, or newCluster.
+        When omitted, existing customer-managed compute selection is unchanged.
+
+
+        :param compute_mode: The compute_mode of this JobCluster.
+        :type: str
+        """
+        allowed_values = ["SERVERLESS"]
+        if not value_allowed_none_or_none_sentinel(compute_mode, allowed_values):
+            compute_mode = 'UNKNOWN_ENUM_VALUE'
+        self._compute_mode = compute_mode
+
+    @property
     def cluster_key(self):
         """
         Gets the cluster_key of this JobCluster.
-        A unique identifier for the job cluster.
+        Workspace USER Spark compute key for customer jobs.
 
 
         :return: The cluster_key of this JobCluster.
@@ -61,7 +108,7 @@ class JobCluster(object):
     def cluster_key(self, cluster_key):
         """
         Sets the cluster_key of this JobCluster.
-        A unique identifier for the job cluster.
+        Workspace USER Spark compute key for customer jobs.
 
 
         :param cluster_key: The cluster_key of this JobCluster.

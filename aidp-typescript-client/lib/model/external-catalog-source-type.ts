@@ -15,10 +15,13 @@ export enum ExternalCatalogSourceType {
     Exadata = "EXADATA",
     Mysql = "MYSQL",
     AzureSqlserver = "AZURE_SQLSERVER",
+    Sqlserver = "SQLSERVER",
+    Postgresql = "POSTGRESQL",
     Snowflake = "SNOWFLAKE",
     GoogleBigquery = "GOOGLE_BIGQUERY",
     Db2 = "DB2",
     OracleAnalytics = "ORACLE_ANALYTICS",
+    DatabricksUnityCatalog = "DATABRICKS_UNITY_CATALOG",
     
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this

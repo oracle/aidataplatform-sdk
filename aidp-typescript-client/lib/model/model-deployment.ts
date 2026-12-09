@@ -33,7 +33,7 @@ export interface ModelDeployment {
     */
     'workspaceKey': string;
     /**
-    * Compute key of the deployment.
+    * AI Compute key for model serving in the deployment workspace.
     */
     'computeKey': string;
     /**

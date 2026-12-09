@@ -26,7 +26,7 @@ export interface PatchSessionDetails {
     'type'?: string;
     'kernel'?: model.Kernel;
     /**
-    * Cluster ID.
+    * AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute.
     */
     'clusterId'?: string;
     /**

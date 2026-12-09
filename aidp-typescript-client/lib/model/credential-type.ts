@@ -10,6 +10,7 @@ export enum CredentialType {
     SecretToken = "SECRET_TOKEN",
     VaultReference = "VAULT_REFERENCE",
     ServiceAccount = "SERVICE_ACCOUNT",
+    Oauth = "OAUTH",
     
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this

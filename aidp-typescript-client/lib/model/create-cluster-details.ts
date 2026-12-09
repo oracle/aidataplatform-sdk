@@ -9,7 +9,7 @@ import common = require("oci-common");
 */
 export interface CreateClusterDetails {
     /**
-    * Cluster name.
+    * Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
     */
     'displayName': string;
     /**

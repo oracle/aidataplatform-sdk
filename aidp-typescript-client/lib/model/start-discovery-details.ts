@@ -21,9 +21,9 @@ export interface StartDiscoveryDetails {
     */
     'displayName'?: string;
     /**
-    * Sources selected for ontology discovery.
+    * Optional sources selected for ontology discovery. When omitted or empty for an existing project, discovery uses the project's saved sources. Explicit sources are required when creating a project from discovery.
     */
-    'sources': Array<model.DiscoverySource>;
+    'sources'?: Array<model.DiscoverySource>;
     'options'?: model.DiscoveryOptions;
 
 }

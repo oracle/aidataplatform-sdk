@@ -10,7 +10,7 @@ from oci.decorators import init_model_state_from_kwargs
 @init_model_state_from_kwargs
 class OntologyEntity(object):
     """
-    Flat ontology entity JSON for design-time ontology editing.
+    Flat ontology entity JSON for design-time ontology editing. SkosConcept creation optionally accepts inScheme, namespace, language, createScheme and topConcept. Explicit scheme setup is required when inScheme is unknown; namespace must end in slash or hash and contain the distinct term IRI. Existing term identities and undisplayed RDF are preserved on field edits.
     """
 
     def __init__(self, **kwargs):
@@ -49,6 +49,26 @@ class OntologyEntity(object):
         :param pref_label:
             The value to assign to the pref_label property of this OntologyEntity.
         :type pref_label: str
+
+        :param in_scheme:
+            The value to assign to the in_scheme property of this OntologyEntity.
+        :type in_scheme: str
+
+        :param namespace:
+            The value to assign to the namespace property of this OntologyEntity.
+        :type namespace: str
+
+        :param language:
+            The value to assign to the language property of this OntologyEntity.
+        :type language: str
+
+        :param create_scheme:
+            The value to assign to the create_scheme property of this OntologyEntity.
+        :type create_scheme: bool
+
+        :param top_concept:
+            The value to assign to the top_concept property of this OntologyEntity.
+        :type top_concept: bool
 
         :param definition:
             The value to assign to the definition property of this OntologyEntity.
@@ -184,6 +204,11 @@ class OntologyEntity(object):
             'comment': 'str',
             'description': 'str',
             'pref_label': 'str',
+            'in_scheme': 'str',
+            'namespace': 'str',
+            'language': 'str',
+            'create_scheme': 'bool',
+            'top_concept': 'bool',
             'definition': 'str',
             'scope_notes': 'str',
             'alt_labels': 'list[str]',
@@ -225,6 +250,11 @@ class OntologyEntity(object):
             'comment': 'comment',
             'description': 'description',
             'pref_label': 'prefLabel',
+            'in_scheme': 'inScheme',
+            'namespace': 'namespace',
+            'language': 'language',
+            'create_scheme': 'createScheme',
+            'top_concept': 'topConcept',
             'definition': 'definition',
             'scope_notes': 'scopeNotes',
             'alt_labels': 'altLabels',
@@ -265,6 +295,11 @@ class OntologyEntity(object):
         self._comment = None
         self._description = None
         self._pref_label = None
+        self._in_scheme = None
+        self._namespace = None
+        self._language = None
+        self._create_scheme = None
+        self._top_concept = None
         self._definition = None
         self._scope_notes = None
         self._alt_labels = None
@@ -301,7 +336,7 @@ class OntologyEntity(object):
     def entity_type(self):
         """
         **[Required]** Gets the entity_type of this OntologyEntity.
-        Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, and TriplesMap.
+        Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, TriplesMap, and SkosConcept.
 
 
         :return: The entity_type of this OntologyEntity.
@@ -313,7 +348,7 @@ class OntologyEntity(object):
     def entity_type(self, entity_type):
         """
         Sets the entity_type of this OntologyEntity.
-        Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, and TriplesMap.
+        Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, TriplesMap, and SkosConcept.
 
 
         :param entity_type: The entity_type of this OntologyEntity.
@@ -488,6 +523,126 @@ class OntologyEntity(object):
         :type: str
         """
         self._pref_label = pref_label
+
+    @property
+    def in_scheme(self):
+        """
+        Gets the in_scheme of this OntologyEntity.
+        SKOS concept scheme IRI for a new concept. An unknown scheme requires createScheme to be true.
+
+
+        :return: The in_scheme of this OntologyEntity.
+        :rtype: str
+        """
+        return self._in_scheme
+
+    @in_scheme.setter
+    def in_scheme(self, in_scheme):
+        """
+        Sets the in_scheme of this OntologyEntity.
+        SKOS concept scheme IRI for a new concept. An unknown scheme requires createScheme to be true.
+
+
+        :param in_scheme: The in_scheme of this OntologyEntity.
+        :type: str
+        """
+        self._in_scheme = in_scheme
+
+    @property
+    def namespace(self):
+        """
+        Gets the namespace of this OntologyEntity.
+        Explicit namespace for a new SKOS concept. Must end in slash or hash and contain the distinct concept IRI.
+
+
+        :return: The namespace of this OntologyEntity.
+        :rtype: str
+        """
+        return self._namespace
+
+    @namespace.setter
+    def namespace(self, namespace):
+        """
+        Sets the namespace of this OntologyEntity.
+        Explicit namespace for a new SKOS concept. Must end in slash or hash and contain the distinct concept IRI.
+
+
+        :param namespace: The namespace of this OntologyEntity.
+        :type: str
+        """
+        self._namespace = namespace
+
+    @property
+    def language(self):
+        """
+        Gets the language of this OntologyEntity.
+        Optional language tag for a new SKOS concept's labels and definition.
+
+
+        :return: The language of this OntologyEntity.
+        :rtype: str
+        """
+        return self._language
+
+    @language.setter
+    def language(self, language):
+        """
+        Sets the language of this OntologyEntity.
+        Optional language tag for a new SKOS concept's labels and definition.
+
+
+        :param language: The language of this OntologyEntity.
+        :type: str
+        """
+        self._language = language
+
+    @property
+    def create_scheme(self):
+        """
+        Gets the create_scheme of this OntologyEntity.
+        Whether to create the specified concept scheme if it does not exist.
+
+
+        :return: The create_scheme of this OntologyEntity.
+        :rtype: bool
+        """
+        return self._create_scheme
+
+    @create_scheme.setter
+    def create_scheme(self, create_scheme):
+        """
+        Sets the create_scheme of this OntologyEntity.
+        Whether to create the specified concept scheme if it does not exist.
+
+
+        :param create_scheme: The create_scheme of this OntologyEntity.
+        :type: bool
+        """
+        self._create_scheme = create_scheme
+
+    @property
+    def top_concept(self):
+        """
+        Gets the top_concept of this OntologyEntity.
+        Whether the new SKOS concept is a top concept of the specified scheme.
+
+
+        :return: The top_concept of this OntologyEntity.
+        :rtype: bool
+        """
+        return self._top_concept
+
+    @top_concept.setter
+    def top_concept(self, top_concept):
+        """
+        Sets the top_concept of this OntologyEntity.
+        Whether the new SKOS concept is a top concept of the specified scheme.
+
+
+        :param top_concept: The top_concept of this OntologyEntity.
+        :type: bool
+        """
+        self._top_concept = top_concept
 
     @property
     def definition(self):
@@ -1185,7 +1340,7 @@ class OntologyEntity(object):
     def relationships(self):
         """
         Gets the relationships of this OntologyEntity.
-        Relationship definitions associated with the class.
+        Relationship definitions associated with the entity. For SkosConcept, iri identifies the SKOS match predicate and range identifies the linked resource.
 
 
         :return: The relationships of this OntologyEntity.
@@ -1197,7 +1352,7 @@ class OntologyEntity(object):
     def relationships(self, relationships):
         """
         Sets the relationships of this OntologyEntity.
-        Relationship definitions associated with the class.
+        Relationship definitions associated with the entity. For SkosConcept, iri identifies the SKOS match predicate and range identifies the linked resource.
 
 
         :param relationships: The relationships of this OntologyEntity.

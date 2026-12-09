@@ -29,6 +29,8 @@ export namespace TestToolResult {
                     return model.HttpTestToolResult.getJsonObj(<model.HttpTestToolResult>(<object>jsonObj), true);
                 case "RAG":
                     return model.RagTestToolResult.getJsonObj(<model.RagTestToolResult>(<object>jsonObj), true);
+                case "AGENT":
+                    return model.AgentTestToolResult.getJsonObj(<model.AgentTestToolResult>(<object>jsonObj), true);
                 case "SQL":
                     return model.SqlTestToolResult.getJsonObj(<model.SqlTestToolResult>(<object>jsonObj), true);
                 case "PROMPT":
@@ -58,6 +60,8 @@ export namespace TestToolResult {
                     return model.HttpTestToolResult.getDeserializedJsonObj(<model.HttpTestToolResult>(<object>jsonObj), true);
                 case "RAG":
                     return model.RagTestToolResult.getDeserializedJsonObj(<model.RagTestToolResult>(<object>jsonObj), true);
+                case "AGENT":
+                    return model.AgentTestToolResult.getDeserializedJsonObj(<model.AgentTestToolResult>(<object>jsonObj), true);
                 case "SQL":
                     return model.SqlTestToolResult.getDeserializedJsonObj(<model.SqlTestToolResult>(<object>jsonObj), true);
                 case "PROMPT":

@@ -5,7 +5,7 @@ import common = require("oci-common");
 
 
 /**
-* Driver configuration.
+* Driver configuration. Spark cluster creation requires driverConfig with driverShape. Individual fields may be omitted on update.
 */
 export interface DriverConfig {
     /**
@@ -13,7 +13,7 @@ export interface DriverConfig {
     */
     'driverNodeType'?: string;
     /**
-    * Shape of compute cluster driver instance. Example - VM.Standard2.x, VM.Standard.E3.Flex
+    * Driver shape. Spark cluster creation requires driverConfig with this field. May be omitted on update. Example - VM.Standard2.x, VM.Standard.E3.Flex
     */
     'driverShape'?: string;
     'driverShapeConfig'?: model.ShapeConfig;

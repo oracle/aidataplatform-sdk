@@ -189,7 +189,7 @@ class UpdateModelDeploymentDetails(object):
     def compute_key(self):
         """
         **[Required]** Gets the compute_key of this UpdateModelDeploymentDetails.
-        Compute key of the deployment. At most 255 characters and 255 UTF-8 bytes.
+        AI Compute key in the specified workspace. At most 255 characters and 255 UTF-8 bytes.
 
 
         :return: The compute_key of this UpdateModelDeploymentDetails.
@@ -201,7 +201,7 @@ class UpdateModelDeploymentDetails(object):
     def compute_key(self, compute_key):
         """
         Sets the compute_key of this UpdateModelDeploymentDetails.
-        Compute key of the deployment. At most 255 characters and 255 UTF-8 bytes.
+        AI Compute key in the specified workspace. At most 255 characters and 255 UTF-8 bytes.
 
 
         :param compute_key: The compute_key of this UpdateModelDeploymentDetails.

@@ -16,9 +16,10 @@ export interface SyncBundleRequest extends common.BaseRequest {
  */
  'workspaceKey': string;
 /**
- * Request payload for bundle sync.
+ * The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+* 
  */
- 'syncBundleDetails':  model.SyncBundleDetails;
+ 'bundleKey': string;
 /**
  * A token that uniquely identifies a request so it can be retried in case of a timeout or
 * server error without risk of running that same action again. Retry tokens expire after 24

@@ -176,14 +176,14 @@ public class CreateAgentDiagramNodeDetails  {
 
 
         /**
-     * Configuration object for this node.
+     * Configuration for this node. A2UI settings apply only to the Chat Trigger (START_NODE).
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("configuration")
     private final java.util.Map<String, Object> configuration;
 
         /**
-     * Configuration object for this node.
+     * Configuration for this node. A2UI settings apply only to the Chat Trigger (START_NODE).
      * @return the value
      **/
     

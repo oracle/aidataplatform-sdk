@@ -98,6 +98,10 @@ class NotifyClusterEventHandlerDetails(object):
             The value to assign to the cluster_name property of this NotifyClusterEventHandlerDetails.
         :type cluster_name: str
 
+        :param compute_cluster_id:
+            The value to assign to the compute_cluster_id property of this NotifyClusterEventHandlerDetails.
+        :type compute_cluster_id: str
+
         :param phase:
             The value to assign to the phase property of this NotifyClusterEventHandlerDetails.
             Allowed values for this property are: "STARTED", "COMPLETED"
@@ -115,17 +119,20 @@ class NotifyClusterEventHandlerDetails(object):
         """
         self.swagger_types = {
             'cluster_name': 'str',
+            'compute_cluster_id': 'str',
             'phase': 'str',
             'state': 'str',
             'cluster_event': 'ClusterEvent'
         }
         self.attribute_map = {
             'cluster_name': 'clusterName',
+            'compute_cluster_id': 'computeClusterId',
             'phase': 'phase',
             'state': 'state',
             'cluster_event': 'clusterEvent'
         }
         self._cluster_name = None
+        self._compute_cluster_id = None
         self._phase = None
         self._state = None
         self._cluster_event = None
@@ -133,8 +140,12 @@ class NotifyClusterEventHandlerDetails(object):
     @property
     def cluster_name(self):
         """
-        **[Required]** Gets the cluster_name of this NotifyClusterEventHandlerDetails.
-        A unique name for the job cluster.
+        Gets the cluster_name of this NotifyClusterEventHandlerDetails.
+        Unique name of the customer-managed job cluster. Required for customer-managed
+        compute and legacy cluster events. Optional for serverless driver-recovery
+        notifications that supply computeClusterId. The model keeps this field optional
+        so generated clients can construct an OCID-only serverless notification;
+        the notification API validates the conditional identifier requirement.
 
 
         :return: The cluster_name of this NotifyClusterEventHandlerDetails.
@@ -146,13 +157,49 @@ class NotifyClusterEventHandlerDetails(object):
     def cluster_name(self, cluster_name):
         """
         Sets the cluster_name of this NotifyClusterEventHandlerDetails.
-        A unique name for the job cluster.
+        Unique name of the customer-managed job cluster. Required for customer-managed
+        compute and legacy cluster events. Optional for serverless driver-recovery
+        notifications that supply computeClusterId. The model keeps this field optional
+        so generated clients can construct an OCID-only serverless notification;
+        the notification API validates the conditional identifier requirement.
 
 
         :param cluster_name: The cluster_name of this NotifyClusterEventHandlerDetails.
         :type: str
         """
         self._cluster_name = cluster_name
+
+    @property
+    def compute_cluster_id(self):
+        """
+        Gets the compute_cluster_id of this NotifyClusterEventHandlerDetails.
+        Physical Data Flow compute-cluster OCID supplied only for serverless compute
+        in internal driver-failure notifications. Customer-managed compute continues
+        to use clusterName and the workspace-local cluster-key lookup. Optional in
+        the shared model; must be nonblank when supplied. An OCID-only serverless
+        driver-recovery notification may omit clusterName.
+
+
+        :return: The compute_cluster_id of this NotifyClusterEventHandlerDetails.
+        :rtype: str
+        """
+        return self._compute_cluster_id
+
+    @compute_cluster_id.setter
+    def compute_cluster_id(self, compute_cluster_id):
+        """
+        Sets the compute_cluster_id of this NotifyClusterEventHandlerDetails.
+        Physical Data Flow compute-cluster OCID supplied only for serverless compute
+        in internal driver-failure notifications. Customer-managed compute continues
+        to use clusterName and the workspace-local cluster-key lookup. Optional in
+        the shared model; must be nonblank when supplied. An OCID-only serverless
+        driver-recovery notification may omit clusterName.
+
+
+        :param compute_cluster_id: The compute_cluster_id of this NotifyClusterEventHandlerDetails.
+        :type: str
+        """
+        self._compute_cluster_id = compute_cluster_id
 
     @property
     def phase(self):

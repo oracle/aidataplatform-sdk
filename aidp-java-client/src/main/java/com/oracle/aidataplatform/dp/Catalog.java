@@ -69,7 +69,7 @@ public interface Catalog extends AutoCloseable {
     CatalogTestConnectionResponse catalogTestConnection(CatalogTestConnectionRequest request);
     
     /**
-     * Creates a catalog with the given ID.
+     * Creates a catalog asynchronously in the AI Data Platform with the given ID. For an EXTERNAL catalog, set isTestConnectionEnabled to test the connection before creation. Poll the async operation identified by the response headers for completion and connection-test failures.
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
      * @throws BmcException when an error occurs.

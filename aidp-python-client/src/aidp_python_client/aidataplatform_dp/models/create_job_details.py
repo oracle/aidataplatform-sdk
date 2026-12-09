@@ -50,6 +50,10 @@ class CreateJobDetails(object):
             The value to assign to the queue property of this CreateJobDetails.
         :type queue: oci.aidataplatform_dp.models.Queue
 
+        :param is_job_run_queuing_enabled:
+            The value to assign to the is_job_run_queuing_enabled property of this CreateJobDetails.
+        :type is_job_run_queuing_enabled: bool
+
         :param job_clusters:
             The value to assign to the job_clusters property of this CreateJobDetails.
         :type job_clusters: list[oci.aidataplatform_dp.models.JobCluster]
@@ -80,6 +84,7 @@ class CreateJobDetails(object):
             'max_concurrent_runs': 'int',
             'git_config': 'GitConfig',
             'queue': 'Queue',
+            'is_job_run_queuing_enabled': 'bool',
             'job_clusters': 'list[JobCluster]',
             'path': 'str',
             'tasks': 'list[Task]',
@@ -95,6 +100,7 @@ class CreateJobDetails(object):
             'max_concurrent_runs': 'maxConcurrentRuns',
             'git_config': 'gitConfig',
             'queue': 'queue',
+            'is_job_run_queuing_enabled': 'isJobRunQueuingEnabled',
             'job_clusters': 'jobClusters',
             'path': 'path',
             'tasks': 'tasks',
@@ -109,6 +115,7 @@ class CreateJobDetails(object):
         self._max_concurrent_runs = None
         self._git_config = None
         self._queue = None
+        self._is_job_run_queuing_enabled = None
         self._job_clusters = None
         self._path = None
         self._tasks = None
@@ -290,6 +297,34 @@ class CreateJobDetails(object):
         :type: oci.aidataplatform_dp.models.Queue
         """
         self._queue = queue
+
+    @property
+    def is_job_run_queuing_enabled(self):
+        """
+        Gets the is_job_run_queuing_enabled of this CreateJobDetails.
+        Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs.
+        Existing jobs with a missing or null setting remain disabled until explicitly enabled.
+        Independent of task queueing on compute throttling configured by queue.isEnabled.
+
+
+        :return: The is_job_run_queuing_enabled of this CreateJobDetails.
+        :rtype: bool
+        """
+        return self._is_job_run_queuing_enabled
+
+    @is_job_run_queuing_enabled.setter
+    def is_job_run_queuing_enabled(self, is_job_run_queuing_enabled):
+        """
+        Sets the is_job_run_queuing_enabled of this CreateJobDetails.
+        Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs.
+        Existing jobs with a missing or null setting remain disabled until explicitly enabled.
+        Independent of task queueing on compute throttling configured by queue.isEnabled.
+
+
+        :param is_job_run_queuing_enabled: The is_job_run_queuing_enabled of this CreateJobDetails.
+        :type: bool
+        """
+        self._is_job_run_queuing_enabled = is_job_run_queuing_enabled
 
     @property
     def job_clusters(self):

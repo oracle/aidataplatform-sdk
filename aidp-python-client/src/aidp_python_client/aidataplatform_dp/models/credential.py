@@ -25,6 +25,10 @@ class Credential(object):
     #: This constant has a value of "SERVICE_ACCOUNT"
     TYPE_SERVICE_ACCOUNT = "SERVICE_ACCOUNT"
 
+    #: A constant which can be used with the type property of a Credential.
+    #: This constant has a value of "OAUTH"
+    TYPE_OAUTH = "OAUTH"
+
     #: A constant which can be used with the lifecycle_state property of a Credential.
     #: This constant has a value of "ACTIVE"
     LIFECYCLE_STATE_ACTIVE = "ACTIVE"
@@ -56,7 +60,7 @@ class Credential(object):
 
         :param type:
             The value to assign to the type property of this Credential.
-            Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", 'UNKNOWN_ENUM_VALUE'.
+            Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH", 'UNKNOWN_ENUM_VALUE'.
             Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
         :type type: str
 
@@ -187,7 +191,7 @@ class Credential(object):
         Gets the type of this Credential.
         The type of credential stored. Allowed values are defined in CredentialType.
 
-        Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", 'UNKNOWN_ENUM_VALUE'.
+        Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH", 'UNKNOWN_ENUM_VALUE'.
         Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 
 
@@ -206,7 +210,7 @@ class Credential(object):
         :param type: The type of this Credential.
         :type: str
         """
-        allowed_values = ["SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"]
+        allowed_values = ["SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"]
         if not value_allowed_none_or_none_sentinel(type, allowed_values):
             type = 'UNKNOWN_ENUM_VALUE'
         self._type = type

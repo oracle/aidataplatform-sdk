@@ -5,9 +5,13 @@ import common = require("oci-common");
 
 
 /**
-* Spark cluster details for creation
+* Spark cluster details for update.
 */
 export interface UpdateSparkClusterDetails extends model.UpdateClusterDetails {
+    /**
+    * For Spark 3.5.0, set to true to enable acceleration when enabled for the tenant, or false to disable it. Omit to leave the current setting unchanged. Spark 4.1.3 always disables acceleration, including when this field is omitted, which restarts an accelerated cluster.
+    */
+    'isAcceleratedCluster'?: boolean;
     'workerConfig'?: model.WorkerConfig;
     'clusterRuntimeConfig'?: model.SparkRuntimeConfig;
     'loggingConfig'?: model.OciLogging;
@@ -27,9 +31,11 @@ export namespace UpdateSparkClusterDetails {
 
 
 
+
     export function getJsonObj(obj: UpdateSparkClusterDetails, isParentJsonObj?: boolean): object {
         const jsonObj = {...isParentJsonObj? obj : model.UpdateClusterDetails.getJsonObj(obj) as UpdateSparkClusterDetails, ...{
             
+
                 'workerConfig': obj.workerConfig ?
                 
                 
@@ -57,6 +63,7 @@ export namespace UpdateSparkClusterDetails {
     export function getDeserializedJsonObj(obj: UpdateSparkClusterDetails, isParentJsonObj?: boolean): object {
         const jsonObj = {...isParentJsonObj? obj : model.UpdateClusterDetails.getDeserializedJsonObj(obj) as UpdateSparkClusterDetails, ...{
             
+
                     'workerConfig': obj.workerConfig ?
                 
                 

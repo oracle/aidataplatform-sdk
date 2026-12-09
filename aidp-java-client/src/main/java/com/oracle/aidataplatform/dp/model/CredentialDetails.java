@@ -14,6 +14,7 @@ package com.oracle.aidataplatform.dp.model;
 @com.fasterxml.jackson.annotation.JsonTypeInfo(use=com.fasterxml.jackson.annotation.JsonTypeInfo.Id.NAME, include=com.fasterxml.jackson.annotation.JsonTypeInfo.As.PROPERTY, property="credentialType", defaultImpl=CredentialDetails.class)
 @com.fasterxml.jackson.annotation.JsonSubTypes({
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = ServiceAccountCredentialDetails.class, name = "SERVICE_ACCOUNT"),
+    @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = OAuthCredentialDetails.class, name = "OAUTH"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = SecretTokenCredentialDetails.class, name = "SECRET_TOKEN"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = VaultReferenceCredentialDetails.class, name = "VAULT_REFERENCE")
 })

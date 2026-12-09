@@ -1259,6 +1259,7 @@ export class AgentClient {
 
         const queryParams = { 
             'computeKey': listAgentsRequest.computeKey,
+            'deploymentType': listAgentsRequest.deploymentType,
             'displayName': listAgentsRequest.displayName,
             'displayNameContains': listAgentsRequest.displayNameContains,
             'limit': listAgentsRequest.limit,
@@ -2645,7 +2646,14 @@ export class BundleClient {
     }
     
     /**
-     * (Deprecated)
+     * (Preview) Creates a bundle folder named name inside the parent folder specified by path.
+* For example, path /Workspace/team and name demo create /Workspace/team/demo.
+* The 202 response contains the stable bundle key and an aidp-async-operation-key header.
+* Poll GetAsyncOperation with that operation key until SUCCEEDED before using the bundle.
+* Save the bundle key for later reads and actions; moving the folder within this workspace
+* preserves its key. Reuse the same retry token and request body when retrying this request.
+* Requires ADMIN access to the parent folder.
+* 
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param CreateBundleRequest
      * @return CreateBundleResponse
@@ -2693,10 +2701,19 @@ export class BundleClient {
             const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
             const sdkResponse = composeResponse({
             responseObject: <responses.CreateBundleResponse>{},
+                body: await response.json(),
+                bodyKey: "bundle",
+                bodyModel:  model.Bundle,
+                type: "model.Bundle",
                 responseHeaders: [
                     {
                         value: response.headers.get("opc-request-id"),
                         key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
                         dataType: "string"
                     },
                     {
@@ -2715,7 +2732,7 @@ export class BundleClient {
     }
 
     /**
-     * (Preview) Creates a new bundle.
+     * (Deprecated) Creates a new bundle.
 * <p>
 This operation is asynchronous. The service validates the request, starts bundle
 * creation, and returns an async operation key in the response headers. Use the async
@@ -2800,21 +2817,26 @@ Request notes:
     }
 
     /**
-     * (Deprecated)
+     * (Preview) Deletes a ready bundle package when no bundle operation is active. Published jobs and
+* agents remain. To remove them as well, purge the bundle and wait for the purge operation
+* to succeed before deleting the package. The deleted key is no longer available through
+* GetBundle or ListBundles. Requires ADMIN access to the bundle folder.
+* 
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-     * @param DeployBundleRequest
-     * @return DeployBundleResponse
+     * @param DeleteBundleRequest
+     * @return DeleteBundleResponse
      * @throws OciError when an error occurs
-     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/DeployBundle.ts.html |here} to see how to use DeployBundle API.
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/DeleteBundle.ts.html |here} to see how to use DeleteBundle API.
      */
-    public async deployBundle (deployBundleRequest: requests.DeployBundleRequest) : Promise<responses.DeployBundleResponse> {
+    public async deleteBundle (deleteBundleRequest: requests.DeleteBundleRequest) : Promise<responses.DeleteBundleResponse> {
         if (this.logger)
-              this.logger.debug("Calling operation BundleClient#deployBundle.");
-        const operationName = "deployBundle";
+              this.logger.debug("Calling operation BundleClient#deleteBundle.");
+        const operationName = "deleteBundle";
         const apiReferenceLink = "";
         const pathParams = { 
-            "{aiDataPlatformId}": deployBundleRequest.aiDataPlatformId,
-            "{workspaceKey}": deployBundleRequest.workspaceKey,
+            "{aiDataPlatformId}": deleteBundleRequest.aiDataPlatformId,
+            "{workspaceKey}": deleteBundleRequest.workspaceKey,
+            "{bundleKey}": deleteBundleRequest.bundleKey,
         };
 
         const queryParams = { 
@@ -2822,24 +2844,21 @@ Request notes:
 
         let headerParams = {
         "Content-Type": common.Constants.APPLICATION_JSON,
-        'opc-retry-token': deployBundleRequest.opcRetryToken,'opc-request-id': deployBundleRequest.opcRequestId,
+        'opc-retry-token': deleteBundleRequest.opcRetryToken,'opc-request-id': deleteBundleRequest.opcRequestId,
         };
 
         const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
         const retrier = GenericRetrier.createPreferredRetrier(
         this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-            deployBundleRequest.retryConfiguration,
+            deleteBundleRequest.retryConfiguration,
             specRetryConfiguration
         );
         if (this.logger) retrier.logger = this.logger;
         const request = await composeRequest({
             baseEndpoint: this._endpoint,
             defaultHeaders: this._defaultHeaders,
-            path: '/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}/bundles/actions/deploy',
-            method: 'POST',
-            bodyContent: common.ObjectSerializer.serialize(deployBundleRequest.deployBundleDetails, "DeployBundleDetails"
-                            , model.DeployBundleDetails.getJsonObj)
-                         ,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}/bundles/{bundleKey}',
+            method: 'DELETE',
             pathParams: pathParams,
             headerParams: headerParams,
             queryParams: queryParams
@@ -2847,16 +2866,11 @@ Request notes:
         try {
             const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
             const sdkResponse = composeResponse({
-            responseObject: <responses.DeployBundleResponse>{},
+            responseObject: <responses.DeleteBundleResponse>{},
                 responseHeaders: [
                     {
                         value: response.headers.get("opc-request-id"),
                         key: "opcRequestId",
-                        dataType: "string"
-                    },
-                    {
-                        value: response.headers.get("aidp-async-operation-key"),
-                        key: "aidpAsyncOperationKey",
                         dataType: "string"
                     },
                     ]
@@ -2870,7 +2884,8 @@ Request notes:
     }
 
     /**
-     * Deprecated compatibility API. Use `publish` for new callers.
+     * (Deprecated) Use the keyed publish API at POST /bundles/{bundleKey}/actions/publish in this workspace.
+* Find bundleKey with ListBundles using the path filter.
 * 
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param DeployBundleActionRequest
@@ -2941,76 +2956,8 @@ Request notes:
     }
 
     /**
-     * (Deprecated)
-     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-     * @param FetchBundleDeploymentStatusRequest
-     * @return FetchBundleDeploymentStatusResponse
-     * @throws OciError when an error occurs
-     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/FetchBundleDeploymentStatus.ts.html |here} to see how to use FetchBundleDeploymentStatus API.
-     */
-    public async fetchBundleDeploymentStatus (fetchBundleDeploymentStatusRequest: requests.FetchBundleDeploymentStatusRequest) : Promise<responses.FetchBundleDeploymentStatusResponse> {
-        if (this.logger)
-              this.logger.debug("Calling operation BundleClient#fetchBundleDeploymentStatus.");
-        const operationName = "fetchBundleDeploymentStatus";
-        const apiReferenceLink = "";
-        const pathParams = { 
-            "{aiDataPlatformId}": fetchBundleDeploymentStatusRequest.aiDataPlatformId,
-            "{workspaceKey}": fetchBundleDeploymentStatusRequest.workspaceKey,
-        };
-
-        const queryParams = { 
-        };
-
-        let headerParams = {
-        "Content-Type": common.Constants.APPLICATION_JSON,
-        'opc-request-id': fetchBundleDeploymentStatusRequest.opcRequestId,
-        };
-
-        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
-        const retrier = GenericRetrier.createPreferredRetrier(
-        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-            fetchBundleDeploymentStatusRequest.retryConfiguration,
-            specRetryConfiguration
-        );
-        if (this.logger) retrier.logger = this.logger;
-        const request = await composeRequest({
-            baseEndpoint: this._endpoint,
-            defaultHeaders: this._defaultHeaders,
-            path: '/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}/bundles/actions/getDeploymentStatus',
-            method: 'POST',
-            bodyContent: common.ObjectSerializer.serialize(fetchBundleDeploymentStatusRequest.fetchBundleDeploymentStatusDetails, "FetchBundleDeploymentStatusDetails"
-                            , model.FetchBundleDeploymentStatusDetails.getJsonObj)
-                         ,
-            pathParams: pathParams,
-            headerParams: headerParams,
-            queryParams: queryParams
-        });
-        try {
-            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
-            const sdkResponse = composeResponse({
-            responseObject: <responses.FetchBundleDeploymentStatusResponse>{},
-                body: await response.json(),
-                bodyKey: "bundleDeploymentStatus",
-                bodyModel:  model.BundleDeploymentStatus,
-                type: "model.BundleDeploymentStatus",
-                responseHeaders: [
-                    {
-                        value: response.headers.get("opc-request-id"),
-                        key: "opcRequestId",
-                        dataType: "string"
-                    },
-                    ]
-            });
-
-            return sdkResponse;
-        }
-        catch (err) {
-            throw err;
-        }
-    }
-
-    /**
-     * Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
+     * (Deprecated) Use GetBundlePublishStatus at GET /bundles/{bundleKey}/actions/getPublishStatus in this workspace.
+* Find bundleKey with ListBundles using the path filter.
 * 
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param FetchBundleDeploymentStatusActionRequest
@@ -3080,7 +3027,7 @@ Request notes:
     }
 
     /**
-     * (Preview) Returns the latest publish summary.
+     * (Deprecated) Returns the latest publish summary.
 * 
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param FetchBundlePublishStatusActionRequest
@@ -3150,7 +3097,303 @@ Request notes:
     }
 
     /**
-     * (Preview) Publishes the specified bundle, creating or updating jobs and agent flows according to the bundle manifest.
+     * (Preview) Returns bundle metadata and its current root path. Use the key returned by CreateBundle
+* or ListBundles. A move within this workspace preserves the key; a copy has a separate key.
+* ACTIVE means the package is ready for use, not that publication succeeded. Use
+* GetBundlePublishStatus to inspect publication. Requires READ access to the bundle folder.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param GetBundleRequest
+     * @return GetBundleResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/GetBundle.ts.html |here} to see how to use GetBundle API.
+     */
+    public async getBundle (getBundleRequest: requests.GetBundleRequest) : Promise<responses.GetBundleResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation BundleClient#getBundle.");
+        const operationName = "getBundle";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": getBundleRequest.aiDataPlatformId,
+            "{workspaceKey}": getBundleRequest.workspaceKey,
+            "{bundleKey}": getBundleRequest.bundleKey,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': getBundleRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            getBundleRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}/bundles/{bundleKey}',
+            method: 'GET',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.GetBundleResponse>{},
+                body: await response.json(),
+                bodyKey: "bundle",
+                bodyModel:  model.Bundle,
+                type: "model.Bundle",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * (Preview) Returns the latest publish or purge status and recorded resource keys.
+* NOT_PUBLISHED means no publish or purge operation has been recorded, or the latest purge
+* succeeded. This status is independent of the package lifecycleState. Poll the async
+* operation returned by publish or purge to track that specific request.
+* Requires MANAGE access to the bundle folder.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param GetBundlePublishStatusRequest
+     * @return GetBundlePublishStatusResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/GetBundlePublishStatus.ts.html |here} to see how to use GetBundlePublishStatus API.
+     */
+    public async getBundlePublishStatus (getBundlePublishStatusRequest: requests.GetBundlePublishStatusRequest) : Promise<responses.GetBundlePublishStatusResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation BundleClient#getBundlePublishStatus.");
+        const operationName = "getBundlePublishStatus";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": getBundlePublishStatusRequest.aiDataPlatformId,
+            "{workspaceKey}": getBundlePublishStatusRequest.workspaceKey,
+            "{bundleKey}": getBundlePublishStatusRequest.bundleKey,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': getBundlePublishStatusRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            getBundlePublishStatusRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}/bundles/{bundleKey}/actions/getPublishStatus',
+            method: 'GET',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.GetBundlePublishStatusResponse>{},
+                body: await response.json(),
+                bodyKey: "bundlePublishStatus",
+                bodyModel:  model.BundlePublishStatus,
+                type: "model.BundlePublishStatus",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * (Preview) Returns bundles you can read in this workspace. Continue with opc-next-page until that header is absent, even when a page has no items. Match the returned path to find the key for an existing bundle; keep that key for subsequent operations.
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param ListBundlesRequest
+     * @return ListBundlesResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/ListBundles.ts.html |here} to see how to use ListBundles API.
+     */
+    public async listBundles (listBundlesRequest: requests.ListBundlesRequest) : Promise<responses.ListBundlesResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation BundleClient#listBundles.");
+        const operationName = "listBundles";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": listBundlesRequest.aiDataPlatformId,
+            "{workspaceKey}": listBundlesRequest.workspaceKey,
+        };
+
+        const queryParams = { 
+            'path': listBundlesRequest.path,
+            'isRecursive': listBundlesRequest.isRecursive,
+            'limit': listBundlesRequest.limit,
+            'page': listBundlesRequest.page,
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': listBundlesRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            listBundlesRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}/bundles',
+            method: 'GET',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.ListBundlesResponse>{},
+                body: await response.json(),
+                bodyKey: "bundleCollection",
+                bodyModel:  model.BundleCollection,
+                type: "model.BundleCollection",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-next-page"),
+                        key: "opcNextPage",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * (Preview) Creates or updates jobs and agents from the bundle contents. The 202 response accepts
+* background work; poll GetAsyncOperation with aidp-async-operation-key until SUCCEEDED.
+* Then use GetBundlePublishStatus to inspect the published resource keys. ACTIVE package
+* state alone does not prove publication succeeded. Requires MANAGE access to the bundle
+* folder. For a retry of the same request, reuse its retry token and bundle key.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param PublishBundleRequest
+     * @return PublishBundleResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/PublishBundle.ts.html |here} to see how to use PublishBundle API.
+     */
+    public async publishBundle (publishBundleRequest: requests.PublishBundleRequest) : Promise<responses.PublishBundleResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation BundleClient#publishBundle.");
+        const operationName = "publishBundle";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": publishBundleRequest.aiDataPlatformId,
+            "{workspaceKey}": publishBundleRequest.workspaceKey,
+            "{bundleKey}": publishBundleRequest.bundleKey,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-retry-token': publishBundleRequest.opcRetryToken,'opc-request-id': publishBundleRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            publishBundleRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}/bundles/{bundleKey}/actions/publish',
+            method: 'POST',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.PublishBundleResponse>{},
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("aidp-async-operation-key"),
+                        key: "aidpAsyncOperationKey",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * (Deprecated) Publishes the specified bundle, creating or updating jobs and agent flows according to the bundle manifest.
 * Returns an async job key for tracking publish progress.
 * <p>
 This operation is asynchronous. The request is accepted for background execution and
@@ -3237,7 +3480,12 @@ Request notes:
     }
 
     /**
-     * (Deprecated)
+     * (Preview) Removes resources published from this bundle and keeps the bundle package files.
+* The 202 response accepts background work; poll GetAsyncOperation with
+* aidp-async-operation-key until SUCCEEDED before deleting or publishing the package again.
+* If the operation fails, inspect its error before retrying. Requires ADMIN access to the
+* bundle folder. For a retry of the same request, reuse its retry token and bundle key.
+* 
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param PurgeBundleRequest
      * @return PurgeBundleResponse
@@ -3252,6 +3500,7 @@ Request notes:
         const pathParams = { 
             "{aiDataPlatformId}": purgeBundleRequest.aiDataPlatformId,
             "{workspaceKey}": purgeBundleRequest.workspaceKey,
+            "{bundleKey}": purgeBundleRequest.bundleKey,
         };
 
         const queryParams = { 
@@ -3272,11 +3521,8 @@ Request notes:
         const request = await composeRequest({
             baseEndpoint: this._endpoint,
             defaultHeaders: this._defaultHeaders,
-            path: '/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}/bundles/actions/purge',
+            path: '/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}/bundles/{bundleKey}/actions/purge',
             method: 'POST',
-            bodyContent: common.ObjectSerializer.serialize(purgeBundleRequest.purgeBundleDetails, "PurgeBundleDetails"
-                            , model.PurgeBundleDetails.getJsonObj)
-                         ,
             pathParams: pathParams,
             headerParams: headerParams,
             queryParams: queryParams
@@ -3307,7 +3553,7 @@ Request notes:
     }
 
     /**
-     * (Preview) Tears down all resources deployed by the specified bundle in the workspace.
+     * (Deprecated) Tears down all resources deployed by the specified bundle in the workspace.
 * <p>
 This operation is intended to tear down resources that were created or managed through
 * bundle deployment. It does not delete the bundle files themselves from the workspace
@@ -3392,7 +3638,15 @@ Request notes:
     }
 
     /**
-     * (Deprecated)
+     * (Preview) Refreshes this bundle from its original source jobs and agents. Sync pulls source changes
+* into the package; it does not publish the package. Sync is supported only in the AIDP
+* instance and workspace where the bundle was created and requires accessible source
+* resources. A bundle copied to another workspace can be published there but cannot sync
+* from its former workspace. Existing environment overrides are preserved.
+* The 202 response accepts background work; poll GetAsyncOperation with
+* aidp-async-operation-key until SUCCEEDED. Requires ADMIN access to the bundle folder.
+* For a retry of the same request, reuse its retry token and bundle key.
+* 
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param SyncBundleRequest
      * @return SyncBundleResponse
@@ -3407,6 +3661,7 @@ Request notes:
         const pathParams = { 
             "{aiDataPlatformId}": syncBundleRequest.aiDataPlatformId,
             "{workspaceKey}": syncBundleRequest.workspaceKey,
+            "{bundleKey}": syncBundleRequest.bundleKey,
         };
 
         const queryParams = { 
@@ -3427,11 +3682,8 @@ Request notes:
         const request = await composeRequest({
             baseEndpoint: this._endpoint,
             defaultHeaders: this._defaultHeaders,
-            path: '/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}/bundles/actions/sync',
+            path: '/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}/bundles/{bundleKey}/actions/sync',
             method: 'POST',
-            bodyContent: common.ObjectSerializer.serialize(syncBundleRequest.syncBundleDetails, "SyncBundleDetails"
-                            , model.SyncBundleDetails.getJsonObj)
-                         ,
             pathParams: pathParams,
             headerParams: headerParams,
             queryParams: queryParams
@@ -3462,7 +3714,7 @@ Request notes:
     }
 
     /**
-     * (Preview) Synchronizes the code, descriptors, and mapping in the bundle by reconciling the contents with the resource origins.
+     * (Deprecated) Synchronizes the code, descriptors, and mapping in the bundle by reconciling the contents with the resource origins.
 * Returns an async job key for tracking sync progress.
 * <p>
 This operation is intended for cases where the bundle should be refreshed to reflect
@@ -3538,6 +3790,87 @@ Request notes:
                     {
                         value: response.headers.get("aidp-async-operation-key"),
                         key: "aidpAsyncOperationKey",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * (Preview) Updates the bundle name or description and optionally moves its folder. Name changes
+* update bundle metadata; path identifies the complete destination root, not its parent.
+* For example, path /Workspace/shared/demo moves the folder to that exact path while
+* preserving the bundle key. Omitted fields retain their values. Requires MANAGE access
+* for metadata changes and ADMIN access to the source and destination for a move.
+* Bundle APIs do not support caller If-Match preconditions.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param UpdateBundleRequest
+     * @return UpdateBundleResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/UpdateBundle.ts.html |here} to see how to use UpdateBundle API.
+     */
+    public async updateBundle (updateBundleRequest: requests.UpdateBundleRequest) : Promise<responses.UpdateBundleResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation BundleClient#updateBundle.");
+        const operationName = "updateBundle";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": updateBundleRequest.aiDataPlatformId,
+            "{workspaceKey}": updateBundleRequest.workspaceKey,
+            "{bundleKey}": updateBundleRequest.bundleKey,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': updateBundleRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            updateBundleRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}/bundles/{bundleKey}',
+            method: 'PUT',
+            bodyContent: common.ObjectSerializer.serialize(updateBundleRequest.updateBundleDetails, "UpdateBundleDetails"
+                            , model.UpdateBundleDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.UpdateBundleResponse>{},
+                body: await response.json(),
+                bodyKey: "bundle",
+                bodyModel:  model.Bundle,
+                type: "model.Bundle",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
                         dataType: "string"
                     },
                     ]
@@ -3790,7 +4123,7 @@ export class CatalogClient {
     }
 
     /**
-     * Creates a catalog with the given ID.
+     * Creates a catalog asynchronously in the AI Data Platform with the given ID. For an EXTERNAL catalog, set isTestConnectionEnabled to test the connection before creation. Poll the async operation identified by the response headers for completion and connection-test failures.
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param CreateCatalogRequest
      * @return CreateCatalogResponse
@@ -4681,7 +5014,7 @@ export class ClusterClient {
     }
 
     /**
-     * Deletes a cluster from a workspace.
+     * Permanently deletes a cluster from a workspace. Requires ADMIN permission on the cluster.
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param DeleteClusterRequest
      * @return DeleteClusterResponse
@@ -6900,21 +7233,21 @@ export class DataLineageClient {
     }
     
     /**
-     * (Preview) Returns complete lineage for the provided anchor node in CSV format.
-* 
+     * (Preview) Deletes a lineage import asynchronously.
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
-     * @param ExportLineageRequest
-     * @return ExportLineageResponse
+     * @param DeleteLineageImportRequest
+     * @return DeleteLineageImportResponse
      * @throws OciError when an error occurs
-     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/ExportLineage.ts.html |here} to see how to use ExportLineage API.
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/DeleteLineageImport.ts.html |here} to see how to use DeleteLineageImport API.
      */
-    public async exportLineage (exportLineageRequest: requests.ExportLineageRequest) : Promise<responses.ExportLineageResponse> {
+    public async deleteLineageImport (deleteLineageImportRequest: requests.DeleteLineageImportRequest) : Promise<responses.DeleteLineageImportResponse> {
         if (this.logger)
-              this.logger.debug("Calling operation DataLineageClient#exportLineage.");
-        const operationName = "exportLineage";
+              this.logger.debug("Calling operation DataLineageClient#deleteLineageImport.");
+        const operationName = "deleteLineageImport";
         const apiReferenceLink = "";
         const pathParams = { 
-            "{aiDataPlatformId}": exportLineageRequest.aiDataPlatformId,
+            "{aiDataPlatformId}": deleteLineageImportRequest.aiDataPlatformId,
+            "{lineageImportKey}": deleteLineageImportRequest.lineageImportKey,
         };
 
         const queryParams = { 
@@ -6922,24 +7255,21 @@ export class DataLineageClient {
 
         let headerParams = {
         "Content-Type": common.Constants.APPLICATION_JSON,
-        'opc-retry-token': exportLineageRequest.opcRetryToken,'opc-request-id': exportLineageRequest.opcRequestId,'if-match': exportLineageRequest.ifMatch,
+        'opc-request-id': deleteLineageImportRequest.opcRequestId,
         };
 
         const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
         const retrier = GenericRetrier.createPreferredRetrier(
         this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
-            exportLineageRequest.retryConfiguration,
+            deleteLineageImportRequest.retryConfiguration,
             specRetryConfiguration
         );
         if (this.logger) retrier.logger = this.logger;
         const request = await composeRequest({
             baseEndpoint: this._endpoint,
             defaultHeaders: this._defaultHeaders,
-            path: '/aiDataPlatforms/{aiDataPlatformId}/actions/exportLineage',
-            method: 'POST',
-            bodyContent: common.ObjectSerializer.serialize(exportLineageRequest.exportLineageDetails, "ExportLineageDetails"
-                            , model.ExportLineageDetails.getJsonObj)
-                         ,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/lineageImports/{lineageImportKey}',
+            method: 'DELETE',
             pathParams: pathParams,
             headerParams: headerParams,
             queryParams: queryParams
@@ -6947,20 +7277,16 @@ export class DataLineageClient {
         try {
             const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
             const sdkResponse = composeResponse({
-            responseObject: <responses.ExportLineageResponse>{},
-
-                body: response.body!,
-                bodyKey: "value",
-                bodyModel: "string",
+            responseObject: <responses.DeleteLineageImportResponse>{},
                 responseHeaders: [
                     {
-                        value: response.headers.get("opc-request-id"),
-                        key: "opcRequestId",
+                        value: response.headers.get("aidp-async-operation-key"),
+                        key: "aidpAsyncOperationKey",
                         dataType: "string"
                     },
                     {
-                        value: response.headers.get("Content-Disposition"),
-                        key: "contentDisposition",
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
                         dataType: "string"
                     },
                     ]
@@ -7027,6 +7353,380 @@ export class DataLineageClient {
                 bodyKey: "entityLineage",
                 bodyModel:  model.EntityLineage,
                 type: "model.EntityLineage",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-next-page"),
+                        key: "opcNextPage",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * (Preview) Gets a lineage import by identifier.
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param GetLineageImportRequest
+     * @return GetLineageImportResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/GetLineageImport.ts.html |here} to see how to use GetLineageImport API.
+     */
+    public async getLineageImport (getLineageImportRequest: requests.GetLineageImportRequest) : Promise<responses.GetLineageImportResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation DataLineageClient#getLineageImport.");
+        const operationName = "getLineageImport";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": getLineageImportRequest.aiDataPlatformId,
+            "{lineageImportKey}": getLineageImportRequest.lineageImportKey,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': getLineageImportRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            getLineageImportRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/lineageImports/{lineageImportKey}',
+            method: 'GET',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.GetLineageImportResponse>{},
+                body: await response.json(),
+                bodyKey: "lineageImport",
+                bodyModel:  model.LineageImport,
+                type: "model.LineageImport",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * (Preview) Asynchronously imports lineage of the specified payload type. Currently, `OPEN_LINEAGE_RUN_EVENT` is supported.
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param ImportLineageRequest
+     * @return ImportLineageResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/ImportLineage.ts.html |here} to see how to use ImportLineage API.
+     */
+    public async importLineage (importLineageRequest: requests.ImportLineageRequest) : Promise<responses.ImportLineageResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation DataLineageClient#importLineage.");
+        const operationName = "importLineage";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": importLineageRequest.aiDataPlatformId,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-retry-token': importLineageRequest.opcRetryToken,'opc-request-id': importLineageRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            importLineageRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/lineageImports',
+            method: 'POST',
+            bodyContent: common.ObjectSerializer.serialize(importLineageRequest.importLineageDetails, "ImportLineageDetails"
+                            , model.ImportLineageDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.ImportLineageResponse>{},
+                responseHeaders: [
+                    {
+                        value: response.headers.get("aidp-async-operation-key"),
+                        key: "aidpAsyncOperationKey",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * (Preview) Lists diagnostic logs associated with a lineage import.
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param ListLineageImportLogsRequest
+     * @return ListLineageImportLogsResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/ListLineageImportLogs.ts.html |here} to see how to use ListLineageImportLogs API.
+     */
+    public async listLineageImportLogs (listLineageImportLogsRequest: requests.ListLineageImportLogsRequest) : Promise<responses.ListLineageImportLogsResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation DataLineageClient#listLineageImportLogs.");
+        const operationName = "listLineageImportLogs";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": listLineageImportLogsRequest.aiDataPlatformId,
+            "{lineageImportKey}": listLineageImportLogsRequest.lineageImportKey,
+        };
+
+        const queryParams = { 
+            'limit': listLineageImportLogsRequest.limit,
+            'page': listLineageImportLogsRequest.page,
+            'sortOrder': listLineageImportLogsRequest.sortOrder,
+            'sortBy': listLineageImportLogsRequest.sortBy,
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': listLineageImportLogsRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            listLineageImportLogsRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/lineageImports/{lineageImportKey}/logs',
+            method: 'GET',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.ListLineageImportLogsResponse>{},
+                body: await response.json(),
+                bodyKey: "lineageImportLogCollection",
+                bodyModel:  model.LineageImportLogCollection,
+                type: "model.LineageImportLogCollection",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-next-page"),
+                        key: "opcNextPage",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * (Preview) Lists OpenLineage run events associated with a lineage import.
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param ListLineageImportRunEventsRequest
+     * @return ListLineageImportRunEventsResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/ListLineageImportRunEvents.ts.html |here} to see how to use ListLineageImportRunEvents API.
+     */
+    public async listLineageImportRunEvents (listLineageImportRunEventsRequest: requests.ListLineageImportRunEventsRequest) : Promise<responses.ListLineageImportRunEventsResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation DataLineageClient#listLineageImportRunEvents.");
+        const operationName = "listLineageImportRunEvents";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": listLineageImportRunEventsRequest.aiDataPlatformId,
+            "{lineageImportKey}": listLineageImportRunEventsRequest.lineageImportKey,
+        };
+
+        const queryParams = { 
+            'limit': listLineageImportRunEventsRequest.limit,
+            'page': listLineageImportRunEventsRequest.page,
+            'sortOrder': listLineageImportRunEventsRequest.sortOrder,
+            'sortBy': listLineageImportRunEventsRequest.sortBy,
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': listLineageImportRunEventsRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            listLineageImportRunEventsRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/lineageImports/{lineageImportKey}/runEvents',
+            method: 'GET',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.ListLineageImportRunEventsResponse>{},
+                body: await response.json(),
+                bodyKey: "lineageImportRunEventCollection",
+                bodyModel:  model.LineageImportRunEventCollection,
+                type: "model.LineageImportRunEventCollection",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-next-page"),
+                        key: "opcNextPage",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * (Preview) Lists lineage imports associated with an AI Data Platform. Optional timeBegin and timeEnd
+* filter timeCreated (the time the import was accepted) inclusively at millisecond
+* precision. When both are provided, timeBegin must not be later than timeEnd.
+* Use the same filters on subsequent pages.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param ListLineageImportsRequest
+     * @return ListLineageImportsResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/ListLineageImports.ts.html |here} to see how to use ListLineageImports API.
+     */
+    public async listLineageImports (listLineageImportsRequest: requests.ListLineageImportsRequest) : Promise<responses.ListLineageImportsResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation DataLineageClient#listLineageImports.");
+        const operationName = "listLineageImports";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": listLineageImportsRequest.aiDataPlatformId,
+        };
+
+        const queryParams = { 
+            'lifecycleState': listLineageImportsRequest.lifecycleState,
+            'producerNameContains': listLineageImportsRequest.producerNameContains,
+            'producerUri': listLineageImportsRequest.producerUri,
+            'jobNamespace': listLineageImportsRequest.jobNamespace,
+            'timeBegin': listLineageImportsRequest.timeBegin,
+            'timeEnd': listLineageImportsRequest.timeEnd,
+            'limit': listLineageImportsRequest.limit,
+            'page': listLineageImportsRequest.page,
+            'sortOrder': listLineageImportsRequest.sortOrder,
+            'sortBy': listLineageImportsRequest.sortBy,
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': listLineageImportsRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            listLineageImportsRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/lineageImports',
+            method: 'GET',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.ListLineageImportsResponse>{},
+                body: await response.json(),
+                bodyKey: "lineageImportCollection",
+                bodyModel:  model.LineageImportCollection,
+                type: "model.LineageImportCollection",
                 responseHeaders: [
                     {
                         value: response.headers.get("opc-request-id"),
@@ -10357,7 +11057,8 @@ export class MLOpsClient {
     }
 
     /**
-     * (Preview) Creates a model version.
+     * (Preview) Creates a new registered model version from source artifacts accessible independently of a workspace.
+* 
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param CreateModelVersionRequest
      * @return CreateModelVersionResponse
@@ -10503,7 +11204,7 @@ export class MLOpsClient {
     }
 
     /**
-     * (Preview) Creates a new model version in a specified workspace.
+     * (Preview) Creates a new registered model version using the specified workspace.
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param CreateWorkspaceModelVersionRequest
      * @return CreateWorkspaceModelVersionResponse
@@ -11285,6 +11986,81 @@ export class MLOpsClient {
                     {
                         value: response.headers.get("opc-request-id"),
                         key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * (Preview) Starts an asynchronous export of every correlated inference invocation record in the requested publish-time window to a JSON file in a Volume, with no filtering. The window defaults to the last 179 days and must not exceed 179 days; the inference log source rejects any start time 180 days or older. The export runs as a tracked asynchronous operation; a second export to the same destination while one is in progress is rejected with 409. A window holding more invocations than one export can process is rejected while the operation runs; narrow it and retry.
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param ExportAllModelDeploymentInferencesRequest
+     * @return ExportAllModelDeploymentInferencesResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/ExportAllModelDeploymentInferences.ts.html |here} to see how to use ExportAllModelDeploymentInferences API.
+     */
+    public async exportAllModelDeploymentInferences (exportAllModelDeploymentInferencesRequest: requests.ExportAllModelDeploymentInferencesRequest) : Promise<responses.ExportAllModelDeploymentInferencesResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation MLOpsClient#exportAllModelDeploymentInferences.");
+        const operationName = "exportAllModelDeploymentInferences";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": exportAllModelDeploymentInferencesRequest.aiDataPlatformId,
+            "{deploymentId}": exportAllModelDeploymentInferencesRequest.deploymentId,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': exportAllModelDeploymentInferencesRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            exportAllModelDeploymentInferencesRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/mlops/api/2.0/model-deployments/{deploymentId}/monitoring/inferences/actions/export-all',
+            method: 'POST',
+            bodyContent: common.ObjectSerializer.serialize(exportAllModelDeploymentInferencesRequest.exportAllInferenceInvocationsDetails, "ExportAllInferenceInvocationsDetails"
+                            , model.ExportAllInferenceInvocationsDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.ExportAllModelDeploymentInferencesResponse>{},
+                responseHeaders: [
+                    {
+                        value: response.headers.get("aidp-async-operation-key"),
+                        key: "aidpAsyncOperationKey",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("aidp-export-destination"),
+                        key: "aidpExportDestination",
                         dataType: "string"
                     },
                     ]
@@ -16015,6 +16791,945 @@ export class NotebookClient {
     }
 
 }
+export enum NotificationsApiKeys {
+}
+/**
+* This service client uses {@link common.CircuitBreaker.DefaultConfiguration} for all the operations by default if no circuit breaker configuration is defined by the user.
+*/
+export class NotificationsClient {
+    protected static serviceEndpointTemplate = 'https://datalake.{region}.oci.{secondLevelDomain}';
+    protected static endpointServiceName = '';
+    protected "_realmSpecificEndpointTemplateEnabled" : boolean | undefined = undefined;
+    protected "_endpoint" : string = '';
+    protected "_defaultHeaders" : any = {};
+    protected "_clientConfiguration": common.ClientConfiguration;
+    protected _circuitBreaker: typeof Breaker | null = null;
+    protected _httpOptions: any = undefined;
+    protected _bodyDuplexMode: any = undefined;
+    public targetService = "Notifications";
+    protected _regionId : string = '';
+    protected "_region" : common.Region;
+    protected _lastSetRegionOrRegionId : string = "";
+
+    protected _httpClient: common.HttpClient;
+    protected _authProvider: common.AuthenticationDetailsProvider | undefined;
+
+    constructor(params: common.AuthParams, clientConfiguration?: common.ClientConfiguration) {
+      const requestSigner = params.authenticationDetailsProvider
+        ? new common.DefaultRequestSigner(params.authenticationDetailsProvider)
+        : null;
+      this._authProvider = params.authenticationDetailsProvider;
+      if (clientConfiguration) {
+        this._clientConfiguration = clientConfiguration;
+        this._circuitBreaker = clientConfiguration.circuitBreaker ? clientConfiguration.circuitBreaker!.circuit : null;
+        this._httpOptions = clientConfiguration.httpOptions ? clientConfiguration.httpOptions : undefined;
+        this._bodyDuplexMode = clientConfiguration.bodyDuplexMode ? clientConfiguration.bodyDuplexMode : undefined;
+      }
+
+      if (!developerToolConfiguration.isServiceEnabled("aidp"))
+        {
+            let errmsg = "The developerToolConfiguration configuration disabled this service, this behavior is controlled by developerToolConfiguration.ociEnabledServiceSet variable. Please check if your local developer_tool_configuration file has configured the service you're targeting or contact the cloud provider on the availability of this service : ";
+            throw errmsg.concat("aidp");
+        }
+
+      // if circuit breaker is not created, check if circuit breaker system is enabled to use default circuit breaker
+      const specCircuitBreakerEnabled = true;
+      if (!this._circuitBreaker && common.utils.isCircuitBreakerSystemEnabled(clientConfiguration!) && (specCircuitBreakerEnabled || common.CircuitBreaker.DefaultCircuitBreakerOverriden)) {
+        this._circuitBreaker = new common.CircuitBreaker().circuit;
+      }
+      this._httpClient = params.httpClient || new common.FetchHttpClient(requestSigner, this._circuitBreaker, this._httpOptions, this._bodyDuplexMode);
+
+      if (params.authenticationDetailsProvider &&
+            common.isRegionProvider(params.authenticationDetailsProvider)) {
+        const provider: common.RegionProvider = params.authenticationDetailsProvider;
+        if (provider.getRegion()) {
+          this.region = provider.getRegion();
+        }
+      }
+    }
+
+    /**
+      * Get the endpoint that is being used to call (ex, https://www.example.com).
+      */
+    public get endpoint() {
+        return this._endpoint;
+    }
+
+    /**
+      * Sets the endpoint to call (ex, https://www.example.com).
+      * @param endpoint The endpoint of the service.
+      */
+    public set endpoint(endpoint: string) {
+        this._endpoint = endpoint;
+        this._endpoint = this._endpoint + '/20260430';
+        if (this.logger)
+            this.logger.info(`NotificationsClient endpoint set to ${this._endpoint}`);
+    }
+
+    public get logger() {
+        return common.LOG.logger;
+    }
+
+    /**
+      * Determines whether realm specific endpoint should be used or not.
+      * Set realmSpecificEndpointTemplateEnabled to "true" if the user wants to enable use of realm specific endpoint template, otherwise set it to "false"
+      * @param realmSpecificEndpointTemplateEnabled flag to enable the use of realm specific endpoint template
+      */
+    public set useRealmSpecificEndpointTemplate(realmSpecificEndpointTemplateEnabled : boolean) {
+        this._realmSpecificEndpointTemplateEnabled = realmSpecificEndpointTemplateEnabled;
+        if (this.logger)
+            this.logger.info(`realmSpecificEndpointTemplateEnabled set to ${this._realmSpecificEndpointTemplateEnabled}`);
+        if (this._lastSetRegionOrRegionId === common.Region.REGION_STRING) {
+            this.endpoint = common.EndpointBuilder.createEndpointFromRegion(
+                NotificationsClient.serviceEndpointTemplate,
+                this._region,
+                NotificationsClient.endpointServiceName,
+                
+            );
+        } else if (this._lastSetRegionOrRegionId === common.Region.REGION_ID_STRING) {
+            this.endpoint = common.EndpointBuilder.createEndpointFromRegionId(
+                NotificationsClient.serviceEndpointTemplate,
+                this._regionId,
+                NotificationsClient.endpointServiceName,
+                
+            );
+        }
+    }
+
+    /**
+      * Sets the region to call (ex, Region.US_PHOENIX_1).
+      * Note, this will call {@link #endpoint(String) endpoint} after resolving the endpoint.
+      * @param region The region of the service.
+      */
+    public set region(region: common.Region) {
+        this._region = region;
+        this.endpoint = common.EndpointBuilder.createEndpointFromRegion(
+            NotificationsClient.serviceEndpointTemplate,
+            region,
+            NotificationsClient.endpointServiceName,
+            
+        );
+        this._lastSetRegionOrRegionId = common.Region.REGION_STRING;
+      }
+
+    /**
+      * Sets the regionId to call (ex, 'us-phoenix-1').
+      *
+      * Note, this will first try to map the region ID to a known Region and call {@link #region(Region) region}.
+      * If no known Region could be determined, it will create an endpoint assuming its in default Realm OC1
+      * and then call {@link #endpoint(String) endpoint}.
+      * @param regionId The public region ID.
+      */
+    public set regionId(regionId: string) {
+        this._regionId = regionId;
+        this.endpoint = common.EndpointBuilder.createEndpointFromRegionId(
+            NotificationsClient.serviceEndpointTemplate,
+            regionId,
+            NotificationsClient.endpointServiceName,
+            
+        );
+        this._lastSetRegionOrRegionId = common.Region.REGION_ID_STRING;
+    }
+
+    
+
+    /**
+     * Shutdown the circuit breaker used by the client when it is no longer needed
+     */
+    public shutdownCircuitBreaker() {
+        if (this._circuitBreaker) {
+            this._circuitBreaker.shutdown();
+        }
+    }
+
+    /**
+    * Close the provider if possible which in turn shuts down any associated circuit breaker
+    */
+    public closeProvider() {
+        if (this._authProvider) {
+            if (this._authProvider instanceof common.AbstractRequestingAuthenticationDetailsProvider)
+                (<common.AbstractRequestingAuthenticationDetailsProvider>this._authProvider).closeProvider();
+        }
+    }
+
+    /**
+     * Close the client once it is no longer needed
+     */
+    public close() {
+        this.shutdownCircuitBreaker();
+        this.closeProvider();
+    }
+    
+    /**
+     * Creates an Email, Slack, or In App notification destination. IN_APP requires USER scope,
+* an absent workspaceKey, and an empty destinationConfig object. Its recipient is the
+* authenticated creator. Slack destinations accept an existing credential key in
+* destinationConfig.webhookCredentialKey and require USE permission on that credential,
+* including when created disabled. The key is not returned in responses.
+* Creating a destination does not send a notification. To retry an
+* uncertain result, reuse the same retry token for the same logical create. The token is
+* scoped to the caller and AIDP. While the destination exists, repeating the token returns
+* that destination as currently stored; the server does not compare or apply the repeated
+* request body. Deleting the destination releases the token for reuse. Referenced Slack
+* credentials are caller-managed and are not deleted with the destination.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param CreateNotificationDestinationRequest
+     * @return CreateNotificationDestinationResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/CreateNotificationDestination.ts.html |here} to see how to use CreateNotificationDestination API.
+     */
+    public async createNotificationDestination (createNotificationDestinationRequest: requests.CreateNotificationDestinationRequest) : Promise<responses.CreateNotificationDestinationResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation NotificationsClient#createNotificationDestination.");
+        const operationName = "createNotificationDestination";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": createNotificationDestinationRequest.aiDataPlatformId,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-retry-token': createNotificationDestinationRequest.opcRetryToken,'opc-request-id': createNotificationDestinationRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            createNotificationDestinationRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/notificationDestinations',
+            method: 'POST',
+            bodyContent: common.ObjectSerializer.serialize(createNotificationDestinationRequest.createNotificationDestinationDetails, "CreateNotificationDestinationDetails"
+                            , model.CreateNotificationDestinationDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.CreateNotificationDestinationResponse>{},
+                body: await response.json(),
+                bodyKey: "notificationDestination",
+                bodyModel:  model.NotificationDestination,
+                type: "model.NotificationDestination",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * Creates a notification rule. Workspace scope is optional. The caller owns the rule, and isEnabled defaults to true.
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param CreateNotificationRuleRequest
+     * @return CreateNotificationRuleResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/CreateNotificationRule.ts.html |here} to see how to use CreateNotificationRule API.
+     */
+    public async createNotificationRule (createNotificationRuleRequest: requests.CreateNotificationRuleRequest) : Promise<responses.CreateNotificationRuleResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation NotificationsClient#createNotificationRule.");
+        const operationName = "createNotificationRule";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": createNotificationRuleRequest.aiDataPlatformId,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-retry-token': createNotificationRuleRequest.opcRetryToken,'opc-request-id': createNotificationRuleRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            createNotificationRuleRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/notificationRules',
+            method: 'POST',
+            bodyContent: common.ObjectSerializer.serialize(createNotificationRuleRequest.createNotificationRuleDetails, "CreateNotificationRuleDetails"
+                            , model.CreateNotificationRuleDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.CreateNotificationRuleResponse>{},
+                body: await response.json(),
+                bodyKey: "notificationRule",
+                bodyModel:  model.NotificationRule,
+                type: "model.NotificationRule",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * Deletes a notification destination. A destination referenced by any notification rule,
+* including a disabled rule, cannot be deleted; remove those references first. This operation
+* accepts an optional If-Match header; when supplied, it must match the current ETag.
+* Historical delivery records do not prevent deletion.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param DeleteNotificationDestinationRequest
+     * @return DeleteNotificationDestinationResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/DeleteNotificationDestination.ts.html |here} to see how to use DeleteNotificationDestination API.
+     */
+    public async deleteNotificationDestination (deleteNotificationDestinationRequest: requests.DeleteNotificationDestinationRequest) : Promise<responses.DeleteNotificationDestinationResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation NotificationsClient#deleteNotificationDestination.");
+        const operationName = "deleteNotificationDestination";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": deleteNotificationDestinationRequest.aiDataPlatformId,
+            "{notificationDestinationKey}": deleteNotificationDestinationRequest.notificationDestinationKey,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'if-match': deleteNotificationDestinationRequest.ifMatch,'opc-request-id': deleteNotificationDestinationRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            deleteNotificationDestinationRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/notificationDestinations/{notificationDestinationKey}',
+            method: 'DELETE',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.DeleteNotificationDestinationResponse>{},
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * Permanently deletes an authorized rule and releases its retry token. No client version or if-match header is required.
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param DeleteNotificationRuleRequest
+     * @return DeleteNotificationRuleResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/DeleteNotificationRule.ts.html |here} to see how to use DeleteNotificationRule API.
+     */
+    public async deleteNotificationRule (deleteNotificationRuleRequest: requests.DeleteNotificationRuleRequest) : Promise<responses.DeleteNotificationRuleResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation NotificationsClient#deleteNotificationRule.");
+        const operationName = "deleteNotificationRule";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": deleteNotificationRuleRequest.aiDataPlatformId,
+            "{notificationRuleKey}": deleteNotificationRuleRequest.notificationRuleKey,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': deleteNotificationRuleRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            deleteNotificationRuleRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/notificationRules/{notificationRuleKey}',
+            method: 'DELETE',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.DeleteNotificationRuleResponse>{},
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * Gets a notification destination that the caller can access. Email destinations include
+* recipient addresses. Slack destinations indicate whether a webhook is configured but do
+* not return the webhook URL.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param GetNotificationDestinationRequest
+     * @return GetNotificationDestinationResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/GetNotificationDestination.ts.html |here} to see how to use GetNotificationDestination API.
+     */
+    public async getNotificationDestination (getNotificationDestinationRequest: requests.GetNotificationDestinationRequest) : Promise<responses.GetNotificationDestinationResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation NotificationsClient#getNotificationDestination.");
+        const operationName = "getNotificationDestination";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": getNotificationDestinationRequest.aiDataPlatformId,
+            "{notificationDestinationKey}": getNotificationDestinationRequest.notificationDestinationKey,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': getNotificationDestinationRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            getNotificationDestinationRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/notificationDestinations/{notificationDestinationKey}',
+            method: 'GET',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.GetNotificationDestinationResponse>{},
+                body: await response.json(),
+                bodyKey: "notificationDestination",
+                bodyModel:  model.NotificationDestination,
+                type: "model.NotificationDestination",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * Gets the complete authorized rule, including its version for subsequent updates.
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param GetNotificationRuleRequest
+     * @return GetNotificationRuleResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/GetNotificationRule.ts.html |here} to see how to use GetNotificationRule API.
+     */
+    public async getNotificationRule (getNotificationRuleRequest: requests.GetNotificationRuleRequest) : Promise<responses.GetNotificationRuleResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation NotificationsClient#getNotificationRule.");
+        const operationName = "getNotificationRule";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": getNotificationRuleRequest.aiDataPlatformId,
+            "{notificationRuleKey}": getNotificationRuleRequest.notificationRuleKey,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': getNotificationRuleRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            getNotificationRuleRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/notificationRules/{notificationRuleKey}',
+            method: 'GET',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.GetNotificationRuleResponse>{},
+                body: await response.json(),
+                bodyKey: "notificationRule",
+                bodyModel:  model.NotificationRule,
+                type: "model.NotificationRule",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * Lists notification destinations that the caller can access. A selected workspace filters
+* WORKSPACE destinations only. Results do not include Slack webhook URLs or Email recipient
+* addresses. Access is checked for every page; restart pagination if the caller's access
+* changes. If the caller can access more than 1000 workspaces, specify workspaceKey.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param ListNotificationDestinationsRequest
+     * @return ListNotificationDestinationsResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/ListNotificationDestinations.ts.html |here} to see how to use ListNotificationDestinations API.
+     */
+    public async listNotificationDestinations (listNotificationDestinationsRequest: requests.ListNotificationDestinationsRequest) : Promise<responses.ListNotificationDestinationsResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation NotificationsClient#listNotificationDestinations.");
+        const operationName = "listNotificationDestinations";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": listNotificationDestinationsRequest.aiDataPlatformId,
+        };
+
+        const queryParams = { 
+            'workspaceKey': listNotificationDestinationsRequest.workspaceKey,
+            'visibilityScope': listNotificationDestinationsRequest.visibilityScope,
+            'channelType': listNotificationDestinationsRequest.channelType,
+            'isEnabled': listNotificationDestinationsRequest.isEnabled,
+            'displayName': listNotificationDestinationsRequest.displayName,
+            'displayNameContains': listNotificationDestinationsRequest.displayNameContains,
+            'limit': listNotificationDestinationsRequest.limit,
+            'sortBy': listNotificationDestinationsRequest.sortBy,
+            'sortOrder': listNotificationDestinationsRequest.sortOrder,
+            'page': listNotificationDestinationsRequest.page,
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': listNotificationDestinationsRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            listNotificationDestinationsRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/notificationDestinations',
+            method: 'GET',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.ListNotificationDestinationsResponse>{},
+                body: await response.json(),
+                bodyKey: "notificationDestinationCollection",
+                bodyModel:  model.NotificationDestinationCollection,
+                type: "model.NotificationDestinationCollection",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-next-page"),
+                        key: "opcNextPage",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-prev-page"),
+                        key: "opcPrevPage",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-total-items"),
+                        key: "opcTotalItems",
+                        dataType: "number"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * Lists authorized rules. All supplied filters are combined with AND; pages and total counts reflect the matching rules. Results are ordered by timeCreated DESC with key DESC as a tie-breaker. Reuse the same filters when following page tokens. An omitted filter does not restrict that dimension.
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param ListNotificationRulesRequest
+     * @return ListNotificationRulesResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/ListNotificationRules.ts.html |here} to see how to use ListNotificationRules API.
+     */
+    public async listNotificationRules (listNotificationRulesRequest: requests.ListNotificationRulesRequest) : Promise<responses.ListNotificationRulesResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation NotificationsClient#listNotificationRules.");
+        const operationName = "listNotificationRules";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": listNotificationRulesRequest.aiDataPlatformId,
+        };
+
+        const queryParams = { 
+            'notificationType': listNotificationRulesRequest.notificationType,
+            'resourceType': listNotificationRulesRequest.resourceType,
+            'operationType': listNotificationRulesRequest.operationType,
+            'destinationType': listNotificationRulesRequest.destinationType,
+            'status': listNotificationRulesRequest.status,
+            'displayNameContains': listNotificationRulesRequest.displayNameContains,
+            'page': listNotificationRulesRequest.page,
+            'limit': listNotificationRulesRequest.limit,
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': listNotificationRulesRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            listNotificationRulesRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/notificationRules',
+            method: 'GET',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.ListNotificationRulesResponse>{},
+                body: await response.json(),
+                bodyKey: "notificationRuleCollection",
+                bodyModel:  model.NotificationRuleCollection,
+                type: "model.NotificationRuleCollection",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-next-page"),
+                        key: "opcNextPage",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-prev-page"),
+                        key: "opcPrevPage",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-total-items"),
+                        key: "opcTotalItems",
+                        dataType: "number"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * Updates mutable fields of a notification destination. Omitted or null fields are unchanged,
+* and an empty description clears it. Channel, visibility scope, workspace, and owner cannot
+* be changed. Supply webhookCredentialKey to replace the Slack credential reference;
+* omitting it preserves the existing reference. Replacing a Slack credential requires USE
+* permission on the replacement. Re-enabling a disabled Slack destination requires USE on
+* the effective credential, including the stored credential when the key is omitted.
+* Renaming or disabling without replacing the credential does not require credential USE.
+* Referenced credentials are not modified or
+* deleted. If-Match is optional; when supplied, it must match the current ETag.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param UpdateNotificationDestinationRequest
+     * @return UpdateNotificationDestinationResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/UpdateNotificationDestination.ts.html |here} to see how to use UpdateNotificationDestination API.
+     */
+    public async updateNotificationDestination (updateNotificationDestinationRequest: requests.UpdateNotificationDestinationRequest) : Promise<responses.UpdateNotificationDestinationResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation NotificationsClient#updateNotificationDestination.");
+        const operationName = "updateNotificationDestination";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": updateNotificationDestinationRequest.aiDataPlatformId,
+            "{notificationDestinationKey}": updateNotificationDestinationRequest.notificationDestinationKey,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'if-match': updateNotificationDestinationRequest.ifMatch,'opc-request-id': updateNotificationDestinationRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            updateNotificationDestinationRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/notificationDestinations/{notificationDestinationKey}',
+            method: 'PUT',
+            bodyContent: common.ObjectSerializer.serialize(updateNotificationDestinationRequest.updateNotificationDestinationDetails, "UpdateNotificationDestinationDetails"
+                            , model.UpdateNotificationDestinationDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.UpdateNotificationDestinationResponse>{},
+                body: await response.json(),
+                bodyKey: "notificationDestination",
+                bodyModel:  model.NotificationDestination,
+                type: "model.NotificationDestination",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * Updates an authorized rule. Body version is required; a stale version returns 412. Omitted mutable fields remain unchanged. Scope and ownership cannot change. Use isEnabled to enable or disable a rule. The authenticated caller supplies the audit identity.
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param UpdateNotificationRuleRequest
+     * @return UpdateNotificationRuleResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/UpdateNotificationRule.ts.html |here} to see how to use UpdateNotificationRule API.
+     */
+    public async updateNotificationRule (updateNotificationRuleRequest: requests.UpdateNotificationRuleRequest) : Promise<responses.UpdateNotificationRuleResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation NotificationsClient#updateNotificationRule.");
+        const operationName = "updateNotificationRule";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": updateNotificationRuleRequest.aiDataPlatformId,
+            "{notificationRuleKey}": updateNotificationRuleRequest.notificationRuleKey,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': updateNotificationRuleRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            updateNotificationRuleRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/notificationRules/{notificationRuleKey}',
+            method: 'PUT',
+            bodyContent: common.ObjectSerializer.serialize(updateNotificationRuleRequest.updateNotificationRuleDetails, "UpdateNotificationRuleDetails"
+                            , model.UpdateNotificationRuleDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.UpdateNotificationRuleResponse>{},
+                body: await response.json(),
+                bodyKey: "notificationRule",
+                bodyModel:  model.NotificationRule,
+                type: "model.NotificationRule",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+}
 export enum PrivateNetworkProfileApiKeys {
 }
 /**
@@ -17463,6 +19178,75 @@ export class SchemaClient {
     }
     
     /**
+     * Creates a Phase One guided mask for a column on a managed or external Standard
+* Catalog table. The authenticated caller must have ADMIN permission on the table.
+* A separate Validate call is optional. The candidate is validated before the policy write.
+* Success means Ranger acknowledged the policy write. Query engines may refresh their policies afterward.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param CreateColumnMaskRequest
+     * @return CreateColumnMaskResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/CreateColumnMask.ts.html |here} to see how to use CreateColumnMask API.
+     */
+    public async createColumnMask (createColumnMaskRequest: requests.CreateColumnMaskRequest) : Promise<responses.CreateColumnMaskResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation SchemaClient#createColumnMask.");
+        const operationName = "createColumnMask";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": createColumnMaskRequest.aiDataPlatformId,
+            "{tableKey}": createColumnMaskRequest.tableKey,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-retry-token': createColumnMaskRequest.opcRetryToken,'opc-request-id': createColumnMaskRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            createColumnMaskRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/tables/{tableKey}/columnMasks',
+            method: 'POST',
+            bodyContent: common.ObjectSerializer.serialize(createColumnMaskRequest.createColumnMaskDetails, "CreateColumnMaskDetails"
+                            , model.CreateColumnMaskDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.CreateColumnMaskResponse>{},
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
      * Creates a managed table with data loaded from a sample file.
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param CreateDataTableRequest
@@ -17768,6 +19552,72 @@ export class SchemaClient {
     }
 
     /**
+     * Deletes the mask for the column selected by `columnName`. The
+* caller must have table ADMIN and supply the current mask ETag.
+* Success means Ranger acknowledged the policy deletion. Query engines may refresh their policies afterward.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param DeleteColumnMaskRequest
+     * @return DeleteColumnMaskResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/DeleteColumnMask.ts.html |here} to see how to use DeleteColumnMask API.
+     */
+    public async deleteColumnMask (deleteColumnMaskRequest: requests.DeleteColumnMaskRequest) : Promise<responses.DeleteColumnMaskResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation SchemaClient#deleteColumnMask.");
+        const operationName = "deleteColumnMask";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": deleteColumnMaskRequest.aiDataPlatformId,
+            "{tableKey}": deleteColumnMaskRequest.tableKey,
+        };
+
+        const queryParams = { 
+            'columnName': deleteColumnMaskRequest.columnName,
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'if-match': deleteColumnMaskRequest.ifMatch,'opc-retry-token': deleteColumnMaskRequest.opcRetryToken,'opc-request-id': deleteColumnMaskRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            deleteColumnMaskRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/tables/{tableKey}/columnMasks',
+            method: 'DELETE',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.DeleteColumnMaskResponse>{},
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
      * Deletes a schema.
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param DeleteSchemaRequest
@@ -18032,6 +19882,80 @@ export class SchemaClient {
     }
 
     /**
+     * Gets the stored column-mask definition selected by `columnName`. The caller
+* must have table ADMIN to inspect the detailed masking policy.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param GetColumnMaskByColumnNameRequest
+     * @return GetColumnMaskByColumnNameResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/GetColumnMaskByColumnName.ts.html |here} to see how to use GetColumnMaskByColumnName API.
+     */
+    public async getColumnMaskByColumnName (getColumnMaskByColumnNameRequest: requests.GetColumnMaskByColumnNameRequest) : Promise<responses.GetColumnMaskByColumnNameResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation SchemaClient#getColumnMaskByColumnName.");
+        const operationName = "getColumnMaskByColumnName";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": getColumnMaskByColumnNameRequest.aiDataPlatformId,
+            "{tableKey}": getColumnMaskByColumnNameRequest.tableKey,
+        };
+
+        const queryParams = { 
+            'columnName': getColumnMaskByColumnNameRequest.columnName,
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': getColumnMaskByColumnNameRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            getColumnMaskByColumnNameRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/tables/{tableKey}/columnMasks/byColumnName',
+            method: 'GET',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.GetColumnMaskByColumnNameResponse>{},
+                body: await response.json(),
+                bodyKey: "columnMask",
+                bodyModel:  model.ColumnMask,
+                type: "model.ColumnMask",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
      * Returns detailed information about a specified schema.
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param GetSchemaRequest
@@ -18234,6 +20158,79 @@ export class SchemaClient {
                     {
                         value: response.headers.get("opc-request-id"),
                         key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * Lists stored column-mask summaries for a table. The caller must have table ADMIN.
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param ListColumnMasksRequest
+     * @return ListColumnMasksResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/ListColumnMasks.ts.html |here} to see how to use ListColumnMasks API.
+     */
+    public async listColumnMasks (listColumnMasksRequest: requests.ListColumnMasksRequest) : Promise<responses.ListColumnMasksResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation SchemaClient#listColumnMasks.");
+        const operationName = "listColumnMasks";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": listColumnMasksRequest.aiDataPlatformId,
+            "{tableKey}": listColumnMasksRequest.tableKey,
+        };
+
+        const queryParams = { 
+            'limit': listColumnMasksRequest.limit,
+            'page': listColumnMasksRequest.page,
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': listColumnMasksRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            listColumnMasksRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/tables/{tableKey}/columnMasks',
+            method: 'GET',
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.ListColumnMasksResponse>{},
+                body: await response.json(),
+                bodyKey: "columnMaskCollection",
+                bodyModel:  model.ColumnMaskCollection,
+                type: "model.ColumnMaskCollection",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-next-page"),
+                        key: "opcNextPage",
                         dataType: "string"
                     },
                     ]
@@ -18493,6 +20490,7 @@ export class SchemaClient {
         const queryParams = { 
             'catalogKey': listTablesRequest.catalogKey,
             'shouldSkipOcidTranslation': listTablesRequest.shouldSkipOcidTranslation,
+            'shouldSkipUpdatedTimeCheck': listTablesRequest.shouldSkipUpdatedTimeCheck,
             'schemaKey': listTablesRequest.schemaKey,
             'displayName': listTablesRequest.displayName,
             'tableType': listTablesRequest.tableType,
@@ -19184,7 +21182,10 @@ export class SchemaClient {
     }
 
     /**
-     * Retrieves PAR for the entities created.
+     * Retrieves a pre-authenticated request for an authorized table without column-level security or masking.
+* Tables with either protection return 405, including for administrators and mask-exempt callers.
+* If table protection cannot be verified, the request fails and no pre-authenticated request is created.
+* 
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param RetrieveParRequest
      * @return RetrieveParResponse
@@ -19202,6 +21203,7 @@ export class SchemaClient {
         };
 
         const queryParams = { 
+            'shouldSkipOcidTranslation': retrieveParRequest.shouldSkipOcidTranslation,
         };
 
         let headerParams = {
@@ -19239,6 +21241,76 @@ export class SchemaClient {
                         key: "etag",
                         dataType: "string"
                     },
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * Replaces the mask for the column selected by `columnName`. The
+* caller must have table ADMIN and supply the current mask ETag.
+* A separate Validate call is optional. The candidate is validated before the policy write.
+* Success means Ranger acknowledged the policy write. Query engines may refresh their policies afterward.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param UpdateColumnMaskRequest
+     * @return UpdateColumnMaskResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/UpdateColumnMask.ts.html |here} to see how to use UpdateColumnMask API.
+     */
+    public async updateColumnMask (updateColumnMaskRequest: requests.UpdateColumnMaskRequest) : Promise<responses.UpdateColumnMaskResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation SchemaClient#updateColumnMask.");
+        const operationName = "updateColumnMask";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": updateColumnMaskRequest.aiDataPlatformId,
+            "{tableKey}": updateColumnMaskRequest.tableKey,
+        };
+
+        const queryParams = { 
+            'columnName': updateColumnMaskRequest.columnName,
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'if-match': updateColumnMaskRequest.ifMatch,'opc-retry-token': updateColumnMaskRequest.opcRetryToken,'opc-request-id': updateColumnMaskRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            updateColumnMaskRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/tables/{tableKey}/columnMasks',
+            method: 'PUT',
+            bodyContent: common.ObjectSerializer.serialize(updateColumnMaskRequest.updateColumnMaskDetails, "UpdateColumnMaskDetails"
+                            , model.UpdateColumnMaskDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.UpdateColumnMaskResponse>{},
+                responseHeaders: [
                     {
                         value: response.headers.get("opc-request-id"),
                         key: "opcRequestId",
@@ -19462,6 +21534,74 @@ export class SchemaClient {
                         key: "etag",
                         dataType: "string"
                     },
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * Validates a Phase One guided full or partial mask.
+* Validation does not read target-table data and requires table ADMIN, not SELECT.
+* Create and Update also validate the candidate before writing.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param ValidateColumnMaskRequest
+     * @return ValidateColumnMaskResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/ValidateColumnMask.ts.html |here} to see how to use ValidateColumnMask API.
+     */
+    public async validateColumnMask (validateColumnMaskRequest: requests.ValidateColumnMaskRequest) : Promise<responses.ValidateColumnMaskResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation SchemaClient#validateColumnMask.");
+        const operationName = "validateColumnMask";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": validateColumnMaskRequest.aiDataPlatformId,
+            "{tableKey}": validateColumnMaskRequest.tableKey,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': validateColumnMaskRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            validateColumnMaskRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/tables/{tableKey}/columnMasks/actions/validate',
+            method: 'POST',
+            bodyContent: common.ObjectSerializer.serialize(validateColumnMaskRequest.validateColumnMaskDetails, "ValidateColumnMaskDetails"
+                            , model.ValidateColumnMaskDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.ValidateColumnMaskResponse>{},
+                responseHeaders: [
                     {
                         value: response.headers.get("opc-request-id"),
                         key: "opcRequestId",
@@ -20553,6 +22693,75 @@ export class VolumeClient {
     }
 
     /**
+     * Downloads a file from a volume.
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param DownloadFileByPathRequest
+     * @return DownloadFileByPathResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/DownloadFileByPath.ts.html |here} to see how to use DownloadFileByPath API.
+     */
+    public async downloadFileByPath (downloadFileByPathRequest: requests.DownloadFileByPathRequest) : Promise<responses.DownloadFileByPathResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation VolumeClient#downloadFileByPath.");
+        const operationName = "downloadFileByPath";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": downloadFileByPathRequest.aiDataPlatformId,
+            "{volumeKey}": downloadFileByPathRequest.volumeKey,
+        };
+
+        const queryParams = { 
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-request-id': downloadFileByPathRequest.opcRequestId,'should-update-recent': downloadFileByPathRequest.shouldUpdateRecent,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            downloadFileByPathRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/volumes/{volumeKey}/actions/downloadFileByPath',
+            method: 'POST',
+            bodyContent: common.ObjectSerializer.serialize(downloadFileByPathRequest.downloadFileByPathDetails, "DownloadFileByPathDetails"
+                            , model.DownloadFileByPathDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.DownloadFileByPathResponse>{},
+
+                body: response.body!,
+                bodyKey: "value",
+                bodyModel: "string",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
      * provide the par info for downloading the file for given path.
 * 
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
@@ -20600,6 +22809,92 @@ export class VolumeClient {
             const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
             const sdkResponse = composeResponse({
             responseObject: <responses.DownloadFileWithParResponse>{},
+                body: await response.json(),
+                bodyKey: "downloadFileWithParResult",
+                bodyModel:  model.DownloadFileWithParResult,
+                type: "model.DownloadFileWithParResult",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("location"),
+                        key: "location",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("content-location"),
+                        key: "contentLocation",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * provide the par info for downloading the file for given path.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param DownloadFileWithParByPathRequest
+     * @return DownloadFileWithParByPathResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/DownloadFileWithParByPath.ts.html |here} to see how to use DownloadFileWithParByPath API.
+     */
+    public async downloadFileWithParByPath (downloadFileWithParByPathRequest: requests.DownloadFileWithParByPathRequest) : Promise<responses.DownloadFileWithParByPathResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation VolumeClient#downloadFileWithParByPath.");
+        const operationName = "downloadFileWithParByPath";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": downloadFileWithParByPathRequest.aiDataPlatformId,
+            "{volumeKey}": downloadFileWithParByPathRequest.volumeKey,
+        };
+
+        const queryParams = { 
+            'shouldGenerateNewPar': downloadFileWithParByPathRequest.shouldGenerateNewPar,
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-retry-token': downloadFileWithParByPathRequest.opcRetryToken,'opc-request-id': downloadFileWithParByPathRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            downloadFileWithParByPathRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/volumes/{volumeKey}/actions/downloadFileMetaByPath',
+            method: 'POST',
+            bodyContent: common.ObjectSerializer.serialize(downloadFileWithParByPathRequest.downloadFileByPathDetails, "DownloadFileByPathDetails"
+                            , model.DownloadFileByPathDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.DownloadFileWithParByPathResponse>{},
                 body: await response.json(),
                 bodyKey: "downloadFileWithParResult",
                 bodyModel:  model.DownloadFileWithParResult,
@@ -21392,6 +23687,7 @@ export class VolumeClient {
 
     /**
      * Uploads a volume file by generating PAR. If file exists, then it will be updated.
+* Supply the absolute file path in the path header.
 * 
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param UploadFileWithParRequest
@@ -21443,6 +23739,95 @@ export class VolumeClient {
             const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
             const sdkResponse = composeResponse({
             responseObject: <responses.UploadFileWithParResponse>{},
+                body: await response.json(),
+                bodyKey: "uploadFileWithParResult",
+                bodyModel:  model.UploadFileWithParResult,
+                type: "model.UploadFileWithParResult",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("location"),
+                        key: "location",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("content-location"),
+                        key: "contentLocation",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * Uploads a volume file by generating PAR. If file exists, then it will be updated.
+* Supply the absolute Unicode file path in the required JSON body path property.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param UploadFileWithParByPathRequest
+     * @return UploadFileWithParByPathResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/UploadFileWithParByPath.ts.html |here} to see how to use UploadFileWithParByPath API.
+     */
+    public async uploadFileWithParByPath (uploadFileWithParByPathRequest: requests.UploadFileWithParByPathRequest) : Promise<responses.UploadFileWithParByPathResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation VolumeClient#uploadFileWithParByPath.");
+        const operationName = "uploadFileWithParByPath";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": uploadFileWithParByPathRequest.aiDataPlatformId,
+            "{volumeKey}": uploadFileWithParByPathRequest.volumeKey,
+        };
+
+        const queryParams = { 
+            'isOverwrite': uploadFileWithParByPathRequest.isOverwrite,
+            'shouldGenerateNewPar': uploadFileWithParByPathRequest.shouldGenerateNewPar,
+            'shouldCreateRecursively': uploadFileWithParByPathRequest.shouldCreateRecursively,
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'should-update-recent': uploadFileWithParByPathRequest.shouldUpdateRecent,'opc-retry-token': uploadFileWithParByPathRequest.opcRetryToken,'opc-request-id': uploadFileWithParByPathRequest.opcRequestId,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            uploadFileWithParByPathRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/volumes/{volumeKey}/actions/uploadFileMetaByPath',
+            method: 'POST',
+            bodyContent: common.ObjectSerializer.serialize(uploadFileWithParByPathRequest.uploadFileWithParByPathDetails, "UploadFileWithParByPathDetails"
+                            , model.UploadFileWithParByPathDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.UploadFileWithParByPathResponse>{},
                 body: await response.json(),
                 bodyKey: "uploadFileWithParResult",
                 bodyModel:  model.UploadFileWithParResult,
@@ -24796,6 +27181,102 @@ export class WorkspaceObjectClient {
     }
 
     /**
+     * Downloads a workspace file by providing the PAR info for downloading the file for given path.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param DownloadWorkspaceObjectWithParByPathRequest
+     * @return DownloadWorkspaceObjectWithParByPathResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/DownloadWorkspaceObjectWithParByPath.ts.html |here} to see how to use DownloadWorkspaceObjectWithParByPath API.
+     */
+    public async downloadWorkspaceObjectWithParByPath (downloadWorkspaceObjectWithParByPathRequest: requests.DownloadWorkspaceObjectWithParByPathRequest) : Promise<responses.DownloadWorkspaceObjectWithParByPathResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation WorkspaceObjectClient#downloadWorkspaceObjectWithParByPath.");
+        const operationName = "downloadWorkspaceObjectWithParByPath";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": downloadWorkspaceObjectWithParByPathRequest.aiDataPlatformId,
+            "{workspaceKey}": downloadWorkspaceObjectWithParByPathRequest.workspaceKey,
+        };
+
+        const queryParams = { 
+            'shouldGenerateNewPar': downloadWorkspaceObjectWithParByPathRequest.shouldGenerateNewPar,
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'opc-retry-token': downloadWorkspaceObjectWithParByPathRequest.opcRetryToken,'opc-request-id': downloadWorkspaceObjectWithParByPathRequest.opcRequestId,'type': downloadWorkspaceObjectWithParByPathRequest.type,'should-update-recent': downloadWorkspaceObjectWithParByPathRequest.shouldUpdateRecent,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            downloadWorkspaceObjectWithParByPathRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}/actions/downloadFileMetaByPath',
+            method: 'POST',
+            bodyContent: common.ObjectSerializer.serialize(downloadWorkspaceObjectWithParByPathRequest.downloadFileByPathDetails, "DownloadFileByPathDetails"
+                            , model.DownloadFileByPathDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.DownloadWorkspaceObjectWithParByPathResponse>{},
+                body: await response.json(),
+                bodyKey: "downloadFileWithParResult",
+                bodyModel:  model.DownloadFileWithParResult,
+                type: "model.DownloadFileWithParResult",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("object-key"),
+                        key: "objectKey",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("path"),
+                        key: "path",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("type"),
+                        key: "type",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("time-updated"),
+                        key: "timeUpdated",
+                        dataType: "Date"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
      * Returns detailed information about a workspace object.
      * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
      * @param GetWorkspaceObjectRequest
@@ -25590,6 +28071,105 @@ export class WorkspaceObjectClient {
             const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
             const sdkResponse = composeResponse({
             responseObject: <responses.UploadWorkspaceObjectWithParResponse>{},
+                body: await response.json(),
+                bodyKey: "uploadFileWithParResult",
+                bodyModel:  model.UploadFileWithParResult,
+                type: "model.UploadFileWithParResult",
+                responseHeaders: [
+                    {
+                        value: response.headers.get("etag"),
+                        key: "etag",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("opc-request-id"),
+                        key: "opcRequestId",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("object-key"),
+                        key: "objectKey",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("path"),
+                        key: "path",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("type"),
+                        key: "type",
+                        dataType: "string"
+                    },
+                    {
+                        value: response.headers.get("time-updated"),
+                        key: "timeUpdated",
+                        dataType: "Date"
+                    },
+                    ]
+            });
+
+            return sdkResponse;
+        }
+        catch (err) {
+            throw err;
+        }
+    }
+
+    /**
+     * Creates a workspace file by generating PAR or updates the metadata by close file. If file exists, then it will be updated.
+* 
+     * This operation uses {@link common.OciSdkDefaultRetryConfiguration} by default if no retry configuration is defined by the user.
+     * @param UploadWorkspaceObjectWithParByPathRequest
+     * @return UploadWorkspaceObjectWithParByPathResponse
+     * @throws OciError when an error occurs
+     * @example Click {@link https://docs.oracle.com/en-us/iaas/tools/typescript-sdk-examples/latest/aidp/UploadWorkspaceObjectWithParByPath.ts.html |here} to see how to use UploadWorkspaceObjectWithParByPath API.
+     */
+    public async uploadWorkspaceObjectWithParByPath (uploadWorkspaceObjectWithParByPathRequest: requests.UploadWorkspaceObjectWithParByPathRequest) : Promise<responses.UploadWorkspaceObjectWithParByPathResponse> {
+        if (this.logger)
+              this.logger.debug("Calling operation WorkspaceObjectClient#uploadWorkspaceObjectWithParByPath.");
+        const operationName = "uploadWorkspaceObjectWithParByPath";
+        const apiReferenceLink = "";
+        const pathParams = { 
+            "{aiDataPlatformId}": uploadWorkspaceObjectWithParByPathRequest.aiDataPlatformId,
+            "{workspaceKey}": uploadWorkspaceObjectWithParByPathRequest.workspaceKey,
+        };
+
+        const queryParams = { 
+            'isOverwrite': uploadWorkspaceObjectWithParByPathRequest.isOverwrite,
+            'shouldGenerateNewPar': uploadWorkspaceObjectWithParByPathRequest.shouldGenerateNewPar,
+            'shouldCreateRecursively': uploadWorkspaceObjectWithParByPathRequest.shouldCreateRecursively,
+            'objectDescription': uploadWorkspaceObjectWithParByPathRequest.objectDescription,
+        };
+
+        let headerParams = {
+        "Content-Type": common.Constants.APPLICATION_JSON,
+        'should-update-recent': uploadWorkspaceObjectWithParByPathRequest.shouldUpdateRecent,'opc-retry-token': uploadWorkspaceObjectWithParByPathRequest.opcRetryToken,'opc-request-id': uploadWorkspaceObjectWithParByPathRequest.opcRequestId,'type': uploadWorkspaceObjectWithParByPathRequest.type,
+        };
+
+        const specRetryConfiguration = common.OciSdkDefaultRetryConfiguration;
+        const retrier = GenericRetrier.createPreferredRetrier(
+        this._clientConfiguration ? this._clientConfiguration.retryConfiguration : undefined,
+            uploadWorkspaceObjectWithParByPathRequest.retryConfiguration,
+            specRetryConfiguration
+        );
+        if (this.logger) retrier.logger = this.logger;
+        const request = await composeRequest({
+            baseEndpoint: this._endpoint,
+            defaultHeaders: this._defaultHeaders,
+            path: '/aiDataPlatforms/{aiDataPlatformId}/workspaces/{workspaceKey}/actions/uploadFileMetaByPath',
+            method: 'POST',
+            bodyContent: common.ObjectSerializer.serialize(uploadWorkspaceObjectWithParByPathRequest.uploadFileWithParByPathDetails, "UploadFileWithParByPathDetails"
+                            , model.UploadFileWithParByPathDetails.getJsonObj)
+                         ,
+            pathParams: pathParams,
+            headerParams: headerParams,
+            queryParams: queryParams
+        });
+        try {
+            const response = await retrier.makeServiceCall(this._httpClient, request, this.targetService, operationName, apiReferenceLink);
+            const sdkResponse = composeResponse({
+            responseObject: <responses.UploadWorkspaceObjectWithParByPathResponse>{},
                 body: await response.json(),
                 bodyKey: "uploadFileWithParResult",
                 bodyModel:  model.UploadFileWithParResult,

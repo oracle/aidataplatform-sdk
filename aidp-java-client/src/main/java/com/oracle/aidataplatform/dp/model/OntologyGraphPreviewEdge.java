@@ -12,13 +12,14 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class OntologyGraphPreviewEdge  {
     @Deprecated
-    @java.beans.ConstructorProperties({"id", "label", "sourceId", "targetId"})
-    public OntologyGraphPreviewEdge(String id, String label, String sourceId, String targetId) {
+    @java.beans.ConstructorProperties({"id", "label", "sourceId", "targetId", "propertyIri"})
+    public OntologyGraphPreviewEdge(String id, String label, String sourceId, String targetId, String propertyIri) {
         super();
         this.id = id;
         this.label = label;
         this.sourceId = sourceId;
         this.targetId = targetId;
+        this.propertyIri = propertyIri;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -63,13 +64,32 @@ public Builder targetId(String targetId) {
     this.targetId = targetId;
     return this;
 }
+            /**
+     * Canonical full IRI of the asserted predicate or object property; omitted when unavailable in legacy graph data.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("propertyIri")
+private String propertyIri;
+
+        /**
+         * Canonical full IRI of the asserted predicate or object property; omitted when unavailable in legacy graph data.
+         * @param propertyIri the value to set
+         * @return this builder
+         **/
+        
+
+public Builder propertyIri(String propertyIri) {
+    this.propertyIri = propertyIri;
+    return this;
+}
 
 
         public OntologyGraphPreviewEdge build() {
             OntologyGraphPreviewEdge model = new OntologyGraphPreviewEdge(this.id
                 , this.label
                 , this.sourceId
-                , this.targetId);            return model;
+                , this.targetId
+                , this.propertyIri);            return model;
         }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
@@ -78,6 +98,7 @@ public Builder targetId(String targetId) {
     this.label(model.getLabel());
     this.sourceId(model.getSourceId());
     this.targetId(model.getTargetId());
+    this.propertyIri(model.getPropertyIri());
 return this;
         }
     }
@@ -136,6 +157,23 @@ return this;
         return targetId;
     }
 
+
+        /**
+     * Canonical full IRI of the asserted predicate or object property; omitted when unavailable in legacy graph data.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("propertyIri")
+    private final String propertyIri;
+
+        /**
+     * Canonical full IRI of the asserted predicate or object property; omitted when unavailable in legacy graph data.
+     * @return the value
+     **/
+    
+    public String getPropertyIri() {
+        return propertyIri;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -153,6 +191,7 @@ return this;
         sb.append(", label=").append(String.valueOf(this.label));
         sb.append(", sourceId=").append(String.valueOf(this.sourceId));
         sb.append(", targetId=").append(String.valueOf(this.targetId));
+        sb.append(", propertyIri=").append(String.valueOf(this.propertyIri));
         sb.append(")");
         return sb.toString();
     }
@@ -170,7 +209,8 @@ return this;
         return java.util.Objects.equals(this.id, other.id) &&
             java.util.Objects.equals(this.label, other.label) &&
             java.util.Objects.equals(this.sourceId, other.sourceId) &&
-            java.util.Objects.equals(this.targetId, other.targetId);
+            java.util.Objects.equals(this.targetId, other.targetId) &&
+            java.util.Objects.equals(this.propertyIri, other.propertyIri);
     }
 
     @Override
@@ -181,6 +221,7 @@ return this;
         result = (result * PRIME) + (this.label == null ? 43 : this.label.hashCode());
         result = (result * PRIME) + (this.sourceId == null ? 43 : this.sourceId.hashCode());
         result = (result * PRIME) + (this.targetId == null ? 43 : this.targetId.hashCode());
+        result = (result * PRIME) + (this.propertyIri == null ? 43 : this.propertyIri.hashCode());
         return result;
     }
 

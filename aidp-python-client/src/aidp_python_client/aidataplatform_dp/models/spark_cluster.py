@@ -94,6 +94,10 @@ class SparkCluster(Cluster):
             The value to assign to the stopped_by_name property of this SparkCluster.
         :type stopped_by_name: str
 
+        :param is_accelerated_cluster:
+            The value to assign to the is_accelerated_cluster property of this SparkCluster.
+        :type is_accelerated_cluster: bool
+
         :param worker_config:
             The value to assign to the worker_config property of this SparkCluster.
         :type worker_config: oci.aidataplatform_dp.models.WorkerConfig
@@ -158,6 +162,7 @@ class SparkCluster(Cluster):
             'updated_by_name': 'str',
             'stopped_by': 'str',
             'stopped_by_name': 'str',
+            'is_accelerated_cluster': 'bool',
             'worker_config': 'WorkerConfig',
             'cluster_runtime_config': 'ClusterRuntimeConfig',
             'logging_config': 'LoggingConfig',
@@ -189,6 +194,7 @@ class SparkCluster(Cluster):
             'updated_by_name': 'updatedByName',
             'stopped_by': 'stoppedBy',
             'stopped_by_name': 'stoppedByName',
+            'is_accelerated_cluster': 'isAcceleratedCluster',
             'worker_config': 'workerConfig',
             'cluster_runtime_config': 'clusterRuntimeConfig',
             'logging_config': 'loggingConfig',
@@ -219,6 +225,7 @@ class SparkCluster(Cluster):
         self._updated_by_name = None
         self._stopped_by = None
         self._stopped_by_name = None
+        self._is_accelerated_cluster = None
         self._worker_config = None
         self._cluster_runtime_config = None
         self._logging_config = None
@@ -231,6 +238,30 @@ class SparkCluster(Cluster):
         self._log_group_id = None
         self._subscription = None
         self._source_api = 'CLUSTER_API'
+
+    @property
+    def is_accelerated_cluster(self):
+        """
+        Gets the is_accelerated_cluster of this SparkCluster.
+        Whether Spark acceleration is enabled for this cluster.
+
+
+        :return: The is_accelerated_cluster of this SparkCluster.
+        :rtype: bool
+        """
+        return self._is_accelerated_cluster
+
+    @is_accelerated_cluster.setter
+    def is_accelerated_cluster(self, is_accelerated_cluster):
+        """
+        Sets the is_accelerated_cluster of this SparkCluster.
+        Whether Spark acceleration is enabled for this cluster.
+
+
+        :param is_accelerated_cluster: The is_accelerated_cluster of this SparkCluster.
+        :type: bool
+        """
+        self._is_accelerated_cluster = is_accelerated_cluster
 
     @property
     def worker_config(self):

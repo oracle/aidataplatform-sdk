@@ -12,13 +12,14 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class OntologyProjectStatus  {
     @Deprecated
-    @java.beans.ConstructorProperties({"statusId", "projectId", "projectVersion", "publishVersion", "publishedOntologyName", "deploymentTarget", "deploymentConnection", "isDeploymentShared", "status", "comment", "importDetails", "validationReport", "compiledArtifactRef", "errorMessage", "idempotencyKey", "timeCreated", "timeUpdated", "publishedBy"})
-    public OntologyProjectStatus(String statusId, String projectId, Integer projectVersion, Integer publishVersion, String publishedOntologyName, String deploymentTarget, String deploymentConnection, Boolean isDeploymentShared, Status status, String comment, OntologyProjectImportStatusDetails importDetails, String validationReport, String compiledArtifactRef, String errorMessage, String idempotencyKey, java.util.Date timeCreated, java.util.Date timeUpdated, String publishedBy) {
+    @java.beans.ConstructorProperties({"statusId", "projectId", "projectVersion", "publishVersion", "ontologyVersion", "publishedOntologyName", "deploymentTarget", "deploymentConnection", "isDeploymentShared", "status", "comment", "importDetails", "indexDetails", "validationReport", "compiledArtifactRef", "errorMessage", "idempotencyKey", "timeCreated", "timeUpdated", "publishedBy"})
+    public OntologyProjectStatus(String statusId, String projectId, Integer projectVersion, Integer publishVersion, Integer ontologyVersion, String publishedOntologyName, String deploymentTarget, String deploymentConnection, Boolean isDeploymentShared, Status status, String comment, OntologyProjectImportStatusDetails importDetails, OntologyProjectIndexStatusDetails indexDetails, String validationReport, String compiledArtifactRef, String errorMessage, String idempotencyKey, java.util.Date timeCreated, java.util.Date timeUpdated, String publishedBy) {
         super();
         this.statusId = statusId;
         this.projectId = projectId;
         this.projectVersion = projectVersion;
         this.publishVersion = publishVersion;
+        this.ontologyVersion = ontologyVersion;
         this.publishedOntologyName = publishedOntologyName;
         this.deploymentTarget = deploymentTarget;
         this.deploymentConnection = deploymentConnection;
@@ -26,6 +27,7 @@ public final class OntologyProjectStatus  {
         this.status = status;
         this.comment = comment;
         this.importDetails = importDetails;
+        this.indexDetails = indexDetails;
         this.validationReport = validationReport;
         this.compiledArtifactRef = compiledArtifactRef;
         this.errorMessage = errorMessage;
@@ -91,6 +93,24 @@ private Integer publishVersion;
 
 public Builder publishVersion(Integer publishVersion) {
     this.publishVersion = publishVersion;
+    return this;
+}
+            /**
+     * Version of the published ontology named by publishedOntologyName. Counts only successful deployments of that name within the project, starting at 1. Absent for unpublish and failed or in-progress publish attempts. Returned by the publish history listing. Independent of the deploy target's own graph version, which may restart after an unpublish.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("ontologyVersion")
+private Integer ontologyVersion;
+
+        /**
+         * Version of the published ontology named by publishedOntologyName. Counts only successful deployments of that name within the project, starting at 1. Absent for unpublish and failed or in-progress publish attempts. Returned by the publish history listing. Independent of the deploy target's own graph version, which may restart after an unpublish.
+         * @param ontologyVersion the value to set
+         * @return this builder
+         **/
+        
+
+public Builder ontologyVersion(Integer ontologyVersion) {
+    this.ontologyVersion = ontologyVersion;
     return this;
 }
             /**
@@ -195,15 +215,25 @@ public Builder importDetails(OntologyProjectImportStatusDetails importDetails) {
     this.importDetails = importDetails;
     return this;
 }
+        
+@com.fasterxml.jackson.annotation.JsonProperty("indexDetails")
+private OntologyProjectIndexStatusDetails indexDetails;
+
+
+
+public Builder indexDetails(OntologyProjectIndexStatusDetails indexDetails) {
+    this.indexDetails = indexDetails;
+    return this;
+}
             /**
-     * JSON validation report produced by a compiler worker.
+     * JSON-encoded validation report produced by a compiler worker or asynchronous static validation. Legacy text reports are returned unchanged.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("validationReport")
 private String validationReport;
 
         /**
-         * JSON validation report produced by a compiler worker.
+         * JSON-encoded validation report produced by a compiler worker or asynchronous static validation. Legacy text reports are returned unchanged.
          * @param validationReport the value to set
          * @return this builder
          **/
@@ -288,6 +318,7 @@ public Builder publishedBy(String publishedBy) {
                 , this.projectId
                 , this.projectVersion
                 , this.publishVersion
+                , this.ontologyVersion
                 , this.publishedOntologyName
                 , this.deploymentTarget
                 , this.deploymentConnection
@@ -295,6 +326,7 @@ public Builder publishedBy(String publishedBy) {
                 , this.status
                 , this.comment
                 , this.importDetails
+                , this.indexDetails
                 , this.validationReport
                 , this.compiledArtifactRef
                 , this.errorMessage
@@ -310,6 +342,7 @@ public Builder publishedBy(String publishedBy) {
     this.projectId(model.getProjectId());
     this.projectVersion(model.getProjectVersion());
     this.publishVersion(model.getPublishVersion());
+    this.ontologyVersion(model.getOntologyVersion());
     this.publishedOntologyName(model.getPublishedOntologyName());
     this.deploymentTarget(model.getDeploymentTarget());
     this.deploymentConnection(model.getDeploymentConnection());
@@ -317,6 +350,7 @@ public Builder publishedBy(String publishedBy) {
     this.status(model.getStatus());
     this.comment(model.getComment());
     this.importDetails(model.getImportDetails());
+    this.indexDetails(model.getIndexDetails());
     this.validationReport(model.getValidationReport());
     this.compiledArtifactRef(model.getCompiledArtifactRef());
     this.errorMessage(model.getErrorMessage());
@@ -398,6 +432,23 @@ return this;
 
 
         /**
+     * Version of the published ontology named by publishedOntologyName. Counts only successful deployments of that name within the project, starting at 1. Absent for unpublish and failed or in-progress publish attempts. Returned by the publish history listing. Independent of the deploy target's own graph version, which may restart after an unpublish.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("ontologyVersion")
+    private final Integer ontologyVersion;
+
+        /**
+     * Version of the published ontology named by publishedOntologyName. Counts only successful deployments of that name within the project, starting at 1. Absent for unpublish and failed or in-progress publish attempts. Returned by the publish history listing. Independent of the deploy target's own graph version, which may restart after an unpublish.
+     * @return the value
+     **/
+    
+    public Integer getOntologyVersion() {
+        return ontologyVersion;
+    }
+
+
+        /**
      * Published ontology identity used by the deploy target. Defaults to the project key for older requests.
      **/
     
@@ -470,8 +521,10 @@ return this;
         Created("CREATED"),
         Updated("UPDATED"),
         Validating("VALIDATING"),
+        Validated("VALIDATED"),
         ValidationFailed("VALIDATION_FAILED"),
         Publishing("PUBLISHING"),
+        Indexing("INDEXING"),
         Published("PUBLISHED"),
         PublishFailed("PUBLISH_FAILED"),
         Unpublishing("UNPUBLISHING"),
@@ -481,6 +534,9 @@ return this;
         Imported("IMPORTED"),
         ImportFailed("IMPORT_FAILED"),
         Discovering("DISCOVERING"),
+        Enriching("ENRICHING"),
+        Enriched("ENRICHED"),
+        EnrichFailed("ENRICH_FAILED"),
         Archived("ARCHIVED"),
         ;
 
@@ -544,15 +600,25 @@ return this;
     }
 
 
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("indexDetails")
+    private final OntologyProjectIndexStatusDetails indexDetails;
+
+    
+    public OntologyProjectIndexStatusDetails getIndexDetails() {
+        return indexDetails;
+    }
+
+
         /**
-     * JSON validation report produced by a compiler worker.
+     * JSON-encoded validation report produced by a compiler worker or asynchronous static validation. Legacy text reports are returned unchanged.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("validationReport")
     private final String validationReport;
 
         /**
-     * JSON validation report produced by a compiler worker.
+     * JSON-encoded validation report produced by a compiler worker or asynchronous static validation. Legacy text reports are returned unchanged.
      * @return the value
      **/
     
@@ -644,6 +710,7 @@ return this;
         sb.append(", projectId=").append(String.valueOf(this.projectId));
         sb.append(", projectVersion=").append(String.valueOf(this.projectVersion));
         sb.append(", publishVersion=").append(String.valueOf(this.publishVersion));
+        sb.append(", ontologyVersion=").append(String.valueOf(this.ontologyVersion));
         sb.append(", publishedOntologyName=").append(String.valueOf(this.publishedOntologyName));
         sb.append(", deploymentTarget=").append(String.valueOf(this.deploymentTarget));
         sb.append(", deploymentConnection=").append(String.valueOf(this.deploymentConnection));
@@ -651,6 +718,7 @@ return this;
         sb.append(", status=").append(String.valueOf(this.status));
         sb.append(", comment=").append(String.valueOf(this.comment));
         sb.append(", importDetails=").append(String.valueOf(this.importDetails));
+        sb.append(", indexDetails=").append(String.valueOf(this.indexDetails));
         sb.append(", validationReport=").append(String.valueOf(this.validationReport));
         sb.append(", compiledArtifactRef=").append(String.valueOf(this.compiledArtifactRef));
         sb.append(", errorMessage=").append(String.valueOf(this.errorMessage));
@@ -676,6 +744,7 @@ return this;
             java.util.Objects.equals(this.projectId, other.projectId) &&
             java.util.Objects.equals(this.projectVersion, other.projectVersion) &&
             java.util.Objects.equals(this.publishVersion, other.publishVersion) &&
+            java.util.Objects.equals(this.ontologyVersion, other.ontologyVersion) &&
             java.util.Objects.equals(this.publishedOntologyName, other.publishedOntologyName) &&
             java.util.Objects.equals(this.deploymentTarget, other.deploymentTarget) &&
             java.util.Objects.equals(this.deploymentConnection, other.deploymentConnection) &&
@@ -683,6 +752,7 @@ return this;
             java.util.Objects.equals(this.status, other.status) &&
             java.util.Objects.equals(this.comment, other.comment) &&
             java.util.Objects.equals(this.importDetails, other.importDetails) &&
+            java.util.Objects.equals(this.indexDetails, other.indexDetails) &&
             java.util.Objects.equals(this.validationReport, other.validationReport) &&
             java.util.Objects.equals(this.compiledArtifactRef, other.compiledArtifactRef) &&
             java.util.Objects.equals(this.errorMessage, other.errorMessage) &&
@@ -700,6 +770,7 @@ return this;
         result = (result * PRIME) + (this.projectId == null ? 43 : this.projectId.hashCode());
         result = (result * PRIME) + (this.projectVersion == null ? 43 : this.projectVersion.hashCode());
         result = (result * PRIME) + (this.publishVersion == null ? 43 : this.publishVersion.hashCode());
+        result = (result * PRIME) + (this.ontologyVersion == null ? 43 : this.ontologyVersion.hashCode());
         result = (result * PRIME) + (this.publishedOntologyName == null ? 43 : this.publishedOntologyName.hashCode());
         result = (result * PRIME) + (this.deploymentTarget == null ? 43 : this.deploymentTarget.hashCode());
         result = (result * PRIME) + (this.deploymentConnection == null ? 43 : this.deploymentConnection.hashCode());
@@ -707,6 +778,7 @@ return this;
         result = (result * PRIME) + (this.status == null ? 43 : this.status.hashCode());
         result = (result * PRIME) + (this.comment == null ? 43 : this.comment.hashCode());
         result = (result * PRIME) + (this.importDetails == null ? 43 : this.importDetails.hashCode());
+        result = (result * PRIME) + (this.indexDetails == null ? 43 : this.indexDetails.hashCode());
         result = (result * PRIME) + (this.validationReport == null ? 43 : this.validationReport.hashCode());
         result = (result * PRIME) + (this.compiledArtifactRef == null ? 43 : this.compiledArtifactRef.hashCode());
         result = (result * PRIME) + (this.errorMessage == null ? 43 : this.errorMessage.hashCode());

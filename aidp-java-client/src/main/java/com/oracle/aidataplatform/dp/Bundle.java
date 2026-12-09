@@ -59,7 +59,14 @@ public interface Bundle extends AutoCloseable {
     void useRealmSpecificEndpointTemplate(boolean realmSpecificEndpointTemplateEnabled);
 
     /**
-     * (Deprecated)
+     * (Preview) Creates a bundle folder named name inside the parent folder specified by path.
+* For example, path /Workspace/team and name demo create /Workspace/team/demo.
+* The 202 response contains the stable bundle key and an aidp-async-operation-key header.
+* Poll GetAsyncOperation with that operation key until SUCCEEDED before using the bundle.
+* Save the bundle key for later reads and actions; moving the folder within this workspace
+* preserves its key. Reuse the same retry token and request body when retrying this request.
+* Requires ADMIN access to the parent folder.
+* 
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
      * @throws BmcException when an error occurs.
@@ -69,7 +76,7 @@ public interface Bundle extends AutoCloseable {
     CreateBundleResponse createBundle(CreateBundleRequest request);
     
     /**
-     * (Preview) Creates a new bundle.
+     * (Deprecated) Creates a new bundle.
 * <p>
 This operation is asynchronous. The service validates the request, starts bundle
 * creation, and returns an async operation key in the response headers. Use the async
@@ -94,17 +101,22 @@ Request notes:
     CreateBundleActionResponse createBundleAction(CreateBundleActionRequest request);
     
     /**
-     * (Deprecated)
+     * (Preview) Deletes a ready bundle package when no bundle operation is active. Published jobs and
+* agents remain. To remove them as well, purge the bundle and wait for the purge operation
+* to succeed before deleting the package. The deleted key is no longer available through
+* GetBundle or ListBundles. Requires ADMIN access to the bundle folder.
+* 
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
      * @throws BmcException when an error occurs.
      * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
      * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
      */
-    DeployBundleResponse deployBundle(DeployBundleRequest request);
+    DeleteBundleResponse deleteBundle(DeleteBundleRequest request);
     
     /**
-     * Deprecated compatibility API. Use `publish` for new callers.
+     * (Deprecated) Use the keyed publish API at POST /bundles/{bundleKey}/actions/publish in this workspace.
+* Find bundleKey with ListBundles using the path filter.
 * 
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -115,17 +127,8 @@ Request notes:
     DeployBundleActionResponse deployBundleAction(DeployBundleActionRequest request);
     
     /**
-     * (Deprecated)
-     * @param request The request object containing the details to send
-     * @return A response object containing details about the completed operation
-     * @throws BmcException when an error occurs.
-     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
-     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
-     */
-    FetchBundleDeploymentStatusResponse fetchBundleDeploymentStatus(FetchBundleDeploymentStatusRequest request);
-    
-    /**
-     * Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
+     * (Deprecated) Use GetBundlePublishStatus at GET /bundles/{bundleKey}/actions/getPublishStatus in this workspace.
+* Find bundleKey with ListBundles using the path filter.
 * 
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -136,7 +139,7 @@ Request notes:
     FetchBundleDeploymentStatusActionResponse fetchBundleDeploymentStatusAction(FetchBundleDeploymentStatusActionRequest request);
     
     /**
-     * (Preview) Returns the latest publish summary.
+     * (Deprecated) Returns the latest publish summary.
 * 
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
@@ -147,7 +150,61 @@ Request notes:
     FetchBundlePublishStatusActionResponse fetchBundlePublishStatusAction(FetchBundlePublishStatusActionRequest request);
     
     /**
-     * (Preview) Publishes the specified bundle, creating or updating jobs and agent flows according to the bundle manifest.
+     * (Preview) Returns bundle metadata and its current root path. Use the key returned by CreateBundle
+* or ListBundles. A move within this workspace preserves the key; a copy has a separate key.
+* ACTIVE means the package is ready for use, not that publication succeeded. Use
+* GetBundlePublishStatus to inspect publication. Requires READ access to the bundle folder.
+* 
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    GetBundleResponse getBundle(GetBundleRequest request);
+    
+    /**
+     * (Preview) Returns the latest publish or purge status and recorded resource keys.
+* NOT_PUBLISHED means no publish or purge operation has been recorded, or the latest purge
+* succeeded. This status is independent of the package lifecycleState. Poll the async
+* operation returned by publish or purge to track that specific request.
+* Requires MANAGE access to the bundle folder.
+* 
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    GetBundlePublishStatusResponse getBundlePublishStatus(GetBundlePublishStatusRequest request);
+    
+    /**
+     * (Preview) Returns bundles you can read in this workspace. Continue with opc-next-page until that header is absent, even when a page has no items. Match the returned path to find the key for an existing bundle; keep that key for subsequent operations.
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    ListBundlesResponse listBundles(ListBundlesRequest request);
+    
+    /**
+     * (Preview) Creates or updates jobs and agents from the bundle contents. The 202 response accepts
+* background work; poll GetAsyncOperation with aidp-async-operation-key until SUCCEEDED.
+* Then use GetBundlePublishStatus to inspect the published resource keys. ACTIVE package
+* state alone does not prove publication succeeded. Requires MANAGE access to the bundle
+* folder. For a retry of the same request, reuse its retry token and bundle key.
+* 
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    PublishBundleResponse publishBundle(PublishBundleRequest request);
+    
+    /**
+     * (Deprecated) Publishes the specified bundle, creating or updating jobs and agent flows according to the bundle manifest.
 * Returns an async job key for tracking publish progress.
 * <p>
 This operation is asynchronous. The request is accepted for background execution and
@@ -174,7 +231,12 @@ Request notes:
     PublishBundleActionResponse publishBundleAction(PublishBundleActionRequest request);
     
     /**
-     * (Deprecated)
+     * (Preview) Removes resources published from this bundle and keeps the bundle package files.
+* The 202 response accepts background work; poll GetAsyncOperation with
+* aidp-async-operation-key until SUCCEEDED before deleting or publishing the package again.
+* If the operation fails, inspect its error before retrying. Requires ADMIN access to the
+* bundle folder. For a retry of the same request, reuse its retry token and bundle key.
+* 
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
      * @throws BmcException when an error occurs.
@@ -184,7 +246,7 @@ Request notes:
     PurgeBundleResponse purgeBundle(PurgeBundleRequest request);
     
     /**
-     * (Preview) Tears down all resources deployed by the specified bundle in the workspace.
+     * (Deprecated) Tears down all resources deployed by the specified bundle in the workspace.
 * <p>
 This operation is intended to tear down resources that were created or managed through
 * bundle deployment. It does not delete the bundle files themselves from the workspace
@@ -209,7 +271,15 @@ Request notes:
     PurgeBundleActionResponse purgeBundleAction(PurgeBundleActionRequest request);
     
     /**
-     * (Deprecated)
+     * (Preview) Refreshes this bundle from its original source jobs and agents. Sync pulls source changes
+* into the package; it does not publish the package. Sync is supported only in the AIDP
+* instance and workspace where the bundle was created and requires accessible source
+* resources. A bundle copied to another workspace can be published there but cannot sync
+* from its former workspace. Existing environment overrides are preserved.
+* The 202 response accepts background work; poll GetAsyncOperation with
+* aidp-async-operation-key until SUCCEEDED. Requires ADMIN access to the bundle folder.
+* For a retry of the same request, reuse its retry token and bundle key.
+* 
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
      * @throws BmcException when an error occurs.
@@ -219,7 +289,7 @@ Request notes:
     SyncBundleResponse syncBundle(SyncBundleRequest request);
     
     /**
-     * (Preview) Synchronizes the code, descriptors, and mapping in the bundle by reconciling the contents with the resource origins.
+     * (Deprecated) Synchronizes the code, descriptors, and mapping in the bundle by reconciling the contents with the resource origins.
 * Returns an async job key for tracking sync progress.
 * <p>
 This operation is intended for cases where the bundle should be refreshed to reflect
@@ -247,5 +317,27 @@ Request notes:
      */
     SyncBundleActionResponse syncBundleAction(SyncBundleActionRequest request);
     
+    /**
+     * (Preview) Updates the bundle name or description and optionally moves its folder. Name changes
+* update bundle metadata; path identifies the complete destination root, not its parent.
+* For example, path /Workspace/shared/demo moves the folder to that exact path while
+* preserving the bundle key. Omitted fields retain their values. Requires MANAGE access
+* for metadata changes and ADMIN access to the source and destination for a move.
+* Bundle APIs do not support caller If-Match preconditions.
+* 
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    UpdateBundleResponse updateBundle(UpdateBundleRequest request);
+    
 
+    /**
+     * Gets the pre-configured waiters available for resources for this service.
+     *
+     * @return The service waiters.
+     */
+    BundleWaiters getWaiters();
 }

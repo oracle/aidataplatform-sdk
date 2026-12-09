@@ -12,12 +12,13 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class OntologyProjectFileContent  {
     @Deprecated
-    @java.beans.ConstructorProperties({"path", "content", "contentType"})
-    public OntologyProjectFileContent(String path, String content, String contentType) {
+    @java.beans.ConstructorProperties({"path", "content", "contentType", "etag"})
+    public OntologyProjectFileContent(String path, String content, String contentType, String etag) {
         super();
         this.path = path;
         this.content = content;
         this.contentType = contentType;
+        this.etag = etag;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -52,12 +53,31 @@ public Builder contentType(String contentType) {
     this.contentType = contentType;
     return this;
 }
+            /**
+     * Entity tag to send back in If-Match on a conditional write.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("etag")
+private String etag;
+
+        /**
+         * Entity tag to send back in If-Match on a conditional write.
+         * @param etag the value to set
+         * @return this builder
+         **/
+        
+
+public Builder etag(String etag) {
+    this.etag = etag;
+    return this;
+}
 
 
         public OntologyProjectFileContent build() {
             OntologyProjectFileContent model = new OntologyProjectFileContent(this.path
                 , this.content
-                , this.contentType);            return model;
+                , this.contentType
+                , this.etag);            return model;
         }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
@@ -65,6 +85,7 @@ public Builder contentType(String contentType) {
                 this.path(model.getPath());
     this.content(model.getContent());
     this.contentType(model.getContentType());
+    this.etag(model.getEtag());
 return this;
         }
     }
@@ -113,6 +134,23 @@ return this;
         return contentType;
     }
 
+
+        /**
+     * Entity tag to send back in If-Match on a conditional write.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("etag")
+    private final String etag;
+
+        /**
+     * Entity tag to send back in If-Match on a conditional write.
+     * @return the value
+     **/
+    
+    public String getEtag() {
+        return etag;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -129,6 +167,7 @@ return this;
         sb.append("path=").append(String.valueOf(this.path));
         sb.append(", content=").append(String.valueOf(this.content));
         sb.append(", contentType=").append(String.valueOf(this.contentType));
+        sb.append(", etag=").append(String.valueOf(this.etag));
         sb.append(")");
         return sb.toString();
     }
@@ -145,7 +184,8 @@ return this;
         OntologyProjectFileContent other = (OntologyProjectFileContent) o;
         return java.util.Objects.equals(this.path, other.path) &&
             java.util.Objects.equals(this.content, other.content) &&
-            java.util.Objects.equals(this.contentType, other.contentType);
+            java.util.Objects.equals(this.contentType, other.contentType) &&
+            java.util.Objects.equals(this.etag, other.etag);
     }
 
     @Override
@@ -155,6 +195,7 @@ return this;
         result = (result * PRIME) + (this.path == null ? 43 : this.path.hashCode());
         result = (result * PRIME) + (this.content == null ? 43 : this.content.hashCode());
         result = (result * PRIME) + (this.contentType == null ? 43 : this.contentType.hashCode());
+        result = (result * PRIME) + (this.etag == null ? 43 : this.etag.hashCode());
         return result;
     }
 

@@ -61,14 +61,14 @@ public Builder isOverwrite(Boolean isOverwrite) {
     return this;
 }
             /**
-     * Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 30 days before timeEnd. The window must not exceed 30 days; export a longer history as consecutive windows. Body timestamps require millisecond precision. Example: 2026-09-01T00:00:00.000Z.
+     * Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 30 days before timeEnd, but no earlier than 179 days ago. The window must not exceed 30 days; export a longer history as consecutive windows, within the last 179 days the inference log source serves. Body timestamps require millisecond precision. Example: 2026-09-01T00:00:00.000Z.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("timeStart")
 private java.util.Date timeStart;
 
         /**
-         * Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 30 days before timeEnd. The window must not exceed 30 days; export a longer history as consecutive windows. Body timestamps require millisecond precision. Example: 2026-09-01T00:00:00.000Z.
+         * Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 30 days before timeEnd, but no earlier than 179 days ago. The window must not exceed 30 days; export a longer history as consecutive windows, within the last 179 days the inference log source serves. Body timestamps require millisecond precision. Example: 2026-09-01T00:00:00.000Z.
          * @param timeStart the value to set
          * @return this builder
          **/
@@ -79,14 +79,14 @@ public Builder timeStart(java.util.Date timeStart) {
     return this;
 }
             /**
-     * End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future. Body timestamps require millisecond precision. Example: 2026-10-01T00:00:00.000Z.
+     * End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future, and must be within the last 179 days. Body timestamps require millisecond precision. Example: 2026-10-01T00:00:00.000Z.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("timeEnd")
 private java.util.Date timeEnd;
 
         /**
-         * End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future. Body timestamps require millisecond precision. Example: 2026-10-01T00:00:00.000Z.
+         * End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future, and must be within the last 179 days. Body timestamps require millisecond precision. Example: 2026-10-01T00:00:00.000Z.
          * @param timeEnd the value to set
          * @return this builder
          **/
@@ -177,14 +177,14 @@ return this;
 
 
         /**
-     * Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 30 days before timeEnd. The window must not exceed 30 days; export a longer history as consecutive windows. Body timestamps require millisecond precision. Example: 2026-09-01T00:00:00.000Z.
+     * Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 30 days before timeEnd, but no earlier than 179 days ago. The window must not exceed 30 days; export a longer history as consecutive windows, within the last 179 days the inference log source serves. Body timestamps require millisecond precision. Example: 2026-09-01T00:00:00.000Z.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("timeStart")
     private final java.util.Date timeStart;
 
         /**
-     * Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 30 days before timeEnd. The window must not exceed 30 days; export a longer history as consecutive windows. Body timestamps require millisecond precision. Example: 2026-09-01T00:00:00.000Z.
+     * Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 30 days before timeEnd, but no earlier than 179 days ago. The window must not exceed 30 days; export a longer history as consecutive windows, within the last 179 days the inference log source serves. Body timestamps require millisecond precision. Example: 2026-09-01T00:00:00.000Z.
      * @return the value
      **/
     
@@ -194,14 +194,14 @@ return this;
 
 
         /**
-     * End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future. Body timestamps require millisecond precision. Example: 2026-10-01T00:00:00.000Z.
+     * End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future, and must be within the last 179 days. Body timestamps require millisecond precision. Example: 2026-10-01T00:00:00.000Z.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("timeEnd")
     private final java.util.Date timeEnd;
 
         /**
-     * End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future. Body timestamps require millisecond precision. Example: 2026-10-01T00:00:00.000Z.
+     * End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future, and must be within the last 179 days. Body timestamps require millisecond precision. Example: 2026-10-01T00:00:00.000Z.
      * @return the value
      **/
     

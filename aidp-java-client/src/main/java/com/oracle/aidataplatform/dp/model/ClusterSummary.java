@@ -60,14 +60,14 @@ public Builder key(String key) {
     return this;
 }
             /**
-     * Cluster name.
+     * Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("displayName")
 private String displayName;
 
         /**
-         * Cluster name.
+         * Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
          * @param displayName the value to set
          * @return this builder
          **/
@@ -485,14 +485,14 @@ return this;
 
 
         /**
-     * Cluster name.
+     * Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("displayName")
     private final String displayName;
 
         /**
-     * Cluster name.
+     * Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
      * @return the value
      **/
     

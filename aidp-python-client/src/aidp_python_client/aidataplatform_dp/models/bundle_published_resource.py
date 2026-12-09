@@ -40,20 +40,27 @@ class BundlePublishedResource(object):
             The value to assign to the name property of this BundlePublishedResource.
         :type name: str
 
+        :param computes:
+            The value to assign to the computes property of this BundlePublishedResource.
+        :type computes: list[oci.aidataplatform_dp.models.BundleComputeReference]
+
         """
         self.swagger_types = {
             'type': 'str',
             'key': 'str',
-            'name': 'str'
+            'name': 'str',
+            'computes': 'list[BundleComputeReference]'
         }
         self.attribute_map = {
             'type': 'type',
             'key': 'key',
-            'name': 'name'
+            'name': 'name',
+            'computes': 'computes'
         }
         self._type = None
         self._key = None
         self._name = None
+        self._computes = None
 
     @property
     def type(self):
@@ -132,6 +139,30 @@ class BundlePublishedResource(object):
         :type: str
         """
         self._name = name
+
+    @property
+    def computes(self):
+        """
+        Gets the computes of this BundlePublishedResource.
+        Compute identities, names and types captured for this resource when the latest publish attempt succeeds. Not populated for unsuccessful attempts; an earlier successful publish is not substituted. Names reflect the captured snapshot, not subsequent compute renames.
+
+
+        :return: The computes of this BundlePublishedResource.
+        :rtype: list[oci.aidataplatform_dp.models.BundleComputeReference]
+        """
+        return self._computes
+
+    @computes.setter
+    def computes(self, computes):
+        """
+        Sets the computes of this BundlePublishedResource.
+        Compute identities, names and types captured for this resource when the latest publish attempt succeeds. Not populated for unsuccessful attempts; an earlier successful publish is not substituted. Names reflect the captured snapshot, not subsequent compute renames.
+
+
+        :param computes: The computes of this BundlePublishedResource.
+        :type: list[oci.aidataplatform_dp.models.BundleComputeReference]
+        """
+        self._computes = computes
 
     def __repr__(self):
         return formatted_flat_dict(self)

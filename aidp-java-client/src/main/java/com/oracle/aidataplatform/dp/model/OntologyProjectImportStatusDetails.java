@@ -12,14 +12,15 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class OntologyProjectImportStatusDetails  {
     @Deprecated
-    @java.beans.ConstructorProperties({"totalFileCount", "parsedFileCount", "processedFileCount", "errorMessage", "discoveryJob"})
-    public OntologyProjectImportStatusDetails(Integer totalFileCount, Integer parsedFileCount, Integer processedFileCount, String errorMessage, OntologyDiscoveryJob discoveryJob) {
+    @java.beans.ConstructorProperties({"totalFileCount", "parsedFileCount", "processedFileCount", "errorMessage", "discoveryJob", "enrichmentJob"})
+    public OntologyProjectImportStatusDetails(Integer totalFileCount, Integer parsedFileCount, Integer processedFileCount, String errorMessage, OntologyDiscoveryJob discoveryJob, OntologyEnrichmentJob enrichmentJob) {
         super();
         this.totalFileCount = totalFileCount;
         this.parsedFileCount = parsedFileCount;
         this.processedFileCount = processedFileCount;
         this.errorMessage = errorMessage;
         this.discoveryJob = discoveryJob;
+        this.enrichmentJob = enrichmentJob;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -106,6 +107,16 @@ public Builder discoveryJob(OntologyDiscoveryJob discoveryJob) {
     this.discoveryJob = discoveryJob;
     return this;
 }
+        
+@com.fasterxml.jackson.annotation.JsonProperty("enrichmentJob")
+private OntologyEnrichmentJob enrichmentJob;
+
+
+
+public Builder enrichmentJob(OntologyEnrichmentJob enrichmentJob) {
+    this.enrichmentJob = enrichmentJob;
+    return this;
+}
 
 
         public OntologyProjectImportStatusDetails build() {
@@ -113,7 +124,8 @@ public Builder discoveryJob(OntologyDiscoveryJob discoveryJob) {
                 , this.parsedFileCount
                 , this.processedFileCount
                 , this.errorMessage
-                , this.discoveryJob);            return model;
+                , this.discoveryJob
+                , this.enrichmentJob);            return model;
         }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
@@ -123,6 +135,7 @@ public Builder discoveryJob(OntologyDiscoveryJob discoveryJob) {
     this.processedFileCount(model.getProcessedFileCount());
     this.errorMessage(model.getErrorMessage());
     this.discoveryJob(model.getDiscoveryJob());
+    this.enrichmentJob(model.getEnrichmentJob());
 return this;
         }
     }
@@ -219,6 +232,16 @@ return this;
         return discoveryJob;
     }
 
+
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("enrichmentJob")
+    private final OntologyEnrichmentJob enrichmentJob;
+
+    
+    public OntologyEnrichmentJob getEnrichmentJob() {
+        return enrichmentJob;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -237,6 +260,7 @@ return this;
         sb.append(", processedFileCount=").append(String.valueOf(this.processedFileCount));
         sb.append(", errorMessage=").append(String.valueOf(this.errorMessage));
         sb.append(", discoveryJob=").append(String.valueOf(this.discoveryJob));
+        sb.append(", enrichmentJob=").append(String.valueOf(this.enrichmentJob));
         sb.append(")");
         return sb.toString();
     }
@@ -255,7 +279,8 @@ return this;
             java.util.Objects.equals(this.parsedFileCount, other.parsedFileCount) &&
             java.util.Objects.equals(this.processedFileCount, other.processedFileCount) &&
             java.util.Objects.equals(this.errorMessage, other.errorMessage) &&
-            java.util.Objects.equals(this.discoveryJob, other.discoveryJob);
+            java.util.Objects.equals(this.discoveryJob, other.discoveryJob) &&
+            java.util.Objects.equals(this.enrichmentJob, other.enrichmentJob);
     }
 
     @Override
@@ -267,6 +292,7 @@ return this;
         result = (result * PRIME) + (this.processedFileCount == null ? 43 : this.processedFileCount.hashCode());
         result = (result * PRIME) + (this.errorMessage == null ? 43 : this.errorMessage.hashCode());
         result = (result * PRIME) + (this.discoveryJob == null ? 43 : this.discoveryJob.hashCode());
+        result = (result * PRIME) + (this.enrichmentJob == null ? 43 : this.enrichmentJob.hashCode());
         return result;
     }
 

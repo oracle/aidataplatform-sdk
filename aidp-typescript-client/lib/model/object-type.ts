@@ -32,6 +32,17 @@ export enum ObjectType {
     Workflow = "WORKFLOW",
     Credential = "CREDENTIAL",
     Agent = "AGENT",
+    Diagent = "DIAGENT",
+    LineageImport = "LINEAGE_IMPORT",
+    Model = "MODEL",
+    ModelVersion = "MODEL_VERSION",
+    ModelDeployment = "MODEL_DEPLOYMENT",
+    ModelEndpoint = "MODEL_ENDPOINT",
+    Experiment = "EXPERIMENT",
+    Run = "RUN",
+    MlopsArtifact = "MLOPS_ARTIFACT",
+    Share = "SHARE",
+    Recipient = "RECIPIENT",
     
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this

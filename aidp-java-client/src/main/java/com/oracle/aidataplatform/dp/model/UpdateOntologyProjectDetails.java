@@ -5,7 +5,8 @@ package com.oracle.aidataplatform.dp.model;
 
 
 /**
- * 
+ * Updates project metadata. sourceType cannot be changed after creation.
+* 
 **/
 @jakarta.annotation.Generated(value = "OracleSDKGenerator", comments = "API Version: 20260430")
 @com.fasterxml.jackson.databind.annotation.JsonDeserialize(builder=UpdateOntologyProjectDetails.Builder.class)
@@ -144,14 +145,30 @@ public Builder gitRepositoryKey(String gitRepositoryKey) {
     return this;
 }
             /**
-     * Git branch name for git-backed ontology projects.
+     * Git branch name for git-backed ontology projects. Changing it through project update
+* checks out the requested branch asynchronously in the project's working copy, which must
+* be clean and must back no other ontology project (409 otherwise). Poll project GET while
+* UPDATING. On success the project is ACTIVE on the new branch. If a step fails after the
+* checkout, OMS checks the recorded branch out again and the project returns to its prior
+* state on the old branch; if that restore cannot be verified the project is FAILED. An
+* update of a FAILED project that names the branch its working copy is on recovers it
+* after verification, without a checkout.
+* 
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("gitBranchName")
 private String gitBranchName;
 
         /**
-         * Git branch name for git-backed ontology projects.
+         * Git branch name for git-backed ontology projects. Changing it through project update
+* checks out the requested branch asynchronously in the project's working copy, which must
+* be clean and must back no other ontology project (409 otherwise). Poll project GET while
+* UPDATING. On success the project is ACTIVE on the new branch. If a step fails after the
+* checkout, OMS checks the recorded branch out again and the project returns to its prior
+* state on the old branch; if that restore cannot be verified the project is FAILED. An
+* update of a FAILED project that names the branch its working copy is on recovers it
+* after verification, without a checkout.
+* 
          * @param gitBranchName the value to set
          * @return this builder
          **/
@@ -189,11 +206,19 @@ public Builder targetConnection(OntologyPublishTargetConnectionReference targetC
     this.targetConnection = targetConnection;
     return this;
 }
-        
+            /**
+     * CREATING and UPDATING are set only by OMS; an update carrying them is rejected.
+     **/
+    
 @com.fasterxml.jackson.annotation.JsonProperty("lifecycleState")
 private String lifecycleState;
 
-
+        /**
+         * CREATING and UPDATING are set only by OMS; an update carrying them is rejected.
+         * @param lifecycleState the value to set
+         * @return this builder
+         **/
+        
 
 public Builder lifecycleState(String lifecycleState) {
     this.lifecycleState = lifecycleState;
@@ -358,14 +383,30 @@ return this;
 
 
         /**
-     * Git branch name for git-backed ontology projects.
+     * Git branch name for git-backed ontology projects. Changing it through project update
+* checks out the requested branch asynchronously in the project's working copy, which must
+* be clean and must back no other ontology project (409 otherwise). Poll project GET while
+* UPDATING. On success the project is ACTIVE on the new branch. If a step fails after the
+* checkout, OMS checks the recorded branch out again and the project returns to its prior
+* state on the old branch; if that restore cannot be verified the project is FAILED. An
+* update of a FAILED project that names the branch its working copy is on recovers it
+* after verification, without a checkout.
+* 
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("gitBranchName")
     private final String gitBranchName;
 
         /**
-     * Git branch name for git-backed ontology projects.
+     * Git branch name for git-backed ontology projects. Changing it through project update
+* checks out the requested branch asynchronously in the project's working copy, which must
+* be clean and must back no other ontology project (409 otherwise). Poll project GET while
+* UPDATING. On success the project is ACTIVE on the new branch. If a step fails after the
+* checkout, OMS checks the recorded branch out again and the project returns to its prior
+* state on the old branch; if that restore cannot be verified the project is FAILED. An
+* update of a FAILED project that names the branch its working copy is on recovers it
+* after verification, without a checkout.
+* 
      * @return the value
      **/
     
@@ -401,10 +442,17 @@ return this;
     }
 
 
+        /**
+     * CREATING and UPDATING are set only by OMS; an update carrying them is rejected.
+     **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("lifecycleState")
     private final String lifecycleState;
 
+        /**
+     * CREATING and UPDATING are set only by OMS; an update carrying them is rejected.
+     * @return the value
+     **/
     
     public String getLifecycleState() {
         return lifecycleState;

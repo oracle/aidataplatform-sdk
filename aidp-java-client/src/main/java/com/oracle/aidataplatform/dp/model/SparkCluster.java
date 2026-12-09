@@ -133,6 +133,24 @@ public Builder stoppedByName(String stoppedByName) {
     this.stoppedByName = stoppedByName;
     return this;
 }
+            /**
+     * Whether Spark acceleration is enabled for this cluster.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("isAcceleratedCluster")
+private Boolean isAcceleratedCluster;
+
+        /**
+         * Whether Spark acceleration is enabled for this cluster.
+         * @param isAcceleratedCluster the value to set
+         * @return this builder
+         **/
+        
+
+public Builder isAcceleratedCluster(Boolean isAcceleratedCluster) {
+    this.isAcceleratedCluster = isAcceleratedCluster;
+    return this;
+}
         
 @com.fasterxml.jackson.annotation.JsonProperty("workerConfig")
 private WorkerConfig workerConfig;
@@ -325,6 +343,7 @@ public Builder subscription(SubscriptionDetails subscription) {
                 , this.updatedByName
                 , this.stoppedBy
                 , this.stoppedByName
+                , this.isAcceleratedCluster
                 , this.workerConfig
                 , this.clusterRuntimeConfig
                 , this.loggingConfig
@@ -357,6 +376,7 @@ public Builder subscription(SubscriptionDetails subscription) {
     this.updatedByName(model.getUpdatedByName());
     this.stoppedBy(model.getStoppedBy());
     this.stoppedByName(model.getStoppedByName());
+    this.isAcceleratedCluster(model.getIsAcceleratedCluster());
     this.workerConfig(model.getWorkerConfig());
     this.clusterRuntimeConfig(model.getClusterRuntimeConfig());
     this.loggingConfig(model.getLoggingConfig());
@@ -386,8 +406,9 @@ return this;
 
     
     @Deprecated
-    public SparkCluster(String key, String displayName, String description, ClusterType type, java.util.Date timeCreated, java.util.Date timeUpdated, State state, String stateDetails, String nodeType, DriverConfig driverConfig, ActiveClusterResources activeClusterResources, String createdBy, String createdByName, String updatedBy, String updatedByName, String stoppedBy, String stoppedByName, WorkerConfig workerConfig, ClusterRuntimeConfig clusterRuntimeConfig, LoggingConfig loggingConfig, Integer autoTerminationMinutes, java.util.List<String> attachedNotebooks, java.util.List<AttachedSession> attachedSessions, Integer attachedAgentCount, String jdbcEndpointUrl, String logId, String logGroupId, SubscriptionDetails subscription) {
+    public SparkCluster(String key, String displayName, String description, ClusterType type, java.util.Date timeCreated, java.util.Date timeUpdated, State state, String stateDetails, String nodeType, DriverConfig driverConfig, ActiveClusterResources activeClusterResources, String createdBy, String createdByName, String updatedBy, String updatedByName, String stoppedBy, String stoppedByName, Boolean isAcceleratedCluster, WorkerConfig workerConfig, ClusterRuntimeConfig clusterRuntimeConfig, LoggingConfig loggingConfig, Integer autoTerminationMinutes, java.util.List<String> attachedNotebooks, java.util.List<AttachedSession> attachedSessions, Integer attachedAgentCount, String jdbcEndpointUrl, String logId, String logGroupId, SubscriptionDetails subscription) {
     super(key, displayName, description, type, timeCreated, timeUpdated, state, stateDetails, nodeType, driverConfig, activeClusterResources, createdBy, createdByName, updatedBy, updatedByName, stoppedBy, stoppedByName);
+        this.isAcceleratedCluster = isAcceleratedCluster;
         this.workerConfig = workerConfig;
         this.clusterRuntimeConfig = clusterRuntimeConfig;
         this.loggingConfig = loggingConfig;
@@ -399,6 +420,23 @@ return this;
         this.logId = logId;
         this.logGroupId = logGroupId;
         this.subscription = subscription;
+    }
+
+
+        /**
+     * Whether Spark acceleration is enabled for this cluster.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("isAcceleratedCluster")
+    private final Boolean isAcceleratedCluster;
+
+        /**
+     * Whether Spark acceleration is enabled for this cluster.
+     * @return the value
+     **/
+    
+    public Boolean getIsAcceleratedCluster() {
+        return isAcceleratedCluster;
     }
 
 
@@ -580,6 +618,7 @@ return this;
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("SparkCluster(");
         sb.append("super=").append(super.toString(includeByteArrayContents));
+        sb.append(", isAcceleratedCluster=").append(String.valueOf(this.isAcceleratedCluster));
         sb.append(", workerConfig=").append(String.valueOf(this.workerConfig));
         sb.append(", clusterRuntimeConfig=").append(String.valueOf(this.clusterRuntimeConfig));
         sb.append(", loggingConfig=").append(String.valueOf(this.loggingConfig));
@@ -605,7 +644,8 @@ return this;
         }
 
         SparkCluster other = (SparkCluster) o;
-        return java.util.Objects.equals(this.workerConfig, other.workerConfig) &&
+        return java.util.Objects.equals(this.isAcceleratedCluster, other.isAcceleratedCluster) &&
+            java.util.Objects.equals(this.workerConfig, other.workerConfig) &&
             java.util.Objects.equals(this.clusterRuntimeConfig, other.clusterRuntimeConfig) &&
             java.util.Objects.equals(this.loggingConfig, other.loggingConfig) &&
             java.util.Objects.equals(this.autoTerminationMinutes, other.autoTerminationMinutes) &&
@@ -623,6 +663,7 @@ return this;
     public int hashCode() {
         final int PRIME = 59;
         int result = super.hashCode();
+        result = (result * PRIME) + (this.isAcceleratedCluster == null ? 43 : this.isAcceleratedCluster.hashCode());
         result = (result * PRIME) + (this.workerConfig == null ? 43 : this.workerConfig.hashCode());
         result = (result * PRIME) + (this.clusterRuntimeConfig == null ? 43 : this.clusterRuntimeConfig.hashCode());
         result = (result * PRIME) + (this.loggingConfig == null ? 43 : this.loggingConfig.hashCode());

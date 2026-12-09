@@ -12,8 +12,8 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class JobRun  {
     @Deprecated
-    @java.beans.ConstructorProperties({"key", "name", "jobKey", "jobName", "parentJobRunKey", "rootJobRunKey", "parentTaskRunKey", "tasks", "createdBy", "createdByName", "maxConcurrentRuns", "gitConfig", "queue", "originalAttemptRunId", "state", "schedule", "clusterSpec", "clusterInstance", "parameters", "unifiedJobAndJobRunParameters", "repairHistory", "repairKey", "systemParameters", "startTime", "endTime", "setupDuration", "executionDuration", "cleanupDuration", "runDuration", "timeCreated", "timeUpdated", "launched", "version", "taskToTaskRunMap", "taskRunSummaryMap", "timeoutSeconds", "repairedTasks", "repairMode", "lifecycleStates", "runAs"})
-    public JobRun(String key, String name, String jobKey, String jobName, String parentJobRunKey, String rootJobRunKey, String parentTaskRunKey, java.util.List<Task> tasks, String createdBy, String createdByName, Integer maxConcurrentRuns, GitConfig gitConfig, Queue queue, String originalAttemptRunId, State state, Schedule schedule, ClusterSpec clusterSpec, ClusterInstance clusterInstance, java.util.List<Parameter> parameters, java.util.List<Parameter> unifiedJobAndJobRunParameters, java.util.List<RepairHistory> repairHistory, Integer repairKey, java.util.Map<String, String> systemParameters, Long startTime, Long endTime, Long setupDuration, Long executionDuration, Long cleanupDuration, Long runDuration, java.util.Date timeCreated, java.util.Date timeUpdated, Launched launched, Integer version, java.util.Map<String, String> taskToTaskRunMap, java.util.Map<String, Object> taskRunSummaryMap, Integer timeoutSeconds, java.util.List<String> repairedTasks, RepairMode repairMode, java.util.List<LifecycleState> lifecycleStates, String runAs) {
+    @java.beans.ConstructorProperties({"key", "name", "jobKey", "jobName", "parentJobRunKey", "rootJobRunKey", "parentTaskRunKey", "tasks", "createdBy", "createdByName", "maxConcurrentRuns", "gitConfig", "queue", "isJobRunQueuingEnabled", "originalAttemptRunId", "state", "schedule", "clusterSpec", "clusterInstance", "parameters", "unifiedJobAndJobRunParameters", "repairHistory", "repairKey", "systemParameters", "startTime", "endTime", "setupDuration", "executionDuration", "cleanupDuration", "runDuration", "timeCreated", "timeUpdated", "launched", "version", "taskToTaskRunMap", "taskRunSummaryMap", "timeoutSeconds", "repairedTasks", "repairMode", "lifecycleStates", "runAs"})
+    public JobRun(String key, String name, String jobKey, String jobName, String parentJobRunKey, String rootJobRunKey, String parentTaskRunKey, java.util.List<Task> tasks, String createdBy, String createdByName, Integer maxConcurrentRuns, GitConfig gitConfig, Queue queue, Boolean isJobRunQueuingEnabled, String originalAttemptRunId, State state, Schedule schedule, ClusterSpec clusterSpec, ClusterInstance clusterInstance, java.util.List<Parameter> parameters, java.util.List<Parameter> unifiedJobAndJobRunParameters, java.util.List<RepairHistory> repairHistory, Integer repairKey, java.util.Map<String, String> systemParameters, Long startTime, Long endTime, Long setupDuration, Long executionDuration, Long cleanupDuration, Long runDuration, java.util.Date timeCreated, java.util.Date timeUpdated, Launched launched, Integer version, java.util.Map<String, String> taskToTaskRunMap, java.util.Map<String, Object> taskRunSummaryMap, Integer timeoutSeconds, java.util.List<String> repairedTasks, RepairMode repairMode, java.util.List<LifecycleState> lifecycleStates, String runAs) {
         super();
         this.key = key;
         this.name = name;
@@ -28,6 +28,7 @@ public final class JobRun  {
         this.maxConcurrentRuns = maxConcurrentRuns;
         this.gitConfig = gitConfig;
         this.queue = queue;
+        this.isJobRunQueuingEnabled = isJobRunQueuingEnabled;
         this.originalAttemptRunId = originalAttemptRunId;
         this.state = state;
         this.schedule = schedule;
@@ -275,6 +276,24 @@ private Queue queue;
 
 public Builder queue(Queue queue) {
     this.queue = queue;
+    return this;
+}
+            /**
+     * Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("isJobRunQueuingEnabled")
+private Boolean isJobRunQueuingEnabled;
+
+        /**
+         * Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false.
+         * @param isJobRunQueuingEnabled the value to set
+         * @return this builder
+         **/
+        
+
+public Builder isJobRunQueuingEnabled(Boolean isJobRunQueuingEnabled) {
+    this.isJobRunQueuingEnabled = isJobRunQueuingEnabled;
     return this;
 }
             /**
@@ -747,6 +766,7 @@ public Builder runAs(String runAs) {
                 , this.maxConcurrentRuns
                 , this.gitConfig
                 , this.queue
+                , this.isJobRunQueuingEnabled
                 , this.originalAttemptRunId
                 , this.state
                 , this.schedule
@@ -791,6 +811,7 @@ public Builder runAs(String runAs) {
     this.maxConcurrentRuns(model.getMaxConcurrentRuns());
     this.gitConfig(model.getGitConfig());
     this.queue(model.getQueue());
+    this.isJobRunQueuingEnabled(model.getIsJobRunQueuingEnabled());
     this.originalAttemptRunId(model.getOriginalAttemptRunId());
     this.state(model.getState());
     this.schedule(model.getSchedule());
@@ -1041,6 +1062,23 @@ return this;
     
     public Queue getQueue() {
         return queue;
+    }
+
+
+        /**
+     * Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("isJobRunQueuingEnabled")
+    private final Boolean isJobRunQueuingEnabled;
+
+        /**
+     * Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false.
+     * @return the value
+     **/
+    
+    public Boolean getIsJobRunQueuingEnabled() {
+        return isJobRunQueuingEnabled;
     }
 
 
@@ -1590,6 +1628,7 @@ return this;
         sb.append(", maxConcurrentRuns=").append(String.valueOf(this.maxConcurrentRuns));
         sb.append(", gitConfig=").append(String.valueOf(this.gitConfig));
         sb.append(", queue=").append(String.valueOf(this.queue));
+        sb.append(", isJobRunQueuingEnabled=").append(String.valueOf(this.isJobRunQueuingEnabled));
         sb.append(", originalAttemptRunId=").append(String.valueOf(this.originalAttemptRunId));
         sb.append(", state=").append(String.valueOf(this.state));
         sb.append(", schedule=").append(String.valueOf(this.schedule));
@@ -1644,6 +1683,7 @@ return this;
             java.util.Objects.equals(this.maxConcurrentRuns, other.maxConcurrentRuns) &&
             java.util.Objects.equals(this.gitConfig, other.gitConfig) &&
             java.util.Objects.equals(this.queue, other.queue) &&
+            java.util.Objects.equals(this.isJobRunQueuingEnabled, other.isJobRunQueuingEnabled) &&
             java.util.Objects.equals(this.originalAttemptRunId, other.originalAttemptRunId) &&
             java.util.Objects.equals(this.state, other.state) &&
             java.util.Objects.equals(this.schedule, other.schedule) &&
@@ -1690,6 +1730,7 @@ return this;
         result = (result * PRIME) + (this.maxConcurrentRuns == null ? 43 : this.maxConcurrentRuns.hashCode());
         result = (result * PRIME) + (this.gitConfig == null ? 43 : this.gitConfig.hashCode());
         result = (result * PRIME) + (this.queue == null ? 43 : this.queue.hashCode());
+        result = (result * PRIME) + (this.isJobRunQueuingEnabled == null ? 43 : this.isJobRunQueuingEnabled.hashCode());
         result = (result * PRIME) + (this.originalAttemptRunId == null ? 43 : this.originalAttemptRunId.hashCode());
         result = (result * PRIME) + (this.state == null ? 43 : this.state.hashCode());
         result = (result * PRIME) + (this.schedule == null ? 43 : this.schedule.hashCode());

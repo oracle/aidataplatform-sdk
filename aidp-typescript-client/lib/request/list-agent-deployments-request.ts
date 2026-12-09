@@ -62,7 +62,7 @@ export interface ListAgentDeploymentsRequest extends common.BaseRequest {
  */
  'sortBy'?: ListAgentDeploymentsRequest.SortBy;
 /**
- * Compute key.
+ * AI Compute keys.
  */
  'computeKey'?: Array<string>;
 /**

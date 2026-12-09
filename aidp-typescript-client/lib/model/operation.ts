@@ -31,6 +31,13 @@ export enum Operation {
     Copy = "COPY",
     Deploy = "DEPLOY",
     Undeploy = "UNDEPLOY",
+    Import = "IMPORT",
+    Promote = "PROMOTE",
+    Archive = "ARCHIVE",
+    Activate = "ACTIVATE",
+    Deactivate = "DEACTIVATE",
+    Restore = "RESTORE",
+    HardDelete = "HARD_DELETE",
     
     /**
      * This value is used if a service returns a value for this enum that is not recognized by this
