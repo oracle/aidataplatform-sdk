@@ -35,6 +35,7 @@ PYTHON_EXE = "python.exe" if WINDOWS else "python"
 VENV_DIR = os.path.join(os.path.expanduser("~"), ".aidp-venv")
 TRUSTED_DIRECTORY = os.path.dirname(os.path.realpath(__file__))
 PYTHON_PATH_OVERRIDES = ("PYTHONPATH", "PYTHONHOME")
+POWERSHELL_CHECK_EXIT = "if (-not $?) { if ($LASTEXITCODE) { exit $LASTEXITCODE }; exit 1 }"
 
 VERSION_RE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)+[A-Za-z0-9.+-]*)")
 RELEASE_RE = re.compile(r"^(\d+(?:\.\d+)*)")
@@ -139,24 +140,30 @@ def _parser():
     return parser
 
 
+def _absolute_path(path):
+    # A Windows path rooted on the current drive is not fully qualified.
+    return os.path.isabs(path) and (os.name != "nt" or bool(os.path.splitdrive(path)[0]))
+
+
 def _path_directories():
-    return [directory for directory in os.get_exec_path() if os.path.isabs(directory)
-            and (os.name != "nt" or os.path.splitdrive(directory)[0])]
+    return [directory for directory in os.get_exec_path() if _absolute_path(directory)]
 
 
 def _which(name):
     if os.path.dirname(name):
-        return name if os.path.isabs(name) and _executable_file(name) else None
+        return name if _absolute_path(name) and _executable_file(name) else None
     directories = _path_directories()
     if WINDOWS:
-        # A bare name can make older Windows Python search the current directory.
-        # Those versions also require the suffix when given a full path.
+        # Look up exact candidates ourselves. shutil.which can search the current
+        # directory for a bare name or append another PATHEXT suffix to a path.
         extensions = [ext for ext in (os.environ.get("PATHEXT") or ".COM;.EXE;.BAT;.CMD").split(";")
                       if re.fullmatch(r"\.[a-zA-Z0-9]+", ext)]
+        if os.path.splitext(name)[1].casefold() in {ext.casefold() for ext in extensions}:
+            extensions = [""]
         for directory in directories:
             for extension in extensions:
-                path = shutil.which(os.path.join(directory, name + extension))
-                if path:
+                path = os.path.join(directory, name + extension)
+                if _executable_file(path):
                     return path
         return None
     return shutil.which(name, path=os.pathsep.join(directories)) if directories else None
@@ -164,7 +171,7 @@ def _which(name):
 
 def _run(command, timeout):
     # Keep the selected interpreter's path, including a virtualenv symlink.
-    if not os.path.isabs(command[0]):
+    if not _absolute_path(command[0]):
         return None, "", "command must be selected by absolute path"
     environment = os.environ.copy()
     for name in PYTHON_PATH_OVERRIDES:
@@ -396,7 +403,7 @@ def _shell(command):
 
 def _chain(first, second):
     if WINDOWS:
-        return first + "; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; " + second
+        return first + "; " + POWERSHELL_CHECK_EXIT + "; " + second
     return first + " && " + second
 
 
@@ -435,7 +442,7 @@ def _venv_command(interpreter, target, venv_dir=None):
         # Test at execution time because actions may precede preparation.
         literal_python = "'" + venv_python.replace("'", "''") + "'"
         return ("if (-not (Test-Path -LiteralPath " + literal_python + ")) { "
-                + create + "; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }; " + install)
+                + create + "; " + POWERSHELL_CHECK_EXIT + " }; " + install)
     return _chain(create, install)
 
 
@@ -467,9 +474,9 @@ def _trusted(command):
                 "catch { [Console]::Error.WriteLine('Cannot enter the trusted setup directory; nothing was installed.'); exit 1 }; "
                 "try { $env:PYTHONPATH = $null; $env:PYTHONHOME = $null; "
                 "$env:PATH = '" + path.replace("'", "''") + "'; " + command
-                # The finally block would otherwise be the last statement and
-                # mask a failed install; exit still runs finally.
-                + "; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } } finally { Pop-Location; "
+                # $? also catches a launch failure, which can leave
+                # $LASTEXITCODE unchanged. Exit still runs finally.
+                + "; " + POWERSHELL_CHECK_EXIT + " } finally { Pop-Location; "
                 "$env:PYTHONPATH = $aidpSavedPythonPath; $env:PYTHONHOME = $aidpSavedPythonHome; "
                 "$env:PATH = $aidpSavedPath }")
     # A subshell keeps the caller's directory and environment unchanged; a

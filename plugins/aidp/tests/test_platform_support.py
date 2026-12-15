@@ -182,19 +182,29 @@ class PlatformSupportTests(unittest.TestCase):
             self.assertIn("& 'C:/Program Files/Python/python.exe'", command)
             self.assertIn("O''Brien", command)
             self.assertIn('Scripts', command)
-            self.assertIn('if ($LASTEXITCODE -ne 0)', command)
+            self.assertIn('if (-not $?)', command)
             self.assertNotIn('&&', command)
 
-    def test_windows_setup_lookup_passes_only_absolute_executable_paths(self):
+    def test_windows_setup_lookup_uses_exact_suffixes_in_absolute_directories(self):
         module = load('windows_setup_lookup', SETUP / 'check_prerequisites.py')
-        directory = str(Path(sys.executable).parent)
-        expected = os.path.join(directory, 'oci.EXE')
-        with patch.object(module, 'WINDOWS', True), patch.dict(os.environ, {
-            'PATH': os.pathsep.join(('.', 'relative-bin', directory)),
-            'PATHEXT': '.EXE;.CMD',
-        }), patch.object(module.shutil, 'which', return_value=expected) as lookup:
-            self.assertEqual(module._which('oci'), expected)
-        lookup.assert_called_once_with(expected)
+        with tempfile.TemporaryDirectory() as directory:
+            tools = Path(directory)
+            def tool(name):
+                # Windows treats any file as executable; POSIX hosts need the mode bit.
+                (tools / name).touch()
+                (tools / name).chmod(0o755)
+
+            tool('oci.EXE.CMD')
+            tool('oci.CMD')
+            tool('python.EXE')
+            with patch.object(module, 'WINDOWS', True), patch.dict(os.environ, {
+                'PATH': os.pathsep.join(('.', 'relative-bin', directory)),
+                'PATHEXT': '.EXE;.CMD',
+            }):
+                self.assertEqual(module._which('oci'), str(tools / 'oci.CMD'))
+                self.assertEqual(module._which('python.EXE'), str(tools / 'python.EXE'))
+                tool('oci.EXE')
+                self.assertEqual(module._which('oci'), str(tools / 'oci.EXE'))
 
     def test_setup_subprocesses_use_trusted_directory_and_environment(self):
         module = load('setup_execution_environment', SETUP / 'check_prerequisites.py')

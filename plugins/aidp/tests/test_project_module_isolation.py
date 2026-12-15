@@ -122,7 +122,7 @@ class ProjectModuleIsolationTests(unittest.TestCase):
                         self.assertIn('Push-Location -LiteralPath', command)
                     else:
                         self.assertTrue(command.startswith(prefix) and command.endswith(')'), command)
-                self.assertIn("'/opt/tools/pipx' install" if module.WINDOWS else '/opt/tools/pipx install',
+                self.assertIn("& '/opt/tools/pipx' 'install'" if module.WINDOWS else '/opt/tools/pipx install',
                               summary['actions'][-1]['alternative_command'])
 
     def test_windows_command_restores_location_and_environment(self):
@@ -140,7 +140,7 @@ class ProjectModuleIsolationTests(unittest.TestCase):
         self.assertLess(command.index(enter), command.index('C:\\Python\\python.exe'))
         self.assertIn("nothing was installed.'); exit 1 }; try { ", command)
         self.assertIn("$env:PYTHONPATH = $null; $env:PYTHONHOME = $null; $env:PATH = '", command)
-        self.assertTrue(command.endswith('; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } } finally { Pop-Location; '
+        self.assertTrue(command.endswith('; ' + module.POWERSHELL_CHECK_EXIT + ' } finally { Pop-Location; '
                                          '$env:PYTHONPATH = $aidpSavedPythonPath; $env:PYTHONHOME = $aidpSavedPythonHome; '
                                          '$env:PATH = $aidpSavedPath }'))
         self.assertNotIn('&&', command)
@@ -189,6 +189,18 @@ class ProjectModuleIsolationTests(unittest.TestCase):
                                        cwd=directory, capture_output=True, text=True, timeout=60)
             self.assertEqual(completed.returncode, 1, completed.stderr)
             self.assertIn('nothing was installed', completed.stderr)
+            missing = module._shell([os.path.join(directory, 'missing.exe')])
+            unexpected = module._shell([sys.executable, '-c', 'print(12345)'])
+            missing_commands = (
+                module._trusted(missing),
+                module._trusted(module._chain(missing, unexpected)),
+            )
+            for command in missing_commands:
+                completed = subprocess.run(
+                    [shell, '-NoProfile', '-NonInteractive', '-Command', command],
+                    cwd=directory, capture_output=True, text=True, timeout=60)
+                self.assertEqual(completed.returncode, 1, completed.stdout + completed.stderr)
+                self.assertNotIn('12345', completed.stdout)
             for command, expected in ((failing, 7), (passing, 0)):
                 probe = command + '; Write-Output ("after=" + (Get-Location).Path + "|" + $env:PYTHONPATH)'
                 completed = subprocess.run(
@@ -210,32 +222,33 @@ class ProjectModuleIsolationTests(unittest.TestCase):
             with self.subTest(host=host):
                 module = load(host)
                 with hostile_project() as project:
-                    # Reachable only through the caller's relative PATH entry.
-                    for name, body in (('project-tool', '#!/bin/sh\nexit 0\n'), ('project-tool.cmd', '@exit /b 0\r\n')):
-                        (project / name).write_text(body)
-                        (project / name).chmod(0o755)
+                    (project / 'project-tool.cmd').write_text('@exit /b 0\n')
                     caller_path = os.pathsep.join(('.', 'relative-bin', os.environ.get('PATH', '')))
-                    caller = dict(os.environ, PATH=caller_path, PYTHONPATH=str(project),
+                    caller = dict(os.environ, PYTHONPATH=str(project),
                                   # An invalid home makes Python fail unless the wrapper clears it.
                                   PYTHONHOME=str(project))
-                    with mock.patch.object(module, 'WINDOWS', True), mock.patch.dict(os.environ, caller):
+                    with mock.patch.dict(os.environ, dict(caller, PATH=caller_path)):
                         inner = module._chain(
                             module._shell([sys.executable, '-m', 'pip', '--version']),
                             module._shell([sys.executable, '-c', 'import json, os; print("cwd=" + os.getcwd())']))
                         command = module._trusted(
                             inner + '; Write-Output ("inner-path=" + $env:PATH); '
-                            'Write-Output ("inner-tool=" + [bool](Get-Command project-tool -ErrorAction SilentlyContinue))')
+                            'Write-Output ("inner-tool=" + [bool](Get-Command project-tool.cmd -ErrorAction SilentlyContinue))')
                         expected_inner_path = os.pathsep.join(module._path_directories())
-                    probe = (command + '; Write-Output ("after=" + (Get-Location).Path); '
+                    # Apply the caller's PATH in PowerShell so a process launcher
+                    # that prepends its own PATH entries cannot alter the fixture.
+                    literal_path = "'" + caller_path.replace("'", "''") + "'"
+                    probe = ('$env:PATH = ' + literal_path + '; ' + command
+                             + '; Write-Output ("after=" + (Get-Location).Path); '
                              'Write-Output ("pp=" + $env:PYTHONPATH); Write-Output ("ph=" + $env:PYTHONHOME); '
                              'Write-Output ("path=" + $env:PATH); '
-                             'Write-Output ("tool=" + [bool](Get-Command project-tool -ErrorAction SilentlyContinue))')
+                             'Write-Output ("tool=" + [bool](Get-Command project-tool.cmd -ErrorAction SilentlyContinue))')
                     completed = subprocess.run([shell, '-NoProfile', '-NonInteractive', '-Command', probe],
                                                cwd=project, env=caller, capture_output=True, text=True, timeout=120)
                     self.assertEqual(completed.returncode, 0, completed.stdout + completed.stderr)
                     self.assertEqual(hits(project), [])
                     output = dict(line.split('=', 1) for line in completed.stdout.splitlines() if '=' in line)
-                    # Inside: trusted directory, filtered absolute PATH, no project tool.
+                    # Inside: trusted directory and filtered absolute PATH.
                     self.assertTrue(Path(output['cwd']).samefile(module.TRUSTED_DIRECTORY))
                     self.assertEqual(output['inner-path'], expected_inner_path)
                     self.assertNotIn('.', output['inner-path'].split(os.pathsep))
@@ -244,7 +257,6 @@ class ProjectModuleIsolationTests(unittest.TestCase):
                     self.assertTrue(Path(output['after']).samefile(project))
                     self.assertEqual((output['pp'], output['ph'], output['path']),
                                      (str(project), str(project), caller_path))
-                    # Control: the caller's PATH really could reach the project tool.
                     self.assertEqual(output['tool'], 'True')
 
     def test_relative_venv_dir_is_anchored_to_caller_directory(self):
