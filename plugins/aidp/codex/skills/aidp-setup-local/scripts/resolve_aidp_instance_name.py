@@ -19,6 +19,7 @@ def _parser() -> argparse.ArgumentParser:
     parser.add_argument("--endpoint", required=True)
     parser.add_argument("--instance-ocid", required=True)
     parser.add_argument("--config-file")
+    parser.add_argument("--oci", default="oci", help="OCI CLI executable path")
     return parser
 
 
@@ -51,7 +52,7 @@ def main() -> int:
         return 2
 
     command = [
-        "oci",
+        args.oci,
         "raw-request",
         "--auth",
         args.auth,

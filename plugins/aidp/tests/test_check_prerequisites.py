@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import importlib.util
 from datetime import datetime, timezone
+import re
 import shlex
 import json
 import os
@@ -20,6 +21,24 @@ REPO_ROOT = Path(__file__).resolve().parents[3]
 CODEX_SKILL = REPO_ROOT / "plugins/aidp/codex/skills/aidp-setup-local"
 CLAUDE_SKILL = REPO_ROOT / "plugins/aidp/claude/skills/aidp-setup-local"
 SCRIPT = CODEX_SKILL / "scripts/check_prerequisites.py"
+
+
+def trusted(command: str) -> str:
+    """Generated installer commands run from the trusted scripts directory."""
+    directory = shlex.quote(os.path.realpath(SCRIPT.parent))
+    return "(cd %s && unset PYTHONPATH PYTHONHOME && %s)" % (directory, command)
+
+
+TRUSTED_PATH = re.compile(r"^(\(cd ('[^']*'|\S+) && unset PYTHONPATH PYTHONHOME && )PATH=('[^']*'|\S*) && ")
+
+
+def without_path(command: str) -> str:
+    """Drop the checker's PATH snapshot after checking it has only absolute entries."""
+    match = TRUSTED_PATH.match(command)
+    assert match, command
+    entries = shlex.split(match.group(3) or "''")[0].split(os.pathsep)
+    assert all(os.path.isabs(entry) for entry in entries if entry), entries
+    return match.group(1) + command[match.end():]
 
 # Stands in for the interpreter that owns `aidp`: it answers `aidp --version`,
 # the package probe, and `pip index versions` from environment variables.
@@ -151,9 +170,9 @@ class CheckPrerequisitesTest(unittest.TestCase):
         [action] = summary["actions"]
         self.assertIn("do not match", action["reasons"][0])
         self.assertEqual(
-            action["command"],
-            "%s -m pip install --upgrade aidp-python-client==5.2.1 aidp-cli==5.2.1"
-            % self.fake_python,
+            without_path(action["command"]),
+            trusted("%s -m pip install --upgrade aidp-python-client==5.2.1 aidp-cli==5.2.1"
+                    % self.fake_python),
         )
 
     def test_outdated_matching_packages_offer_upgrade(self) -> None:
@@ -183,9 +202,9 @@ class CheckPrerequisitesTest(unittest.TestCase):
         venv = str(self.home / ".aidp-venv")
         self.assertEqual(action["install_method"], "virtualenv")
         self.assertEqual(
-            action["command"],
-            "%s -m venv %s && %s/bin/python -m pip install --upgrade "
-            "aidp-python-client==5.2.1 aidp-cli==5.2.1" % (self.fake_python, venv, venv),
+            without_path(action["command"]),
+            trusted("%s -m venv %s && %s/bin/python -m pip install --upgrade "
+                    "aidp-python-client==5.2.1 aidp-cli==5.2.1" % (self.fake_python, venv, venv)),
         )
         self.assertEqual(action["path_hint"], os.path.join(venv, "bin"))
         self.assertNotIn("alternative_command", action)
@@ -198,9 +217,9 @@ class CheckPrerequisitesTest(unittest.TestCase):
         )
         [action] = summary["actions"]
         self.assertEqual(
-            action["alternative_command"],
-            "pipx install --force aidp-cli==5.2.1 && "
-            "pipx inject aidp-cli aidp-python-client==5.2.1",
+            without_path(action["alternative_command"]),
+            trusted("{0} install --force aidp-cli==5.2.1 && "
+                    "{0} inject aidp-cli aidp-python-client==5.2.1".format(self.bin_dir / "pipx")),
         )
 
     def check_in_process(
@@ -242,9 +261,9 @@ class CheckPrerequisitesTest(unittest.TestCase):
         [action] = summary["actions"]
         self.assertEqual(action["install_method"], "pip")
         self.assertEqual(
-            action["command"],
-            "%s -m ensurepip --upgrade && %s -m pip install --upgrade "
-            "aidp-python-client==5.2.1 aidp-cli==5.2.1" % (self.fake_python, self.fake_python),
+            without_path(action["command"]),
+            trusted("%s -m ensurepip --upgrade && %s -m pip install --upgrade "
+                    "aidp-python-client==5.2.1 aidp-cli==5.2.1" % (self.fake_python, self.fake_python)),
         )
 
     def test_no_pip_anywhere_offers_restore_pip_first(self) -> None:
@@ -257,7 +276,7 @@ class CheckPrerequisitesTest(unittest.TestCase):
         kinds = [action["kind"] for action in summary["actions"]]
         self.assertEqual(kinds, ["restore_pip", "upgrade_aidp_packages"])
         restore, upgrade = summary["actions"]
-        self.assertEqual(restore["command"], "%s -m ensurepip --upgrade" % self.fake_python)
+        self.assertEqual(without_path(restore["command"]), trusted("%s -m ensurepip --upgrade" % self.fake_python))
         self.assertIsNone(upgrade["command"])
 
     def test_skipped_lookup_does_not_offer_restore_pip(self) -> None:
@@ -277,7 +296,7 @@ class CheckPrerequisitesTest(unittest.TestCase):
         )
         [action] = summary["actions"]
         self.assertEqual(action["install_method"], "virtualenv")
-        self.assertTrue(action["command"].startswith("%s -m venv " % summary["_checker"]))
+        self.assertTrue(without_path(action["command"]).startswith(trusted("%s -m venv " % summary["_checker"])[:-1]))
         self.assertNotIn("in_place_command", action)
 
     def test_target_is_highest_version_published_for_both(self) -> None:
@@ -376,9 +395,9 @@ class CheckPrerequisitesTest(unittest.TestCase):
         self.assertEqual(action["kind"], "install_aidp_packages")
         self.assertIn("aidp-cli 5.1.0 or later is required; 5.0.9 is installed", action["reasons"])
         self.assertEqual(
-            action["command"],
-            "%s -m pip install --upgrade aidp-python-client==5.2.1 aidp-cli==5.2.1"
-            % self.fake_python,
+            without_path(action["command"]),
+            trusted("%s -m pip install --upgrade aidp-python-client==5.2.1 aidp-cli==5.2.1"
+                    % self.fake_python),
         )
 
     def test_cli_at_minimum_is_installed(self) -> None:
@@ -638,6 +657,7 @@ class CheckPrerequisitesTest(unittest.TestCase):
         self.assertEqual(action["install_method"], "virtualenv")
         self.assertNotIn("--break-system-packages", action["command"])
         self.assertIn("--break-system-packages", action["in_place_command"])
+        self.assertTrue(without_path(action["in_place_command"]).startswith(trusted("")[:-1]))
         self.assertEqual(
             action["verify_aidp"], str(self.home / ".aidp-venv" / "bin" / "aidp")
         )

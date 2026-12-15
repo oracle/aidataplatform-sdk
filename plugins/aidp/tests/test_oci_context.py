@@ -135,7 +135,7 @@ class OciContextTests(unittest.TestCase):
              mock.patch.object(module, '_pip', return_value={'status': 'installed', 'version': '26.2.2'}), \
              mock.patch.object(module, '_executable_file', return_value=True), \
              mock.patch.object(module, '_tool', return_value={'status': 'installed', 'path': saved, 'version': '3.96.0'}) as tool, \
-             mock.patch.object(module.shutil, 'which', side_effect=which):
+             mock.patch.object(module, '_which', side_effect=which):
             summary = module.check(True, 20)
         self.assertTrue(summary['ok'])
         self.assertEqual(summary['prerequisites']['oci_cli']['path'], saved)

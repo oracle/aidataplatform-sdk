@@ -185,6 +185,40 @@ class PlatformSupportTests(unittest.TestCase):
             self.assertIn('if ($LASTEXITCODE -ne 0)', command)
             self.assertNotIn('&&', command)
 
+    def test_windows_setup_lookup_passes_only_absolute_executable_paths(self):
+        module = load('windows_setup_lookup', SETUP / 'check_prerequisites.py')
+        directory = str(Path(sys.executable).parent)
+        expected = os.path.join(directory, 'oci.EXE')
+        with patch.object(module, 'WINDOWS', True), patch.dict(os.environ, {
+            'PATH': os.pathsep.join(('.', 'relative-bin', directory)),
+            'PATHEXT': '.EXE;.CMD',
+        }), patch.object(module.shutil, 'which', return_value=expected) as lookup:
+            self.assertEqual(module._which('oci'), expected)
+        lookup.assert_called_once_with(expected)
+
+    def test_setup_subprocesses_use_trusted_directory_and_environment(self):
+        module = load('setup_execution_environment', SETUP / 'check_prerequisites.py')
+        probe = [
+            sys.executable, '-c',
+            'import json, os; print(json.dumps([os.getcwd(), os.environ["PATH"], '
+            'os.getenv("PYTHONPATH"), os.getenv("PYTHONHOME"), os.getenv("PYTHONUSERBASE")]))',
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            absolute_path = str(Path(sys.executable).parent)
+            environment = {
+                'PATH': os.pathsep.join(('.', 'relative-bin', '', absolute_path)),
+                'PYTHONPATH': directory,
+                'PYTHONHOME': directory,
+                'PYTHONUSERBASE': directory,
+            }
+            with patch.dict(os.environ, environment):
+                code, stdout, stderr = module._run(probe, 30)
+            self.assertEqual(code, 0, stderr)
+            expected = [absolute_path, None, None, directory]
+            cwd, *actual = json.loads(stdout)
+            self.assertTrue(Path(cwd).samefile(SETUP))
+            self.assertEqual(actual, expected)
+
     def test_identity_local_ocid_and_tenancy_never_need_oci(self):
         module = load('portable_whoami', CLI / 'oci-whoami.py')
         with tempfile.TemporaryDirectory() as directory:

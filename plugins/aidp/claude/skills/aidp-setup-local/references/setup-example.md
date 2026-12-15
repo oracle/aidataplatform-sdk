@@ -10,7 +10,7 @@ The agent first runs the prerequisite script with `--check-latest` for explicit 
 
 The agent finishes all planned installations and final prerequisite checks before asking for the instance OCID, endpoint, or authentication help. It retains volunteered details without asking again.
 
-After successful verification, the agent saves a changed Python CLI/interpreter selection through the context helper and applies scoped `PATH` only if the script reports it is required. Existing TypeScript installations remain intact. Only after all planned installations, upgrades, and download recovery finish and final prerequisite checks pass, the agent asks:
+After successful verification, the agent saves a changed Python CLI/interpreter selection through the context helper and builds and verifies the scoped PATH for subsequent CLI calls. Existing TypeScript installations remain intact. Only after all planned installations, upgrades, and download recovery finish and final prerequisite checks pass, the agent asks:
 
 ```text
 Prerequisites are ready.
