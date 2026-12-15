@@ -44,9 +44,11 @@ python3 <skill_dir>/scripts/folder-transfer.py download \
 For automatic folder packaging, replace `--sourceZipPath /local/MyFolder.zip`
 with `--sourceFolderPath /local/MyFolder`. The helper ZIPs the folder's contents,
 including hidden files and empty subdirectories, without adding the enclosing
-folder. Temporary archives are removed after success or failure; symlinks are
-rejected. Supply exactly one source option. Download continues to use `--sourcePath`;
-the old upload `--sourcePath` remains an alias for an existing archive.
+folder. Temporary archives are removed after success or failure. The source path
+and contents must be free of symbolic links, apart from standard macOS system
+path aliases. On Windows, supply a prebuilt archive with `--sourceZipPath`.
+Supply exactly one source option. Download uses `--sourcePath`; for upload,
+`--sourcePath` is also accepted as an alias for `--sourceZipPath`.
 
 Upload `destPath` is the remote parent directory; `.` means root. Extraction adds
 the archive basename without its extension. Existing remote files are preserved

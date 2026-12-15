@@ -46,7 +46,8 @@ class CatalogConnectorTests(unittest.TestCase):
         config_path.write_text(json.dumps(config))
         original = config_path.read_bytes()
         skill = REPO / "plugins/aidp" / variant / "skills/aidp-cli"
-        result = subprocess.run([sys.executable, str(skill / "scripts/ext-catalogs" / SOURCES[source]["folder"] / "prepare-body.py"),
+        folder = SOURCES.get(source, {}).get("folder", source.lower().replace("_", "-"))
+        result = subprocess.run([sys.executable, str(skill / "scripts/ext-catalogs" / folder / "prepare-body.py"),
                                  "--operation", operation, "--config", "@" + str(config_path), "--output", str(body_path)],
                                 capture_output=True, text=True)
         self.assertEqual(result.returncode, 0 if success else 1, result.stdout + result.stderr)
@@ -129,6 +130,29 @@ class CatalogConnectorTests(unittest.TestCase):
             for value in (None, 0, "false"):
                 self.prepare("codex", source, "create", {**self.config(source), "displayName": "chosen",
                                                        "isTestConnectionEnabled": value}, success=False)
+
+    def test_create_rejects_protected_placeholders_in_public_metadata(self):
+        connection = {"host": "example.invalid", "port": "5432", "displayName": "Sample"}
+        configs = {
+            "MYSQL": connection,
+            "POSTGRESQL": {**connection, "databaseName": "sample"},
+            "GOOGLE_BIGQUERY": {
+                **connection, "projectId": "sample-project",
+                "serviceAccountEmail": "sample@example.invalid", "privateKeyFilePath": "/unused/sample-key",
+            },
+        }
+        marker = "{visible_prompt_input:required:Test prompt}"
+        for variant in ("codex", "claude"):
+            for source, config in configs.items():
+                with self.subTest(variant=variant, source=source):
+                    literal = {"description": "Ordinary {braced} text", "properties": {"owner": "finance"}}
+                    body, _ = self.prepare(variant, source, "create", {**config, **literal})
+                    self.assertEqual(body["description"], literal["description"])
+                    self.assertEqual(body["properties"], literal["properties"])
+                    for metadata in ({"description": marker}, {"properties": {marker: "finance"}},
+                                     {"properties": {"owner": marker}}):
+                        result, _ = self.prepare(variant, source, "create", {**config, **metadata}, success=False)
+                        self.assertEqual(result["error"], "Catalog metadata cannot contain protected placeholders.")
 
     def test_inline_credentials_and_unreviewed_auth_ssl_and_wallet_options_are_rejected(self):
         for source in SOURCES:
