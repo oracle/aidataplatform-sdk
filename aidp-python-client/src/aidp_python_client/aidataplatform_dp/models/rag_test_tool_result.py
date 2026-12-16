@@ -21,7 +21,7 @@ class RagTestToolResult(TestToolResult):
 
         :param tool_type:
             The value to assign to the tool_type property of this RagTestToolResult.
-            Allowed values for this property are: "SQL", "PROMPT", "RAG", "MCP", "HTTP", "CUSTOM"
+            Allowed values for this property are: "SQL", "PROMPT", "RAG", "MCP", "HTTP", "CUSTOM", "AGENT"
         :type tool_type: str
 
         :param result:

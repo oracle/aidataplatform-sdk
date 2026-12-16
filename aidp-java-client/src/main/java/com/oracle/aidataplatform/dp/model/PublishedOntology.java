@@ -12,8 +12,8 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class PublishedOntology  {
     @Deprecated
-    @java.beans.ConstructorProperties({"projectId", "workspaceId", "projectKey", "displayName", "namespace", "publishedOntologyName", "deploymentTarget", "deploymentConnection", "isDeploymentShared", "dataConnectionRefs", "status", "timePublished", "publishedBy"})
-    public PublishedOntology(String projectId, String workspaceId, String projectKey, String displayName, String namespace, String publishedOntologyName, String deploymentTarget, String deploymentConnection, Boolean isDeploymentShared, java.util.List<String> dataConnectionRefs, String status, java.util.Date timePublished, String publishedBy) {
+    @java.beans.ConstructorProperties({"projectId", "workspaceId", "projectKey", "displayName", "namespace", "publishedOntologyName", "engineDeployment", "deploymentTarget", "deploymentConnection", "isDeploymentShared", "dataConnectionRefs", "status", "timePublished", "publishedBy", "workspaceBasePath"})
+    public PublishedOntology(String projectId, String workspaceId, String projectKey, String displayName, String namespace, String publishedOntologyName, OntologyEngineDeployment engineDeployment, String deploymentTarget, String deploymentConnection, Boolean isDeploymentShared, java.util.List<String> dataConnectionRefs, String status, java.util.Date timePublished, String publishedBy, String workspaceBasePath) {
         super();
         this.projectId = projectId;
         this.workspaceId = workspaceId;
@@ -21,6 +21,7 @@ public final class PublishedOntology  {
         this.displayName = displayName;
         this.namespace = namespace;
         this.publishedOntologyName = publishedOntologyName;
+        this.engineDeployment = engineDeployment;
         this.deploymentTarget = deploymentTarget;
         this.deploymentConnection = deploymentConnection;
         this.isDeploymentShared = isDeploymentShared;
@@ -28,6 +29,7 @@ public final class PublishedOntology  {
         this.status = status;
         this.timePublished = timePublished;
         this.publishedBy = publishedBy;
+        this.workspaceBasePath = workspaceBasePath;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -138,6 +140,16 @@ private String publishedOntologyName;
 
 public Builder publishedOntologyName(String publishedOntologyName) {
     this.publishedOntologyName = publishedOntologyName;
+    return this;
+}
+        
+@com.fasterxml.jackson.annotation.JsonProperty("engineDeployment")
+private OntologyEngineDeployment engineDeployment;
+
+
+
+public Builder engineDeployment(OntologyEngineDeployment engineDeployment) {
+    this.engineDeployment = engineDeployment;
     return this;
 }
             /**
@@ -266,6 +278,24 @@ public Builder publishedBy(String publishedBy) {
     this.publishedBy = publishedBy;
     return this;
 }
+            /**
+     * Workspace folder path holding the ontology project content; for git-backed projects this mirrors the git folder path.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("workspaceBasePath")
+private String workspaceBasePath;
+
+        /**
+         * Workspace folder path holding the ontology project content; for git-backed projects this mirrors the git folder path.
+         * @param workspaceBasePath the value to set
+         * @return this builder
+         **/
+        
+
+public Builder workspaceBasePath(String workspaceBasePath) {
+    this.workspaceBasePath = workspaceBasePath;
+    return this;
+}
 
 
         public PublishedOntology build() {
@@ -275,13 +305,15 @@ public Builder publishedBy(String publishedBy) {
                 , this.displayName
                 , this.namespace
                 , this.publishedOntologyName
+                , this.engineDeployment
                 , this.deploymentTarget
                 , this.deploymentConnection
                 , this.isDeploymentShared
                 , this.dataConnectionRefs
                 , this.status
                 , this.timePublished
-                , this.publishedBy);            return model;
+                , this.publishedBy
+                , this.workspaceBasePath);            return model;
         }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
@@ -292,6 +324,7 @@ public Builder publishedBy(String publishedBy) {
     this.displayName(model.getDisplayName());
     this.namespace(model.getNamespace());
     this.publishedOntologyName(model.getPublishedOntologyName());
+    this.engineDeployment(model.getEngineDeployment());
     this.deploymentTarget(model.getDeploymentTarget());
     this.deploymentConnection(model.getDeploymentConnection());
     this.isDeploymentShared(model.getIsDeploymentShared());
@@ -299,6 +332,7 @@ public Builder publishedBy(String publishedBy) {
     this.status(model.getStatus());
     this.timePublished(model.getTimePublished());
     this.publishedBy(model.getPublishedBy());
+    this.workspaceBasePath(model.getWorkspaceBasePath());
 return this;
         }
     }
@@ -420,6 +454,16 @@ return this;
     }
 
 
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("engineDeployment")
+    private final OntologyEngineDeployment engineDeployment;
+
+    
+    public OntologyEngineDeployment getEngineDeployment() {
+        return engineDeployment;
+    }
+
+
         /**
      * Runtime publish target used by the deployed ontology.
      **/
@@ -538,6 +582,23 @@ return this;
         return publishedBy;
     }
 
+
+        /**
+     * Workspace folder path holding the ontology project content; for git-backed projects this mirrors the git folder path.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("workspaceBasePath")
+    private final String workspaceBasePath;
+
+        /**
+     * Workspace folder path holding the ontology project content; for git-backed projects this mirrors the git folder path.
+     * @return the value
+     **/
+    
+    public String getWorkspaceBasePath() {
+        return workspaceBasePath;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -557,6 +618,7 @@ return this;
         sb.append(", displayName=").append(String.valueOf(this.displayName));
         sb.append(", namespace=").append(String.valueOf(this.namespace));
         sb.append(", publishedOntologyName=").append(String.valueOf(this.publishedOntologyName));
+        sb.append(", engineDeployment=").append(String.valueOf(this.engineDeployment));
         sb.append(", deploymentTarget=").append(String.valueOf(this.deploymentTarget));
         sb.append(", deploymentConnection=").append(String.valueOf(this.deploymentConnection));
         sb.append(", isDeploymentShared=").append(String.valueOf(this.isDeploymentShared));
@@ -564,6 +626,7 @@ return this;
         sb.append(", status=").append(String.valueOf(this.status));
         sb.append(", timePublished=").append(String.valueOf(this.timePublished));
         sb.append(", publishedBy=").append(String.valueOf(this.publishedBy));
+        sb.append(", workspaceBasePath=").append(String.valueOf(this.workspaceBasePath));
         sb.append(")");
         return sb.toString();
     }
@@ -584,13 +647,15 @@ return this;
             java.util.Objects.equals(this.displayName, other.displayName) &&
             java.util.Objects.equals(this.namespace, other.namespace) &&
             java.util.Objects.equals(this.publishedOntologyName, other.publishedOntologyName) &&
+            java.util.Objects.equals(this.engineDeployment, other.engineDeployment) &&
             java.util.Objects.equals(this.deploymentTarget, other.deploymentTarget) &&
             java.util.Objects.equals(this.deploymentConnection, other.deploymentConnection) &&
             java.util.Objects.equals(this.isDeploymentShared, other.isDeploymentShared) &&
             java.util.Objects.equals(this.dataConnectionRefs, other.dataConnectionRefs) &&
             java.util.Objects.equals(this.status, other.status) &&
             java.util.Objects.equals(this.timePublished, other.timePublished) &&
-            java.util.Objects.equals(this.publishedBy, other.publishedBy);
+            java.util.Objects.equals(this.publishedBy, other.publishedBy) &&
+            java.util.Objects.equals(this.workspaceBasePath, other.workspaceBasePath);
     }
 
     @Override
@@ -603,6 +668,7 @@ return this;
         result = (result * PRIME) + (this.displayName == null ? 43 : this.displayName.hashCode());
         result = (result * PRIME) + (this.namespace == null ? 43 : this.namespace.hashCode());
         result = (result * PRIME) + (this.publishedOntologyName == null ? 43 : this.publishedOntologyName.hashCode());
+        result = (result * PRIME) + (this.engineDeployment == null ? 43 : this.engineDeployment.hashCode());
         result = (result * PRIME) + (this.deploymentTarget == null ? 43 : this.deploymentTarget.hashCode());
         result = (result * PRIME) + (this.deploymentConnection == null ? 43 : this.deploymentConnection.hashCode());
         result = (result * PRIME) + (this.isDeploymentShared == null ? 43 : this.isDeploymentShared.hashCode());
@@ -610,6 +676,7 @@ return this;
         result = (result * PRIME) + (this.status == null ? 43 : this.status.hashCode());
         result = (result * PRIME) + (this.timePublished == null ? 43 : this.timePublished.hashCode());
         result = (result * PRIME) + (this.publishedBy == null ? 43 : this.publishedBy.hashCode());
+        result = (result * PRIME) + (this.workspaceBasePath == null ? 43 : this.workspaceBasePath.hashCode());
         return result;
     }
 

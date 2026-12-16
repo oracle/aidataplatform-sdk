@@ -8,6 +8,10 @@ import common = require("oci-common");
 * Spark cluster details for creation.
 */
 export interface CreateSparkClusterDetails extends model.CreateClusterDetails {
+    /**
+    * Request Spark acceleration for this cluster when the runtime is Spark 3.5.0 and acceleration is enabled for the tenant. Spark 4.1.3 always disables acceleration, regardless of this value.
+    */
+    'isAcceleratedCluster'?: boolean;
     'workerConfig'?: model.WorkerConfig;
     'clusterRuntimeConfig'?: model.SparkRuntimeConfig;
     'loggingConfig'?: model.OciLogging;
@@ -34,9 +38,11 @@ export namespace CreateSparkClusterDetails {
 
 
 
+
     export function getJsonObj(obj: CreateSparkClusterDetails, isParentJsonObj?: boolean): object {
         const jsonObj = {...isParentJsonObj? obj : model.CreateClusterDetails.getJsonObj(obj) as CreateSparkClusterDetails, ...{
             
+
                 'workerConfig': obj.workerConfig ?
                 
                 
@@ -69,6 +75,7 @@ export namespace CreateSparkClusterDetails {
     export function getDeserializedJsonObj(obj: CreateSparkClusterDetails, isParentJsonObj?: boolean): object {
         const jsonObj = {...isParentJsonObj? obj : model.CreateClusterDetails.getDeserializedJsonObj(obj) as CreateSparkClusterDetails, ...{
             
+
                     'workerConfig': obj.workerConfig ?
                 
                 

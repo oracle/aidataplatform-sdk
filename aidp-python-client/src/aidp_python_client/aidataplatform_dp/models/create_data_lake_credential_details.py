@@ -25,6 +25,10 @@ class CreateDataLakeCredentialDetails(object):
     #: This constant has a value of "SERVICE_ACCOUNT"
     TYPE_SERVICE_ACCOUNT = "SERVICE_ACCOUNT"
 
+    #: A constant which can be used with the type property of a CreateDataLakeCredentialDetails.
+    #: This constant has a value of "OAUTH"
+    TYPE_OAUTH = "OAUTH"
+
     def __init__(self, **kwargs):
         """
         Initializes a new CreateDataLakeCredentialDetails object with values from keyword arguments.
@@ -40,7 +44,7 @@ class CreateDataLakeCredentialDetails(object):
 
         :param type:
             The value to assign to the type property of this CreateDataLakeCredentialDetails.
-            Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"
+            Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"
         :type type: str
 
         :param credential_details:
@@ -119,7 +123,7 @@ class CreateDataLakeCredentialDetails(object):
         **[Required]** Gets the type of this CreateDataLakeCredentialDetails.
         The type of credential stored. Allowed values are defined in CredentialType.
 
-        Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"
+        Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"
 
 
         :return: The type of this CreateDataLakeCredentialDetails.
@@ -137,7 +141,7 @@ class CreateDataLakeCredentialDetails(object):
         :param type: The type of this CreateDataLakeCredentialDetails.
         :type: str
         """
-        allowed_values = ["SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"]
+        allowed_values = ["SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"]
         if not value_allowed_none_or_none_sentinel(type, allowed_values):
             raise ValueError(
                 f"Invalid value for `type`, must be None or one of {allowed_values}"

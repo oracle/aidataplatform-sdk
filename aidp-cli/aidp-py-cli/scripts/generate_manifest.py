@@ -13,6 +13,9 @@ from typing import Any
 
 
 PACKAGE_ROOT = Path(__file__).resolve().parents[1]
+LOCAL_NAMING_POLICY = Path(__file__).resolve().with_name("command_naming.json")
+NAMING_POLICY_PATH = LOCAL_NAMING_POLICY if LOCAL_NAMING_POLICY.exists() else PACKAGE_ROOT.parent / "command_naming.json"
+OMIT_RESOURCE_SUFFIX_GROUPS = set(json.loads(NAMING_POLICY_PATH.read_text(encoding="utf-8"))["omitResourceSuffixForGroups"])
 SOURCE_ROOT = PACKAGE_ROOT / "src"
 DEFAULT_SDK_SOURCE_ROOT = PACKAGE_ROOT.parents[1] / "aidp-python-client" / "src"
 DEFAULT_SDK_BUILD_ROOT = DEFAULT_SDK_SOURCE_ROOT / "build" / "lib"
@@ -879,6 +882,8 @@ def apply_short_command_names(group_name: str, commands: list[dict[str, Any]]) -
             and candidate not in used_names
             and not candidate_is_other_original
         ):
+            if group_name in OMIT_RESOURCE_SUFFIX_GROUPS:
+                command["aliases"] = list(dict.fromkeys([*command.get("aliases", []), original]))
             command["name"] = candidate
         used_names.add(command["name"])
 
@@ -956,7 +961,7 @@ def strip_group_after_action(group_tokens: list[str], command_tokens: list[str])
 
 
 def strip_group_suffix(group_tokens: list[str], command_tokens: list[str]) -> list[str] | None:
-    if command_tokens[0] not in SHORT_NAME_ACTIONS:
+    if command_tokens[0] not in SHORT_NAME_ACTIONS and "-".join(group_tokens) not in OMIT_RESOURCE_SUFFIX_GROUPS:
         return None
     if len(command_tokens) <= len(group_tokens):
         return None

@@ -12,9 +12,11 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class CreateOntologyProjectDetails  {
     @Deprecated
-    @java.beans.ConstructorProperties({"workspaceId", "key", "displayName", "description", "namespace", "creator", "ontologyVersion", "baseUri", "defaultLanguage", "workspaceBasePath", "sourceType", "gitRepositoryKey", "gitBranchName", "gitFolderPath", "targetConnection"})
-    public CreateOntologyProjectDetails(String workspaceId, String key, String displayName, String description, String namespace, String creator, String ontologyVersion, String baseUri, String defaultLanguage, String workspaceBasePath, OntologyProjectSourceType sourceType, String gitRepositoryKey, String gitBranchName, String gitFolderPath, OntologyPublishTargetConnectionReference targetConnection) {
+    @java.beans.ConstructorProperties({"copyFromProjectId", "gitCheckout", "workspaceId", "key", "displayName", "description", "namespace", "creator", "ontologyVersion", "baseUri", "defaultLanguage", "workspaceBasePath", "sourceType", "gitRepositoryKey", "gitBranchName", "gitFolderPath", "targetConnection"})
+    public CreateOntologyProjectDetails(String copyFromProjectId, OntologyProjectGitCheckoutDetails gitCheckout, String workspaceId, String key, String displayName, String description, String namespace, String creator, String ontologyVersion, String baseUri, String defaultLanguage, String workspaceBasePath, OntologyProjectSourceType sourceType, String gitRepositoryKey, String gitBranchName, String gitFolderPath, OntologyPublishTargetConnectionReference targetConnection) {
         super();
+        this.copyFromProjectId = copyFromProjectId;
+        this.gitCheckout = gitCheckout;
         this.workspaceId = workspaceId;
         this.key = key;
         this.displayName = displayName;
@@ -34,7 +36,47 @@ public final class CreateOntologyProjectDetails  {
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
-            
+                /**
+     * Optional ACTIVE VOLUME project in the same workspace to copy into this new GIT project.
+* Requires a new gitBranchName and either gitCheckout (OMS clones a dedicated working copy
+* under {@code .ontologies}) or gitRepositoryKey plus an unused gitFolderPath beneath that existing
+* working copy. The source is retained. The new project stays CREATING until the clone,
+* branch creation and commit/push succeed; failures leave it FAILED. Omit for ordinary
+* project creation.
+* 
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("copyFromProjectId")
+private String copyFromProjectId;
+
+        /**
+         * Optional ACTIVE VOLUME project in the same workspace to copy into this new GIT project.
+* Requires a new gitBranchName and either gitCheckout (OMS clones a dedicated working copy
+* under {@code .ontologies}) or gitRepositoryKey plus an unused gitFolderPath beneath that existing
+* working copy. The source is retained. The new project stays CREATING until the clone,
+* branch creation and commit/push succeed; failures leave it FAILED. Omit for ordinary
+* project creation.
+* 
+         * @param copyFromProjectId the value to set
+         * @return this builder
+         **/
+        
+
+public Builder copyFromProjectId(String copyFromProjectId) {
+    this.copyFromProjectId = copyFromProjectId;
+    return this;
+}
+        
+@com.fasterxml.jackson.annotation.JsonProperty("gitCheckout")
+private OntologyProjectGitCheckoutDetails gitCheckout;
+
+
+
+public Builder gitCheckout(OntologyProjectGitCheckoutDetails gitCheckout) {
+    this.gitCheckout = gitCheckout;
+    return this;
+}
+        
 @com.fasterxml.jackson.annotation.JsonProperty("workspaceId")
 private String workspaceId;
 
@@ -259,7 +301,9 @@ public Builder targetConnection(OntologyPublishTargetConnectionReference targetC
 
 
         public CreateOntologyProjectDetails build() {
-            CreateOntologyProjectDetails model = new CreateOntologyProjectDetails(this.workspaceId
+            CreateOntologyProjectDetails model = new CreateOntologyProjectDetails(this.copyFromProjectId
+                , this.gitCheckout
+                , this.workspaceId
                 , this.key
                 , this.displayName
                 , this.description
@@ -278,7 +322,9 @@ public Builder targetConnection(OntologyPublishTargetConnectionReference targetC
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         public Builder copy(CreateOntologyProjectDetails model) {
-                this.workspaceId(model.getWorkspaceId());
+                this.copyFromProjectId(model.getCopyFromProjectId());
+    this.gitCheckout(model.getGitCheckout());
+    this.workspaceId(model.getWorkspaceId());
     this.key(model.getKey());
     this.displayName(model.getDisplayName());
     this.description(model.getDescription());
@@ -310,6 +356,45 @@ return this;
     }
 
     
+
+
+        /**
+     * Optional ACTIVE VOLUME project in the same workspace to copy into this new GIT project.
+* Requires a new gitBranchName and either gitCheckout (OMS clones a dedicated working copy
+* under {@code .ontologies}) or gitRepositoryKey plus an unused gitFolderPath beneath that existing
+* working copy. The source is retained. The new project stays CREATING until the clone,
+* branch creation and commit/push succeed; failures leave it FAILED. Omit for ordinary
+* project creation.
+* 
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("copyFromProjectId")
+    private final String copyFromProjectId;
+
+        /**
+     * Optional ACTIVE VOLUME project in the same workspace to copy into this new GIT project.
+* Requires a new gitBranchName and either gitCheckout (OMS clones a dedicated working copy
+* under {@code .ontologies}) or gitRepositoryKey plus an unused gitFolderPath beneath that existing
+* working copy. The source is retained. The new project stays CREATING until the clone,
+* branch creation and commit/push succeed; failures leave it FAILED. Omit for ordinary
+* project creation.
+* 
+     * @return the value
+     **/
+    
+    public String getCopyFromProjectId() {
+        return copyFromProjectId;
+    }
+
+
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("gitCheckout")
+    private final OntologyProjectGitCheckoutDetails gitCheckout;
+
+    
+    public OntologyProjectGitCheckoutDetails getGitCheckout() {
+        return gitCheckout;
+    }
 
 
     
@@ -537,7 +622,9 @@ return this;
     public String toString(boolean includeByteArrayContents) {
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("CreateOntologyProjectDetails(");
-        sb.append("workspaceId=").append(String.valueOf(this.workspaceId));
+        sb.append("copyFromProjectId=").append(String.valueOf(this.copyFromProjectId));
+        sb.append(", gitCheckout=").append(String.valueOf(this.gitCheckout));
+        sb.append(", workspaceId=").append(String.valueOf(this.workspaceId));
         sb.append(", key=").append(String.valueOf(this.key));
         sb.append(", displayName=").append(String.valueOf(this.displayName));
         sb.append(", description=").append(String.valueOf(this.description));
@@ -566,7 +653,9 @@ return this;
         }
 
         CreateOntologyProjectDetails other = (CreateOntologyProjectDetails) o;
-        return java.util.Objects.equals(this.workspaceId, other.workspaceId) &&
+        return java.util.Objects.equals(this.copyFromProjectId, other.copyFromProjectId) &&
+            java.util.Objects.equals(this.gitCheckout, other.gitCheckout) &&
+            java.util.Objects.equals(this.workspaceId, other.workspaceId) &&
             java.util.Objects.equals(this.key, other.key) &&
             java.util.Objects.equals(this.displayName, other.displayName) &&
             java.util.Objects.equals(this.description, other.description) &&
@@ -587,6 +676,8 @@ return this;
     public int hashCode() {
         final int PRIME = 59;
         int result = 1;
+        result = (result * PRIME) + (this.copyFromProjectId == null ? 43 : this.copyFromProjectId.hashCode());
+        result = (result * PRIME) + (this.gitCheckout == null ? 43 : this.gitCheckout.hashCode());
         result = (result * PRIME) + (this.workspaceId == null ? 43 : this.workspaceId.hashCode());
         result = (result * PRIME) + (this.key == null ? 43 : this.key.hashCode());
         result = (result * PRIME) + (this.displayName == null ? 43 : this.displayName.hashCode());

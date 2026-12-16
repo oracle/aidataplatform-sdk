@@ -249,7 +249,7 @@ class CatalogClient(object):
 
     def create_catalog(self, ai_data_platform_id, create_catalog_details, **kwargs):
         """
-        Creates a catalog with the given ID.
+        Creates a catalog asynchronously in the AI Data Platform with the given ID. For an EXTERNAL catalog, set isTestConnectionEnabled to test the connection before creation. Poll the async operation identified by the response headers for completion and connection-test failures.
 
 
         :param str ai_data_platform_id: (required)

@@ -10,7 +10,7 @@ from oci.decorators import init_model_state_from_kwargs
 @init_model_state_from_kwargs
 class BundleDeploymentStatus(object):
     """
-    Summary of the most recent completed bundle deployment.
+    Summary of the most recent bundle deployment.
     """
 
     #: A constant which can be used with the status property of a BundleDeploymentStatus.
@@ -117,8 +117,8 @@ class BundleDeploymentStatus(object):
     @property
     def time_started(self):
         """
-        **[Required]** Gets the time_started of this BundleDeploymentStatus.
-        The deployment start time
+        Gets the time_started of this BundleDeploymentStatus.
+        Operation start time when known; omitted when no operation has started.
 
 
         :return: The time_started of this BundleDeploymentStatus.
@@ -130,7 +130,7 @@ class BundleDeploymentStatus(object):
     def time_started(self, time_started):
         """
         Sets the time_started of this BundleDeploymentStatus.
-        The deployment start time
+        Operation start time when known; omitted when no operation has started.
 
 
         :param time_started: The time_started of this BundleDeploymentStatus.
@@ -141,8 +141,8 @@ class BundleDeploymentStatus(object):
     @property
     def time_completed(self):
         """
-        **[Required]** Gets the time_completed of this BundleDeploymentStatus.
-        The deployment end time
+        Gets the time_completed of this BundleDeploymentStatus.
+        Operation completion time when known; omitted until the operation finishes.
 
 
         :return: The time_completed of this BundleDeploymentStatus.
@@ -154,7 +154,7 @@ class BundleDeploymentStatus(object):
     def time_completed(self, time_completed):
         """
         Sets the time_completed of this BundleDeploymentStatus.
-        The deployment end time
+        Operation completion time when known; omitted until the operation finishes.
 
 
         :param time_completed: The time_completed of this BundleDeploymentStatus.

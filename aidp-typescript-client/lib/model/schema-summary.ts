@@ -91,6 +91,8 @@ export namespace SchemaSummary {
             switch (obj.entityType) {
                 case "ORACLE":
                     return model.OracleSchemaSummary.getJsonObj(<model.OracleSchemaSummary>(<object>jsonObj), true);
+                case "DATABRICKS_UNITY_CATALOG":
+                    return model.DatabricksUnityCatalogSchemaSummary.getJsonObj(<model.DatabricksUnityCatalogSchemaSummary>(<object>jsonObj), true);
                 case "MYSQL":
                     return model.MysqlSchemaSummary.getJsonObj(<model.MysqlSchemaSummary>(<object>jsonObj), true);
                 case "DB2":
@@ -113,6 +115,10 @@ export namespace SchemaSummary {
                     return model.ExadataSchemaSummary.getJsonObj(<model.ExadataSchemaSummary>(<object>jsonObj), true);
                 case "GOOGLE_BIGQUERY":
                     return model.GoogleBigquerySchemaSummary.getJsonObj(<model.GoogleBigquerySchemaSummary>(<object>jsonObj), true);
+                case "POSTGRESQL":
+                    return model.PostgresqlSchemaSummary.getJsonObj(<model.PostgresqlSchemaSummary>(<object>jsonObj), true);
+                case "SQLSERVER":
+                    return model.SqlServerSchemaSummary.getJsonObj(<model.SqlServerSchemaSummary>(<object>jsonObj), true);
                 case "AZURE_SQLSERVER":
                     return model.SqlServerOnAzureSchemaSummary.getJsonObj(<model.SqlServerOnAzureSchemaSummary>(<object>jsonObj), true);
                 default:
@@ -145,6 +151,8 @@ export namespace SchemaSummary {
             switch (obj.entityType) {
                 case "ORACLE":
                     return model.OracleSchemaSummary.getDeserializedJsonObj(<model.OracleSchemaSummary>(<object>jsonObj), true);
+                case "DATABRICKS_UNITY_CATALOG":
+                    return model.DatabricksUnityCatalogSchemaSummary.getDeserializedJsonObj(<model.DatabricksUnityCatalogSchemaSummary>(<object>jsonObj), true);
                 case "MYSQL":
                     return model.MysqlSchemaSummary.getDeserializedJsonObj(<model.MysqlSchemaSummary>(<object>jsonObj), true);
                 case "DB2":
@@ -167,6 +175,10 @@ export namespace SchemaSummary {
                     return model.ExadataSchemaSummary.getDeserializedJsonObj(<model.ExadataSchemaSummary>(<object>jsonObj), true);
                 case "GOOGLE_BIGQUERY":
                     return model.GoogleBigquerySchemaSummary.getDeserializedJsonObj(<model.GoogleBigquerySchemaSummary>(<object>jsonObj), true);
+                case "POSTGRESQL":
+                    return model.PostgresqlSchemaSummary.getDeserializedJsonObj(<model.PostgresqlSchemaSummary>(<object>jsonObj), true);
+                case "SQLSERVER":
+                    return model.SqlServerSchemaSummary.getDeserializedJsonObj(<model.SqlServerSchemaSummary>(<object>jsonObj), true);
                 case "AZURE_SQLSERVER":
                     return model.SqlServerOnAzureSchemaSummary.getDeserializedJsonObj(<model.SqlServerOnAzureSchemaSummary>(<object>jsonObj), true);
                 default:

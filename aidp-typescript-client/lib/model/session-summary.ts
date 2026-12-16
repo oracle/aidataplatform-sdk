@@ -25,7 +25,7 @@ export interface SessionSummary {
     */
     'type'?: string;
     /**
-    * Cluster ID.
+    * AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute.
     */
     'clusterId'?: string;
     'kernel'?: model.KernelSummary;

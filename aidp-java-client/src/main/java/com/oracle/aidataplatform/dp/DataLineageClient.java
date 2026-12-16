@@ -20,21 +20,12 @@ public class DataLineageClient extends com.oracle.bmc.http.internal.BaseSyncClie
     private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(DataLineageClient.class);
 
 
+    private final DataLineageWaiters waiters;
+
     DataLineageClient(
             com.oracle.bmc.common.ClientBuilderBase<?, ?> builder,
             com.oracle.bmc.auth.AbstractAuthenticationDetailsProvider authenticationDetailsProvider
-            ) {
-        this(
-            builder,
-            authenticationDetailsProvider,
-            true
-        );
-     }
-    DataLineageClient(
-            com.oracle.bmc.common.ClientBuilderBase<?, ?> builder,
-            com.oracle.bmc.auth.AbstractAuthenticationDetailsProvider authenticationDetailsProvider
-            ,
-            boolean isStreamWarningEnabled) {
+            , java.util.concurrent.ExecutorService executorService) {
         super(
             builder,
             authenticationDetailsProvider,
@@ -42,15 +33,15 @@ public class DataLineageClient extends com.oracle.bmc.http.internal.BaseSyncClie
             
         );
 
-        if (isStreamWarningEnabled && com.oracle.bmc.util.StreamUtils.isExtraStreamLogsEnabled()) {
-             LOG.warn(com.oracle.bmc.util.StreamUtils.getStreamWarningMessage(
-                "DataLineageClient",
-                 "exportLineage"
-                 )
-             );
-        }
-    }
+        if (executorService == null) {
+            // up to 50 (core) threads, time out after 60s idle, all daemon
+            java.util.concurrent.ThreadPoolExecutor threadPoolExecutor = new java.util.concurrent.ThreadPoolExecutor(50, 50, 60L, java.util.concurrent.TimeUnit.SECONDS, new java.util.concurrent.LinkedBlockingQueue<Runnable>(), com.oracle.bmc.internal.ClientThreadFactory.builder().isDaemon(true).nameFormat("DataLineage-waiters-%d").build());
+            threadPoolExecutor.allowCoreThreadTimeOut(true);
 
+            executorService = threadPoolExecutor;
+        }
+        this.waiters = new DataLineageWaiters(executorService, this);
+            }
 
 
     
@@ -67,7 +58,8 @@ public class DataLineageClient extends com.oracle.bmc.http.internal.BaseSyncClie
      * {@link #build(AbstractAuthenticationDetailsProvider)} method.
      */
     public static class Builder extends com.oracle.bmc.common.RegionalClientBuilder<Builder, DataLineageClient> {
-        private boolean isStreamWarningEnabled = true;
+        private java.util.concurrent.ExecutorService executorService;
+
         private Builder(com.oracle.bmc.Service service) {
             super(service);
             final String packageName = "dp";
@@ -76,14 +68,13 @@ com.oracle.bmc.internal.Alloy.throwDisabledServiceExceptionIfAppropriate(package
         }
 
         /**
-         * Enable/disable the stream warnings for the client
-         *
-         * @param isStreamWarningEnabled executorService
-         * @return this builder
-         */
-        public Builder isStreamWarningEnabled(boolean isStreamWarningEnabled) {
-            this.isStreamWarningEnabled = isStreamWarningEnabled;
-            return this;
+        * Set the ExecutorService for the client to be created.
+        * @param executorService executorService
+        * @return this builder
+        */
+        public Builder executorService(java.util.concurrent.ExecutorService executorService) {
+        this.executorService = executorService;
+        return this;
         }
 
         /**
@@ -92,7 +83,7 @@ com.oracle.bmc.internal.Alloy.throwDisabledServiceExceptionIfAppropriate(package
          * @return the client
          */
         public DataLineageClient build(@jakarta.annotation.Nonnull com.oracle.bmc.auth.AbstractAuthenticationDetailsProvider authenticationDetailsProvider) {
-            return new DataLineageClient(this, authenticationDetailsProvider, isStreamWarningEnabled);
+            return new DataLineageClient(this, authenticationDetailsProvider, executorService);
         }
     }
 
@@ -108,37 +99,32 @@ com.oracle.bmc.internal.Alloy.throwDisabledServiceExceptionIfAppropriate(package
 
     @Override
     
-    public ExportLineageResponse exportLineage(ExportLineageRequest request) {
+    public DeleteLineageImportResponse deleteLineageImport(DeleteLineageImportRequest request) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
-        Objects.requireNonNull(request.getExportLineageDetails(), "exportLineageDetails is required");
         
+        Validate.notBlank(request.getLineageImportKey(), "lineageImportKey must not be blank");
 
 
-return clientCall(request, ExportLineageResponse::builder)
-        .logger(LOG, "exportLineage")
-        .serviceDetails("DataLineage", "ExportLineage", "")
-        .method(com.oracle.bmc.http.client.Method.POST)
-        .requestBuilder(ExportLineageRequest::builder)
+return clientCall(request, DeleteLineageImportResponse::builder)
+        .logger(LOG, "deleteLineageImport")
+        .serviceDetails("DataLineage", "DeleteLineageImport", "")
+        .method(com.oracle.bmc.http.client.Method.DELETE)
+        .requestBuilder(DeleteLineageImportRequest::builder)
         
         
         .basePath("/20260430")
-        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("actions").appendPathParam("exportLineage")
-        .accept("text/csv")
-                
-                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("lineageImports").appendPathParam(request.getLineageImportKey())
+        .accept("application/json")
                 
                 .appendHeader("opc-request-id", request.getOpcRequestId())
-                
-                .appendHeader("if-match", request.getIfMatch())
         .operationUsesDefaultRetries()
         
-        .hasBody()
-            .handleBody(java.io.InputStream.class, ExportLineageResponse.Builder::inputStream)
+        
+                .handleResponseHeaderString("aidp-async-operation-key", 
+            DeleteLineageImportResponse.Builder::aidpAsyncOperationKey)
                 .handleResponseHeaderString("opc-request-id", 
-            ExportLineageResponse.Builder::opcRequestId)
-                .handleResponseHeaderString("Content-Disposition", 
-            ExportLineageResponse.Builder::contentDisposition)
+            DeleteLineageImportResponse.Builder::opcRequestId)
 
                 .callSync();
     }
@@ -188,6 +174,247 @@ return clientCall(request, FetchEntityLineageResponse::builder)
                 .callSync();
     }
 
+    @Override
+    
+    public GetLineageImportResponse getLineageImport(GetLineageImportRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getLineageImportKey(), "lineageImportKey must not be blank");
+
+
+return clientCall(request, GetLineageImportResponse::builder)
+        .logger(LOG, "getLineageImport")
+        .serviceDetails("DataLineage", "GetLineageImport", "")
+        .method(com.oracle.bmc.http.client.Method.GET)
+        .requestBuilder(GetLineageImportRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("lineageImports").appendPathParam(request.getLineageImportKey())
+        .accept("application/json")
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        .operationUsesDefaultRetries()
+        
+        
+            .handleBody(com.oracle.aidataplatform.dp.model.LineageImport.class, GetLineageImportResponse.Builder::lineageImport)
+                .handleResponseHeaderString("opc-request-id", 
+            GetLineageImportResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("etag", 
+            GetLineageImportResponse.Builder::etag)
+
+                .callSync();
+    }
+
+    @Override
+    
+    public ImportLineageResponse importLineage(ImportLineageRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        Objects.requireNonNull(request.getImportLineageDetails(), "importLineageDetails is required");
+        
+
+
+return clientCall(request, ImportLineageResponse::builder)
+        .logger(LOG, "importLineage")
+        .serviceDetails("DataLineage", "ImportLineage", "")
+        .method(com.oracle.bmc.http.client.Method.POST)
+        .requestBuilder(ImportLineageRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("lineageImports")
+        .accept("application/json")
+                
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        .operationUsesDefaultRetries()
+        
+        .hasBody()
+                .handleResponseHeaderString("aidp-async-operation-key", 
+            ImportLineageResponse.Builder::aidpAsyncOperationKey)
+                .handleResponseHeaderString("opc-request-id", 
+            ImportLineageResponse.Builder::opcRequestId)
+
+                .callSync();
+    }
+
+    @Override
+    
+    public ListLineageImportLogsResponse listLineageImportLogs(ListLineageImportLogsRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getLineageImportKey(), "lineageImportKey must not be blank");
+
+
+return clientCall(request, ListLineageImportLogsResponse::builder)
+        .logger(LOG, "listLineageImportLogs")
+        .serviceDetails("DataLineage", "ListLineageImportLogs", "")
+        .method(com.oracle.bmc.http.client.Method.GET)
+        .requestBuilder(ListLineageImportLogsRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("lineageImports").appendPathParam(request.getLineageImportKey()).appendPathParam("logs")
+            
+                
+                    
+                    .appendQueryParam("limit", request.getLimit())
+            
+                
+                    
+                    .appendQueryParam("page", request.getPage())
+            
+                
+                    .appendEnumQueryParam("sortOrder", request.getSortOrder())
+                    
+            
+                
+                    .appendEnumQueryParam("sortBy", request.getSortBy())
+                    
+        .accept("application/json")
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        .operationUsesDefaultRetries()
+        
+        
+            .handleBody(com.oracle.aidataplatform.dp.model.LineageImportLogCollection.class, ListLineageImportLogsResponse.Builder::lineageImportLogCollection)
+                .handleResponseHeaderString("opc-request-id", 
+            ListLineageImportLogsResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("opc-next-page", 
+            ListLineageImportLogsResponse.Builder::opcNextPage)
+
+                .callSync();
+    }
+
+    @Override
+    
+    public ListLineageImportRunEventsResponse listLineageImportRunEvents(ListLineageImportRunEventsRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getLineageImportKey(), "lineageImportKey must not be blank");
+
+
+return clientCall(request, ListLineageImportRunEventsResponse::builder)
+        .logger(LOG, "listLineageImportRunEvents")
+        .serviceDetails("DataLineage", "ListLineageImportRunEvents", "")
+        .method(com.oracle.bmc.http.client.Method.GET)
+        .requestBuilder(ListLineageImportRunEventsRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("lineageImports").appendPathParam(request.getLineageImportKey()).appendPathParam("runEvents")
+            
+                
+                    
+                    .appendQueryParam("limit", request.getLimit())
+            
+                
+                    
+                    .appendQueryParam("page", request.getPage())
+            
+                
+                    .appendEnumQueryParam("sortOrder", request.getSortOrder())
+                    
+            
+                
+                    .appendEnumQueryParam("sortBy", request.getSortBy())
+                    
+        .accept("application/json")
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        .operationUsesDefaultRetries()
+        
+        
+            .handleBody(com.oracle.aidataplatform.dp.model.LineageImportRunEventCollection.class, ListLineageImportRunEventsResponse.Builder::lineageImportRunEventCollection)
+                .handleResponseHeaderString("opc-request-id", 
+            ListLineageImportRunEventsResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("opc-next-page", 
+            ListLineageImportRunEventsResponse.Builder::opcNextPage)
+
+                .callSync();
+    }
+
+    @Override
+    
+    public ListLineageImportsResponse listLineageImports(ListLineageImportsRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+
+
+return clientCall(request, ListLineageImportsResponse::builder)
+        .logger(LOG, "listLineageImports")
+        .serviceDetails("DataLineage", "ListLineageImports", "")
+        .method(com.oracle.bmc.http.client.Method.GET)
+        .requestBuilder(ListLineageImportsRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("lineageImports")
+            
+                
+                    .appendEnumQueryParam("lifecycleState", request.getLifecycleState())
+                    
+            
+                
+                    
+                    .appendQueryParam("producerNameContains", request.getProducerNameContains())
+            
+                
+                    
+                    .appendQueryParam("producerUri", request.getProducerUri())
+            
+                
+                    
+                    .appendQueryParam("jobNamespace", request.getJobNamespace())
+            
+                
+                    
+                    .appendQueryParam("timeBegin", request.getTimeBegin())
+            
+                
+                    
+                    .appendQueryParam("timeEnd", request.getTimeEnd())
+            
+                
+                    
+                    .appendQueryParam("limit", request.getLimit())
+            
+                
+                    
+                    .appendQueryParam("page", request.getPage())
+            
+                
+                    .appendEnumQueryParam("sortOrder", request.getSortOrder())
+                    
+            
+                
+                    .appendEnumQueryParam("sortBy", request.getSortBy())
+                    
+        .accept("application/json")
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        .operationUsesDefaultRetries()
+        
+        
+            .handleBody(com.oracle.aidataplatform.dp.model.LineageImportCollection.class, ListLineageImportsResponse.Builder::lineageImportCollection)
+                .handleResponseHeaderString("opc-request-id", 
+            ListLineageImportsResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("opc-next-page", 
+            ListLineageImportsResponse.Builder::opcNextPage)
+
+                .callSync();
+    }
+
+    @Override
+    public DataLineageWaiters getWaiters() {
+        return waiters;
+    }
+
 
 
     /**
@@ -200,7 +427,8 @@ return clientCall(request, FetchEntityLineageResponse::builder)
     public DataLineageClient(com.oracle.bmc.auth.BasicAuthenticationDetailsProvider authenticationDetailsProvider) {
         this(
             builder(),
-            authenticationDetailsProvider
+            authenticationDetailsProvider,
+            null
         );
     }
 
@@ -216,7 +444,8 @@ return clientCall(request, FetchEntityLineageResponse::builder)
         this(
             builder()
                 .configuration(configuration),
-            authenticationDetailsProvider
+            authenticationDetailsProvider,
+            null
         );
     }
 
@@ -234,7 +463,8 @@ return clientCall(request, FetchEntityLineageResponse::builder)
             builder()
                 .configuration(configuration)
                 .clientConfigurator(clientConfigurator),
-            authenticationDetailsProvider
+            authenticationDetailsProvider,
+            null
         );
     }
 
@@ -258,7 +488,8 @@ return clientCall(request, FetchEntityLineageResponse::builder)
                 .configuration(configuration)
                 .clientConfigurator(clientConfigurator)
                 .requestSignerFactory(defaultRequestSignerFactory),
-            authenticationDetailsProvider
+            authenticationDetailsProvider,
+            null
         );
     }
 
@@ -285,7 +516,8 @@ return clientCall(request, FetchEntityLineageResponse::builder)
                 .clientConfigurator(clientConfigurator)
                 .requestSignerFactory(defaultRequestSignerFactory)
                 .additionalClientConfigurators(additionalClientConfigurators),
-            authenticationDetailsProvider
+            authenticationDetailsProvider,
+            null
         );
     }
 
@@ -315,7 +547,8 @@ return clientCall(request, FetchEntityLineageResponse::builder)
                 .requestSignerFactory(defaultRequestSignerFactory)
                 .additionalClientConfigurators(additionalClientConfigurators)
                 .endpoint(endpoint),
-            authenticationDetailsProvider
+            authenticationDetailsProvider,
+            null
         );
     }
 
@@ -348,7 +581,44 @@ return clientCall(request, FetchEntityLineageResponse::builder)
                 .additionalClientConfigurators(additionalClientConfigurators)
                 .endpoint(endpoint)
                 .signingStrategyRequestSignerFactories(signingStrategyRequestSignerFactories),
-            authenticationDetailsProvider
+            authenticationDetailsProvider,
+            null
+        );
+    }
+
+    /**
+     * Create a new client instance.
+     *
+     * @param authenticationDetailsProvider The authentication details (see {@link Builder#build})
+     * @param configuration {@link Builder#configuration}
+     * @param clientConfigurator {@link Builder#clientConfigurator}
+     * @param defaultRequestSignerFactory {@link Builder#requestSignerFactory}
+     * @param additionalClientConfigurators {@link Builder#additionalClientConfigurators}
+     * @param endpoint {@link Builder#endpoint}
+     * @param signingStrategyRequestSignerFactories {@link Builder#signingStrategyRequestSignerFactories}
+     * @param executorService {@link Builder#executorService}
+     * @deprecated Use the {@link #builder() builder} instead.
+     */
+    @Deprecated
+    public DataLineageClient(
+            com.oracle.bmc.auth.AbstractAuthenticationDetailsProvider authenticationDetailsProvider,
+            com.oracle.bmc.ClientConfiguration configuration,
+            com.oracle.bmc.http.ClientConfigurator clientConfigurator,
+            com.oracle.bmc.http.signing.RequestSignerFactory defaultRequestSignerFactory,
+            java.util.Map<com.oracle.bmc.http.signing.SigningStrategy, com.oracle.bmc.http.signing.RequestSignerFactory> signingStrategyRequestSignerFactories,
+            java.util.List<com.oracle.bmc.http.ClientConfigurator> additionalClientConfigurators,
+            String endpoint,
+            java.util.concurrent.ExecutorService executorService) {
+        this(
+            builder()
+                .configuration(configuration)
+                .clientConfigurator(clientConfigurator)
+                .requestSignerFactory(defaultRequestSignerFactory)
+                .additionalClientConfigurators(additionalClientConfigurators)
+                .endpoint(endpoint)
+                .signingStrategyRequestSignerFactories(signingStrategyRequestSignerFactories),
+            authenticationDetailsProvider,
+            executorService
         );
     }
 }

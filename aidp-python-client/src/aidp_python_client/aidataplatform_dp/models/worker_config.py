@@ -10,7 +10,7 @@ from oci.decorators import init_model_state_from_kwargs
 @init_model_state_from_kwargs
 class WorkerConfig(object):
     """
-    Worker configuration.
+    Worker configuration. Spark cluster creation requires workerConfig with workerShape, minWorkerCount, and maxWorkerCount. Individual fields may be omitted on update.
     """
 
     def __init__(self, **kwargs):
@@ -56,7 +56,7 @@ class WorkerConfig(object):
     def worker_shape(self):
         """
         Gets the worker_shape of this WorkerConfig.
-        Shape of the compute cluster worker instance.
+        Worker shape. Spark cluster creation requires workerConfig with this field, minWorkerCount, and maxWorkerCount. May be omitted on update.
 
 
         :return: The worker_shape of this WorkerConfig.
@@ -68,7 +68,7 @@ class WorkerConfig(object):
     def worker_shape(self, worker_shape):
         """
         Sets the worker_shape of this WorkerConfig.
-        Shape of the compute cluster worker instance.
+        Worker shape. Spark cluster creation requires workerConfig with this field, minWorkerCount, and maxWorkerCount. May be omitted on update.
 
 
         :param worker_shape: The worker_shape of this WorkerConfig.
@@ -100,7 +100,7 @@ class WorkerConfig(object):
     def min_worker_count(self):
         """
         Gets the min_worker_count of this WorkerConfig.
-        Minimum number of workers.
+        Minimum worker count. Required and at least 1 for Spark cluster creation. May be omitted on update.
 
 
         :return: The min_worker_count of this WorkerConfig.
@@ -112,7 +112,7 @@ class WorkerConfig(object):
     def min_worker_count(self, min_worker_count):
         """
         Sets the min_worker_count of this WorkerConfig.
-        Minimum number of workers.
+        Minimum worker count. Required and at least 1 for Spark cluster creation. May be omitted on update.
 
 
         :param min_worker_count: The min_worker_count of this WorkerConfig.
@@ -124,7 +124,7 @@ class WorkerConfig(object):
     def max_worker_count(self):
         """
         Gets the max_worker_count of this WorkerConfig.
-        Maximum number of workers. When this property is specified, the cluster is auto-scaled.
+        Maximum worker count. Required for Spark cluster creation. The configured maximum must be at least the configured minimum. May be omitted on update. Equal counts use fixed capacity; different counts define the autoscaling range.
 
 
         :return: The max_worker_count of this WorkerConfig.
@@ -136,7 +136,7 @@ class WorkerConfig(object):
     def max_worker_count(self, max_worker_count):
         """
         Sets the max_worker_count of this WorkerConfig.
-        Maximum number of workers. When this property is specified, the cluster is auto-scaled.
+        Maximum worker count. Required for Spark cluster creation. The configured maximum must be at least the configured minimum. May be omitted on update. Equal counts use fixed capacity; different counts define the autoscaling range.
 
 
         :param max_worker_count: The max_worker_count of this WorkerConfig.

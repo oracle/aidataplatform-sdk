@@ -37,6 +37,10 @@ class TestToolResult(object):
     #: This constant has a value of "CUSTOM"
     TOOL_TYPE_CUSTOM = "CUSTOM"
 
+    #: A constant which can be used with the tool_type property of a TestToolResult.
+    #: This constant has a value of "AGENT"
+    TOOL_TYPE_AGENT = "AGENT"
+
     def __init__(self, **kwargs):
         """
         Initializes a new TestToolResult object with values from keyword arguments. This class has the following subclasses and if you are using this class as input
@@ -45,6 +49,7 @@ class TestToolResult(object):
         * :class:`~oci.aidataplatform_dp.models.McpTestToolResult`
         * :class:`~oci.aidataplatform_dp.models.HttpTestToolResult`
         * :class:`~oci.aidataplatform_dp.models.RagTestToolResult`
+        * :class:`~oci.aidataplatform_dp.models.AgentTestToolResult`
         * :class:`~oci.aidataplatform_dp.models.SqlTestToolResult`
         * :class:`~oci.aidataplatform_dp.models.PromptTestToolResult`
         * :class:`~oci.aidataplatform_dp.models.CustomTestToolResult`
@@ -53,7 +58,7 @@ class TestToolResult(object):
 
         :param tool_type:
             The value to assign to the tool_type property of this TestToolResult.
-            Allowed values for this property are: "SQL", "PROMPT", "RAG", "MCP", "HTTP", "CUSTOM"
+            Allowed values for this property are: "SQL", "PROMPT", "RAG", "MCP", "HTTP", "CUSTOM", "AGENT"
         :type tool_type: str
 
         """
@@ -82,6 +87,9 @@ class TestToolResult(object):
         if type == 'RAG':
             return 'RagTestToolResult'
 
+        if type == 'AGENT':
+            return 'AgentTestToolResult'
+
         if type == 'SQL':
             return 'SqlTestToolResult'
 
@@ -99,7 +107,7 @@ class TestToolResult(object):
         **[Required]** Gets the tool_type of this TestToolResult.
         Selects which result schema applies.
 
-        Allowed values for this property are: "SQL", "PROMPT", "RAG", "MCP", "HTTP", "CUSTOM"
+        Allowed values for this property are: "SQL", "PROMPT", "RAG", "MCP", "HTTP", "CUSTOM", "AGENT"
 
 
         :return: The tool_type of this TestToolResult.
@@ -117,7 +125,7 @@ class TestToolResult(object):
         :param tool_type: The tool_type of this TestToolResult.
         :type: str
         """
-        allowed_values = ["SQL", "PROMPT", "RAG", "MCP", "HTTP", "CUSTOM"]
+        allowed_values = ["SQL", "PROMPT", "RAG", "MCP", "HTTP", "CUSTOM", "AGENT"]
         if not value_allowed_none_or_none_sentinel(tool_type, allowed_values):
             raise ValueError(
                 f"Invalid value for `tool_type`, must be None or one of {allowed_values}"

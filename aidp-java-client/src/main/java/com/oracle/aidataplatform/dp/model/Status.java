@@ -10,6 +10,8 @@ package com.oracle.aidataplatform.dp.model;
 public enum Status implements com.oracle.bmc.http.internal.BmcEnum {
     Succeeded("SUCCEEDED"),
     Failed("FAILED"),
+    Accepted("ACCEPTED"),
+    Cancelled("CANCELLED"),
     
 
     /**

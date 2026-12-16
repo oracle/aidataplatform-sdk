@@ -26,12 +26,20 @@ class OntologyProjectStatus(object):
     STATUS_VALIDATING = "VALIDATING"
 
     #: A constant which can be used with the status property of a OntologyProjectStatus.
+    #: This constant has a value of "VALIDATED"
+    STATUS_VALIDATED = "VALIDATED"
+
+    #: A constant which can be used with the status property of a OntologyProjectStatus.
     #: This constant has a value of "VALIDATION_FAILED"
     STATUS_VALIDATION_FAILED = "VALIDATION_FAILED"
 
     #: A constant which can be used with the status property of a OntologyProjectStatus.
     #: This constant has a value of "PUBLISHING"
     STATUS_PUBLISHING = "PUBLISHING"
+
+    #: A constant which can be used with the status property of a OntologyProjectStatus.
+    #: This constant has a value of "INDEXING"
+    STATUS_INDEXING = "INDEXING"
 
     #: A constant which can be used with the status property of a OntologyProjectStatus.
     #: This constant has a value of "PUBLISHED"
@@ -70,6 +78,18 @@ class OntologyProjectStatus(object):
     STATUS_DISCOVERING = "DISCOVERING"
 
     #: A constant which can be used with the status property of a OntologyProjectStatus.
+    #: This constant has a value of "ENRICHING"
+    STATUS_ENRICHING = "ENRICHING"
+
+    #: A constant which can be used with the status property of a OntologyProjectStatus.
+    #: This constant has a value of "ENRICHED"
+    STATUS_ENRICHED = "ENRICHED"
+
+    #: A constant which can be used with the status property of a OntologyProjectStatus.
+    #: This constant has a value of "ENRICH_FAILED"
+    STATUS_ENRICH_FAILED = "ENRICH_FAILED"
+
+    #: A constant which can be used with the status property of a OntologyProjectStatus.
     #: This constant has a value of "ARCHIVED"
     STATUS_ARCHIVED = "ARCHIVED"
 
@@ -94,6 +114,10 @@ class OntologyProjectStatus(object):
             The value to assign to the publish_version property of this OntologyProjectStatus.
         :type publish_version: int
 
+        :param ontology_version:
+            The value to assign to the ontology_version property of this OntologyProjectStatus.
+        :type ontology_version: int
+
         :param published_ontology_name:
             The value to assign to the published_ontology_name property of this OntologyProjectStatus.
         :type published_ontology_name: str
@@ -112,7 +136,7 @@ class OntologyProjectStatus(object):
 
         :param status:
             The value to assign to the status property of this OntologyProjectStatus.
-            Allowed values for this property are: "CREATED", "UPDATED", "VALIDATING", "VALIDATION_FAILED", "PUBLISHING", "PUBLISHED", "PUBLISH_FAILED", "UNPUBLISHING", "UNPUBLISHED", "UNPUBLISH_FAILED", "IMPORTING", "IMPORTED", "IMPORT_FAILED", "DISCOVERING", "ARCHIVED"
+            Allowed values for this property are: "CREATED", "UPDATED", "VALIDATING", "VALIDATED", "VALIDATION_FAILED", "PUBLISHING", "INDEXING", "PUBLISHED", "PUBLISH_FAILED", "UNPUBLISHING", "UNPUBLISHED", "UNPUBLISH_FAILED", "IMPORTING", "IMPORTED", "IMPORT_FAILED", "DISCOVERING", "ENRICHING", "ENRICHED", "ENRICH_FAILED", "ARCHIVED"
         :type status: str
 
         :param comment:
@@ -122,6 +146,10 @@ class OntologyProjectStatus(object):
         :param import_details:
             The value to assign to the import_details property of this OntologyProjectStatus.
         :type import_details: oci.aidataplatform_dp.models.OntologyProjectImportStatusDetails
+
+        :param index_details:
+            The value to assign to the index_details property of this OntologyProjectStatus.
+        :type index_details: oci.aidataplatform_dp.models.OntologyProjectIndexStatusDetails
 
         :param validation_report:
             The value to assign to the validation_report property of this OntologyProjectStatus.
@@ -157,6 +185,7 @@ class OntologyProjectStatus(object):
             'project_id': 'str',
             'project_version': 'int',
             'publish_version': 'int',
+            'ontology_version': 'int',
             'published_ontology_name': 'str',
             'deployment_target': 'str',
             'deployment_connection': 'str',
@@ -164,6 +193,7 @@ class OntologyProjectStatus(object):
             'status': 'str',
             'comment': 'str',
             'import_details': 'OntologyProjectImportStatusDetails',
+            'index_details': 'OntologyProjectIndexStatusDetails',
             'validation_report': 'str',
             'compiled_artifact_ref': 'str',
             'error_message': 'str',
@@ -177,6 +207,7 @@ class OntologyProjectStatus(object):
             'project_id': 'projectId',
             'project_version': 'projectVersion',
             'publish_version': 'publishVersion',
+            'ontology_version': 'ontologyVersion',
             'published_ontology_name': 'publishedOntologyName',
             'deployment_target': 'deploymentTarget',
             'deployment_connection': 'deploymentConnection',
@@ -184,6 +215,7 @@ class OntologyProjectStatus(object):
             'status': 'status',
             'comment': 'comment',
             'import_details': 'importDetails',
+            'index_details': 'indexDetails',
             'validation_report': 'validationReport',
             'compiled_artifact_ref': 'compiledArtifactRef',
             'error_message': 'errorMessage',
@@ -196,6 +228,7 @@ class OntologyProjectStatus(object):
         self._project_id = None
         self._project_version = None
         self._publish_version = None
+        self._ontology_version = None
         self._published_ontology_name = None
         self._deployment_target = None
         self._deployment_connection = None
@@ -203,6 +236,7 @@ class OntologyProjectStatus(object):
         self._status = None
         self._comment = None
         self._import_details = None
+        self._index_details = None
         self._validation_report = None
         self._compiled_artifact_ref = None
         self._error_message = None
@@ -298,6 +332,30 @@ class OntologyProjectStatus(object):
         :type: int
         """
         self._publish_version = publish_version
+
+    @property
+    def ontology_version(self):
+        """
+        Gets the ontology_version of this OntologyProjectStatus.
+        Version of the published ontology named by publishedOntologyName. Counts only successful deployments of that name within the project, starting at 1. Absent for unpublish and failed or in-progress publish attempts. Returned by the publish history listing. Independent of the deploy target's own graph version, which may restart after an unpublish.
+
+
+        :return: The ontology_version of this OntologyProjectStatus.
+        :rtype: int
+        """
+        return self._ontology_version
+
+    @ontology_version.setter
+    def ontology_version(self, ontology_version):
+        """
+        Sets the ontology_version of this OntologyProjectStatus.
+        Version of the published ontology named by publishedOntologyName. Counts only successful deployments of that name within the project, starting at 1. Absent for unpublish and failed or in-progress publish attempts. Returned by the publish history listing. Independent of the deploy target's own graph version, which may restart after an unpublish.
+
+
+        :param ontology_version: The ontology_version of this OntologyProjectStatus.
+        :type: int
+        """
+        self._ontology_version = ontology_version
 
     @property
     def published_ontology_name(self):
@@ -399,7 +457,7 @@ class OntologyProjectStatus(object):
     def status(self):
         """
         **[Required]** Gets the status of this OntologyProjectStatus.
-        Allowed values for this property are: "CREATED", "UPDATED", "VALIDATING", "VALIDATION_FAILED", "PUBLISHING", "PUBLISHED", "PUBLISH_FAILED", "UNPUBLISHING", "UNPUBLISHED", "UNPUBLISH_FAILED", "IMPORTING", "IMPORTED", "IMPORT_FAILED", "DISCOVERING", "ARCHIVED"
+        Allowed values for this property are: "CREATED", "UPDATED", "VALIDATING", "VALIDATED", "VALIDATION_FAILED", "PUBLISHING", "INDEXING", "PUBLISHED", "PUBLISH_FAILED", "UNPUBLISHING", "UNPUBLISHED", "UNPUBLISH_FAILED", "IMPORTING", "IMPORTED", "IMPORT_FAILED", "DISCOVERING", "ENRICHING", "ENRICHED", "ENRICH_FAILED", "ARCHIVED"
 
 
         :return: The status of this OntologyProjectStatus.
@@ -415,7 +473,7 @@ class OntologyProjectStatus(object):
         :param status: The status of this OntologyProjectStatus.
         :type: str
         """
-        allowed_values = ["CREATED", "UPDATED", "VALIDATING", "VALIDATION_FAILED", "PUBLISHING", "PUBLISHED", "PUBLISH_FAILED", "UNPUBLISHING", "UNPUBLISHED", "UNPUBLISH_FAILED", "IMPORTING", "IMPORTED", "IMPORT_FAILED", "DISCOVERING", "ARCHIVED"]
+        allowed_values = ["CREATED", "UPDATED", "VALIDATING", "VALIDATED", "VALIDATION_FAILED", "PUBLISHING", "INDEXING", "PUBLISHED", "PUBLISH_FAILED", "UNPUBLISHING", "UNPUBLISHED", "UNPUBLISH_FAILED", "IMPORTING", "IMPORTED", "IMPORT_FAILED", "DISCOVERING", "ENRICHING", "ENRICHED", "ENRICH_FAILED", "ARCHIVED"]
         if not value_allowed_none_or_none_sentinel(status, allowed_values):
             raise ValueError(
                 f"Invalid value for `status`, must be None or one of {allowed_values}"
@@ -463,10 +521,30 @@ class OntologyProjectStatus(object):
         self._import_details = import_details
 
     @property
+    def index_details(self):
+        """
+        Gets the index_details of this OntologyProjectStatus.
+
+        :return: The index_details of this OntologyProjectStatus.
+        :rtype: oci.aidataplatform_dp.models.OntologyProjectIndexStatusDetails
+        """
+        return self._index_details
+
+    @index_details.setter
+    def index_details(self, index_details):
+        """
+        Sets the index_details of this OntologyProjectStatus.
+
+        :param index_details: The index_details of this OntologyProjectStatus.
+        :type: oci.aidataplatform_dp.models.OntologyProjectIndexStatusDetails
+        """
+        self._index_details = index_details
+
+    @property
     def validation_report(self):
         """
         Gets the validation_report of this OntologyProjectStatus.
-        JSON validation report produced by a compiler worker.
+        JSON-encoded validation report produced by a compiler worker or asynchronous static validation. Legacy text reports are returned unchanged.
 
 
         :return: The validation_report of this OntologyProjectStatus.
@@ -478,7 +556,7 @@ class OntologyProjectStatus(object):
     def validation_report(self, validation_report):
         """
         Sets the validation_report of this OntologyProjectStatus.
-        JSON validation report produced by a compiler worker.
+        JSON-encoded validation report produced by a compiler worker or asynchronous static validation. Legacy text reports are returned unchanged.
 
 
         :param validation_report: The validation_report of this OntologyProjectStatus.

@@ -79,14 +79,14 @@ public Builder displayName(String displayName) {
     return this;
 }
             /**
-     * Sources selected for ontology discovery.
+     * Optional sources selected for ontology discovery. When omitted or empty for an existing project, discovery uses the project's saved sources. Explicit sources are required when creating a project from discovery.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("sources")
 private java.util.List<DiscoverySource> sources;
 
         /**
-         * Sources selected for ontology discovery.
+         * Optional sources selected for ontology discovery. When omitted or empty for an existing project, discovery uses the project's saved sources. Explicit sources are required when creating a project from discovery.
          * @param sources the value to set
          * @return this builder
          **/
@@ -194,14 +194,14 @@ return this;
 
 
         /**
-     * Sources selected for ontology discovery.
+     * Optional sources selected for ontology discovery. When omitted or empty for an existing project, discovery uses the project's saved sources. Explicit sources are required when creating a project from discovery.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("sources")
     private final java.util.List<DiscoverySource> sources;
 
         /**
-     * Sources selected for ontology discovery.
+     * Optional sources selected for ontology discovery. When omitted or empty for an existing project, discovery uses the project's saved sources. Explicit sources are required when creating a project from discovery.
      * @return the value
      **/
     

@@ -140,6 +140,32 @@ public Builder lifecycleStateDetails(String lifecycleStateDetails) {
     this.lifecycleStateDetails = lifecycleStateDetails;
     return this;
 }
+            /**
+     * Response-only mask identities for columns visible in this table response.
+* Present only for table administrators when authoritative management metadata
+* is available. Omitted means unknown or unavailable; an empty list means no masks.
+* This metadata never grants SELECT or bypasses runtime masking.
+* 
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("columnMaskSummaries")
+private java.util.List<ColumnMaskSummary> columnMaskSummaries;
+
+        /**
+         * Response-only mask identities for columns visible in this table response.
+* Present only for table administrators when authoritative management metadata
+* is available. Omitted means unknown or unavailable; an empty list means no masks.
+* This metadata never grants SELECT or bypasses runtime masking.
+* 
+         * @param columnMaskSummaries the value to set
+         * @return this builder
+         **/
+        
+
+public Builder columnMaskSummaries(java.util.List<ColumnMaskSummary> columnMaskSummaries) {
+    this.columnMaskSummaries = columnMaskSummaries;
+    return this;
+}
 
 
         public StandardTable build() {
@@ -160,7 +186,8 @@ public Builder lifecycleStateDetails(String lifecycleStateDetails) {
                 , this.createdBy
                 , this.updatedBy
                 , this.lifecycleState
-                , this.lifecycleStateDetails);            return model;
+                , this.lifecycleStateDetails
+                , this.columnMaskSummaries);            return model;
         }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
@@ -183,6 +210,7 @@ public Builder lifecycleStateDetails(String lifecycleStateDetails) {
     this.updatedBy(model.getUpdatedBy());
     this.lifecycleState(model.getLifecycleState());
     this.lifecycleStateDetails(model.getLifecycleStateDetails());
+    this.columnMaskSummaries(model.getColumnMaskSummaries());
 return this;
         }
     }
@@ -201,8 +229,34 @@ return this;
 
     
     @Deprecated
-    public StandardTable(String key, String displayName, String catalogKey, String schemaKey, String location, String description, TableType tableType, ManagedTableDefinition managedTableDefinition, ExternalTableDefinition externalTableDefinition, java.util.List<TableFieldDetails> tableFields, java.util.List<TableFieldDetails> partitionKeys, java.util.List<TableProperty> tableProperties, java.util.Date timeCreated, java.util.Date timeUpdated, String createdBy, String updatedBy, TableLifecycleState lifecycleState, String lifecycleStateDetails) {
+    public StandardTable(String key, String displayName, String catalogKey, String schemaKey, String location, String description, TableType tableType, ManagedTableDefinition managedTableDefinition, ExternalTableDefinition externalTableDefinition, java.util.List<TableFieldDetails> tableFields, java.util.List<TableFieldDetails> partitionKeys, java.util.List<TableProperty> tableProperties, java.util.Date timeCreated, java.util.Date timeUpdated, String createdBy, String updatedBy, TableLifecycleState lifecycleState, String lifecycleStateDetails, java.util.List<ColumnMaskSummary> columnMaskSummaries) {
     super(key, displayName, catalogKey, schemaKey, location, description, tableType, managedTableDefinition, externalTableDefinition, tableFields, partitionKeys, tableProperties, timeCreated, timeUpdated, createdBy, updatedBy, lifecycleState, lifecycleStateDetails);
+        this.columnMaskSummaries = columnMaskSummaries;
+    }
+
+
+        /**
+     * Response-only mask identities for columns visible in this table response.
+* Present only for table administrators when authoritative management metadata
+* is available. Omitted means unknown or unavailable; an empty list means no masks.
+* This metadata never grants SELECT or bypasses runtime masking.
+* 
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("columnMaskSummaries")
+    private final java.util.List<ColumnMaskSummary> columnMaskSummaries;
+
+        /**
+     * Response-only mask identities for columns visible in this table response.
+* Present only for table administrators when authoritative management metadata
+* is available. Omitted means unknown or unavailable; an empty list means no masks.
+* This metadata never grants SELECT or bypasses runtime masking.
+* 
+     * @return the value
+     **/
+    
+    public java.util.List<ColumnMaskSummary> getColumnMaskSummaries() {
+        return columnMaskSummaries;
     }
 
     @Override
@@ -219,6 +273,7 @@ return this;
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("StandardTable(");
         sb.append("super=").append(super.toString(includeByteArrayContents));
+        sb.append(", columnMaskSummaries=").append(String.valueOf(this.columnMaskSummaries));
         sb.append(")");
         return sb.toString();
     }
@@ -233,13 +288,15 @@ return this;
         }
 
         StandardTable other = (StandardTable) o;
-        return super.equals(other);
+        return java.util.Objects.equals(this.columnMaskSummaries, other.columnMaskSummaries) &&
+            super.equals(other);
     }
 
     @Override
     public int hashCode() {
         final int PRIME = 59;
         int result = super.hashCode();
+        result = (result * PRIME) + (this.columnMaskSummaries == null ? 43 : this.columnMaskSummaries.hashCode());
         return result;
     }
 

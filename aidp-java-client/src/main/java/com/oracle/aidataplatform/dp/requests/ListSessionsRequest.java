@@ -34,14 +34,14 @@ public class ListSessionsRequest extends com.oracle.bmc.requests.BmcRequest<java
         return workspaceKey;
     }
         /**
-     * Cluster ID attached to a session.
+     * Compute key attached to a session.
      */
     private String clusterId;
 
     
 
         /**
-     * Cluster ID attached to a session.
+     * Compute key attached to a session.
      */
     public String getClusterId() {
         return clusterId;
@@ -267,12 +267,12 @@ public class ListSessionsRequest extends com.oracle.bmc.requests.BmcRequest<java
         }
 
             /**
-     * Cluster ID attached to a session.
+     * Compute key attached to a session.
      */
         private String clusterId = null;
 
         /**
-         * Cluster ID attached to a session.
+         * Compute key attached to a session.
          * @param clusterId the value to set
          * @return this builder instance
          */

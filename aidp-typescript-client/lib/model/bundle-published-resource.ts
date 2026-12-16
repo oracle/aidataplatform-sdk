@@ -20,6 +20,10 @@ export interface BundlePublishedResource {
     * Resource name
     */
     'name': string;
+    /**
+    * Compute identities, names and types captured for this resource when the latest publish attempt succeeds. Not populated for unsuccessful attempts; an earlier successful publish is not substituted. Names reflect the captured snapshot, not subsequent compute renames.
+    */
+    'computes'?: Array<model.BundleComputeReference>;
 
 }
 
@@ -39,12 +43,18 @@ export namespace BundlePublishedResource {
 
 
 
+
     export function getJsonObj(obj: BundlePublishedResource): object {
         const jsonObj = {...obj, ...{
             
 
 
 
+                'computes': obj.computes ?
+                
+                obj.computes.map((item)=>{return model.BundleComputeReference.getJsonObj(item)})
+                
+                 : undefined,
         }};
 
         
@@ -58,6 +68,11 @@ export namespace BundlePublishedResource {
 
 
 
+                    'computes': obj.computes ?
+                
+                obj.computes.map((item)=>{return model.BundleComputeReference.getDeserializedJsonObj(item)})
+                
+                 : undefined,
          }};
 
         

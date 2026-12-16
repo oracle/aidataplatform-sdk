@@ -9,7 +9,7 @@ import common = require("oci-common");
 */
 export interface SyncBundleDetails {
     /**
-    * Target folder for the new bundle.
+    * Complete bundle root path in the workspace, such as /Workspace/team/demo.
     */
     'path': string;
 

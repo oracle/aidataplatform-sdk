@@ -4,6 +4,10 @@ import * as model from '../model';
 import common = require("oci-common");
 
 
+/**
+* Updates project metadata. sourceType cannot be changed after creation.
+* 
+*/
 export interface UpdateOntologyProjectDetails {
     'key'?: string;
     'displayName'?: string;
@@ -26,7 +30,15 @@ export interface UpdateOntologyProjectDetails {
     */
     'gitRepositoryKey'?: string;
     /**
-    * Git branch name for git-backed ontology projects.
+    * Git branch name for git-backed ontology projects. Changing it through project update
+* checks out the requested branch asynchronously in the project's working copy, which must
+* be clean and must back no other ontology project (409 otherwise). Poll project GET while
+* UPDATING. On success the project is ACTIVE on the new branch. If a step fails after the
+* checkout, OMS checks the recorded branch out again and the project returns to its prior
+* state on the old branch; if that restore cannot be verified the project is FAILED. An
+* update of a FAILED project that names the branch its working copy is on recovers it
+* after verification, without a checkout.
+* 
     */
     'gitBranchName'?: string;
     /**
@@ -34,6 +46,9 @@ export interface UpdateOntologyProjectDetails {
     */
     'gitFolderPath'?: string;
     'targetConnection'?: model.OntologyPublishTargetConnectionReference;
+    /**
+    * CREATING and UPDATING are set only by OMS; an update carrying them is rejected.
+    */
     'lifecycleState'?: string;
 
 }

@@ -10,7 +10,7 @@ from oci.decorators import init_model_state_from_kwargs
 @init_model_state_from_kwargs
 class UpdateOntologyProjectDetails(object):
     """
-    UpdateOntologyProjectDetails model.
+    Updates project metadata. sourceType cannot be changed after creation.
     """
 
     #: A constant which can be used with the source_type property of a UpdateOntologyProjectDetails.
@@ -304,7 +304,14 @@ class UpdateOntologyProjectDetails(object):
     def git_branch_name(self):
         """
         Gets the git_branch_name of this UpdateOntologyProjectDetails.
-        Git branch name for git-backed ontology projects.
+        Git branch name for git-backed ontology projects. Changing it through project update
+        checks out the requested branch asynchronously in the project's working copy, which must
+        be clean and must back no other ontology project (409 otherwise). Poll project GET while
+        UPDATING. On success the project is ACTIVE on the new branch. If a step fails after the
+        checkout, OMS checks the recorded branch out again and the project returns to its prior
+        state on the old branch; if that restore cannot be verified the project is FAILED. An
+        update of a FAILED project that names the branch its working copy is on recovers it
+        after verification, without a checkout.
 
 
         :return: The git_branch_name of this UpdateOntologyProjectDetails.
@@ -316,7 +323,14 @@ class UpdateOntologyProjectDetails(object):
     def git_branch_name(self, git_branch_name):
         """
         Sets the git_branch_name of this UpdateOntologyProjectDetails.
-        Git branch name for git-backed ontology projects.
+        Git branch name for git-backed ontology projects. Changing it through project update
+        checks out the requested branch asynchronously in the project's working copy, which must
+        be clean and must back no other ontology project (409 otherwise). Poll project GET while
+        UPDATING. On success the project is ACTIVE on the new branch. If a step fails after the
+        checkout, OMS checks the recorded branch out again and the project returns to its prior
+        state on the old branch; if that restore cannot be verified the project is FAILED. An
+        update of a FAILED project that names the branch its working copy is on recovers it
+        after verification, without a checkout.
 
 
         :param git_branch_name: The git_branch_name of this UpdateOntologyProjectDetails.
@@ -372,6 +386,8 @@ class UpdateOntologyProjectDetails(object):
     def lifecycle_state(self):
         """
         Gets the lifecycle_state of this UpdateOntologyProjectDetails.
+        CREATING and UPDATING are set only by OMS; an update carrying them is rejected.
+
 
         :return: The lifecycle_state of this UpdateOntologyProjectDetails.
         :rtype: str
@@ -382,6 +398,8 @@ class UpdateOntologyProjectDetails(object):
     def lifecycle_state(self, lifecycle_state):
         """
         Sets the lifecycle_state of this UpdateOntologyProjectDetails.
+        CREATING and UPDATING are set only by OMS; an update carrying them is rejected.
+
 
         :param lifecycle_state: The lifecycle_state of this UpdateOntologyProjectDetails.
         :type: str

@@ -207,14 +207,14 @@ public Builder workspaceName(String workspaceName) {
     return this;
 }
             /**
-     * Compute key of the deployment.
+     * AI Compute key for model serving in the deployment workspace.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("computeKey")
 private String computeKey;
 
         /**
-         * Compute key of the deployment.
+         * AI Compute key for model serving in the deployment workspace.
          * @param computeKey the value to set
          * @return this builder
          **/
@@ -724,14 +724,14 @@ return this;
 
 
         /**
-     * Compute key of the deployment.
+     * AI Compute key for model serving in the deployment workspace.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("computeKey")
     private final String computeKey;
 
         /**
-     * Compute key of the deployment.
+     * AI Compute key for model serving in the deployment workspace.
      * @return the value
      **/
     

@@ -1,12 +1,12 @@
 {
   "name": "aidp-cli",
-  "version": "5.1.1",
+  "version": "5.2.0",
   "lockfileVersion": 3,
   "requires": true,
   "packages": {
     "": {
       "name": "aidp-cli",
-      "version": "5.1.1",
+      "version": "5.2.0",
       "license": "UPL-1.0",
       "dependencies": {
         "aidp-typescript-client": "file:../../aidp-typescript-client",
@@ -22,7 +22,7 @@
       }
     },
     "../../aidp-typescript-client": {
-      "version": "5.1.1",
+      "version": "5.2.0",
       "license": "UPL-1.0",
       "dependencies": {
         "oci-common": "2.126.3"

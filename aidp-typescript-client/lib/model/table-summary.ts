@@ -71,30 +71,36 @@ export namespace TableSummary {
         
         if (obj && "entityType" in obj && obj.entityType) {
             switch (obj.entityType) {
+                case "DATABRICKS_UNITY_CATALOG":
+                    return model.DatabricksUnityCatalogTableSummary.getJsonObj(<model.DatabricksUnityCatalogTableSummary>(<object>jsonObj), true);
+                case "EXADATA":
+                    return model.ExadataTableSummary.getJsonObj(<model.ExadataTableSummary>(<object>jsonObj), true);
+                case "POSTGRESQL":
+                    return model.PostgresqlTableSummary.getJsonObj(<model.PostgresqlTableSummary>(<object>jsonObj), true);
+                case "DB2":
+                    return model.Db2TableSummary.getJsonObj(<model.Db2TableSummary>(<object>jsonObj), true);
+                case "AZURE_SQLSERVER":
+                    return model.SqlServerOnAzureTableSummary.getJsonObj(<model.SqlServerOnAzureTableSummary>(<object>jsonObj), true);
+                case "SQLSERVER":
+                    return model.SqlServerTableSummary.getJsonObj(<model.SqlServerTableSummary>(<object>jsonObj), true);
+                case "ORACLE_ANALYTICS":
+                    return model.OacTableSummary.getJsonObj(<model.OacTableSummary>(<object>jsonObj), true);
+                case "ADW":
+                    return model.AdwTableSummary.getJsonObj(<model.AdwTableSummary>(<object>jsonObj), true);
+                case "GOOGLE_BIGQUERY":
+                    return model.GoogleBigqueryTableSummary.getJsonObj(<model.GoogleBigqueryTableSummary>(<object>jsonObj), true);
                 case "STANDARD":
                     return model.StandardTableSummary.getJsonObj(<model.StandardTableSummary>(<object>jsonObj), true);
                 case "ALH":
                     return model.AlhTableSummary.getJsonObj(<model.AlhTableSummary>(<object>jsonObj), true);
                 case "MYSQL":
                     return model.MysqlTableSummary.getJsonObj(<model.MysqlTableSummary>(<object>jsonObj), true);
-                case "EXADATA":
-                    return model.ExadataTableSummary.getJsonObj(<model.ExadataTableSummary>(<object>jsonObj), true);
-                case "DB2":
-                    return model.Db2TableSummary.getJsonObj(<model.Db2TableSummary>(<object>jsonObj), true);
-                case "AZURE_SQLSERVER":
-                    return model.SqlServerOnAzureTableSummary.getJsonObj(<model.SqlServerOnAzureTableSummary>(<object>jsonObj), true);
-                case "ORACLE_ANALYTICS":
-                    return model.OacTableSummary.getJsonObj(<model.OacTableSummary>(<object>jsonObj), true);
-                case "ADW":
-                    return model.AdwTableSummary.getJsonObj(<model.AdwTableSummary>(<object>jsonObj), true);
                 case "ORACLE":
                     return model.OracleTableSummary.getJsonObj(<model.OracleTableSummary>(<object>jsonObj), true);
                 case "ATP":
                     return model.AtpTableSummary.getJsonObj(<model.AtpTableSummary>(<object>jsonObj), true);
                 case "SNOWFLAKE":
                     return model.SnowflakeTableSummary.getJsonObj(<model.SnowflakeTableSummary>(<object>jsonObj), true);
-                case "GOOGLE_BIGQUERY":
-                    return model.GoogleBigqueryTableSummary.getJsonObj(<model.GoogleBigqueryTableSummary>(<object>jsonObj), true);
                 default:
                     if (common.LOG.logger) common.LOG.logger.info(`Unknown value for: ${obj.entityType}`)
 
@@ -120,30 +126,36 @@ export namespace TableSummary {
         
         if (obj && "entityType" in obj && obj.entityType) {
             switch (obj.entityType) {
+                case "DATABRICKS_UNITY_CATALOG":
+                    return model.DatabricksUnityCatalogTableSummary.getDeserializedJsonObj(<model.DatabricksUnityCatalogTableSummary>(<object>jsonObj), true);
+                case "EXADATA":
+                    return model.ExadataTableSummary.getDeserializedJsonObj(<model.ExadataTableSummary>(<object>jsonObj), true);
+                case "POSTGRESQL":
+                    return model.PostgresqlTableSummary.getDeserializedJsonObj(<model.PostgresqlTableSummary>(<object>jsonObj), true);
+                case "DB2":
+                    return model.Db2TableSummary.getDeserializedJsonObj(<model.Db2TableSummary>(<object>jsonObj), true);
+                case "AZURE_SQLSERVER":
+                    return model.SqlServerOnAzureTableSummary.getDeserializedJsonObj(<model.SqlServerOnAzureTableSummary>(<object>jsonObj), true);
+                case "SQLSERVER":
+                    return model.SqlServerTableSummary.getDeserializedJsonObj(<model.SqlServerTableSummary>(<object>jsonObj), true);
+                case "ORACLE_ANALYTICS":
+                    return model.OacTableSummary.getDeserializedJsonObj(<model.OacTableSummary>(<object>jsonObj), true);
+                case "ADW":
+                    return model.AdwTableSummary.getDeserializedJsonObj(<model.AdwTableSummary>(<object>jsonObj), true);
+                case "GOOGLE_BIGQUERY":
+                    return model.GoogleBigqueryTableSummary.getDeserializedJsonObj(<model.GoogleBigqueryTableSummary>(<object>jsonObj), true);
                 case "STANDARD":
                     return model.StandardTableSummary.getDeserializedJsonObj(<model.StandardTableSummary>(<object>jsonObj), true);
                 case "ALH":
                     return model.AlhTableSummary.getDeserializedJsonObj(<model.AlhTableSummary>(<object>jsonObj), true);
                 case "MYSQL":
                     return model.MysqlTableSummary.getDeserializedJsonObj(<model.MysqlTableSummary>(<object>jsonObj), true);
-                case "EXADATA":
-                    return model.ExadataTableSummary.getDeserializedJsonObj(<model.ExadataTableSummary>(<object>jsonObj), true);
-                case "DB2":
-                    return model.Db2TableSummary.getDeserializedJsonObj(<model.Db2TableSummary>(<object>jsonObj), true);
-                case "AZURE_SQLSERVER":
-                    return model.SqlServerOnAzureTableSummary.getDeserializedJsonObj(<model.SqlServerOnAzureTableSummary>(<object>jsonObj), true);
-                case "ORACLE_ANALYTICS":
-                    return model.OacTableSummary.getDeserializedJsonObj(<model.OacTableSummary>(<object>jsonObj), true);
-                case "ADW":
-                    return model.AdwTableSummary.getDeserializedJsonObj(<model.AdwTableSummary>(<object>jsonObj), true);
                 case "ORACLE":
                     return model.OracleTableSummary.getDeserializedJsonObj(<model.OracleTableSummary>(<object>jsonObj), true);
                 case "ATP":
                     return model.AtpTableSummary.getDeserializedJsonObj(<model.AtpTableSummary>(<object>jsonObj), true);
                 case "SNOWFLAKE":
                     return model.SnowflakeTableSummary.getDeserializedJsonObj(<model.SnowflakeTableSummary>(<object>jsonObj), true);
-                case "GOOGLE_BIGQUERY":
-                    return model.GoogleBigqueryTableSummary.getDeserializedJsonObj(<model.GoogleBigqueryTableSummary>(<object>jsonObj), true);
                 default:
                     if (common.LOG.logger) common.LOG.logger.info(`Unknown value for: ${obj.entityType}`)
         }

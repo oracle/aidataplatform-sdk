@@ -50,6 +50,10 @@ class UpdateJobDetails(object):
             The value to assign to the queue property of this UpdateJobDetails.
         :type queue: oci.aidataplatform_dp.models.Queue
 
+        :param is_job_run_queuing_enabled:
+            The value to assign to the is_job_run_queuing_enabled property of this UpdateJobDetails.
+        :type is_job_run_queuing_enabled: bool
+
         :param job_clusters:
             The value to assign to the job_clusters property of this UpdateJobDetails.
         :type job_clusters: list[oci.aidataplatform_dp.models.JobCluster]
@@ -80,6 +84,7 @@ class UpdateJobDetails(object):
             'max_concurrent_runs': 'int',
             'git_config': 'GitConfig',
             'queue': 'Queue',
+            'is_job_run_queuing_enabled': 'bool',
             'job_clusters': 'list[JobCluster]',
             'path': 'str',
             'tasks': 'list[Task]',
@@ -95,6 +100,7 @@ class UpdateJobDetails(object):
             'max_concurrent_runs': 'maxConcurrentRuns',
             'git_config': 'gitConfig',
             'queue': 'queue',
+            'is_job_run_queuing_enabled': 'isJobRunQueuingEnabled',
             'job_clusters': 'jobClusters',
             'path': 'path',
             'tasks': 'tasks',
@@ -109,6 +115,7 @@ class UpdateJobDetails(object):
         self._max_concurrent_runs = None
         self._git_config = None
         self._queue = None
+        self._is_job_run_queuing_enabled = None
         self._job_clusters = None
         self._path = None
         self._tasks = None
@@ -231,7 +238,10 @@ class UpdateJobDetails(object):
     def max_concurrent_runs(self):
         """
         Gets the max_concurrent_runs of this UpdateJobDetails.
-        Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000.
+        Indicates the number of executions for the same job that can be run concurrently.
+        If omitted or null, the existing value is retained. If no existing value is available, 1 is used.
+        An explicitly supplied value replaces the existing value. The maximum value cannot exceed 1000.
+        A value of 0 causes new job runs to be SKIPPED.
 
 
         :return: The max_concurrent_runs of this UpdateJobDetails.
@@ -243,7 +253,10 @@ class UpdateJobDetails(object):
     def max_concurrent_runs(self, max_concurrent_runs):
         """
         Sets the max_concurrent_runs of this UpdateJobDetails.
-        Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000.
+        Indicates the number of executions for the same job that can be run concurrently.
+        If omitted or null, the existing value is retained. If no existing value is available, 1 is used.
+        An explicitly supplied value replaces the existing value. The maximum value cannot exceed 1000.
+        A value of 0 causes new job runs to be SKIPPED.
 
 
         :param max_concurrent_runs: The max_concurrent_runs of this UpdateJobDetails.
@@ -290,6 +303,36 @@ class UpdateJobDetails(object):
         :type: oci.aidataplatform_dp.models.Queue
         """
         self._queue = queue
+
+    @property
+    def is_job_run_queuing_enabled(self):
+        """
+        Gets the is_job_run_queuing_enabled of this UpdateJobDetails.
+        Whether job runs can wait for an available job concurrency slot.
+        If omitted or null, the existing setting is retained; if no setting exists, false is used.
+        Disabling queueing does not change already queued runs, which retain priority over new runs.
+        Independent of task queueing on compute throttling configured by queue.isEnabled.
+
+
+        :return: The is_job_run_queuing_enabled of this UpdateJobDetails.
+        :rtype: bool
+        """
+        return self._is_job_run_queuing_enabled
+
+    @is_job_run_queuing_enabled.setter
+    def is_job_run_queuing_enabled(self, is_job_run_queuing_enabled):
+        """
+        Sets the is_job_run_queuing_enabled of this UpdateJobDetails.
+        Whether job runs can wait for an available job concurrency slot.
+        If omitted or null, the existing setting is retained; if no setting exists, false is used.
+        Disabling queueing does not change already queued runs, which retain priority over new runs.
+        Independent of task queueing on compute throttling configured by queue.isEnabled.
+
+
+        :param is_job_run_queuing_enabled: The is_job_run_queuing_enabled of this UpdateJobDetails.
+        :type: bool
+        """
+        self._is_job_run_queuing_enabled = is_job_run_queuing_enabled
 
     @property
     def job_clusters(self):

@@ -30,20 +30,27 @@ class OntologyProjectFileContent(object):
             The value to assign to the content_type property of this OntologyProjectFileContent.
         :type content_type: str
 
+        :param etag:
+            The value to assign to the etag property of this OntologyProjectFileContent.
+        :type etag: str
+
         """
         self.swagger_types = {
             'path': 'str',
             'content': 'str',
-            'content_type': 'str'
+            'content_type': 'str',
+            'etag': 'str'
         }
         self.attribute_map = {
             'path': 'path',
             'content': 'content',
-            'content_type': 'contentType'
+            'content_type': 'contentType',
+            'etag': 'etag'
         }
         self._path = None
         self._content = None
         self._content_type = None
+        self._etag = None
 
     @property
     def path(self):
@@ -104,6 +111,30 @@ class OntologyProjectFileContent(object):
         :type: str
         """
         self._content_type = content_type
+
+    @property
+    def etag(self):
+        """
+        Gets the etag of this OntologyProjectFileContent.
+        Entity tag to send back in If-Match on a conditional write.
+
+
+        :return: The etag of this OntologyProjectFileContent.
+        :rtype: str
+        """
+        return self._etag
+
+    @etag.setter
+    def etag(self, etag):
+        """
+        Sets the etag of this OntologyProjectFileContent.
+        Entity tag to send back in If-Match on a conditional write.
+
+
+        :param etag: The etag of this OntologyProjectFileContent.
+        :type: str
+        """
+        self._etag = etag
 
     def __repr__(self):
         return formatted_flat_dict(self)

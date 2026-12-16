@@ -25,6 +25,10 @@ class CredentialV2(object):
     #: This constant has a value of "SERVICE_ACCOUNT"
     TYPE_SERVICE_ACCOUNT = "SERVICE_ACCOUNT"
 
+    #: A constant which can be used with the type property of a CredentialV2.
+    #: This constant has a value of "OAUTH"
+    TYPE_OAUTH = "OAUTH"
+
     #: A constant which can be used with the lifecycle_state property of a CredentialV2.
     #: This constant has a value of "ACTIVE"
     LIFECYCLE_STATE_ACTIVE = "ACTIVE"
@@ -56,7 +60,7 @@ class CredentialV2(object):
 
         :param type:
             The value to assign to the type property of this CredentialV2.
-            Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"
+            Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"
         :type type: str
 
         :param credential_details:
@@ -185,7 +189,7 @@ class CredentialV2(object):
         Gets the type of this CredentialV2.
         The type of credential stored. Allowed values are defined in CredentialType.
 
-        Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"
+        Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"
 
 
         :return: The type of this CredentialV2.
@@ -203,7 +207,7 @@ class CredentialV2(object):
         :param type: The type of this CredentialV2.
         :type: str
         """
-        allowed_values = ["SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"]
+        allowed_values = ["SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"]
         if not value_allowed_none_or_none_sentinel(type, allowed_values):
             raise ValueError(
                 f"Invalid value for `type`, must be None or one of {allowed_values}"

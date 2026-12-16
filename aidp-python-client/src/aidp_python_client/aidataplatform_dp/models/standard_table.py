@@ -21,7 +21,7 @@ class StandardTable(Table):
 
         :param entity_type:
             The value to assign to the entity_type property of this StandardTable.
-            Allowed values for this property are: "ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "ORACLE_ANALYTICS"
+            Allowed values for this property are: "ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DATABRICKS_UNITY_CATALOG", "ORACLE_ANALYTICS"
         :type entity_type: str
 
         :param key:
@@ -98,6 +98,10 @@ class StandardTable(Table):
             The value to assign to the lifecycle_state_details property of this StandardTable.
         :type lifecycle_state_details: str
 
+        :param column_mask_summaries:
+            The value to assign to the column_mask_summaries property of this StandardTable.
+        :type column_mask_summaries: list[oci.aidataplatform_dp.models.ColumnMaskSummary]
+
         """
         self.swagger_types = {
             'entity_type': 'str',
@@ -118,7 +122,8 @@ class StandardTable(Table):
             'created_by': 'str',
             'updated_by': 'str',
             'lifecycle_state': 'str',
-            'lifecycle_state_details': 'str'
+            'lifecycle_state_details': 'str',
+            'column_mask_summaries': 'list[ColumnMaskSummary]'
         }
         self.attribute_map = {
             'entity_type': 'entityType',
@@ -139,7 +144,8 @@ class StandardTable(Table):
             'created_by': 'createdBy',
             'updated_by': 'updatedBy',
             'lifecycle_state': 'lifecycleState',
-            'lifecycle_state_details': 'lifecycleStateDetails'
+            'lifecycle_state_details': 'lifecycleStateDetails',
+            'column_mask_summaries': 'columnMaskSummaries'
         }
         self._entity_type = None
         self._key = None
@@ -160,7 +166,38 @@ class StandardTable(Table):
         self._updated_by = None
         self._lifecycle_state = None
         self._lifecycle_state_details = None
+        self._column_mask_summaries = None
         self._entity_type = 'STANDARD'
+
+    @property
+    def column_mask_summaries(self):
+        """
+        Gets the column_mask_summaries of this StandardTable.
+        Response-only mask identities for columns visible in this table response.
+        Present only for table administrators when authoritative management metadata
+        is available. Omitted means unknown or unavailable; an empty list means no masks.
+        This metadata never grants SELECT or bypasses runtime masking.
+
+
+        :return: The column_mask_summaries of this StandardTable.
+        :rtype: list[oci.aidataplatform_dp.models.ColumnMaskSummary]
+        """
+        return self._column_mask_summaries
+
+    @column_mask_summaries.setter
+    def column_mask_summaries(self, column_mask_summaries):
+        """
+        Sets the column_mask_summaries of this StandardTable.
+        Response-only mask identities for columns visible in this table response.
+        Present only for table administrators when authoritative management metadata
+        is available. Omitted means unknown or unavailable; an empty list means no masks.
+        This metadata never grants SELECT or bypasses runtime masking.
+
+
+        :param column_mask_summaries: The column_mask_summaries of this StandardTable.
+        :type: list[oci.aidataplatform_dp.models.ColumnMaskSummary]
+        """
+        self._column_mask_summaries = column_mask_summaries
 
     def __repr__(self):
         return formatted_flat_dict(self)

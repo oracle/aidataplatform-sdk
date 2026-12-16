@@ -12,8 +12,8 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class CreateCatalogDetails  {
     @Deprecated
-    @java.beans.ConstructorProperties({"displayName", "description", "catalogType", "sourceType", "properties", "connectionDetails"})
-    public CreateCatalogDetails(String displayName, String description, CatalogType catalogType, ExternalCatalogSourceType sourceType, java.util.Map<String, String> properties, CreateConnectionDetails connectionDetails) {
+    @java.beans.ConstructorProperties({"displayName", "description", "catalogType", "sourceType", "properties", "connectionDetails", "isTestConnectionEnabled"})
+    public CreateCatalogDetails(String displayName, String description, CatalogType catalogType, ExternalCatalogSourceType sourceType, java.util.Map<String, String> properties, CreateConnectionDetails connectionDetails, Boolean isTestConnectionEnabled) {
         super();
         this.displayName = displayName;
         this.description = description;
@@ -21,6 +21,7 @@ public final class CreateCatalogDetails  {
         this.sourceType = sourceType;
         this.properties = properties;
         this.connectionDetails = connectionDetails;
+        this.isTestConnectionEnabled = isTestConnectionEnabled;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
@@ -125,6 +126,24 @@ public Builder connectionDetails(CreateConnectionDetails connectionDetails) {
     this.connectionDetails = connectionDetails;
     return this;
 }
+            /**
+     * Whether to test the connection before creating an EXTERNAL catalog. When true, requires active default compute when the request is accepted and when the test runs. Accepted requests return HTTP 202; connection validation and creation use the same async operation. Poll that operation for completion and connection-test failures. A failed connection test prevents catalog creation and harvesting. Omitted or false preserves the existing creation behavior. Ignored for INTERNAL catalogs.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("isTestConnectionEnabled")
+private Boolean isTestConnectionEnabled;
+
+        /**
+         * Whether to test the connection before creating an EXTERNAL catalog. When true, requires active default compute when the request is accepted and when the test runs. Accepted requests return HTTP 202; connection validation and creation use the same async operation. Poll that operation for completion and connection-test failures. A failed connection test prevents catalog creation and harvesting. Omitted or false preserves the existing creation behavior. Ignored for INTERNAL catalogs.
+         * @param isTestConnectionEnabled the value to set
+         * @return this builder
+         **/
+        
+
+public Builder isTestConnectionEnabled(Boolean isTestConnectionEnabled) {
+    this.isTestConnectionEnabled = isTestConnectionEnabled;
+    return this;
+}
 
 
         public CreateCatalogDetails build() {
@@ -133,7 +152,8 @@ public Builder connectionDetails(CreateConnectionDetails connectionDetails) {
                 , this.catalogType
                 , this.sourceType
                 , this.properties
-                , this.connectionDetails);            return model;
+                , this.connectionDetails
+                , this.isTestConnectionEnabled);            return model;
         }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
@@ -144,6 +164,7 @@ public Builder connectionDetails(CreateConnectionDetails connectionDetails) {
     this.sourceType(model.getSourceType());
     this.properties(model.getProperties());
     this.connectionDetails(model.getConnectionDetails());
+    this.isTestConnectionEnabled(model.getIsTestConnectionEnabled());
 return this;
         }
     }
@@ -257,6 +278,23 @@ return this;
         return connectionDetails;
     }
 
+
+        /**
+     * Whether to test the connection before creating an EXTERNAL catalog. When true, requires active default compute when the request is accepted and when the test runs. Accepted requests return HTTP 202; connection validation and creation use the same async operation. Poll that operation for completion and connection-test failures. A failed connection test prevents catalog creation and harvesting. Omitted or false preserves the existing creation behavior. Ignored for INTERNAL catalogs.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("isTestConnectionEnabled")
+    private final Boolean isTestConnectionEnabled;
+
+        /**
+     * Whether to test the connection before creating an EXTERNAL catalog. When true, requires active default compute when the request is accepted and when the test runs. Accepted requests return HTTP 202; connection validation and creation use the same async operation. Poll that operation for completion and connection-test failures. A failed connection test prevents catalog creation and harvesting. Omitted or false preserves the existing creation behavior. Ignored for INTERNAL catalogs.
+     * @return the value
+     **/
+    
+    public Boolean getIsTestConnectionEnabled() {
+        return isTestConnectionEnabled;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -276,6 +314,7 @@ return this;
         sb.append(", sourceType=").append(String.valueOf(this.sourceType));
         sb.append(", properties=").append(String.valueOf(this.properties));
         sb.append(", connectionDetails=").append(String.valueOf(this.connectionDetails));
+        sb.append(", isTestConnectionEnabled=").append(String.valueOf(this.isTestConnectionEnabled));
         sb.append(")");
         return sb.toString();
     }
@@ -295,7 +334,8 @@ return this;
             java.util.Objects.equals(this.catalogType, other.catalogType) &&
             java.util.Objects.equals(this.sourceType, other.sourceType) &&
             java.util.Objects.equals(this.properties, other.properties) &&
-            java.util.Objects.equals(this.connectionDetails, other.connectionDetails);
+            java.util.Objects.equals(this.connectionDetails, other.connectionDetails) &&
+            java.util.Objects.equals(this.isTestConnectionEnabled, other.isTestConnectionEnabled);
     }
 
     @Override
@@ -308,6 +348,7 @@ return this;
         result = (result * PRIME) + (this.sourceType == null ? 43 : this.sourceType.hashCode());
         result = (result * PRIME) + (this.properties == null ? 43 : this.properties.hashCode());
         result = (result * PRIME) + (this.connectionDetails == null ? 43 : this.connectionDetails.hashCode());
+        result = (result * PRIME) + (this.isTestConnectionEnabled == null ? 43 : this.isTestConnectionEnabled.hashCode());
         return result;
     }
 

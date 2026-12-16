@@ -50,12 +50,24 @@ class TableSummary(object):
     ENTITY_TYPE_AZURE_SQLSERVER = "AZURE_SQLSERVER"
 
     #: A constant which can be used with the entity_type property of a TableSummary.
+    #: This constant has a value of "SQLSERVER"
+    ENTITY_TYPE_SQLSERVER = "SQLSERVER"
+
+    #: A constant which can be used with the entity_type property of a TableSummary.
+    #: This constant has a value of "POSTGRESQL"
+    ENTITY_TYPE_POSTGRESQL = "POSTGRESQL"
+
+    #: A constant which can be used with the entity_type property of a TableSummary.
     #: This constant has a value of "SNOWFLAKE"
     ENTITY_TYPE_SNOWFLAKE = "SNOWFLAKE"
 
     #: A constant which can be used with the entity_type property of a TableSummary.
     #: This constant has a value of "GOOGLE_BIGQUERY"
     ENTITY_TYPE_GOOGLE_BIGQUERY = "GOOGLE_BIGQUERY"
+
+    #: A constant which can be used with the entity_type property of a TableSummary.
+    #: This constant has a value of "DATABRICKS_UNITY_CATALOG"
+    ENTITY_TYPE_DATABRICKS_UNITY_CATALOG = "DATABRICKS_UNITY_CATALOG"
 
     #: A constant which can be used with the entity_type property of a TableSummary.
     #: This constant has a value of "ORACLE_ANALYTICS"
@@ -94,24 +106,27 @@ class TableSummary(object):
         Initializes a new TableSummary object with values from keyword arguments. This class has the following subclasses and if you are using this class as input
         to a service operations then you should favor using a subclass over the base class:
 
+        * :class:`~oci.aidataplatform_dp.models.DatabricksUnityCatalogTableSummary`
+        * :class:`~oci.aidataplatform_dp.models.ExadataTableSummary`
+        * :class:`~oci.aidataplatform_dp.models.PostgresqlTableSummary`
+        * :class:`~oci.aidataplatform_dp.models.Db2TableSummary`
+        * :class:`~oci.aidataplatform_dp.models.SqlServerOnAzureTableSummary`
+        * :class:`~oci.aidataplatform_dp.models.SqlServerTableSummary`
+        * :class:`~oci.aidataplatform_dp.models.OacTableSummary`
+        * :class:`~oci.aidataplatform_dp.models.AdwTableSummary`
+        * :class:`~oci.aidataplatform_dp.models.GoogleBigqueryTableSummary`
         * :class:`~oci.aidataplatform_dp.models.StandardTableSummary`
         * :class:`~oci.aidataplatform_dp.models.AlhTableSummary`
         * :class:`~oci.aidataplatform_dp.models.MysqlTableSummary`
-        * :class:`~oci.aidataplatform_dp.models.ExadataTableSummary`
-        * :class:`~oci.aidataplatform_dp.models.Db2TableSummary`
-        * :class:`~oci.aidataplatform_dp.models.SqlServerOnAzureTableSummary`
-        * :class:`~oci.aidataplatform_dp.models.OacTableSummary`
-        * :class:`~oci.aidataplatform_dp.models.AdwTableSummary`
         * :class:`~oci.aidataplatform_dp.models.OracleTableSummary`
         * :class:`~oci.aidataplatform_dp.models.AtpTableSummary`
         * :class:`~oci.aidataplatform_dp.models.SnowflakeTableSummary`
-        * :class:`~oci.aidataplatform_dp.models.GoogleBigqueryTableSummary`
 
         The following keyword arguments are supported (corresponding to the getters/setters of this class):
 
         :param entity_type:
             The value to assign to the entity_type property of this TableSummary.
-            Allowed values for this property are: "ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'.
+            Allowed values for this property are: "ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DATABRICKS_UNITY_CATALOG", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'.
             Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
         :type entity_type: str
 
@@ -192,6 +207,33 @@ class TableSummary(object):
         """
         type = object_dictionary['entityType']
 
+        if type == 'DATABRICKS_UNITY_CATALOG':
+            return 'DatabricksUnityCatalogTableSummary'
+
+        if type == 'EXADATA':
+            return 'ExadataTableSummary'
+
+        if type == 'POSTGRESQL':
+            return 'PostgresqlTableSummary'
+
+        if type == 'DB2':
+            return 'Db2TableSummary'
+
+        if type == 'AZURE_SQLSERVER':
+            return 'SqlServerOnAzureTableSummary'
+
+        if type == 'SQLSERVER':
+            return 'SqlServerTableSummary'
+
+        if type == 'ORACLE_ANALYTICS':
+            return 'OacTableSummary'
+
+        if type == 'ADW':
+            return 'AdwTableSummary'
+
+        if type == 'GOOGLE_BIGQUERY':
+            return 'GoogleBigqueryTableSummary'
+
         if type == 'STANDARD':
             return 'StandardTableSummary'
 
@@ -201,21 +243,6 @@ class TableSummary(object):
         if type == 'MYSQL':
             return 'MysqlTableSummary'
 
-        if type == 'EXADATA':
-            return 'ExadataTableSummary'
-
-        if type == 'DB2':
-            return 'Db2TableSummary'
-
-        if type == 'AZURE_SQLSERVER':
-            return 'SqlServerOnAzureTableSummary'
-
-        if type == 'ORACLE_ANALYTICS':
-            return 'OacTableSummary'
-
-        if type == 'ADW':
-            return 'AdwTableSummary'
-
         if type == 'ORACLE':
             return 'OracleTableSummary'
 
@@ -224,9 +251,6 @@ class TableSummary(object):
 
         if type == 'SNOWFLAKE':
             return 'SnowflakeTableSummary'
-
-        if type == 'GOOGLE_BIGQUERY':
-            return 'GoogleBigqueryTableSummary'
         else:
             return 'TableSummary'
 
@@ -236,7 +260,7 @@ class TableSummary(object):
         **[Required]** Gets the entity_type of this TableSummary.
         An enum to decide the type of the derived model
 
-        Allowed values for this property are: "ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'.
+        Allowed values for this property are: "ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DATABRICKS_UNITY_CATALOG", "ORACLE_ANALYTICS", 'UNKNOWN_ENUM_VALUE'.
         Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 
 
@@ -255,7 +279,7 @@ class TableSummary(object):
         :param entity_type: The entity_type of this TableSummary.
         :type: str
         """
-        allowed_values = ["ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "ORACLE_ANALYTICS"]
+        allowed_values = ["ADW", "ALH", "STANDARD", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DATABRICKS_UNITY_CATALOG", "ORACLE_ANALYTICS"]
         if not value_allowed_none_or_none_sentinel(entity_type, allowed_values):
             entity_type = 'UNKNOWN_ENUM_VALUE'
         self._entity_type = entity_type

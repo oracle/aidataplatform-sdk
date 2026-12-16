@@ -18,6 +18,10 @@ class McpToolConfiguration(object):
         Initializes a new McpToolConfiguration object with values from keyword arguments.
         The following keyword arguments are supported (corresponding to the getters/setters of this class):
 
+        :param ai_registry_id:
+            The value to assign to the ai_registry_id property of this McpToolConfiguration.
+        :type ai_registry_id: str
+
         :param endpoint:
             The value to assign to the endpoint property of this McpToolConfiguration.
         :type endpoint: str
@@ -36,21 +40,48 @@ class McpToolConfiguration(object):
 
         """
         self.swagger_types = {
+            'ai_registry_id': 'str',
             'endpoint': 'str',
             'auth': 'Auth',
             'allowed_tools': 'list[AllowedToolDetails]',
             'custom_headers': 'dict(str, str)'
         }
         self.attribute_map = {
+            'ai_registry_id': 'aiRegistryId',
             'endpoint': 'endpoint',
             'auth': 'auth',
             'allowed_tools': 'allowedTools',
             'custom_headers': 'customHeaders'
         }
+        self._ai_registry_id = None
         self._endpoint = None
         self._auth = None
         self._allowed_tools = None
         self._custom_headers = None
+
+    @property
+    def ai_registry_id(self):
+        """
+        Gets the ai_registry_id of this McpToolConfiguration.
+        Identifier of the AI Registry entry from which this MCP server was added.
+
+
+        :return: The ai_registry_id of this McpToolConfiguration.
+        :rtype: str
+        """
+        return self._ai_registry_id
+
+    @ai_registry_id.setter
+    def ai_registry_id(self, ai_registry_id):
+        """
+        Sets the ai_registry_id of this McpToolConfiguration.
+        Identifier of the AI Registry entry from which this MCP server was added.
+
+
+        :param ai_registry_id: The ai_registry_id of this McpToolConfiguration.
+        :type: str
+        """
+        self._ai_registry_id = ai_registry_id
 
     @property
     def endpoint(self):

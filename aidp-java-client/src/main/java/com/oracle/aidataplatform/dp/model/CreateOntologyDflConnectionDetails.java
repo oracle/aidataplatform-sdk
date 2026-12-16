@@ -154,8 +154,9 @@ public Builder properties(java.util.Map<String, String> properties) {
     return this;
 }
             /**
-     * Merged last over the resolved properties, for what the source does not carry such as a
-* {@code wallet_path}. Not valid for INLINE. May carry secrets; excluded from audit events.
+     * Reserved for compatible clients; must be absent or empty. Resolved connection destinations,
+* drivers, credentials, and wallet settings must be changed at the source catalog or
+* Credential Store entry. INLINE supplies its full configuration through {@code properties}.
 * 
      **/
     
@@ -163,8 +164,9 @@ public Builder properties(java.util.Map<String, String> properties) {
 private java.util.Map<String, String> propertyOverrides;
 
         /**
-         * Merged last over the resolved properties, for what the source does not carry such as a
-* {@code wallet_path}. Not valid for INLINE. May carry secrets; excluded from audit events.
+         * Reserved for compatible clients; must be absent or empty. Resolved connection destinations,
+* drivers, credentials, and wallet settings must be changed at the source catalog or
+* Credential Store entry. INLINE supplies its full configuration through {@code properties}.
 * 
          * @param propertyOverrides the value to set
          * @return this builder
@@ -334,8 +336,9 @@ return this;
 
 
         /**
-     * Merged last over the resolved properties, for what the source does not carry such as a
-* {@code wallet_path}. Not valid for INLINE. May carry secrets; excluded from audit events.
+     * Reserved for compatible clients; must be absent or empty. Resolved connection destinations,
+* drivers, credentials, and wallet settings must be changed at the source catalog or
+* Credential Store entry. INLINE supplies its full configuration through {@code properties}.
 * 
      **/
     
@@ -343,8 +346,9 @@ return this;
     private final java.util.Map<String, String> propertyOverrides;
 
         /**
-     * Merged last over the resolved properties, for what the source does not carry such as a
-* {@code wallet_path}. Not valid for INLINE. May carry secrets; excluded from audit events.
+     * Reserved for compatible clients; must be absent or empty. Resolved connection destinations,
+* drivers, credentials, and wallet settings must be changed at the source catalog or
+* Credential Store entry. INLINE supplies its full configuration through {@code properties}.
 * 
      * @return the value
      **/

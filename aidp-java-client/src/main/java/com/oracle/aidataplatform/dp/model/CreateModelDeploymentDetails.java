@@ -119,14 +119,14 @@ public Builder workspaceKey(String workspaceKey) {
     return this;
 }
             /**
-     * Compute key of the deployment. At most 255 characters and 255 UTF-8 bytes.
+     * AI Compute key in the specified workspace. At most 255 characters and 255 UTF-8 bytes.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("computeKey")
 private String computeKey;
 
         /**
-         * Compute key of the deployment. At most 255 characters and 255 UTF-8 bytes.
+         * AI Compute key in the specified workspace. At most 255 characters and 255 UTF-8 bytes.
          * @param computeKey the value to set
          * @return this builder
          **/
@@ -312,14 +312,14 @@ return this;
 
 
         /**
-     * Compute key of the deployment. At most 255 characters and 255 UTF-8 bytes.
+     * AI Compute key in the specified workspace. At most 255 characters and 255 UTF-8 bytes.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("computeKey")
     private final String computeKey;
 
         /**
-     * Compute key of the deployment. At most 255 characters and 255 UTF-8 bytes.
+     * AI Compute key in the specified workspace. At most 255 characters and 255 UTF-8 bytes.
      * @return the value
      **/
     

@@ -25,10 +25,12 @@ export interface OntologyProjectImportStatusDetails {
     */
     'errorMessage'?: string;
     'discoveryJob'?: model.OntologyDiscoveryJob;
+    'enrichmentJob'?: model.OntologyEnrichmentJob;
 
 }
 
 export namespace OntologyProjectImportStatusDetails {
+
 
 
 
@@ -46,6 +48,10 @@ export namespace OntologyProjectImportStatusDetails {
                 
                 
                 model.OntologyDiscoveryJob.getJsonObj(obj.discoveryJob) : undefined,
+                'enrichmentJob': obj.enrichmentJob ?
+                
+                
+                model.OntologyEnrichmentJob.getJsonObj(obj.enrichmentJob) : undefined,
         }};
 
         
@@ -64,6 +70,10 @@ export namespace OntologyProjectImportStatusDetails {
                 
                 
                 model.OntologyDiscoveryJob.getDeserializedJsonObj(obj.discoveryJob) : undefined,
+                    'enrichmentJob': obj.enrichmentJob ?
+                
+                
+                model.OntologyEnrichmentJob.getDeserializedJsonObj(obj.enrichmentJob) : undefined,
          }};
 
         

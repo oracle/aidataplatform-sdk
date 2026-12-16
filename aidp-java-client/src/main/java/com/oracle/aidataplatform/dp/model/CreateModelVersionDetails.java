@@ -63,14 +63,18 @@ public Builder description(String description) {
     return this;
 }
             /**
-     * URI indicating the location of the source model artifacts.
+     * Location or reference of the source model artifacts.
+* Sources that resolve to workspace files, such as /Workspaces/<workspace-key>/<path>, require the workspace-scoped operation.
+* 
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("source")
 private String source;
 
         /**
-         * URI indicating the location of the source model artifacts.
+         * Location or reference of the source model artifacts.
+* Sources that resolve to workspace files, such as /Workspaces/<workspace-key>/<path>, require the workspace-scoped operation.
+* 
          * @param source the value to set
          * @return this builder
          **/
@@ -227,14 +231,18 @@ return this;
 
 
         /**
-     * URI indicating the location of the source model artifacts.
+     * Location or reference of the source model artifacts.
+* Sources that resolve to workspace files, such as /Workspaces/<workspace-key>/<path>, require the workspace-scoped operation.
+* 
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("source")
     private final String source;
 
         /**
-     * URI indicating the location of the source model artifacts.
+     * Location or reference of the source model artifacts.
+* Sources that resolve to workspace files, such as /Workspaces/<workspace-key>/<path>, require the workspace-scoped operation.
+* 
      * @return the value
      **/
     

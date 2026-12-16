@@ -23,11 +23,23 @@ export interface UpdateJobDetails {
     'schedule'?: model.Schedule;
     'continuous'?: model.Continuous;
     /**
-    * Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
+    * Indicates the number of executions for the same job that can be run concurrently.
+* If omitted or null, the existing value is retained. If no existing value is available, 1 is used.
+* An explicitly supplied value replaces the existing value. The maximum value cannot exceed 1000.
+* A value of 0 causes new job runs to be SKIPPED.
+*  Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
     */
     'maxConcurrentRuns'?: number;
     'gitConfig'?: model.GitConfig;
     'queue'?: model.Queue;
+    /**
+    * Whether job runs can wait for an available job concurrency slot.
+* If omitted or null, the existing setting is retained; if no setting exists, false is used.
+* Disabling queueing does not change already queued runs, which retain priority over new runs.
+* Independent of task queueing on compute throttling configured by queue.isEnabled.
+* 
+    */
+    'isJobRunQueuingEnabled'?: boolean;
     /**
     * List of job cluster configurations.
     */
@@ -66,6 +78,7 @@ export namespace UpdateJobDetails {
 
 
 
+
     export function getJsonObj(obj: UpdateJobDetails): object {
         const jsonObj = {...obj, ...{
             
@@ -89,6 +102,7 @@ export namespace UpdateJobDetails {
                 
                 
                 model.Queue.getJsonObj(obj.queue) : undefined,
+
                 'jobClusters': obj.jobClusters ?
                 
                 obj.jobClusters.map((item)=>{return model.JobCluster.getJsonObj(item)})
@@ -136,6 +150,7 @@ export namespace UpdateJobDetails {
                 
                 
                 model.Queue.getDeserializedJsonObj(obj.queue) : undefined,
+
                     'jobClusters': obj.jobClusters ?
                 
                 obj.jobClusters.map((item)=>{return model.JobCluster.getDeserializedJsonObj(item)})

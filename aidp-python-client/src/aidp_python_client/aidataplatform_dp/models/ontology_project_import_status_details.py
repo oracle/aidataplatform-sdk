@@ -38,26 +38,33 @@ class OntologyProjectImportStatusDetails(object):
             The value to assign to the discovery_job property of this OntologyProjectImportStatusDetails.
         :type discovery_job: oci.aidataplatform_dp.models.OntologyDiscoveryJob
 
+        :param enrichment_job:
+            The value to assign to the enrichment_job property of this OntologyProjectImportStatusDetails.
+        :type enrichment_job: oci.aidataplatform_dp.models.OntologyEnrichmentJob
+
         """
         self.swagger_types = {
             'total_file_count': 'int',
             'parsed_file_count': 'int',
             'processed_file_count': 'int',
             'error_message': 'str',
-            'discovery_job': 'OntologyDiscoveryJob'
+            'discovery_job': 'OntologyDiscoveryJob',
+            'enrichment_job': 'OntologyEnrichmentJob'
         }
         self.attribute_map = {
             'total_file_count': 'totalFileCount',
             'parsed_file_count': 'parsedFileCount',
             'processed_file_count': 'processedFileCount',
             'error_message': 'errorMessage',
-            'discovery_job': 'discoveryJob'
+            'discovery_job': 'discoveryJob',
+            'enrichment_job': 'enrichmentJob'
         }
         self._total_file_count = None
         self._parsed_file_count = None
         self._processed_file_count = None
         self._error_message = None
         self._discovery_job = None
+        self._enrichment_job = None
 
     @property
     def total_file_count(self):
@@ -174,6 +181,26 @@ class OntologyProjectImportStatusDetails(object):
         :type: oci.aidataplatform_dp.models.OntologyDiscoveryJob
         """
         self._discovery_job = discovery_job
+
+    @property
+    def enrichment_job(self):
+        """
+        Gets the enrichment_job of this OntologyProjectImportStatusDetails.
+
+        :return: The enrichment_job of this OntologyProjectImportStatusDetails.
+        :rtype: oci.aidataplatform_dp.models.OntologyEnrichmentJob
+        """
+        return self._enrichment_job
+
+    @enrichment_job.setter
+    def enrichment_job(self, enrichment_job):
+        """
+        Sets the enrichment_job of this OntologyProjectImportStatusDetails.
+
+        :param enrichment_job: The enrichment_job of this OntologyProjectImportStatusDetails.
+        :type: oci.aidataplatform_dp.models.OntologyEnrichmentJob
+        """
+        self._enrichment_job = enrichment_job
 
     def __repr__(self):
         return formatted_flat_dict(self)

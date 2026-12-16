@@ -4,6 +4,7 @@
 
 from __future__ import absolute_import
 
+from .a2ui_config import A2uiConfig
 from .activate_model_deployment_details import ActivateModelDeploymentDetails
 from .active_cluster_resources import ActiveClusterResources
 from .add_member_to_role_details import AddMemberToRoleDetails
@@ -49,9 +50,9 @@ from .agent_session_collection import AgentSessionCollection
 from .agent_session_context import AgentSessionContext
 from .agent_session_summary import AgentSessionSummary
 from .agent_task import AgentTask
+from .agent_test_tool_result import AgentTestToolResult
 from .aggregated_data_point import AggregatedDataPoint
 from .ai_compute import AiCompute
-from .ai_compute_override_item import AiComputeOverrideItem
 from .ai_data_platform import AiDataPlatform
 from .ai_model import AiModel
 from .airflow_cell_config import AirflowCellConfig
@@ -105,15 +106,16 @@ from .base_llm_config import BaseLlmConfig
 from .bearer_token_auth import BearerTokenAuth
 from .bucket_collection import BucketCollection
 from .bucket_summary import BucketSummary
+from .bulk_delete_notification_details import BulkDeleteNotificationDetails
 from .bundle import Bundle
+from .bundle_collection import BundleCollection
+from .bundle_compute_reference import BundleComputeReference
 from .bundle_deployed_resource import BundleDeployedResource
 from .bundle_deployment_status import BundleDeploymentStatus
-from .bundle_overrides import BundleOverrides
-from .bundle_overrides_with_path import BundleOverridesWithPath
 from .bundle_publish_location import BundlePublishLocation
 from .bundle_publish_status import BundlePublishStatus
 from .bundle_published_resource import BundlePublishedResource
-from .bundle_validation_result import BundleValidationResult
+from .bundle_summary import BundleSummary
 from .bundled_resource import BundledResource
 from .catalog import Catalog
 from .catalog_collection import CatalogCollection
@@ -146,12 +148,16 @@ from .cluster_runtime_config import ClusterRuntimeConfig
 from .cluster_spec import ClusterSpec
 from .cluster_state_event import ClusterStateEvent
 from .cluster_summary import ClusterSummary
+from .column_mask import ColumnMask
+from .column_mask_authorization_condition import ColumnMaskAuthorizationCondition
+from .column_mask_collection import ColumnMaskCollection
+from .column_mask_summary import ColumnMaskSummary
+from .column_mask_target import ColumnMaskTarget
 from .commit_push_details import CommitPushDetails
 from .compute_configuration import ComputeConfiguration
 from .compute_configuration_libraries import ComputeConfigurationLibraries
 from .compute_configuration_library_entry import ComputeConfigurationLibraryEntry
 from .compute_dependency import ComputeDependency
-from .compute_override_item import ComputeOverrideItem
 from .conflict_resolve_details import ConflictResolveDetails
 from .content import Content
 from .content_moderation_category_config import ContentModerationCategoryConfig
@@ -178,6 +184,7 @@ from .create_ai_compute_details import CreateAiComputeDetails
 from .create_bundle_details import CreateBundleDetails
 from .create_catalog_details import CreateCatalogDetails
 from .create_cluster_details import CreateClusterDetails
+from .create_column_mask_details import CreateColumnMaskDetails
 from .create_connection_details import CreateConnectionDetails
 from .create_content_details import CreateContentDetails
 from .create_custom_tool_details import CreateCustomToolDetails
@@ -202,10 +209,11 @@ from .create_model_deployment_details import CreateModelDeploymentDetails
 from .create_model_version_details import CreateModelVersionDetails
 from .create_model_version_response_details import CreateModelVersionResponseDetails
 from .create_nl_to_sql_tool_details import CreateNlToSqlToolDetails
+from .create_notification_destination_details import CreateNotificationDestinationDetails
+from .create_notification_rule_details import CreateNotificationRuleDetails
 from .create_ontology_dfl_connection_details import CreateOntologyDflConnectionDetails
 from .create_ontology_folder_details import CreateOntologyFolderDetails
 from .create_ontology_project_details import CreateOntologyProjectDetails
-from .create_or_update_bundle_overrides_details import CreateOrUpdateBundleOverridesDetails
 from .create_private_network_profile_details import CreatePrivateNetworkProfileDetails
 from .create_prompt_tool_details import CreatePromptToolDetails
 from .create_rag_tool_details import CreateRagToolDetails
@@ -248,6 +256,10 @@ from .data_lake import DataLake
 from .data_lake_cluster_collection import DataLakeClusterCollection
 from .data_lake_cluster_summary import DataLakeClusterSummary
 from .data_lake_metadata import DataLakeMetadata
+from .databricks_unity_catalog_schema import DatabricksUnityCatalogSchema
+from .databricks_unity_catalog_schema_summary import DatabricksUnityCatalogSchemaSummary
+from .databricks_unity_catalog_table import DatabricksUnityCatalogTable
+from .databricks_unity_catalog_table_summary import DatabricksUnityCatalogTableSummary
 from .dataset import Dataset
 from .dataset_input import DatasetInput
 from .db2_schema import Db2Schema
@@ -304,10 +316,12 @@ from .discovery_options import DiscoveryOptions
 from .discovery_selection import DiscoverySelection
 from .discovery_source import DiscoverySource
 from .download_cluster_logs_details import DownloadClusterLogsDetails
+from .download_file_by_path_details import DownloadFileByPathDetails
 from .download_file_with_par_result import DownloadFileWithParResult
 from .driver_config import DriverConfig
 from .driver_failed_and_recovered_event import DriverFailedAndRecoveredEvent
 from .embedding_model_details import EmbeddingModelDetails
+from .enrich_ontology_project_details import EnrichOntologyProjectDetails
 from .entity_lineage import EntityLineage
 from .exadata_schema import ExadataSchema
 from .exadata_schema_summary import ExadataSchemaSummary
@@ -332,11 +346,11 @@ from .experiment_run_tag import ExperimentRunTag
 from .experiment_run_tag_key import ExperimentRunTagKey
 from .experiment_tag import ExperimentTag
 from .experiment_tag_key import ExperimentTagKey
+from .export_all_inference_invocations_details import ExportAllInferenceInvocationsDetails
 from .export_compute_configuration_details import ExportComputeConfigurationDetails
 from .export_contents_details import ExportContentsDetails
 from .export_inference_invocations_details import ExportInferenceInvocationsDetails
 from .export_inference_invocations_filters import ExportInferenceInvocationsFilters
-from .export_lineage_details import ExportLineageDetails
 from .export_task_run_output_details import ExportTaskRunOutputDetails
 from .exported_contents import ExportedContents
 from .exported_task_run_output_contents import ExportedTaskRunOutputContents
@@ -364,8 +378,8 @@ from .file_read_configuration import FileReadConfiguration
 from .file_write_configuration import FileWriteConfiguration
 from .filter_types import FilterTypes
 from .find_ontology_graph_paths_details import FindOntologyGraphPathsDetails
+from .full_column_mask_config import FullColumnMaskConfig
 from .generate_temp_file_upload_target_response_details import GenerateTempFileUploadTargetResponseDetails
-from .get_bundle_overrides_details import GetBundleOverridesDetails
 from .get_experiment_run_response_details import GetExperimentRunResponseDetails
 from .get_model_deployment_contract_response import GetModelDeploymentContractResponse
 from .get_model_version_response_details import GetModelVersionResponseDetails
@@ -526,6 +540,7 @@ from .manage_volume_permission_details import ManageVolumePermissionDetails
 from .manage_workspace_object_permission_details import ManageWorkspaceObjectPermissionDetails
 from .manage_workspace_permission_details import ManageWorkspacePermissionDetails
 from .managed_table_definition import ManagedTableDefinition
+from .mask_definition import MaskDefinition
 from .master_catalog import MasterCatalog
 from .master_catalog_collection import MasterCatalogCollection
 from .master_catalog_permission_collection import MasterCatalogPermissionCollection
@@ -545,6 +560,7 @@ from .mcp_tool_object import McpToolObject
 from .memory_configuration import MemoryConfiguration
 from .memory_limit_configuration import MemoryLimitConfiguration
 from .memory_limit_configuration_details import MemoryLimitConfigurationDetails
+from .metadata_details import MetadataDetails
 from .metrics_summary import MetricsSummary
 from .mkdir_details import MkdirDetails
 from .model import Model
@@ -586,10 +602,31 @@ from .node_io import NodeIo
 from .node_io_color import NodeIoColor
 from .node_output import NodeOutput
 from .notebook_task import NotebookTask
+from .notification_action_details import NotificationActionDetails
+from .notification_collection import NotificationCollection
+from .notification_destination import NotificationDestination
+from .notification_destination_collection import NotificationDestinationCollection
+from .notification_destination_config import NotificationDestinationConfig
+from .notification_destination_input_config import NotificationDestinationInputConfig
+from .notification_destination_summary import NotificationDestinationSummary
+from .notification_details import NotificationDetails
+from .notification_rule import NotificationRule
+from .notification_rule_action_trigger import NotificationRuleActionTrigger
+from .notification_rule_collection import NotificationRuleCollection
+from .notification_rule_definition import NotificationRuleDefinition
+from .notification_rule_message_settings import NotificationRuleMessageSettings
+from .notification_rule_resource_selector import NotificationRuleResourceSelector
+from .notification_rule_summary import NotificationRuleSummary
+from .notification_summary import NotificationSummary
 from .notify_cluster_event_handler_details import NotifyClusterEventHandlerDetails
 from .o_auth import OAuth
 from .o_auth_admin_setting import OAuthAdminSetting
+from .o_auth_authorization_code_flow_config_details import OAuthAuthorizationCodeFlowConfigDetails
+from .o_auth_client_credentials_flow_config_details import OAuthClientCredentialsFlowConfigDetails
 from .o_auth_configuration import OAuthConfiguration
+from .o_auth_credential_details import OAuthCredentialDetails
+from .o_auth_device_code_flow_config_details import OAuthDeviceCodeFlowConfigDetails
+from .o_auth_flow_config_details import OAuthFlowConfigDetails
 from .oac_schema import OacSchema
 from .oac_schema_summary import OacSchemaSummary
 from .oac_table import OacTable
@@ -602,6 +639,9 @@ from .object_search_summary import ObjectSearchSummary
 from .object_suggest_summary import ObjectSuggestSummary
 from .oci_logging import OciLogging
 from .oci_resource_principal_auth import OciResourcePrincipalAuth
+from .ontology_assistant_tool_call_details import OntologyAssistantToolCallDetails
+from .ontology_assistant_tool_catalog_response import OntologyAssistantToolCatalogResponse
+from .ontology_assistant_tool_result_response import OntologyAssistantToolResultResponse
 from .ontology_dfl_connection import OntologyDflConnection
 from .ontology_dfl_connection_collection import OntologyDflConnectionCollection
 from .ontology_dfl_connection_collection_response import OntologyDflConnectionCollectionResponse
@@ -609,8 +649,12 @@ from .ontology_discovery_artifact_item import OntologyDiscoveryArtifactItem
 from .ontology_discovery_artifacts import OntologyDiscoveryArtifacts
 from .ontology_discovery_job import OntologyDiscoveryJob
 from .ontology_discovery_progress import OntologyDiscoveryProgress
+from .ontology_engine_deployment import OntologyEngineDeployment
+from .ontology_enrichment_job import OntologyEnrichmentJob
 from .ontology_entity import OntologyEntity
 from .ontology_entity_cardinality import OntologyEntityCardinality
+from .ontology_entity_collection import OntologyEntityCollection
+from .ontology_entity_collection_response import OntologyEntityCollectionResponse
 from .ontology_entity_error import OntologyEntityError
 from .ontology_entity_failed_operation import OntologyEntityFailedOperation
 from .ontology_entity_mutation_response import OntologyEntityMutationResponse
@@ -667,11 +711,21 @@ from .ontology_project_audit_log_collection import OntologyProjectAuditLogCollec
 from .ontology_project_audit_log_collection_response import OntologyProjectAuditLogCollectionResponse
 from .ontology_project_bindings import OntologyProjectBindings
 from .ontology_project_bindings_response import OntologyProjectBindingsResponse
+from .ontology_project_business_glossary import OntologyProjectBusinessGlossary
+from .ontology_project_business_glossary_entry import OntologyProjectBusinessGlossaryEntry
+from .ontology_project_business_glossary_entry_response import OntologyProjectBusinessGlossaryEntryResponse
+from .ontology_project_business_glossary_response import OntologyProjectBusinessGlossaryResponse
 from .ontology_project_collection import OntologyProjectCollection
 from .ontology_project_collection_response import OntologyProjectCollectionResponse
+from .ontology_project_enriched_table_response import OntologyProjectEnrichedTableResponse
+from .ontology_project_enriched_tables_response import OntologyProjectEnrichedTablesResponse
+from .ontology_project_enrichment_state import OntologyProjectEnrichmentState
+from .ontology_project_enrichment_state_response import OntologyProjectEnrichmentStateResponse
 from .ontology_project_file_content import OntologyProjectFileContent
 from .ontology_project_file_content_response import OntologyProjectFileContentResponse
+from .ontology_project_git_checkout_details import OntologyProjectGitCheckoutDetails
 from .ontology_project_import_status_details import OntologyProjectImportStatusDetails
+from .ontology_project_index_status_details import OntologyProjectIndexStatusDetails
 from .ontology_project_object import OntologyProjectObject
 from .ontology_project_object_collection import OntologyProjectObjectCollection
 from .ontology_project_object_collection_response import OntologyProjectObjectCollectionResponse
@@ -680,6 +734,10 @@ from .ontology_project_parse_response import OntologyProjectParseResponse
 from .ontology_project_parse_result import OntologyProjectParseResult
 from .ontology_project_permission_collection_response import OntologyProjectPermissionCollectionResponse
 from .ontology_project_response import OntologyProjectResponse
+from .ontology_project_source import OntologyProjectSource
+from .ontology_project_source_response import OntologyProjectSourceResponse
+from .ontology_project_sources import OntologyProjectSources
+from .ontology_project_sources_response import OntologyProjectSourcesResponse
 from .ontology_project_status import OntologyProjectStatus
 from .ontology_project_status_collection import OntologyProjectStatusCollection
 from .ontology_project_status_collection_response import OntologyProjectStatusCollectionResponse
@@ -696,9 +754,12 @@ from .oracle_table_summary import OracleTableSummary
 from .output_parameter import OutputParameter
 from .par_details import ParDetails
 from .parameter import Parameter
+from .partial_column_mask_config import PartialColumnMaskConfig
 from .pass_through_node_filter_predicate import PassThroughNodeFilterPredicate
 from .patch_cluster_library_details import PatchClusterLibraryDetails
 from .patch_ontology_manager_permissions_details import PatchOntologyManagerPermissionsDetails
+from .patch_ontology_project_enrichment_column_details import PatchOntologyProjectEnrichmentColumnDetails
+from .patch_ontology_project_enrichment_table_details import PatchOntologyProjectEnrichmentTableDetails
 from .patch_ontology_project_permissions_details import PatchOntologyProjectPermissionsDetails
 from .patch_session_details import PatchSessionDetails
 from .path_filter_object import PathFilterObject
@@ -710,6 +771,10 @@ from .permission_with_resource_details import PermissionWithResourceDetails
 from .pii_category import PiiCategory
 from .pii_detection_policy import PiiDetectionPolicy
 from .point import Point
+from .postgresql_schema import PostgresqlSchema
+from .postgresql_schema_summary import PostgresqlSchemaSummary
+from .postgresql_table import PostgresqlTable
+from .postgresql_table_summary import PostgresqlTableSummary
 from .preview_agent_card_details import PreviewAgentCardDetails
 from .principals_with_workspace_access_collection import PrincipalsWithWorkspaceAccessCollection
 from .principals_with_workspace_access_summary import PrincipalsWithWorkspaceAccessSummary
@@ -763,6 +828,8 @@ from .registered_model_summary import RegisteredModelSummary
 from .registered_model_tag import RegisteredModelTag
 from .registered_model_tag_key import RegisteredModelTagKey
 from .remove_member_from_role_details import RemoveMemberFromRoleDetails
+from .remove_ontology_project_business_glossary_file_details import RemoveOntologyProjectBusinessGlossaryFileDetails
+from .remove_ontology_project_source_file_details import RemoveOntologyProjectSourceFileDetails
 from .rename_registered_model_details import RenameRegisteredModelDetails
 from .rename_registered_model_response_details import RenameRegisteredModelResponseDetails
 from .rename_table_field_details import RenameTableFieldDetails
@@ -772,6 +839,8 @@ from .repair_job_run_details import RepairJobRunDetails
 from .repair_task_details import RepairTaskDetails
 from .replica_config import ReplicaConfig
 from .reset_git_folder_state_details import ResetGitFolderStateDetails
+from .resource_details import ResourceDetails
+from .resource_path import ResourcePath
 from .restart_cluster_details import RestartClusterDetails
 from .restore_experiment_details import RestoreExperimentDetails
 from .restore_experiment_response_details import RestoreExperimentResponseDetails
@@ -870,6 +939,10 @@ from .sql_server_on_azure_schema import SqlServerOnAzureSchema
 from .sql_server_on_azure_schema_summary import SqlServerOnAzureSchemaSummary
 from .sql_server_on_azure_table import SqlServerOnAzureTable
 from .sql_server_on_azure_table_summary import SqlServerOnAzureTableSummary
+from .sql_server_schema import SqlServerSchema
+from .sql_server_schema_summary import SqlServerSchemaSummary
+from .sql_server_table import SqlServerTable
+from .sql_server_table_summary import SqlServerTableSummary
 from .sql_test_tool_result import SqlTestToolResult
 from .sql_tool import SqlTool
 from .sql_tool_configuration import SqlToolConfiguration
@@ -903,6 +976,8 @@ from .task_run_retry import TaskRunRetry
 from .task_run_retry_collection import TaskRunRetryCollection
 from .task_run_retry_summary import TaskRunRetrySummary
 from .task_run_summary import TaskRunSummary
+from .test_agent_tool_configuration import TestAgentToolConfiguration
+from .test_agent_tool_details import TestAgentToolDetails
 from .test_custom_tool_details import TestCustomToolDetails
 from .test_http_tool_details import TestHttpToolDetails
 from .test_mcp_connection import TestMcpConnection
@@ -944,9 +1019,11 @@ from .update_agent_diagram_rag_tool_node_details import UpdateAgentDiagramRagToo
 from .update_agent_diagram_sql_tool_node_details import UpdateAgentDiagramSqlToolNodeDetails
 from .update_agent_session_details import UpdateAgentSessionDetails
 from .update_ai_compute_details import UpdateAiComputeDetails
+from .update_bundle_details import UpdateBundleDetails
 from .update_catalog_details import UpdateCatalogDetails
 from .update_cluster_async_operation_status_details import UpdateClusterAsyncOperationStatusDetails
 from .update_cluster_details import UpdateClusterDetails
+from .update_column_mask_details import UpdateColumnMaskDetails
 from .update_connection_details import UpdateConnectionDetails
 from .update_content_details import UpdateContentDetails
 from .update_custom_tool_details import UpdateCustomToolDetails
@@ -979,6 +1056,9 @@ from .update_model_version_response_details import UpdateModelVersionResponseDet
 from .update_model_version_tags_details import UpdateModelVersionTagsDetails
 from .update_model_version_tags_response_details import UpdateModelVersionTagsResponseDetails
 from .update_nl_to_sql_tool_details import UpdateNlToSqlToolDetails
+from .update_notification_destination_config import UpdateNotificationDestinationConfig
+from .update_notification_destination_details import UpdateNotificationDestinationDetails
+from .update_notification_rule_details import UpdateNotificationRuleDetails
 from .update_ontology_project_details import UpdateOntologyProjectDetails
 from .update_private_network_profile_details import UpdatePrivateNetworkProfileDetails
 from .update_prompt_tool_details import UpdatePromptToolDetails
@@ -1004,6 +1084,7 @@ from .update_workspace_async_operation_status_details import UpdateWorkspaceAsyn
 from .update_workspace_details import UpdateWorkspaceDetails
 from .upload_and_extract_zip_details import UploadAndExtractZipDetails
 from .upload_and_extract_zip_result import UploadAndExtractZipResult
+from .upload_file_with_par_by_path_details import UploadFileWithParByPathDetails
 from .upload_file_with_par_details import UploadFileWithParDetails
 from .upload_file_with_par_result import UploadFileWithParResult
 from .upsert_ontology_file_details import UpsertOntologyFileDetails
@@ -1011,7 +1092,7 @@ from .user_setting import UserSetting
 from .user_setting_collection import UserSettingCollection
 from .user_setting_summary import UserSettingSummary
 from .validate_agent_response import ValidateAgentResponse
-from .validate_bundle_details import ValidateBundleDetails
+from .validate_column_mask_details import ValidateColumnMaskDetails
 from .validate_view_sql_details import ValidateViewSqlDetails
 from .validation_error import ValidationError
 from .vault_reference_credential_details import VaultReferenceCredentialDetails
@@ -1056,6 +1137,7 @@ from .zip_and_download_folder_result import ZipAndDownloadFolderResult
 
 # Maps type names to classes for aidataplatform_dp services.
 aidataplatform_dp_type_mapping = {
+    "A2uiConfig": A2uiConfig,
     "ActivateModelDeploymentDetails": ActivateModelDeploymentDetails,
     "ActiveClusterResources": ActiveClusterResources,
     "AddMemberToRoleDetails": AddMemberToRoleDetails,
@@ -1101,9 +1183,9 @@ aidataplatform_dp_type_mapping = {
     "AgentSessionContext": AgentSessionContext,
     "AgentSessionSummary": AgentSessionSummary,
     "AgentTask": AgentTask,
+    "AgentTestToolResult": AgentTestToolResult,
     "AggregatedDataPoint": AggregatedDataPoint,
     "AiCompute": AiCompute,
-    "AiComputeOverrideItem": AiComputeOverrideItem,
     "AiDataPlatform": AiDataPlatform,
     "AiModel": AiModel,
     "AirflowCellConfig": AirflowCellConfig,
@@ -1157,15 +1239,16 @@ aidataplatform_dp_type_mapping = {
     "BearerTokenAuth": BearerTokenAuth,
     "BucketCollection": BucketCollection,
     "BucketSummary": BucketSummary,
+    "BulkDeleteNotificationDetails": BulkDeleteNotificationDetails,
     "Bundle": Bundle,
+    "BundleCollection": BundleCollection,
+    "BundleComputeReference": BundleComputeReference,
     "BundleDeployedResource": BundleDeployedResource,
     "BundleDeploymentStatus": BundleDeploymentStatus,
-    "BundleOverrides": BundleOverrides,
-    "BundleOverridesWithPath": BundleOverridesWithPath,
     "BundlePublishLocation": BundlePublishLocation,
     "BundlePublishStatus": BundlePublishStatus,
     "BundlePublishedResource": BundlePublishedResource,
-    "BundleValidationResult": BundleValidationResult,
+    "BundleSummary": BundleSummary,
     "BundledResource": BundledResource,
     "Catalog": Catalog,
     "CatalogCollection": CatalogCollection,
@@ -1198,12 +1281,16 @@ aidataplatform_dp_type_mapping = {
     "ClusterSpec": ClusterSpec,
     "ClusterStateEvent": ClusterStateEvent,
     "ClusterSummary": ClusterSummary,
+    "ColumnMask": ColumnMask,
+    "ColumnMaskAuthorizationCondition": ColumnMaskAuthorizationCondition,
+    "ColumnMaskCollection": ColumnMaskCollection,
+    "ColumnMaskSummary": ColumnMaskSummary,
+    "ColumnMaskTarget": ColumnMaskTarget,
     "CommitPushDetails": CommitPushDetails,
     "ComputeConfiguration": ComputeConfiguration,
     "ComputeConfigurationLibraries": ComputeConfigurationLibraries,
     "ComputeConfigurationLibraryEntry": ComputeConfigurationLibraryEntry,
     "ComputeDependency": ComputeDependency,
-    "ComputeOverrideItem": ComputeOverrideItem,
     "ConflictResolveDetails": ConflictResolveDetails,
     "Content": Content,
     "ContentModerationCategoryConfig": ContentModerationCategoryConfig,
@@ -1230,6 +1317,7 @@ aidataplatform_dp_type_mapping = {
     "CreateBundleDetails": CreateBundleDetails,
     "CreateCatalogDetails": CreateCatalogDetails,
     "CreateClusterDetails": CreateClusterDetails,
+    "CreateColumnMaskDetails": CreateColumnMaskDetails,
     "CreateConnectionDetails": CreateConnectionDetails,
     "CreateContentDetails": CreateContentDetails,
     "CreateCustomToolDetails": CreateCustomToolDetails,
@@ -1254,10 +1342,11 @@ aidataplatform_dp_type_mapping = {
     "CreateModelVersionDetails": CreateModelVersionDetails,
     "CreateModelVersionResponseDetails": CreateModelVersionResponseDetails,
     "CreateNlToSqlToolDetails": CreateNlToSqlToolDetails,
+    "CreateNotificationDestinationDetails": CreateNotificationDestinationDetails,
+    "CreateNotificationRuleDetails": CreateNotificationRuleDetails,
     "CreateOntologyDflConnectionDetails": CreateOntologyDflConnectionDetails,
     "CreateOntologyFolderDetails": CreateOntologyFolderDetails,
     "CreateOntologyProjectDetails": CreateOntologyProjectDetails,
-    "CreateOrUpdateBundleOverridesDetails": CreateOrUpdateBundleOverridesDetails,
     "CreatePrivateNetworkProfileDetails": CreatePrivateNetworkProfileDetails,
     "CreatePromptToolDetails": CreatePromptToolDetails,
     "CreateRagToolDetails": CreateRagToolDetails,
@@ -1300,6 +1389,10 @@ aidataplatform_dp_type_mapping = {
     "DataLakeClusterCollection": DataLakeClusterCollection,
     "DataLakeClusterSummary": DataLakeClusterSummary,
     "DataLakeMetadata": DataLakeMetadata,
+    "DatabricksUnityCatalogSchema": DatabricksUnityCatalogSchema,
+    "DatabricksUnityCatalogSchemaSummary": DatabricksUnityCatalogSchemaSummary,
+    "DatabricksUnityCatalogTable": DatabricksUnityCatalogTable,
+    "DatabricksUnityCatalogTableSummary": DatabricksUnityCatalogTableSummary,
     "Dataset": Dataset,
     "DatasetInput": DatasetInput,
     "Db2Schema": Db2Schema,
@@ -1356,10 +1449,12 @@ aidataplatform_dp_type_mapping = {
     "DiscoverySelection": DiscoverySelection,
     "DiscoverySource": DiscoverySource,
     "DownloadClusterLogsDetails": DownloadClusterLogsDetails,
+    "DownloadFileByPathDetails": DownloadFileByPathDetails,
     "DownloadFileWithParResult": DownloadFileWithParResult,
     "DriverConfig": DriverConfig,
     "DriverFailedAndRecoveredEvent": DriverFailedAndRecoveredEvent,
     "EmbeddingModelDetails": EmbeddingModelDetails,
+    "EnrichOntologyProjectDetails": EnrichOntologyProjectDetails,
     "EntityLineage": EntityLineage,
     "ExadataSchema": ExadataSchema,
     "ExadataSchemaSummary": ExadataSchemaSummary,
@@ -1384,11 +1479,11 @@ aidataplatform_dp_type_mapping = {
     "ExperimentRunTagKey": ExperimentRunTagKey,
     "ExperimentTag": ExperimentTag,
     "ExperimentTagKey": ExperimentTagKey,
+    "ExportAllInferenceInvocationsDetails": ExportAllInferenceInvocationsDetails,
     "ExportComputeConfigurationDetails": ExportComputeConfigurationDetails,
     "ExportContentsDetails": ExportContentsDetails,
     "ExportInferenceInvocationsDetails": ExportInferenceInvocationsDetails,
     "ExportInferenceInvocationsFilters": ExportInferenceInvocationsFilters,
-    "ExportLineageDetails": ExportLineageDetails,
     "ExportTaskRunOutputDetails": ExportTaskRunOutputDetails,
     "ExportedContents": ExportedContents,
     "ExportedTaskRunOutputContents": ExportedTaskRunOutputContents,
@@ -1416,8 +1511,8 @@ aidataplatform_dp_type_mapping = {
     "FileWriteConfiguration": FileWriteConfiguration,
     "FilterTypes": FilterTypes,
     "FindOntologyGraphPathsDetails": FindOntologyGraphPathsDetails,
+    "FullColumnMaskConfig": FullColumnMaskConfig,
     "GenerateTempFileUploadTargetResponseDetails": GenerateTempFileUploadTargetResponseDetails,
-    "GetBundleOverridesDetails": GetBundleOverridesDetails,
     "GetExperimentRunResponseDetails": GetExperimentRunResponseDetails,
     "GetModelDeploymentContractResponse": GetModelDeploymentContractResponse,
     "GetModelVersionResponseDetails": GetModelVersionResponseDetails,
@@ -1578,6 +1673,7 @@ aidataplatform_dp_type_mapping = {
     "ManageWorkspaceObjectPermissionDetails": ManageWorkspaceObjectPermissionDetails,
     "ManageWorkspacePermissionDetails": ManageWorkspacePermissionDetails,
     "ManagedTableDefinition": ManagedTableDefinition,
+    "MaskDefinition": MaskDefinition,
     "MasterCatalog": MasterCatalog,
     "MasterCatalogCollection": MasterCatalogCollection,
     "MasterCatalogPermissionCollection": MasterCatalogPermissionCollection,
@@ -1597,6 +1693,7 @@ aidataplatform_dp_type_mapping = {
     "MemoryConfiguration": MemoryConfiguration,
     "MemoryLimitConfiguration": MemoryLimitConfiguration,
     "MemoryLimitConfigurationDetails": MemoryLimitConfigurationDetails,
+    "MetadataDetails": MetadataDetails,
     "MetricsSummary": MetricsSummary,
     "MkdirDetails": MkdirDetails,
     "Model": Model,
@@ -1638,10 +1735,31 @@ aidataplatform_dp_type_mapping = {
     "NodeIoColor": NodeIoColor,
     "NodeOutput": NodeOutput,
     "NotebookTask": NotebookTask,
+    "NotificationActionDetails": NotificationActionDetails,
+    "NotificationCollection": NotificationCollection,
+    "NotificationDestination": NotificationDestination,
+    "NotificationDestinationCollection": NotificationDestinationCollection,
+    "NotificationDestinationConfig": NotificationDestinationConfig,
+    "NotificationDestinationInputConfig": NotificationDestinationInputConfig,
+    "NotificationDestinationSummary": NotificationDestinationSummary,
+    "NotificationDetails": NotificationDetails,
+    "NotificationRule": NotificationRule,
+    "NotificationRuleActionTrigger": NotificationRuleActionTrigger,
+    "NotificationRuleCollection": NotificationRuleCollection,
+    "NotificationRuleDefinition": NotificationRuleDefinition,
+    "NotificationRuleMessageSettings": NotificationRuleMessageSettings,
+    "NotificationRuleResourceSelector": NotificationRuleResourceSelector,
+    "NotificationRuleSummary": NotificationRuleSummary,
+    "NotificationSummary": NotificationSummary,
     "NotifyClusterEventHandlerDetails": NotifyClusterEventHandlerDetails,
     "OAuth": OAuth,
     "OAuthAdminSetting": OAuthAdminSetting,
+    "OAuthAuthorizationCodeFlowConfigDetails": OAuthAuthorizationCodeFlowConfigDetails,
+    "OAuthClientCredentialsFlowConfigDetails": OAuthClientCredentialsFlowConfigDetails,
     "OAuthConfiguration": OAuthConfiguration,
+    "OAuthCredentialDetails": OAuthCredentialDetails,
+    "OAuthDeviceCodeFlowConfigDetails": OAuthDeviceCodeFlowConfigDetails,
+    "OAuthFlowConfigDetails": OAuthFlowConfigDetails,
     "OacSchema": OacSchema,
     "OacSchemaSummary": OacSchemaSummary,
     "OacTable": OacTable,
@@ -1654,6 +1772,9 @@ aidataplatform_dp_type_mapping = {
     "ObjectSuggestSummary": ObjectSuggestSummary,
     "OciLogging": OciLogging,
     "OciResourcePrincipalAuth": OciResourcePrincipalAuth,
+    "OntologyAssistantToolCallDetails": OntologyAssistantToolCallDetails,
+    "OntologyAssistantToolCatalogResponse": OntologyAssistantToolCatalogResponse,
+    "OntologyAssistantToolResultResponse": OntologyAssistantToolResultResponse,
     "OntologyDflConnection": OntologyDflConnection,
     "OntologyDflConnectionCollection": OntologyDflConnectionCollection,
     "OntologyDflConnectionCollectionResponse": OntologyDflConnectionCollectionResponse,
@@ -1661,8 +1782,12 @@ aidataplatform_dp_type_mapping = {
     "OntologyDiscoveryArtifacts": OntologyDiscoveryArtifacts,
     "OntologyDiscoveryJob": OntologyDiscoveryJob,
     "OntologyDiscoveryProgress": OntologyDiscoveryProgress,
+    "OntologyEngineDeployment": OntologyEngineDeployment,
+    "OntologyEnrichmentJob": OntologyEnrichmentJob,
     "OntologyEntity": OntologyEntity,
     "OntologyEntityCardinality": OntologyEntityCardinality,
+    "OntologyEntityCollection": OntologyEntityCollection,
+    "OntologyEntityCollectionResponse": OntologyEntityCollectionResponse,
     "OntologyEntityError": OntologyEntityError,
     "OntologyEntityFailedOperation": OntologyEntityFailedOperation,
     "OntologyEntityMutationResponse": OntologyEntityMutationResponse,
@@ -1719,11 +1844,21 @@ aidataplatform_dp_type_mapping = {
     "OntologyProjectAuditLogCollectionResponse": OntologyProjectAuditLogCollectionResponse,
     "OntologyProjectBindings": OntologyProjectBindings,
     "OntologyProjectBindingsResponse": OntologyProjectBindingsResponse,
+    "OntologyProjectBusinessGlossary": OntologyProjectBusinessGlossary,
+    "OntologyProjectBusinessGlossaryEntry": OntologyProjectBusinessGlossaryEntry,
+    "OntologyProjectBusinessGlossaryEntryResponse": OntologyProjectBusinessGlossaryEntryResponse,
+    "OntologyProjectBusinessGlossaryResponse": OntologyProjectBusinessGlossaryResponse,
     "OntologyProjectCollection": OntologyProjectCollection,
     "OntologyProjectCollectionResponse": OntologyProjectCollectionResponse,
+    "OntologyProjectEnrichedTableResponse": OntologyProjectEnrichedTableResponse,
+    "OntologyProjectEnrichedTablesResponse": OntologyProjectEnrichedTablesResponse,
+    "OntologyProjectEnrichmentState": OntologyProjectEnrichmentState,
+    "OntologyProjectEnrichmentStateResponse": OntologyProjectEnrichmentStateResponse,
     "OntologyProjectFileContent": OntologyProjectFileContent,
     "OntologyProjectFileContentResponse": OntologyProjectFileContentResponse,
+    "OntologyProjectGitCheckoutDetails": OntologyProjectGitCheckoutDetails,
     "OntologyProjectImportStatusDetails": OntologyProjectImportStatusDetails,
+    "OntologyProjectIndexStatusDetails": OntologyProjectIndexStatusDetails,
     "OntologyProjectObject": OntologyProjectObject,
     "OntologyProjectObjectCollection": OntologyProjectObjectCollection,
     "OntologyProjectObjectCollectionResponse": OntologyProjectObjectCollectionResponse,
@@ -1732,6 +1867,10 @@ aidataplatform_dp_type_mapping = {
     "OntologyProjectParseResult": OntologyProjectParseResult,
     "OntologyProjectPermissionCollectionResponse": OntologyProjectPermissionCollectionResponse,
     "OntologyProjectResponse": OntologyProjectResponse,
+    "OntologyProjectSource": OntologyProjectSource,
+    "OntologyProjectSourceResponse": OntologyProjectSourceResponse,
+    "OntologyProjectSources": OntologyProjectSources,
+    "OntologyProjectSourcesResponse": OntologyProjectSourcesResponse,
     "OntologyProjectStatus": OntologyProjectStatus,
     "OntologyProjectStatusCollection": OntologyProjectStatusCollection,
     "OntologyProjectStatusCollectionResponse": OntologyProjectStatusCollectionResponse,
@@ -1748,9 +1887,12 @@ aidataplatform_dp_type_mapping = {
     "OutputParameter": OutputParameter,
     "ParDetails": ParDetails,
     "Parameter": Parameter,
+    "PartialColumnMaskConfig": PartialColumnMaskConfig,
     "PassThroughNodeFilterPredicate": PassThroughNodeFilterPredicate,
     "PatchClusterLibraryDetails": PatchClusterLibraryDetails,
     "PatchOntologyManagerPermissionsDetails": PatchOntologyManagerPermissionsDetails,
+    "PatchOntologyProjectEnrichmentColumnDetails": PatchOntologyProjectEnrichmentColumnDetails,
+    "PatchOntologyProjectEnrichmentTableDetails": PatchOntologyProjectEnrichmentTableDetails,
     "PatchOntologyProjectPermissionsDetails": PatchOntologyProjectPermissionsDetails,
     "PatchSessionDetails": PatchSessionDetails,
     "PathFilterObject": PathFilterObject,
@@ -1762,6 +1904,10 @@ aidataplatform_dp_type_mapping = {
     "PiiCategory": PiiCategory,
     "PiiDetectionPolicy": PiiDetectionPolicy,
     "Point": Point,
+    "PostgresqlSchema": PostgresqlSchema,
+    "PostgresqlSchemaSummary": PostgresqlSchemaSummary,
+    "PostgresqlTable": PostgresqlTable,
+    "PostgresqlTableSummary": PostgresqlTableSummary,
     "PreviewAgentCardDetails": PreviewAgentCardDetails,
     "PrincipalsWithWorkspaceAccessCollection": PrincipalsWithWorkspaceAccessCollection,
     "PrincipalsWithWorkspaceAccessSummary": PrincipalsWithWorkspaceAccessSummary,
@@ -1815,6 +1961,8 @@ aidataplatform_dp_type_mapping = {
     "RegisteredModelTag": RegisteredModelTag,
     "RegisteredModelTagKey": RegisteredModelTagKey,
     "RemoveMemberFromRoleDetails": RemoveMemberFromRoleDetails,
+    "RemoveOntologyProjectBusinessGlossaryFileDetails": RemoveOntologyProjectBusinessGlossaryFileDetails,
+    "RemoveOntologyProjectSourceFileDetails": RemoveOntologyProjectSourceFileDetails,
     "RenameRegisteredModelDetails": RenameRegisteredModelDetails,
     "RenameRegisteredModelResponseDetails": RenameRegisteredModelResponseDetails,
     "RenameTableFieldDetails": RenameTableFieldDetails,
@@ -1824,6 +1972,8 @@ aidataplatform_dp_type_mapping = {
     "RepairTaskDetails": RepairTaskDetails,
     "ReplicaConfig": ReplicaConfig,
     "ResetGitFolderStateDetails": ResetGitFolderStateDetails,
+    "ResourceDetails": ResourceDetails,
+    "ResourcePath": ResourcePath,
     "RestartClusterDetails": RestartClusterDetails,
     "RestoreExperimentDetails": RestoreExperimentDetails,
     "RestoreExperimentResponseDetails": RestoreExperimentResponseDetails,
@@ -1922,6 +2072,10 @@ aidataplatform_dp_type_mapping = {
     "SqlServerOnAzureSchemaSummary": SqlServerOnAzureSchemaSummary,
     "SqlServerOnAzureTable": SqlServerOnAzureTable,
     "SqlServerOnAzureTableSummary": SqlServerOnAzureTableSummary,
+    "SqlServerSchema": SqlServerSchema,
+    "SqlServerSchemaSummary": SqlServerSchemaSummary,
+    "SqlServerTable": SqlServerTable,
+    "SqlServerTableSummary": SqlServerTableSummary,
     "SqlTestToolResult": SqlTestToolResult,
     "SqlTool": SqlTool,
     "SqlToolConfiguration": SqlToolConfiguration,
@@ -1955,6 +2109,8 @@ aidataplatform_dp_type_mapping = {
     "TaskRunRetryCollection": TaskRunRetryCollection,
     "TaskRunRetrySummary": TaskRunRetrySummary,
     "TaskRunSummary": TaskRunSummary,
+    "TestAgentToolConfiguration": TestAgentToolConfiguration,
+    "TestAgentToolDetails": TestAgentToolDetails,
     "TestCustomToolDetails": TestCustomToolDetails,
     "TestHttpToolDetails": TestHttpToolDetails,
     "TestMcpConnection": TestMcpConnection,
@@ -1996,9 +2152,11 @@ aidataplatform_dp_type_mapping = {
     "UpdateAgentDiagramSqlToolNodeDetails": UpdateAgentDiagramSqlToolNodeDetails,
     "UpdateAgentSessionDetails": UpdateAgentSessionDetails,
     "UpdateAiComputeDetails": UpdateAiComputeDetails,
+    "UpdateBundleDetails": UpdateBundleDetails,
     "UpdateCatalogDetails": UpdateCatalogDetails,
     "UpdateClusterAsyncOperationStatusDetails": UpdateClusterAsyncOperationStatusDetails,
     "UpdateClusterDetails": UpdateClusterDetails,
+    "UpdateColumnMaskDetails": UpdateColumnMaskDetails,
     "UpdateConnectionDetails": UpdateConnectionDetails,
     "UpdateContentDetails": UpdateContentDetails,
     "UpdateCustomToolDetails": UpdateCustomToolDetails,
@@ -2031,6 +2189,9 @@ aidataplatform_dp_type_mapping = {
     "UpdateModelVersionTagsDetails": UpdateModelVersionTagsDetails,
     "UpdateModelVersionTagsResponseDetails": UpdateModelVersionTagsResponseDetails,
     "UpdateNlToSqlToolDetails": UpdateNlToSqlToolDetails,
+    "UpdateNotificationDestinationConfig": UpdateNotificationDestinationConfig,
+    "UpdateNotificationDestinationDetails": UpdateNotificationDestinationDetails,
+    "UpdateNotificationRuleDetails": UpdateNotificationRuleDetails,
     "UpdateOntologyProjectDetails": UpdateOntologyProjectDetails,
     "UpdatePrivateNetworkProfileDetails": UpdatePrivateNetworkProfileDetails,
     "UpdatePromptToolDetails": UpdatePromptToolDetails,
@@ -2056,6 +2217,7 @@ aidataplatform_dp_type_mapping = {
     "UpdateWorkspaceDetails": UpdateWorkspaceDetails,
     "UploadAndExtractZipDetails": UploadAndExtractZipDetails,
     "UploadAndExtractZipResult": UploadAndExtractZipResult,
+    "UploadFileWithParByPathDetails": UploadFileWithParByPathDetails,
     "UploadFileWithParDetails": UploadFileWithParDetails,
     "UploadFileWithParResult": UploadFileWithParResult,
     "UpsertOntologyFileDetails": UpsertOntologyFileDetails,
@@ -2063,7 +2225,7 @@ aidataplatform_dp_type_mapping = {
     "UserSettingCollection": UserSettingCollection,
     "UserSettingSummary": UserSettingSummary,
     "ValidateAgentResponse": ValidateAgentResponse,
-    "ValidateBundleDetails": ValidateBundleDetails,
+    "ValidateColumnMaskDetails": ValidateColumnMaskDetails,
     "ValidateViewSqlDetails": ValidateViewSqlDetails,
     "ValidationError": ValidationError,
     "VaultReferenceCredentialDetails": VaultReferenceCredentialDetails,

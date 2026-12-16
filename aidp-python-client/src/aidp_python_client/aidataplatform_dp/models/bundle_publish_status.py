@@ -117,8 +117,8 @@ class BundlePublishStatus(object):
     @property
     def time_started(self):
         """
-        **[Required]** Gets the time_started of this BundlePublishStatus.
-        Publish start time.
+        Gets the time_started of this BundlePublishStatus.
+        Operation start time when known; omitted when no operation has started.
 
 
         :return: The time_started of this BundlePublishStatus.
@@ -130,7 +130,7 @@ class BundlePublishStatus(object):
     def time_started(self, time_started):
         """
         Sets the time_started of this BundlePublishStatus.
-        Publish start time.
+        Operation start time when known; omitted when no operation has started.
 
 
         :param time_started: The time_started of this BundlePublishStatus.
@@ -141,8 +141,8 @@ class BundlePublishStatus(object):
     @property
     def time_completed(self):
         """
-        **[Required]** Gets the time_completed of this BundlePublishStatus.
-        Publish end time.
+        Gets the time_completed of this BundlePublishStatus.
+        Operation completion time when known; omitted until the operation finishes.
 
 
         :return: The time_completed of this BundlePublishStatus.
@@ -154,7 +154,7 @@ class BundlePublishStatus(object):
     def time_completed(self, time_completed):
         """
         Sets the time_completed of this BundlePublishStatus.
-        Publish end time.
+        Operation completion time when known; omitted until the operation finishes.
 
 
         :param time_completed: The time_completed of this BundlePublishStatus.

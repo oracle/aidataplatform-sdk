@@ -10,6 +10,7 @@ package com.oracle.aidataplatform.dp.model;
 @jakarta.annotation.Generated(value = "OracleSDKGenerator", comments = "API Version: 20260430")
 @com.fasterxml.jackson.annotation.JsonTypeInfo(use=com.fasterxml.jackson.annotation.JsonTypeInfo.Id.NAME, include=com.fasterxml.jackson.annotation.JsonTypeInfo.As.PROPERTY, property="toolType", defaultImpl=TestToolDetails.class)
 @com.fasterxml.jackson.annotation.JsonSubTypes({
+    @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = TestAgentToolDetails.class, name = "AGENT"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = TestCustomToolDetails.class, name = "CUSTOM"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = TestHttpToolDetails.class, name = "HTTP"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = TestSqlToolDetails.class, name = "SQL"),
@@ -94,6 +95,7 @@ public class TestToolDetails  {
         Mcp("MCP"),
         Http("HTTP"),
         Custom("CUSTOM"),
+        Agent("AGENT"),
         ;
 
         

@@ -17,7 +17,9 @@ export interface CreateModelVersionDetails {
     */
     'description'?: string;
     /**
-    * URI indicating the location of the source model artifacts.
+    * Location or reference of the source model artifacts.
+* Sources that resolve to workspace files, such as /Workspaces/<workspace-key>/<path>, require the workspace-scoped operation.
+* 
     */
     'source': string;
     /**

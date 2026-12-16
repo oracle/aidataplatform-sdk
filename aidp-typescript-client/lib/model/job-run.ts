@@ -55,6 +55,10 @@ export interface JobRun {
     'gitConfig'?: model.GitConfig;
     'queue'?: model.Queue;
     /**
+    * Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false.
+    */
+    'isJobRunQueuingEnabled'?: boolean;
+    /**
     * The OCID of the job.
     */
     'originalAttemptRunId'?: string;
@@ -186,6 +190,7 @@ export namespace JobRun {
 
 
 
+
     export enum Launched {
     
     Scheduled = "SCHEDULED",
@@ -243,6 +248,7 @@ export namespace JobRun {
                 
                 
                 model.Queue.getJsonObj(obj.queue) : undefined,
+
 
                 'state': obj.state ?
                 
@@ -331,6 +337,7 @@ export namespace JobRun {
                 
                 
                 model.Queue.getDeserializedJsonObj(obj.queue) : undefined,
+
 
                     'state': obj.state ?
                 

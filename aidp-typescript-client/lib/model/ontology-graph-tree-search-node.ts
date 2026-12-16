@@ -9,7 +9,7 @@ import common = require("oci-common");
 */
 export interface OntologyGraphTreeSearchNode {
     /**
-    * Stable unique identifier used as parentUid on expansion requests.
+    * Stable node identifier used as parentUid on expansion requests. Restriction rows share the class and restriction identifier across distinct targets; combine uid and target to distinguish expanded rows.
     */
     'uid': string;
     /**
@@ -22,6 +22,14 @@ export interface OntologyGraphTreeSearchNode {
     'type': string;
     'name': string;
     'displayName': string;
+    /**
+    * Resolved target as a compact IRI, with full IRI fallback, or Turtle literal. Absent when unresolved.
+    */
+    'target'?: string;
+    /**
+    * Restriction rows have subtype restriction; absent for other rows.
+    */
+    'subtype'?: string;
     'hasChildren': boolean;
     /**
     * Root-to-item context path for this tree node.
@@ -39,9 +47,13 @@ export namespace OntologyGraphTreeSearchNode {
 
 
 
+
+
     export function getJsonObj(obj: OntologyGraphTreeSearchNode): object {
         const jsonObj = {...obj, ...{
             
+
+
 
 
 
@@ -63,6 +75,8 @@ export namespace OntologyGraphTreeSearchNode {
     export function getDeserializedJsonObj(obj: OntologyGraphTreeSearchNode): object {
         const jsonObj = {...obj, ...{
             
+
+
 
 
 

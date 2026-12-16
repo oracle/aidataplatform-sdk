@@ -378,7 +378,7 @@ class ClusterClient(object):
 
     def delete_cluster(self, ai_data_platform_id, workspace_key, cluster_key, **kwargs):
         """
-        Deletes a cluster from a workspace.
+        Permanently deletes a cluster from a workspace. Requires ADMIN permission on the cluster.
 
 
         :param str ai_data_platform_id: (required)

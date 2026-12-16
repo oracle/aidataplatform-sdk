@@ -11,9 +11,15 @@ public enum LineageImportRunEventIngestionLifecycleState implements com.oracle.b
     Pending("PENDING"),
     Succeeded("SUCCEEDED"),
     Failed("FAILED"),
-    ;
-
     
+
+    /**
+     * This value is used if a service returns a value for this enum that is not recognized by this
+     * version of the SDK.
+     */
+    UnknownEnumValue(null);
+
+    private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(LineageImportRunEventIngestionLifecycleState.class);
 
     private final String value;
     private static java.util.Map<String, LineageImportRunEventIngestionLifecycleState> map;
@@ -21,8 +27,9 @@ public enum LineageImportRunEventIngestionLifecycleState implements com.oracle.b
     static {
         map = new java.util.HashMap<>();
         for (LineageImportRunEventIngestionLifecycleState v : LineageImportRunEventIngestionLifecycleState.values()) {
+            if (v != UnknownEnumValue) {
                 map.put(v.getValue(), v);
-            
+            }
         }
     }
 
@@ -40,6 +47,7 @@ public enum LineageImportRunEventIngestionLifecycleState implements com.oracle.b
         if (map.containsKey(key)) {
             return map.get(key);
         }
-        throw new IllegalArgumentException("Invalid LineageImportRunEventIngestionLifecycleState: " + key);
+        LOG.warn("Received unknown value '{}' for enum 'LineageImportRunEventIngestionLifecycleState', returning UnknownEnumValue", key);
+        return UnknownEnumValue;
     }
 }

@@ -302,7 +302,7 @@ class Cluster(object):
     def display_name(self):
         """
         **[Required]** Gets the display_name of this Cluster.
-        Cluster name.
+        Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 
 
         :return: The display_name of this Cluster.
@@ -314,7 +314,7 @@ class Cluster(object):
     def display_name(self, display_name):
         """
         Sets the display_name of this Cluster.
-        Cluster name.
+        Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names.
 
 
         :param display_name: The display_name of this Cluster.

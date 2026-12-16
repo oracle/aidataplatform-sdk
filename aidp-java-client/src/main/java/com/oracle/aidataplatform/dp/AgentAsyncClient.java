@@ -704,6 +704,10 @@ return clientCall(request, ListAgentsResponse::builder)
                     .appendQueryParam("computeKey", request.getComputeKey())
             
                 
+                    .appendEnumQueryParam("deploymentType", request.getDeploymentType())
+                    
+            
+                
                     
                     .appendQueryParam("displayName", request.getDisplayName())
             

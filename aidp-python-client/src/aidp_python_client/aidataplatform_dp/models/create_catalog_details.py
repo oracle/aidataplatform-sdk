@@ -54,6 +54,14 @@ class CreateCatalogDetails(object):
     SOURCE_TYPE_AZURE_SQLSERVER = "AZURE_SQLSERVER"
 
     #: A constant which can be used with the source_type property of a CreateCatalogDetails.
+    #: This constant has a value of "SQLSERVER"
+    SOURCE_TYPE_SQLSERVER = "SQLSERVER"
+
+    #: A constant which can be used with the source_type property of a CreateCatalogDetails.
+    #: This constant has a value of "POSTGRESQL"
+    SOURCE_TYPE_POSTGRESQL = "POSTGRESQL"
+
+    #: A constant which can be used with the source_type property of a CreateCatalogDetails.
     #: This constant has a value of "SNOWFLAKE"
     SOURCE_TYPE_SNOWFLAKE = "SNOWFLAKE"
 
@@ -68,6 +76,10 @@ class CreateCatalogDetails(object):
     #: A constant which can be used with the source_type property of a CreateCatalogDetails.
     #: This constant has a value of "ORACLE_ANALYTICS"
     SOURCE_TYPE_ORACLE_ANALYTICS = "ORACLE_ANALYTICS"
+
+    #: A constant which can be used with the source_type property of a CreateCatalogDetails.
+    #: This constant has a value of "DATABRICKS_UNITY_CATALOG"
+    SOURCE_TYPE_DATABRICKS_UNITY_CATALOG = "DATABRICKS_UNITY_CATALOG"
 
     def __init__(self, **kwargs):
         """
@@ -89,7 +101,7 @@ class CreateCatalogDetails(object):
 
         :param source_type:
             The value to assign to the source_type property of this CreateCatalogDetails.
-            Allowed values for this property are: "ADW", "ALH", "KAFKA", "ATP", "ORACLE", "EXADATA", "MYSQL", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DB2", "ORACLE_ANALYTICS"
+            Allowed values for this property are: "ADW", "ALH", "KAFKA", "ATP", "ORACLE", "EXADATA", "MYSQL", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DB2", "ORACLE_ANALYTICS", "DATABRICKS_UNITY_CATALOG"
         :type source_type: str
 
         :param properties:
@@ -100,6 +112,10 @@ class CreateCatalogDetails(object):
             The value to assign to the connection_details property of this CreateCatalogDetails.
         :type connection_details: oci.aidataplatform_dp.models.CreateConnectionDetails
 
+        :param is_test_connection_enabled:
+            The value to assign to the is_test_connection_enabled property of this CreateCatalogDetails.
+        :type is_test_connection_enabled: bool
+
         """
         self.swagger_types = {
             'display_name': 'str',
@@ -107,7 +123,8 @@ class CreateCatalogDetails(object):
             'catalog_type': 'str',
             'source_type': 'str',
             'properties': 'dict(str, str)',
-            'connection_details': 'CreateConnectionDetails'
+            'connection_details': 'CreateConnectionDetails',
+            'is_test_connection_enabled': 'bool'
         }
         self.attribute_map = {
             'display_name': 'displayName',
@@ -115,7 +132,8 @@ class CreateCatalogDetails(object):
             'catalog_type': 'catalogType',
             'source_type': 'sourceType',
             'properties': 'properties',
-            'connection_details': 'connectionDetails'
+            'connection_details': 'connectionDetails',
+            'is_test_connection_enabled': 'isTestConnectionEnabled'
         }
         self._display_name = None
         self._description = None
@@ -123,6 +141,7 @@ class CreateCatalogDetails(object):
         self._source_type = None
         self._properties = None
         self._connection_details = None
+        self._is_test_connection_enabled = None
 
     @property
     def display_name(self):
@@ -209,7 +228,7 @@ class CreateCatalogDetails(object):
         Gets the source_type of this CreateCatalogDetails.
         External catalog source type.
 
-        Allowed values for this property are: "ADW", "ALH", "KAFKA", "ATP", "ORACLE", "EXADATA", "MYSQL", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DB2", "ORACLE_ANALYTICS"
+        Allowed values for this property are: "ADW", "ALH", "KAFKA", "ATP", "ORACLE", "EXADATA", "MYSQL", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DB2", "ORACLE_ANALYTICS", "DATABRICKS_UNITY_CATALOG"
 
 
         :return: The source_type of this CreateCatalogDetails.
@@ -227,7 +246,7 @@ class CreateCatalogDetails(object):
         :param source_type: The source_type of this CreateCatalogDetails.
         :type: str
         """
-        allowed_values = ["ADW", "ALH", "KAFKA", "ATP", "ORACLE", "EXADATA", "MYSQL", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DB2", "ORACLE_ANALYTICS"]
+        allowed_values = ["ADW", "ALH", "KAFKA", "ATP", "ORACLE", "EXADATA", "MYSQL", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DB2", "ORACLE_ANALYTICS", "DATABRICKS_UNITY_CATALOG"]
         if not value_allowed_none_or_none_sentinel(source_type, allowed_values):
             raise ValueError(
                 f"Invalid value for `source_type`, must be None or one of {allowed_values}"
@@ -277,6 +296,30 @@ class CreateCatalogDetails(object):
         :type: oci.aidataplatform_dp.models.CreateConnectionDetails
         """
         self._connection_details = connection_details
+
+    @property
+    def is_test_connection_enabled(self):
+        """
+        Gets the is_test_connection_enabled of this CreateCatalogDetails.
+        Whether to test the connection before creating an EXTERNAL catalog. When true, requires active default compute when the request is accepted and when the test runs. Accepted requests return HTTP 202; connection validation and creation use the same async operation. Poll that operation for completion and connection-test failures. A failed connection test prevents catalog creation and harvesting. Omitted or false preserves the existing creation behavior. Ignored for INTERNAL catalogs.
+
+
+        :return: The is_test_connection_enabled of this CreateCatalogDetails.
+        :rtype: bool
+        """
+        return self._is_test_connection_enabled
+
+    @is_test_connection_enabled.setter
+    def is_test_connection_enabled(self, is_test_connection_enabled):
+        """
+        Sets the is_test_connection_enabled of this CreateCatalogDetails.
+        Whether to test the connection before creating an EXTERNAL catalog. When true, requires active default compute when the request is accepted and when the test runs. Accepted requests return HTTP 202; connection validation and creation use the same async operation. Poll that operation for completion and connection-test failures. A failed connection test prevents catalog creation and harvesting. Omitted or false preserves the existing creation behavior. Ignored for INTERNAL catalogs.
+
+
+        :param is_test_connection_enabled: The is_test_connection_enabled of this CreateCatalogDetails.
+        :type: bool
+        """
+        self._is_test_connection_enabled = is_test_connection_enabled
 
     def __repr__(self):
         return formatted_flat_dict(self)

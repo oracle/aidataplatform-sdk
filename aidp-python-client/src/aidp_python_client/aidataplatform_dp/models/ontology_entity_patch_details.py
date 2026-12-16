@@ -42,7 +42,7 @@ class OntologyEntityPatchDetails(object):
     def entity_type(self):
         """
         **[Required]** Gets the entity_type of this OntologyEntityPatchDetails.
-        Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, and TriplesMap.
+        Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, TriplesMap, and SkosConcept.
 
 
         :return: The entity_type of this OntologyEntityPatchDetails.
@@ -54,7 +54,7 @@ class OntologyEntityPatchDetails(object):
     def entity_type(self, entity_type):
         """
         Sets the entity_type of this OntologyEntityPatchDetails.
-        Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, and TriplesMap.
+        Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, TriplesMap, and SkosConcept.
 
 
         :param entity_type: The entity_type of this OntologyEntityPatchDetails.
@@ -66,7 +66,7 @@ class OntologyEntityPatchDetails(object):
     def payload(self):
         """
         **[Required]** Gets the payload of this OntologyEntityPatchDetails.
-        JSON Patch-style operations scoped to flat entity property paths such as /label or /synonyms/0.
+        Field operations. Glossary edits change only submitted fields and preserve unrelated RDF statements.
 
 
         :return: The payload of this OntologyEntityPatchDetails.
@@ -78,7 +78,7 @@ class OntologyEntityPatchDetails(object):
     def payload(self, payload):
         """
         Sets the payload of this OntologyEntityPatchDetails.
-        JSON Patch-style operations scoped to flat entity property paths such as /label or /synonyms/0.
+        Field operations. Glossary edits change only submitted fields and preserve unrelated RDF statements.
 
 
         :param payload: The payload of this OntologyEntityPatchDetails.

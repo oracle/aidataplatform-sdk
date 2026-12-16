@@ -1052,7 +1052,7 @@ class NotebookClient(object):
             The key of the Workspace
 
         :param str cluster_id: (optional)
-            Cluster ID attached to a session.
+            Compute key attached to a session.
 
         :param str path: (optional)
             Notebook file path attached to a session.

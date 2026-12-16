@@ -125,7 +125,8 @@ class CreateModelVersionDetails(object):
     def source(self):
         """
         **[Required]** Gets the source of this CreateModelVersionDetails.
-        URI indicating the location of the source model artifacts.
+        Location or reference of the source model artifacts.
+        Sources that resolve to workspace files, such as /Workspaces/<workspace-key>/<path>, require the workspace-scoped operation.
 
 
         :return: The source of this CreateModelVersionDetails.
@@ -137,7 +138,8 @@ class CreateModelVersionDetails(object):
     def source(self, source):
         """
         Sets the source of this CreateModelVersionDetails.
-        URI indicating the location of the source model artifacts.
+        Location or reference of the source model artifacts.
+        Sources that resolve to workspace files, such as /Workspaces/<workspace-key>/<path>, require the workspace-scoped operation.
 
 
         :param source: The source of this CreateModelVersionDetails.

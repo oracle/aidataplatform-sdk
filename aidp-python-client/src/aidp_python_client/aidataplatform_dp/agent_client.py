@@ -1441,7 +1441,7 @@ class AgentClient(object):
             Allowed values are: "timeCreated", "displayName"
 
         :param list[str] compute_key: (optional)
-            Compute key.
+            AI Compute keys.
 
         :param str opc_request_id: (optional)
             Unique Oracle-assigned identifier for the request. If you need to contact
@@ -2101,7 +2101,12 @@ class AgentClient(object):
             The key of the Workspace
 
         :param str compute_key: (optional)
-            Compute key.
+            AI Compute key.
+
+        :param str deployment_type: (optional)
+            Returns only agents with a deployment of the specified type, regardless of deployment lifecycle state. If omitted, agents are not filtered by deployment type.
+
+            Allowed values are: "TEST", "PROD", "CODE"
 
         :param str display_name: (optional)
             A filter to return only resources that match the given display name exactly.
@@ -2171,6 +2176,7 @@ class AgentClient(object):
             "enable_strict_url_encoding",
             "retry_strategy",
             "compute_key",
+            "deployment_type",
             "display_name",
             "display_name_contains",
             "limit",
@@ -2195,6 +2201,13 @@ class AgentClient(object):
             if v is None or (isinstance(v, six.string_types) and len(v.strip()) == 0):
                 raise ValueError(f'Parameter {k} cannot be None, whitespace or empty string')
 
+        if 'deployment_type' in kwargs:
+            deployment_type_allowed_values = ["TEST", "PROD", "CODE"]
+            if kwargs['deployment_type'] not in deployment_type_allowed_values:
+                raise ValueError(
+                    f"Invalid value for `deployment_type`, must be one of { deployment_type_allowed_values }"
+                )
+
         if 'sort_order' in kwargs:
             sort_order_allowed_values = ["ASC", "DESC"]
             if kwargs['sort_order'] not in sort_order_allowed_values:
@@ -2211,6 +2224,7 @@ class AgentClient(object):
 
         query_params = {
             "computeKey": kwargs.get("compute_key", missing),
+            "deploymentType": kwargs.get("deployment_type", missing),
             "displayName": kwargs.get("display_name", missing),
             "displayNameContains": kwargs.get("display_name_contains", missing),
             "limit": kwargs.get("limit", missing),

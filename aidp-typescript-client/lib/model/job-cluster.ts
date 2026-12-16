@@ -9,7 +9,14 @@ import common = require("oci-common");
 */
 export interface JobCluster {
     /**
-    * A unique identifier for the job cluster.
+    * Select SERVERLESS for a Python, Notebook, or Jar task without customer-managed compute.
+* This task-level selection cannot be combined with clusterKey, clusterName, or newCluster.
+* When omitted, existing customer-managed compute selection is unchanged.
+* 
+    */
+    'computeMode'?: JobCluster.ComputeMode;
+    /**
+    * Workspace USER Spark compute key for customer jobs.
     */
     'clusterKey'?: string;
     /**
@@ -22,12 +29,24 @@ export interface JobCluster {
 
 export namespace JobCluster {
 
+    export enum ComputeMode {
+    
+    Serverless = "SERVERLESS",
+    /**
+    * This value is used if a service returns a value for this enum that is not recognized by this
+    * version of the SDK.
+    */
+    UnknownValue = "UNKNOWN_VALUE"
+}
+
+
 
 
 
     export function getJsonObj(obj: JobCluster): object {
         const jsonObj = {...obj, ...{
             
+
 
 
                 'newCluster': obj.newCluster ?
@@ -44,6 +63,7 @@ export namespace JobCluster {
     export function getDeserializedJsonObj(obj: JobCluster): object {
         const jsonObj = {...obj, ...{
             
+
 
 
                     'newCluster': obj.newCluster ?

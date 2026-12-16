@@ -69,6 +69,7 @@ class CommandDefinition:
     body_required_fields: tuple[str, ...]
     body_enum_fields: dict[str, tuple[Any, ...]]
     body_models: dict[str, BodyModel]
+    aliases: tuple[str, ...] = ()
 
 
 @dataclass(frozen=True)
@@ -133,6 +134,7 @@ def command_from_dict(raw: dict[str, Any]) -> CommandDefinition:
     return CommandDefinition(
         name=str(raw["name"]),
         sdk_method_name=str(raw["sdkMethodName"]),
+        aliases=tuple(str(alias) for alias in raw.get("aliases", [])),
         operation_id=str(raw.get("operationId", "")),
         http_method=str(raw.get("httpMethod", "")),
         path=str(raw.get("path", "")),
@@ -217,11 +219,21 @@ def find_command_group(manifest: CommandManifest, name: str) -> CommandGroup | N
 
 def find_command(group: CommandGroup, name: str) -> CommandDefinition | None:
     normalized = normalize_lookup_name(name)
-    return next(
+    primary = next(
         (
             command
             for command in group.commands
             if normalize_lookup_name(command.name) == normalized
+        ),
+        None,
+    )
+    if primary is not None:
+        return primary
+    return next(
+        (
+            command
+            for command in group.commands
+            if any(normalize_lookup_name(alias) == normalized for alias in command.aliases)
         ),
         None,
     )

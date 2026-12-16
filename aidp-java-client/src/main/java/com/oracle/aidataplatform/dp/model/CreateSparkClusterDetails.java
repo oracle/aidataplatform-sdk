@@ -42,6 +42,24 @@ public Builder nodeType(String nodeType) {
     this.nodeType = nodeType;
     return this;
 }
+            /**
+     * Request Spark acceleration for this cluster when the runtime is Spark 3.5.0 and acceleration is enabled for the tenant. Spark 4.1.3 always disables acceleration, regardless of this value.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("isAcceleratedCluster")
+private Boolean isAcceleratedCluster;
+
+        /**
+         * Request Spark acceleration for this cluster when the runtime is Spark 3.5.0 and acceleration is enabled for the tenant. Spark 4.1.3 always disables acceleration, regardless of this value.
+         * @param isAcceleratedCluster the value to set
+         * @return this builder
+         **/
+        
+
+public Builder isAcceleratedCluster(Boolean isAcceleratedCluster) {
+    this.isAcceleratedCluster = isAcceleratedCluster;
+    return this;
+}
         
 @com.fasterxml.jackson.annotation.JsonProperty("workerConfig")
 private WorkerConfig workerConfig;
@@ -135,6 +153,7 @@ public Builder yamlPaths(java.util.List<String> yamlPaths) {
                 , this.description
                 , this.driverConfig
                 , this.nodeType
+                , this.isAcceleratedCluster
                 , this.workerConfig
                 , this.clusterRuntimeConfig
                 , this.loggingConfig
@@ -150,6 +169,7 @@ public Builder yamlPaths(java.util.List<String> yamlPaths) {
     this.description(model.getDescription());
     this.driverConfig(model.getDriverConfig());
     this.nodeType(model.getNodeType());
+    this.isAcceleratedCluster(model.getIsAcceleratedCluster());
     this.workerConfig(model.getWorkerConfig());
     this.clusterRuntimeConfig(model.getClusterRuntimeConfig());
     this.loggingConfig(model.getLoggingConfig());
@@ -175,8 +195,9 @@ return this;
 
     
     @Deprecated
-    public CreateSparkClusterDetails(String displayName, String description, DriverConfig driverConfig, String nodeType, WorkerConfig workerConfig, ClusterRuntimeConfig clusterRuntimeConfig, LoggingConfig loggingConfig, Integer autoTerminationMinutes, AttachToNotebookConfig attachToNotebookConfig, SubscriptionDetails subscription, java.util.List<String> yamlPaths) {
+    public CreateSparkClusterDetails(String displayName, String description, DriverConfig driverConfig, String nodeType, Boolean isAcceleratedCluster, WorkerConfig workerConfig, ClusterRuntimeConfig clusterRuntimeConfig, LoggingConfig loggingConfig, Integer autoTerminationMinutes, AttachToNotebookConfig attachToNotebookConfig, SubscriptionDetails subscription, java.util.List<String> yamlPaths) {
     super(displayName, description, driverConfig, nodeType);
+        this.isAcceleratedCluster = isAcceleratedCluster;
         this.workerConfig = workerConfig;
         this.clusterRuntimeConfig = clusterRuntimeConfig;
         this.loggingConfig = loggingConfig;
@@ -184,6 +205,23 @@ return this;
         this.attachToNotebookConfig = attachToNotebookConfig;
         this.subscription = subscription;
         this.yamlPaths = yamlPaths;
+    }
+
+
+        /**
+     * Request Spark acceleration for this cluster when the runtime is Spark 3.5.0 and acceleration is enabled for the tenant. Spark 4.1.3 always disables acceleration, regardless of this value.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("isAcceleratedCluster")
+    private final Boolean isAcceleratedCluster;
+
+        /**
+     * Request Spark acceleration for this cluster when the runtime is Spark 3.5.0 and acceleration is enabled for the tenant. Spark 4.1.3 always disables acceleration, regardless of this value.
+     * @return the value
+     **/
+    
+    public Boolean getIsAcceleratedCluster() {
+        return isAcceleratedCluster;
     }
 
 
@@ -284,6 +322,7 @@ return this;
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("CreateSparkClusterDetails(");
         sb.append("super=").append(super.toString(includeByteArrayContents));
+        sb.append(", isAcceleratedCluster=").append(String.valueOf(this.isAcceleratedCluster));
         sb.append(", workerConfig=").append(String.valueOf(this.workerConfig));
         sb.append(", clusterRuntimeConfig=").append(String.valueOf(this.clusterRuntimeConfig));
         sb.append(", loggingConfig=").append(String.valueOf(this.loggingConfig));
@@ -305,7 +344,8 @@ return this;
         }
 
         CreateSparkClusterDetails other = (CreateSparkClusterDetails) o;
-        return java.util.Objects.equals(this.workerConfig, other.workerConfig) &&
+        return java.util.Objects.equals(this.isAcceleratedCluster, other.isAcceleratedCluster) &&
+            java.util.Objects.equals(this.workerConfig, other.workerConfig) &&
             java.util.Objects.equals(this.clusterRuntimeConfig, other.clusterRuntimeConfig) &&
             java.util.Objects.equals(this.loggingConfig, other.loggingConfig) &&
             java.util.Objects.equals(this.autoTerminationMinutes, other.autoTerminationMinutes) &&
@@ -319,6 +359,7 @@ return this;
     public int hashCode() {
         final int PRIME = 59;
         int result = super.hashCode();
+        result = (result * PRIME) + (this.isAcceleratedCluster == null ? 43 : this.isAcceleratedCluster.hashCode());
         result = (result * PRIME) + (this.workerConfig == null ? 43 : this.workerConfig.hashCode());
         result = (result * PRIME) + (this.clusterRuntimeConfig == null ? 43 : this.clusterRuntimeConfig.hashCode());
         result = (result * PRIME) + (this.loggingConfig == null ? 43 : this.loggingConfig.hashCode());

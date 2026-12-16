@@ -42,6 +42,10 @@ class PublishedOntology(object):
             The value to assign to the published_ontology_name property of this PublishedOntology.
         :type published_ontology_name: str
 
+        :param engine_deployment:
+            The value to assign to the engine_deployment property of this PublishedOntology.
+        :type engine_deployment: oci.aidataplatform_dp.models.OntologyEngineDeployment
+
         :param deployment_target:
             The value to assign to the deployment_target property of this PublishedOntology.
         :type deployment_target: str
@@ -70,6 +74,10 @@ class PublishedOntology(object):
             The value to assign to the published_by property of this PublishedOntology.
         :type published_by: str
 
+        :param workspace_base_path:
+            The value to assign to the workspace_base_path property of this PublishedOntology.
+        :type workspace_base_path: str
+
         """
         self.swagger_types = {
             'project_id': 'str',
@@ -78,13 +86,15 @@ class PublishedOntology(object):
             'display_name': 'str',
             'namespace': 'str',
             'published_ontology_name': 'str',
+            'engine_deployment': 'OntologyEngineDeployment',
             'deployment_target': 'str',
             'deployment_connection': 'str',
             'is_deployment_shared': 'bool',
             'data_connection_refs': 'list[str]',
             'status': 'str',
             'time_published': 'datetime',
-            'published_by': 'str'
+            'published_by': 'str',
+            'workspace_base_path': 'str'
         }
         self.attribute_map = {
             'project_id': 'projectId',
@@ -93,13 +103,15 @@ class PublishedOntology(object):
             'display_name': 'displayName',
             'namespace': 'namespace',
             'published_ontology_name': 'publishedOntologyName',
+            'engine_deployment': 'engineDeployment',
             'deployment_target': 'deploymentTarget',
             'deployment_connection': 'deploymentConnection',
             'is_deployment_shared': 'isDeploymentShared',
             'data_connection_refs': 'dataConnectionRefs',
             'status': 'status',
             'time_published': 'timePublished',
-            'published_by': 'publishedBy'
+            'published_by': 'publishedBy',
+            'workspace_base_path': 'workspaceBasePath'
         }
         self._project_id = None
         self._workspace_id = None
@@ -107,6 +119,7 @@ class PublishedOntology(object):
         self._display_name = None
         self._namespace = None
         self._published_ontology_name = None
+        self._engine_deployment = None
         self._deployment_target = None
         self._deployment_connection = None
         self._is_deployment_shared = None
@@ -114,6 +127,7 @@ class PublishedOntology(object):
         self._status = None
         self._time_published = None
         self._published_by = None
+        self._workspace_base_path = None
 
     @property
     def project_id(self):
@@ -258,6 +272,26 @@ class PublishedOntology(object):
         :type: str
         """
         self._published_ontology_name = published_ontology_name
+
+    @property
+    def engine_deployment(self):
+        """
+        Gets the engine_deployment of this PublishedOntology.
+
+        :return: The engine_deployment of this PublishedOntology.
+        :rtype: oci.aidataplatform_dp.models.OntologyEngineDeployment
+        """
+        return self._engine_deployment
+
+    @engine_deployment.setter
+    def engine_deployment(self, engine_deployment):
+        """
+        Sets the engine_deployment of this PublishedOntology.
+
+        :param engine_deployment: The engine_deployment of this PublishedOntology.
+        :type: oci.aidataplatform_dp.models.OntologyEngineDeployment
+        """
+        self._engine_deployment = engine_deployment
 
     @property
     def deployment_target(self):
@@ -426,6 +460,30 @@ class PublishedOntology(object):
         :type: str
         """
         self._published_by = published_by
+
+    @property
+    def workspace_base_path(self):
+        """
+        Gets the workspace_base_path of this PublishedOntology.
+        Workspace folder path holding the ontology project content; for git-backed projects this mirrors the git folder path.
+
+
+        :return: The workspace_base_path of this PublishedOntology.
+        :rtype: str
+        """
+        return self._workspace_base_path
+
+    @workspace_base_path.setter
+    def workspace_base_path(self, workspace_base_path):
+        """
+        Sets the workspace_base_path of this PublishedOntology.
+        Workspace folder path holding the ontology project content; for git-backed projects this mirrors the git folder path.
+
+
+        :param workspace_base_path: The workspace_base_path of this PublishedOntology.
+        :type: str
+        """
+        self._workspace_base_path = workspace_base_path
 
     def __repr__(self):
         return formatted_flat_dict(self)

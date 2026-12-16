@@ -75,6 +75,10 @@ class Job(object):
             The value to assign to the queue property of this Job.
         :type queue: oci.aidataplatform_dp.models.Queue
 
+        :param is_job_run_queuing_enabled:
+            The value to assign to the is_job_run_queuing_enabled property of this Job.
+        :type is_job_run_queuing_enabled: bool
+
         :param path:
             The value to assign to the path property of this Job.
         :type path: str
@@ -118,6 +122,7 @@ class Job(object):
             'max_concurrent_runs': 'int',
             'git_config': 'GitConfig',
             'queue': 'Queue',
+            'is_job_run_queuing_enabled': 'bool',
             'path': 'str',
             'job_clusters': 'list[JobCluster]',
             'tasks': 'list[Task]',
@@ -140,6 +145,7 @@ class Job(object):
             'max_concurrent_runs': 'maxConcurrentRuns',
             'git_config': 'gitConfig',
             'queue': 'queue',
+            'is_job_run_queuing_enabled': 'isJobRunQueuingEnabled',
             'path': 'path',
             'job_clusters': 'jobClusters',
             'tasks': 'tasks',
@@ -161,6 +167,7 @@ class Job(object):
         self._max_concurrent_runs = None
         self._git_config = None
         self._queue = None
+        self._is_job_run_queuing_enabled = None
         self._path = None
         self._job_clusters = None
         self._tasks = None
@@ -464,6 +471,34 @@ class Job(object):
         :type: oci.aidataplatform_dp.models.Queue
         """
         self._queue = queue
+
+    @property
+    def is_job_run_queuing_enabled(self):
+        """
+        Gets the is_job_run_queuing_enabled of this Job.
+        Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs.
+        Existing jobs with a missing or null setting remain disabled until explicitly enabled.
+        Independent of task queueing on compute throttling configured by queue.isEnabled.
+
+
+        :return: The is_job_run_queuing_enabled of this Job.
+        :rtype: bool
+        """
+        return self._is_job_run_queuing_enabled
+
+    @is_job_run_queuing_enabled.setter
+    def is_job_run_queuing_enabled(self, is_job_run_queuing_enabled):
+        """
+        Sets the is_job_run_queuing_enabled of this Job.
+        Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs.
+        Existing jobs with a missing or null setting remain disabled until explicitly enabled.
+        Independent of task queueing on compute throttling configured by queue.isEnabled.
+
+
+        :param is_job_run_queuing_enabled: The is_job_run_queuing_enabled of this Job.
+        :type: bool
+        """
+        self._is_job_run_queuing_enabled = is_job_run_queuing_enabled
 
     @property
     def path(self):

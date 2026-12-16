@@ -3,6 +3,75 @@ All notable changes to this project will be documented in this file.
 
 The format is based on [Keep a Changelog](http://keepachangelog.com/).
 
+## [5.2.0] - 2026-12-08
+
+### Added
+
+- Support for `CreateColumnMask` in the Schema service. Create a column mask.
+- Support for `CreateNotificationDestination` in the Notifications service. Create a notification destination.
+- Support for `CreateNotificationRule` in the Notifications service.
+- Support for `DeleteBundle` in the Bundle service. (Preview) Delete a bundle by key.
+- Support for `DeleteColumnMask` in the Schema service. Delete a column mask.
+- Support for `DeleteLineageImport` in the Data Lineage service. (Preview)
+- Support for `DeleteNotificationDestination` in the Notifications service. Delete an unreferenced notification destination.
+- Support for `DeleteNotificationRule` in the Notifications service.
+- Support for `DownloadFileByPath` in the Volume service. Download file from volume.
+- Support for `DownloadFileWithParByPath` in the Volume service. Download a file to Volume by generating par.
+- Support for `DownloadWorkspaceObjectWithParByPath` in the Workspace Object service. Download a workspace file by generating PAR.
+- Support for `ExportAllModelDeploymentInferences` in the ML Ops service. (Preview) Export all model deployment inferences to a Volume.
+- Support for `GetBundlePublishStatus` in the Bundle service. (Preview) Get bundle publish status by key.
+- Support for `GetBundle` in the Bundle service. (Preview) Get a bundle by key.
+- Support for `GetColumnMaskByColumnName` in the Schema service. Get a column mask.
+- Support for `GetLineageImport` in the Data Lineage service. (Preview)
+- Support for `GetNotificationDestination` in the Notifications service. Get a notification destination.
+- Support for `GetNotificationRule` in the Notifications service.
+- Support for `ImportLineage` in the Data Lineage service. (Preview)
+- Support for `ListBundles` in the Bundle service. (Preview) List visible bundles in a workspace.
+- Support for `ListColumnMasks` in the Schema service.
+- Support for `ListLineageImportLogs` in the Data Lineage service. (Preview)
+- Support for `ListLineageImportRunEvents` in the Data Lineage service. (Preview) List imported run events.
+- Support for `ListLineageImports` in the Data Lineage service. (Preview)
+- Support for `ListNotificationDestinations` in the Notifications service. List visible notification destinations.
+- Support for `ListNotificationRules` in the Notifications service.
+- Support for `PublishBundle` in the Bundle service. (Preview) Publish a bundle by key.
+- Support for `UpdateBundle` in the Bundle service. (Preview) Update a bundle by key.
+- Support for `UpdateColumnMask` in the Schema service. Update a column mask.
+- Support for `UpdateNotificationDestination` in the Notifications service. Update a notification destination.
+- Support for `UpdateNotificationRule` in the Notifications service.
+- Support for `UploadFileWithParByPath` in the Volume service. Upload a file to volume by generating PAR.
+- Support for `UploadWorkspaceObjectWithParByPath` in the Workspace Object service. Upload a workspace file by generating PAR.
+- Support for `ValidateColumnMask` in the Schema service. Validate a column mask.
+
+### Changed
+
+- The Bundle service now uses a stable `bundleKey` to identify bundles across package management and publishing APIs.
+- The method `PurgeBundle` in the Bundle service changed: (Preview) Purge a bundle by key.
+  - Added: response code: `412`.
+  - **Breaking:** Removed: request fields: `body:PurgeBundleDetails`.
+  - **Breaking:** Changed: API endpoint changed from `.../bundles/actions/purge` to `.../bundles/{bundleKey}/actions/purge`.
+- The method `SyncBundle` in the Bundle service changed: (Preview) Sync a bundle by key.
+  - Added: response code: `412`.
+  - **Breaking:** Removed: request fields: `body:SyncBundleDetails`.
+  - **Breaking:** Changed: API endpoint changed from `.../bundles/actions/sync` to `.../bundles/{bundleKey}/actions/sync`.
+- The method `RetrievePar` in the Schema service changed: Retrieve PAR for created entities.
+  - Added: response code: `503`.
+
+### Deprecated
+
+- The method `CreateBundleAction` in the Bundle service is deprecated. Use `CreateBundle` instead.
+- The method `DeployBundleAction` in the Bundle service is deprecated. Use `PublishBundle` instead.
+- The method `FetchBundleDeploymentStatusAction` in the Bundle service is deprecated. Use `GetBundlePublishStatus` instead.
+- The method `FetchBundlePublishStatusAction` in the Bundle service is deprecated. Use `GetBundlePublishStatus` instead.
+- The method `PublishBundleAction` in the Bundle service is deprecated. Use `PublishBundle` instead.
+- The method `PurgeBundleAction` in the Bundle service is deprecated. Use `PurgeBundle` instead.
+- The method `SyncBundleAction` in the Bundle service is deprecated. Use `SyncBundle` instead.
+
+### Removed
+
+- **Breaking:** The (Deprecated) method `DeployBundle` was removed from the Bundle service. Use `PublishBundle` instead.
+- **Breaking:** The (Preview) method `ExportLineage` was removed from the Data Lineage service.
+- **Breaking:** The (Deprecated) method `FetchBundleDeploymentStatus` was removed from the Bundle service. Use `GetBundlePublishStatus` instead.
+
 ## [5.1.1] - 2026-10-22
 
 ### Added

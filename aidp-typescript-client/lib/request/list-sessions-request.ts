@@ -16,7 +16,7 @@ export interface ListSessionsRequest extends common.BaseRequest {
  */
  'workspaceKey': string;
 /**
- * Cluster ID attached to a session.
+ * Compute key attached to a session.
  */
  'clusterId'?: string;
 /**

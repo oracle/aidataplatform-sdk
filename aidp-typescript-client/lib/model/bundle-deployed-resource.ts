@@ -20,6 +20,10 @@ export interface BundleDeployedResource {
     * Resource name
     */
     'name': string;
+    /**
+    * Compute identities, names and types captured for this resource when the reported operation succeeds. Names reflect the captured snapshot, not subsequent compute renames.
+    */
+    'computes'?: Array<model.BundleComputeReference>;
 
 }
 
@@ -39,12 +43,18 @@ export namespace BundleDeployedResource {
 
 
 
+
     export function getJsonObj(obj: BundleDeployedResource): object {
         const jsonObj = {...obj, ...{
             
 
 
 
+                'computes': obj.computes ?
+                
+                obj.computes.map((item)=>{return model.BundleComputeReference.getJsonObj(item)})
+                
+                 : undefined,
         }};
 
         
@@ -58,6 +68,11 @@ export namespace BundleDeployedResource {
 
 
 
+                    'computes': obj.computes ?
+                
+                obj.computes.map((item)=>{return model.BundleComputeReference.getDeserializedJsonObj(item)})
+                
+                 : undefined,
          }};
 
         

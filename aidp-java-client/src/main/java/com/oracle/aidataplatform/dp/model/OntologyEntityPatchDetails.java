@@ -22,14 +22,14 @@ public final class OntologyEntityPatchDetails  {
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
                 /**
-     * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, and TriplesMap.
+     * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, TriplesMap, and SkosConcept.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("entityType")
 private String entityType;
 
         /**
-         * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, and TriplesMap.
+         * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, TriplesMap, and SkosConcept.
          * @param entityType the value to set
          * @return this builder
          **/
@@ -40,14 +40,14 @@ public Builder entityType(String entityType) {
     return this;
 }
             /**
-     * JSON Patch-style operations scoped to flat entity property paths such as /label or /synonyms/0.
+     * Field operations. Glossary edits change only submitted fields and preserve unrelated RDF statements.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("payload")
 private java.util.List<OntologyEntityPatchOperation> payload;
 
         /**
-         * JSON Patch-style operations scoped to flat entity property paths such as /label or /synonyms/0.
+         * Field operations. Glossary edits change only submitted fields and preserve unrelated RDF statements.
          * @param payload the value to set
          * @return this builder
          **/
@@ -88,14 +88,14 @@ return this;
 
 
         /**
-     * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, and TriplesMap.
+     * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, TriplesMap, and SkosConcept.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("entityType")
     private final String entityType;
 
         /**
-     * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, and TriplesMap.
+     * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, TriplesMap, and SkosConcept.
      * @return the value
      **/
     
@@ -105,14 +105,14 @@ return this;
 
 
         /**
-     * JSON Patch-style operations scoped to flat entity property paths such as /label or /synonyms/0.
+     * Field operations. Glossary edits change only submitted fields and preserve unrelated RDF statements.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("payload")
     private final java.util.List<OntologyEntityPatchOperation> payload;
 
         /**
-     * JSON Patch-style operations scoped to flat entity property paths such as /label or /synonyms/0.
+     * Field operations. Glossary edits change only submitted fields and preserve unrelated RDF statements.
      * @return the value
      **/
     

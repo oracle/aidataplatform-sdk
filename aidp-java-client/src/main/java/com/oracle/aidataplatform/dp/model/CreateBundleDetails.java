@@ -12,26 +12,27 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class CreateBundleDetails  {
     @Deprecated
-    @java.beans.ConstructorProperties({"name", "description", "path", "bundledResources"})
-    public CreateBundleDetails(String name, String description, String path, java.util.List<BundledResource> bundledResources) {
+    @java.beans.ConstructorProperties({"name", "description", "path", "bundledResources", "computeHandling"})
+    public CreateBundleDetails(String name, String description, String path, java.util.List<BundledResource> bundledResources, ComputeHandling computeHandling) {
         super();
         this.name = name;
         this.description = description;
         this.path = path;
         this.bundledResources = bundledResources;
+        this.computeHandling = computeHandling;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
                 /**
-     * Name for the new bundle.
+     * Name for the new bundle and its folder. Use letters, digits and underscores, up to 128 characters.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("name")
 private String name;
 
         /**
-         * Name for the new bundle.
+         * Name for the new bundle and its folder. Use letters, digits and underscores, up to 128 characters.
          * @param name the value to set
          * @return this builder
          **/
@@ -60,14 +61,14 @@ public Builder description(String description) {
     return this;
 }
             /**
-     * Target folder for the new bundle.
+     * Parent folder for the new bundle, such as /Workspace/team. Creation appends name; path /Workspace/team and name demo create /Workspace/team/demo.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("path")
 private String path;
 
         /**
-         * Target folder for the new bundle.
+         * Parent folder for the new bundle, such as /Workspace/team. Creation appends name; path /Workspace/team and name demo create /Workspace/team/demo.
          * @param path the value to set
          * @return this builder
          **/
@@ -99,13 +100,32 @@ public Builder bundledResources(java.util.List<BundledResource> bundledResources
     this.bundledResources = bundledResources;
     return this;
 }
+            /**
+     * Whether compute definitions are included in the bundle or attached through target variables at publish time. ATTACH_LATER requires the external-compute feature to be enabled; omitted or INCLUDE_DEFINITIONS preserves existing packaging.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("computeHandling")
+private ComputeHandling computeHandling;
+
+        /**
+         * Whether compute definitions are included in the bundle or attached through target variables at publish time. ATTACH_LATER requires the external-compute feature to be enabled; omitted or INCLUDE_DEFINITIONS preserves existing packaging.
+         * @param computeHandling the value to set
+         * @return this builder
+         **/
+        
+
+public Builder computeHandling(ComputeHandling computeHandling) {
+    this.computeHandling = computeHandling;
+    return this;
+}
 
 
         public CreateBundleDetails build() {
             CreateBundleDetails model = new CreateBundleDetails(this.name
                 , this.description
                 , this.path
-                , this.bundledResources);            return model;
+                , this.bundledResources
+                , this.computeHandling);            return model;
         }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
@@ -114,6 +134,7 @@ public Builder bundledResources(java.util.List<BundledResource> bundledResources
     this.description(model.getDescription());
     this.path(model.getPath());
     this.bundledResources(model.getBundledResources());
+    this.computeHandling(model.getComputeHandling());
 return this;
         }
     }
@@ -134,14 +155,14 @@ return this;
 
 
         /**
-     * Name for the new bundle.
+     * Name for the new bundle and its folder. Use letters, digits and underscores, up to 128 characters.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("name")
     private final String name;
 
         /**
-     * Name for the new bundle.
+     * Name for the new bundle and its folder. Use letters, digits and underscores, up to 128 characters.
      * @return the value
      **/
     
@@ -168,14 +189,14 @@ return this;
 
 
         /**
-     * Target folder for the new bundle.
+     * Parent folder for the new bundle, such as /Workspace/team. Creation appends name; path /Workspace/team and name demo create /Workspace/team/demo.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("path")
     private final String path;
 
         /**
-     * Target folder for the new bundle.
+     * Parent folder for the new bundle, such as /Workspace/team. Creation appends name; path /Workspace/team and name demo create /Workspace/team/demo.
      * @return the value
      **/
     
@@ -204,6 +225,60 @@ return this;
         return bundledResources;
     }
 
+    /**
+     * Whether compute definitions are included in the bundle or attached through target variables at publish time. ATTACH_LATER requires the external-compute feature to be enabled; omitted or INCLUDE_DEFINITIONS preserves existing packaging.
+     **/
+    public enum ComputeHandling implements com.oracle.bmc.http.internal.BmcEnum {
+        IncludeDefinitions("INCLUDE_DEFINITIONS"),
+        AttachLater("ATTACH_LATER"),
+        ;
+
+        
+
+        private final String value;
+        private static java.util.Map<String, ComputeHandling> map;
+
+        static {
+            map = new java.util.HashMap<>();
+            for (ComputeHandling v : ComputeHandling.values()) {
+                    map.put(v.getValue(), v);
+                
+            }
+        }
+
+        ComputeHandling(String value) {
+            this.value = value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonCreator
+        public static ComputeHandling create(String key) {
+            if (map.containsKey(key)) {
+                return map.get(key);
+            }
+            throw new IllegalArgumentException("Invalid ComputeHandling: " + key);
+        }
+    };
+        /**
+     * Whether compute definitions are included in the bundle or attached through target variables at publish time. ATTACH_LATER requires the external-compute feature to be enabled; omitted or INCLUDE_DEFINITIONS preserves existing packaging.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("computeHandling")
+    private final ComputeHandling computeHandling;
+
+        /**
+     * Whether compute definitions are included in the bundle or attached through target variables at publish time. ATTACH_LATER requires the external-compute feature to be enabled; omitted or INCLUDE_DEFINITIONS preserves existing packaging.
+     * @return the value
+     **/
+    
+    public ComputeHandling getComputeHandling() {
+        return computeHandling;
+    }
+
     @Override
     public String toString() {
         return this.toString(true);
@@ -221,6 +296,7 @@ return this;
         sb.append(", description=").append(String.valueOf(this.description));
         sb.append(", path=").append(String.valueOf(this.path));
         sb.append(", bundledResources=").append(String.valueOf(this.bundledResources));
+        sb.append(", computeHandling=").append(String.valueOf(this.computeHandling));
         sb.append(")");
         return sb.toString();
     }
@@ -238,7 +314,8 @@ return this;
         return java.util.Objects.equals(this.name, other.name) &&
             java.util.Objects.equals(this.description, other.description) &&
             java.util.Objects.equals(this.path, other.path) &&
-            java.util.Objects.equals(this.bundledResources, other.bundledResources);
+            java.util.Objects.equals(this.bundledResources, other.bundledResources) &&
+            java.util.Objects.equals(this.computeHandling, other.computeHandling);
     }
 
     @Override
@@ -249,6 +326,7 @@ return this;
         result = (result * PRIME) + (this.description == null ? 43 : this.description.hashCode());
         result = (result * PRIME) + (this.path == null ? 43 : this.path.hashCode());
         result = (result * PRIME) + (this.bundledResources == null ? 43 : this.bundledResources.hashCode());
+        result = (result * PRIME) + (this.computeHandling == null ? 43 : this.computeHandling.hashCode());
         return result;
     }
 

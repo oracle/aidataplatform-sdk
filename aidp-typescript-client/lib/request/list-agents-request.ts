@@ -16,9 +16,13 @@ export interface ListAgentsRequest extends common.BaseRequest {
  */
  'workspaceKey': string;
 /**
- * Compute key.
+ * AI Compute key.
  */
  'computeKey'?: string;
+/**
+ * Returns only agents with a deployment of the specified type, regardless of deployment lifecycle state. If omitted, agents are not filtered by deployment type.
+ */
+ 'deploymentType'?: ListAgentsRequest.DeploymentType;
 /**
  * A filter to return only resources that match the given display name exactly.
  */
@@ -60,6 +64,12 @@ export interface ListAgentsRequest extends common.BaseRequest {
 }
 
 export namespace ListAgentsRequest {
+
+  export enum DeploymentType {
+    Test = ("TEST"),
+    Prod = ("PROD"),
+    Code = ("CODE")
+  }
 
   export enum SortBy {
     TimeCreated = ("timeCreated"),

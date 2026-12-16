@@ -193,7 +193,7 @@ class PatchSessionDetails(object):
     def cluster_id(self):
         """
         Gets the cluster_id of this PatchSessionDetails.
-        Cluster ID.
+        AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute.
 
 
         :return: The cluster_id of this PatchSessionDetails.
@@ -205,7 +205,7 @@ class PatchSessionDetails(object):
     def cluster_id(self, cluster_id):
         """
         Sets the cluster_id of this PatchSessionDetails.
-        Cluster ID.
+        AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute.
 
 
         :param cluster_id: The cluster_id of this PatchSessionDetails.

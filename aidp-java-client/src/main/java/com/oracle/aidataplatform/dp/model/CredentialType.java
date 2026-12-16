@@ -11,6 +11,7 @@ public enum CredentialType implements com.oracle.bmc.http.internal.BmcEnum {
     SecretToken("SECRET_TOKEN"),
     VaultReference("VAULT_REFERENCE"),
     ServiceAccount("SERVICE_ACCOUNT"),
+    Oauth("OAUTH"),
     
 
     /**

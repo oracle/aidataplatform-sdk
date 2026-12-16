@@ -10,7 +10,7 @@ from oci.decorators import init_model_state_from_kwargs
 @init_model_state_from_kwargs
 class DriverConfig(object):
     """
-    Driver configuration.
+    Driver configuration. Spark cluster creation requires driverConfig with driverShape. Individual fields may be omitted on update.
     """
 
     def __init__(self, **kwargs):
@@ -73,7 +73,7 @@ class DriverConfig(object):
     def driver_shape(self):
         """
         Gets the driver_shape of this DriverConfig.
-        Shape of compute cluster driver instance. Example - VM.Standard2.x, VM.Standard.E3.Flex
+        Driver shape. Spark cluster creation requires driverConfig with this field. May be omitted on update. Example - VM.Standard2.x, VM.Standard.E3.Flex
 
 
         :return: The driver_shape of this DriverConfig.
@@ -85,7 +85,7 @@ class DriverConfig(object):
     def driver_shape(self, driver_shape):
         """
         Sets the driver_shape of this DriverConfig.
-        Shape of compute cluster driver instance. Example - VM.Standard2.x, VM.Standard.E3.Flex
+        Driver shape. Spark cluster creation requires driverConfig with this field. May be omitted on update. Example - VM.Standard2.x, VM.Standard.E3.Flex
 
 
         :param driver_shape: The driver_shape of this DriverConfig.

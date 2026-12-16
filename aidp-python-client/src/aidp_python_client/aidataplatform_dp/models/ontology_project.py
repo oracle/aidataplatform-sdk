@@ -21,6 +21,22 @@ class OntologyProject(object):
     #: This constant has a value of "GIT"
     SOURCE_TYPE_GIT = "GIT"
 
+    #: A constant which can be used with the enrichment_status property of a OntologyProject.
+    #: This constant has a value of "NOT_STARTED"
+    ENRICHMENT_STATUS_NOT_STARTED = "NOT_STARTED"
+
+    #: A constant which can be used with the enrichment_status property of a OntologyProject.
+    #: This constant has a value of "ENRICHING"
+    ENRICHMENT_STATUS_ENRICHING = "ENRICHING"
+
+    #: A constant which can be used with the enrichment_status property of a OntologyProject.
+    #: This constant has a value of "ENRICHED"
+    ENRICHMENT_STATUS_ENRICHED = "ENRICHED"
+
+    #: A constant which can be used with the enrichment_status property of a OntologyProject.
+    #: This constant has a value of "ENRICH_FAILED"
+    ENRICHMENT_STATUS_ENRICH_FAILED = "ENRICH_FAILED"
+
     def __init__(self, **kwargs):
         """
         Initializes a new OntologyProject object with values from keyword arguments.
@@ -99,6 +115,11 @@ class OntologyProject(object):
             The value to assign to the status property of this OntologyProject.
         :type status: str
 
+        :param enrichment_status:
+            The value to assign to the enrichment_status property of this OntologyProject.
+            Allowed values for this property are: "NOT_STARTED", "ENRICHING", "ENRICHED", "ENRICH_FAILED"
+        :type enrichment_status: str
+
         :param time_created:
             The value to assign to the time_created property of this OntologyProject.
         :type time_created: datetime
@@ -155,6 +176,7 @@ class OntologyProject(object):
             'target_connection': 'OntologyPublishTargetConnectionReference',
             'lifecycle_state': 'str',
             'status': 'str',
+            'enrichment_status': 'str',
             'time_created': 'datetime',
             'time_updated': 'datetime',
             'updated_by': 'str',
@@ -184,6 +206,7 @@ class OntologyProject(object):
             'target_connection': 'targetConnection',
             'lifecycle_state': 'lifecycleState',
             'status': 'status',
+            'enrichment_status': 'enrichmentStatus',
             'time_created': 'timeCreated',
             'time_updated': 'timeUpdated',
             'updated_by': 'updatedBy',
@@ -212,6 +235,7 @@ class OntologyProject(object):
         self._target_connection = None
         self._lifecycle_state = None
         self._status = None
+        self._enrichment_status = None
         self._time_created = None
         self._time_updated = None
         self._updated_by = None
@@ -632,6 +656,37 @@ class OntologyProject(object):
         :type: str
         """
         self._status = status
+
+    @property
+    def enrichment_status(self):
+        """
+        Gets the enrichment_status of this OntologyProject.
+        Latest enrichment attempt status, independently of project and publish status. Project list and single-project read responses return NOT_STARTED when no enrichment attempt exists. Active statuses are refreshed asynchronously.
+
+        Allowed values for this property are: "NOT_STARTED", "ENRICHING", "ENRICHED", "ENRICH_FAILED"
+
+
+        :return: The enrichment_status of this OntologyProject.
+        :rtype: str
+        """
+        return self._enrichment_status
+
+    @enrichment_status.setter
+    def enrichment_status(self, enrichment_status):
+        """
+        Sets the enrichment_status of this OntologyProject.
+        Latest enrichment attempt status, independently of project and publish status. Project list and single-project read responses return NOT_STARTED when no enrichment attempt exists. Active statuses are refreshed asynchronously.
+
+
+        :param enrichment_status: The enrichment_status of this OntologyProject.
+        :type: str
+        """
+        allowed_values = ["NOT_STARTED", "ENRICHING", "ENRICHED", "ENRICH_FAILED"]
+        if not value_allowed_none_or_none_sentinel(enrichment_status, allowed_values):
+            raise ValueError(
+                f"Invalid value for `enrichment_status`, must be None or one of {allowed_values}"
+            )
+        self._enrichment_status = enrichment_status
 
     @property
     def time_created(self):

@@ -5,7 +5,7 @@ package com.oracle.aidataplatform.dp.model;
 
 
 /**
- * Worker configuration.
+ * Worker configuration. Spark cluster creation requires workerConfig with workerShape, minWorkerCount, and maxWorkerCount. Individual fields may be omitted on update.
 **/
 @jakarta.annotation.Generated(value = "OracleSDKGenerator", comments = "API Version: 20260430")
 @com.fasterxml.jackson.databind.annotation.JsonDeserialize(builder=WorkerConfig.Builder.class)
@@ -24,14 +24,14 @@ public final class WorkerConfig  {
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
                 /**
-     * Shape of the compute cluster worker instance.
+     * Worker shape. Spark cluster creation requires workerConfig with this field, minWorkerCount, and maxWorkerCount. May be omitted on update.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("workerShape")
 private String workerShape;
 
         /**
-         * Shape of the compute cluster worker instance.
+         * Worker shape. Spark cluster creation requires workerConfig with this field, minWorkerCount, and maxWorkerCount. May be omitted on update.
          * @param workerShape the value to set
          * @return this builder
          **/
@@ -52,14 +52,14 @@ public Builder workerShapeConfig(ShapeConfig workerShapeConfig) {
     return this;
 }
             /**
-     * Minimum number of workers.
+     * Minimum worker count. Required and at least 1 for Spark cluster creation. May be omitted on update.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("minWorkerCount")
 private Integer minWorkerCount;
 
         /**
-         * Minimum number of workers.
+         * Minimum worker count. Required and at least 1 for Spark cluster creation. May be omitted on update.
          * @param minWorkerCount the value to set
          * @return this builder
          **/
@@ -70,14 +70,14 @@ public Builder minWorkerCount(Integer minWorkerCount) {
     return this;
 }
             /**
-     * Maximum number of workers. When this property is specified, the cluster is auto-scaled.
+     * Maximum worker count. Required for Spark cluster creation. The configured maximum must be at least the configured minimum. May be omitted on update. Equal counts use fixed capacity; different counts define the autoscaling range.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("maxWorkerCount")
 private Integer maxWorkerCount;
 
         /**
-         * Maximum number of workers. When this property is specified, the cluster is auto-scaled.
+         * Maximum worker count. Required for Spark cluster creation. The configured maximum must be at least the configured minimum. May be omitted on update. Equal counts use fixed capacity; different counts define the autoscaling range.
          * @param maxWorkerCount the value to set
          * @return this builder
          **/
@@ -122,14 +122,14 @@ return this;
 
 
         /**
-     * Shape of the compute cluster worker instance.
+     * Worker shape. Spark cluster creation requires workerConfig with this field, minWorkerCount, and maxWorkerCount. May be omitted on update.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("workerShape")
     private final String workerShape;
 
         /**
-     * Shape of the compute cluster worker instance.
+     * Worker shape. Spark cluster creation requires workerConfig with this field, minWorkerCount, and maxWorkerCount. May be omitted on update.
      * @return the value
      **/
     
@@ -149,14 +149,14 @@ return this;
 
 
         /**
-     * Minimum number of workers.
+     * Minimum worker count. Required and at least 1 for Spark cluster creation. May be omitted on update.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("minWorkerCount")
     private final Integer minWorkerCount;
 
         /**
-     * Minimum number of workers.
+     * Minimum worker count. Required and at least 1 for Spark cluster creation. May be omitted on update.
      * @return the value
      **/
     
@@ -166,14 +166,14 @@ return this;
 
 
         /**
-     * Maximum number of workers. When this property is specified, the cluster is auto-scaled.
+     * Maximum worker count. Required for Spark cluster creation. The configured maximum must be at least the configured minimum. May be omitted on update. Equal counts use fixed capacity; different counts define the autoscaling range.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("maxWorkerCount")
     private final Integer maxWorkerCount;
 
         /**
-     * Maximum number of workers. When this property is specified, the cluster is auto-scaled.
+     * Maximum worker count. Required for Spark cluster creation. The configured maximum must be at least the configured minimum. May be omitted on update. Equal counts use fixed capacity; different counts define the autoscaling range.
      * @return the value
      **/
     

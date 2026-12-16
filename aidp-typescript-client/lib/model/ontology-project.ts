@@ -59,6 +59,10 @@ export interface OntologyProject {
     * Latest publish or operational status for the project; falls back to lifecycleState when no publish status exists.
     */
     'status'?: string;
+    /**
+    * Latest enrichment attempt status, independently of project and publish status. Project list and single-project read responses return NOT_STARTED when no enrichment attempt exists. Active statuses are refreshed asynchronously.
+    */
+    'enrichmentStatus'?: OntologyProject.EnrichmentStatus;
     'timeCreated'?: Date;
     'timeUpdated'?: Date;
     /**
@@ -98,6 +102,16 @@ export namespace OntologyProject {
 
 
 
+
+
+    export enum EnrichmentStatus {
+    
+    NotStarted = "NOT_STARTED",
+    Enriching = "ENRICHING",
+    Enriched = "ENRICHED",
+    EnrichFailed = "ENRICH_FAILED"
+
+}
 
 
 
@@ -142,6 +156,7 @@ export namespace OntologyProject {
 
 
 
+
         }};
 
         
@@ -171,6 +186,7 @@ export namespace OntologyProject {
                 
                 
                 model.OntologyPublishTargetConnectionReference.getDeserializedJsonObj(obj.targetConnection) : undefined,
+
 
 
 

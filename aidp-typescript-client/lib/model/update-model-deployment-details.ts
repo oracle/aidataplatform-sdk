@@ -25,7 +25,7 @@ export interface UpdateModelDeploymentDetails {
     */
     'workspaceKey': string;
     /**
-    * Compute key of the deployment. At most 255 characters and 255 UTF-8 bytes.
+    * AI Compute key in the specified workspace. At most 255 characters and 255 UTF-8 bytes.
     */
     'computeKey': string;
     /**

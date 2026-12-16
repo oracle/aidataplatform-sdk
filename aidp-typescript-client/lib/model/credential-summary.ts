@@ -5,7 +5,7 @@ import common = require("oci-common");
 
 
 /**
-* Summary view of a credential for public API consumers.
+* Summary view of a credential for public API consumers. For OAUTH, oauthFlowConfigDetails contains provider metadata; client ID and client secret are null in list responses.
 */
 export interface CredentialSummary {
     /**
@@ -44,10 +44,12 @@ export interface CredentialSummary {
     * The current state of the credential object. Allowed values are defined in CredentialLifecycleState.
     */
     'lifeCycleState'?: model.CredentialLifecycleState;
+    'oauthFlowConfigDetails'?: model.OAuthClientCredentialsFlowConfigDetails| model.OAuthAuthorizationCodeFlowConfigDetails| model.OAuthDeviceCodeFlowConfigDetails;
 
 }
 
 export namespace CredentialSummary {
+
 
 
 
@@ -70,6 +72,10 @@ export namespace CredentialSummary {
 
 
 
+                'oauthFlowConfigDetails': obj.oauthFlowConfigDetails ?
+                
+                
+                model.OAuthFlowConfigDetails.getJsonObj(obj.oauthFlowConfigDetails) : undefined,
         }};
 
         
@@ -89,6 +95,10 @@ export namespace CredentialSummary {
 
 
 
+                    'oauthFlowConfigDetails': obj.oauthFlowConfigDetails ?
+                
+                
+                model.OAuthFlowConfigDetails.getDeserializedJsonObj(obj.oauthFlowConfigDetails) : undefined,
          }};
 
         

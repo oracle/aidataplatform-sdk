@@ -253,8 +253,9 @@ class CreateOntologyDflConnectionDetails(object):
     def property_overrides(self):
         """
         Gets the property_overrides of this CreateOntologyDflConnectionDetails.
-        Merged last over the resolved properties, for what the source does not carry such as a
-        `wallet_path`. Not valid for INLINE. May carry secrets; excluded from audit events.
+        Reserved for compatible clients; must be absent or empty. Resolved connection destinations,
+        drivers, credentials, and wallet settings must be changed at the source catalog or
+        Credential Store entry. INLINE supplies its full configuration through `properties`.
 
 
         :return: The property_overrides of this CreateOntologyDflConnectionDetails.
@@ -266,8 +267,9 @@ class CreateOntologyDflConnectionDetails(object):
     def property_overrides(self, property_overrides):
         """
         Sets the property_overrides of this CreateOntologyDflConnectionDetails.
-        Merged last over the resolved properties, for what the source does not carry such as a
-        `wallet_path`. Not valid for INLINE. May carry secrets; excluded from audit events.
+        Reserved for compatible clients; must be absent or empty. Resolved connection destinations,
+        drivers, credentials, and wallet settings must be changed at the source catalog or
+        Credential Store entry. INLINE supplies its full configuration through `properties`.
 
 
         :param property_overrides: The property_overrides of this CreateOntologyDflConnectionDetails.

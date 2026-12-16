@@ -12,16 +12,35 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class OntologyManagerPermissionCollection  {
     @Deprecated
-    @java.beans.ConstructorProperties({"permissions", "d"})
-    public OntologyManagerPermissionCollection(OntologyManagerReadPermissions permissions, java.util.Map<String, String> d) {
+    @java.beans.ConstructorProperties({"effectivePermission", "permissions", "d"})
+    public OntologyManagerPermissionCollection(EffectivePermission effectivePermission, OntologyManagerReadPermissions permissions, java.util.Map<String, String> d) {
         super();
+        this.effectivePermission = effectivePermission;
         this.permissions = permissions;
         this.d = d;
     }
 
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
-            
+                /**
+     * Strongest effective permission for the authenticated caller on this scope, including group, role, inherited, and instance platform administrator access. Workspace administration alone does not grant ontology access. Returned by permission GET operations; omitted by older services. Clients must disable mutations when this value is absent.
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("effectivePermission")
+private EffectivePermission effectivePermission;
+
+        /**
+         * Strongest effective permission for the authenticated caller on this scope, including group, role, inherited, and instance platform administrator access. Workspace administration alone does not grant ontology access. Returned by permission GET operations; omitted by older services. Clients must disable mutations when this value is absent.
+         * @param effectivePermission the value to set
+         * @return this builder
+         **/
+        
+
+public Builder effectivePermission(EffectivePermission effectivePermission) {
+    this.effectivePermission = effectivePermission;
+    return this;
+}
+        
 @com.fasterxml.jackson.annotation.JsonProperty("permissions")
 private OntologyManagerReadPermissions permissions;
 
@@ -52,13 +71,15 @@ public Builder d(java.util.Map<String, String> d) {
 
 
         public OntologyManagerPermissionCollection build() {
-            OntologyManagerPermissionCollection model = new OntologyManagerPermissionCollection(this.permissions
+            OntologyManagerPermissionCollection model = new OntologyManagerPermissionCollection(this.effectivePermission
+                , this.permissions
                 , this.d);            return model;
         }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         public Builder copy(OntologyManagerPermissionCollection model) {
-                this.permissions(model.getPermissions());
+                this.effectivePermission(model.getEffectivePermission());
+    this.permissions(model.getPermissions());
     this.d(model.getD());
 return this;
         }
@@ -77,6 +98,62 @@ return this;
     }
 
     
+
+    /**
+     * Strongest effective permission for the authenticated caller on this scope, including group, role, inherited, and instance platform administrator access. Workspace administration alone does not grant ontology access. Returned by permission GET operations; omitted by older services. Clients must disable mutations when this value is absent.
+     **/
+    public enum EffectivePermission implements com.oracle.bmc.http.internal.BmcEnum {
+        Read("READ"),
+        Use("USE"),
+        Manage("MANAGE"),
+        Admin("ADMIN"),
+        ;
+
+        
+
+        private final String value;
+        private static java.util.Map<String, EffectivePermission> map;
+
+        static {
+            map = new java.util.HashMap<>();
+            for (EffectivePermission v : EffectivePermission.values()) {
+                    map.put(v.getValue(), v);
+                
+            }
+        }
+
+        EffectivePermission(String value) {
+            this.value = value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonCreator
+        public static EffectivePermission create(String key) {
+            if (map.containsKey(key)) {
+                return map.get(key);
+            }
+            throw new IllegalArgumentException("Invalid EffectivePermission: " + key);
+        }
+    };
+        /**
+     * Strongest effective permission for the authenticated caller on this scope, including group, role, inherited, and instance platform administrator access. Workspace administration alone does not grant ontology access. Returned by permission GET operations; omitted by older services. Clients must disable mutations when this value is absent.
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("effectivePermission")
+    private final EffectivePermission effectivePermission;
+
+        /**
+     * Strongest effective permission for the authenticated caller on this scope, including group, role, inherited, and instance platform administrator access. Workspace administration alone does not grant ontology access. Returned by permission GET operations; omitted by older services. Clients must disable mutations when this value is absent.
+     * @return the value
+     **/
+    
+    public EffectivePermission getEffectivePermission() {
+        return effectivePermission;
+    }
 
 
     
@@ -118,7 +195,8 @@ return this;
     public String toString(boolean includeByteArrayContents) {
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("OntologyManagerPermissionCollection(");
-        sb.append("permissions=").append(String.valueOf(this.permissions));
+        sb.append("effectivePermission=").append(String.valueOf(this.effectivePermission));
+        sb.append(", permissions=").append(String.valueOf(this.permissions));
         sb.append(", d=").append(String.valueOf(this.d));
         sb.append(")");
         return sb.toString();
@@ -134,7 +212,8 @@ return this;
         }
 
         OntologyManagerPermissionCollection other = (OntologyManagerPermissionCollection) o;
-        return java.util.Objects.equals(this.permissions, other.permissions) &&
+        return java.util.Objects.equals(this.effectivePermission, other.effectivePermission) &&
+            java.util.Objects.equals(this.permissions, other.permissions) &&
             java.util.Objects.equals(this.d, other.d);
     }
 
@@ -142,6 +221,7 @@ return this;
     public int hashCode() {
         final int PRIME = 59;
         int result = 1;
+        result = (result * PRIME) + (this.effectivePermission == null ? 43 : this.effectivePermission.hashCode());
         result = (result * PRIME) + (this.permissions == null ? 43 : this.permissions.hashCode());
         result = (result * PRIME) + (this.d == null ? 43 : this.d.hashCode());
         return result;

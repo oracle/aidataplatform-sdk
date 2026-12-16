@@ -151,20 +151,26 @@ export namespace Table {
                     return model.AlhTable.getJsonObj(<model.AlhTable>(<object>jsonObj), true);
                 case "MYSQL":
                     return model.MysqlTable.getJsonObj(<model.MysqlTable>(<object>jsonObj), true);
+                case "SQLSERVER":
+                    return model.SqlServerTable.getJsonObj(<model.SqlServerTable>(<object>jsonObj), true);
                 case "GOOGLE_BIGQUERY":
                     return model.GoogleBigqueryTable.getJsonObj(<model.GoogleBigqueryTable>(<object>jsonObj), true);
-                case "AZURE_SQLSERVER":
-                    return model.SqlServerOnAzureTable.getJsonObj(<model.SqlServerOnAzureTable>(<object>jsonObj), true);
                 case "STANDARD":
                     return model.StandardTable.getJsonObj(<model.StandardTable>(<object>jsonObj), true);
                 case "DB2":
                     return model.Db2Table.getJsonObj(<model.Db2Table>(<object>jsonObj), true);
                 case "EXADATA":
                     return model.ExadataTable.getJsonObj(<model.ExadataTable>(<object>jsonObj), true);
-                case "ATP":
-                    return model.AtpTable.getJsonObj(<model.AtpTable>(<object>jsonObj), true);
                 case "ORACLE_ANALYTICS":
                     return model.OacTable.getJsonObj(<model.OacTable>(<object>jsonObj), true);
+                case "POSTGRESQL":
+                    return model.PostgresqlTable.getJsonObj(<model.PostgresqlTable>(<object>jsonObj), true);
+                case "AZURE_SQLSERVER":
+                    return model.SqlServerOnAzureTable.getJsonObj(<model.SqlServerOnAzureTable>(<object>jsonObj), true);
+                case "ATP":
+                    return model.AtpTable.getJsonObj(<model.AtpTable>(<object>jsonObj), true);
+                case "DATABRICKS_UNITY_CATALOG":
+                    return model.DatabricksUnityCatalogTable.getJsonObj(<model.DatabricksUnityCatalogTable>(<object>jsonObj), true);
                 case "SNOWFLAKE":
                     return model.SnowflakeTable.getJsonObj(<model.SnowflakeTable>(<object>jsonObj), true);
                 default:
@@ -228,20 +234,26 @@ export namespace Table {
                     return model.AlhTable.getDeserializedJsonObj(<model.AlhTable>(<object>jsonObj), true);
                 case "MYSQL":
                     return model.MysqlTable.getDeserializedJsonObj(<model.MysqlTable>(<object>jsonObj), true);
+                case "SQLSERVER":
+                    return model.SqlServerTable.getDeserializedJsonObj(<model.SqlServerTable>(<object>jsonObj), true);
                 case "GOOGLE_BIGQUERY":
                     return model.GoogleBigqueryTable.getDeserializedJsonObj(<model.GoogleBigqueryTable>(<object>jsonObj), true);
-                case "AZURE_SQLSERVER":
-                    return model.SqlServerOnAzureTable.getDeserializedJsonObj(<model.SqlServerOnAzureTable>(<object>jsonObj), true);
                 case "STANDARD":
                     return model.StandardTable.getDeserializedJsonObj(<model.StandardTable>(<object>jsonObj), true);
                 case "DB2":
                     return model.Db2Table.getDeserializedJsonObj(<model.Db2Table>(<object>jsonObj), true);
                 case "EXADATA":
                     return model.ExadataTable.getDeserializedJsonObj(<model.ExadataTable>(<object>jsonObj), true);
-                case "ATP":
-                    return model.AtpTable.getDeserializedJsonObj(<model.AtpTable>(<object>jsonObj), true);
                 case "ORACLE_ANALYTICS":
                     return model.OacTable.getDeserializedJsonObj(<model.OacTable>(<object>jsonObj), true);
+                case "POSTGRESQL":
+                    return model.PostgresqlTable.getDeserializedJsonObj(<model.PostgresqlTable>(<object>jsonObj), true);
+                case "AZURE_SQLSERVER":
+                    return model.SqlServerOnAzureTable.getDeserializedJsonObj(<model.SqlServerOnAzureTable>(<object>jsonObj), true);
+                case "ATP":
+                    return model.AtpTable.getDeserializedJsonObj(<model.AtpTable>(<object>jsonObj), true);
+                case "DATABRICKS_UNITY_CATALOG":
+                    return model.DatabricksUnityCatalogTable.getDeserializedJsonObj(<model.DatabricksUnityCatalogTable>(<object>jsonObj), true);
                 case "SNOWFLAKE":
                     return model.SnowflakeTable.getDeserializedJsonObj(<model.SnowflakeTable>(<object>jsonObj), true);
                 default:

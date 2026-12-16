@@ -433,7 +433,7 @@ class AgentDiagramNode(object):
     def configuration(self):
         """
         Gets the configuration of this AgentDiagramNode.
-        Configuration object for this node.
+        Configuration for this node. A2UI settings apply only to the Chat Trigger (START_NODE).
 
 
         :return: The configuration of this AgentDiagramNode.
@@ -445,7 +445,7 @@ class AgentDiagramNode(object):
     def configuration(self, configuration):
         """
         Sets the configuration of this AgentDiagramNode.
-        Configuration object for this node.
+        Configuration for this node. A2UI settings apply only to the Chat Trigger (START_NODE).
 
 
         :param configuration: The configuration of this AgentDiagramNode.

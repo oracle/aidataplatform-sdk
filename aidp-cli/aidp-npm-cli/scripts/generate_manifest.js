@@ -4,6 +4,12 @@ const path = require("path");
 const ts = require("typescript");
 
 const PACKAGE_ROOT = path.resolve(__dirname, "..");
+const LOCAL_NAMING_POLICY = path.join(__dirname, "command_naming.json");
+const NAMING_POLICY = JSON.parse(fs.readFileSync(
+  fs.existsSync(LOCAL_NAMING_POLICY) ? LOCAL_NAMING_POLICY : path.join(PACKAGE_ROOT, "..", "command_naming.json"),
+  "utf8"
+));
+const OMIT_RESOURCE_SUFFIX_GROUPS = new Set(NAMING_POLICY.omitResourceSuffixForGroups);
 const OUTPUT_PATH = path.join(PACKAGE_ROOT, "dist", "operation_manifest.json");
 const DEFAULT_SDK_ROOT = path.resolve(PACKAGE_ROOT, "..", "..", "aidp-typescript-client");
 const COMMAND_GROUP_NAME_OVERRIDES = new Map([
@@ -843,7 +849,8 @@ function stripGroupAfterAction(groupTokens, commandTokens) {
 }
 
 function stripGroupSuffix(groupTokens, commandTokens) {
-  if (!SHORT_NAME_ACTIONS.has(commandTokens[0]) || commandTokens.length <= groupTokens.length) {
+  if ((!SHORT_NAME_ACTIONS.has(commandTokens[0]) && !OMIT_RESOURCE_SUFFIX_GROUPS.has(groupTokens.join("-"))) ||
+      commandTokens.length <= groupTokens.length) {
     return undefined;
   }
   if (!equivalentTokenSequence(groupTokens, commandTokens.slice(-groupTokens.length))) {
@@ -1251,4 +1258,8 @@ function countCommands(manifest) {
   return manifest.commandGroups.reduce((total, group) => total + group.commands.length, 0);
 }
 
-main();
+if (require.main === module) {
+  main();
+}
+
+module.exports = { shortCommandName, applyShortCommandNames };

@@ -5,11 +5,11 @@ import common = require("oci-common");
 
 
 /**
-* Flat ontology entity JSON for design-time ontology editing.
+* Flat ontology entity JSON for design-time ontology editing. SkosConcept creation optionally accepts inScheme, namespace, language, createScheme and topConcept. Explicit scheme setup is required when inScheme is unknown; namespace must end in slash or hash and contain the distinct term IRI. Existing term identities and undisplayed RDF are preserved on field edits.
 */
 export interface OntologyEntity {
     /**
-    * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, and TriplesMap.
+    * Ontology entity type. Supported values include OwlOntology, OwlClass, OwlProperty, OwlRelationship, TriplesMap, and SkosConcept.
     */
     'entityType': string;
     /**
@@ -40,6 +40,26 @@ export interface OntologyEntity {
     * Preferred SKOS label for the entity.
     */
     'prefLabel'?: string;
+    /**
+    * SKOS concept scheme IRI for a new concept. An unknown scheme requires createScheme to be true.
+    */
+    'inScheme'?: string;
+    /**
+    * Explicit namespace for a new SKOS concept. Must end in slash or hash and contain the distinct concept IRI.
+    */
+    'namespace'?: string;
+    /**
+    * Optional language tag for a new SKOS concept's labels and definition.
+    */
+    'language'?: string;
+    /**
+    * Whether to create the specified concept scheme if it does not exist.
+    */
+    'createScheme'?: boolean;
+    /**
+    * Whether the new SKOS concept is a top concept of the specified scheme.
+    */
+    'topConcept'?: boolean;
     /**
     * SKOS definition text for the entity.
     */
@@ -154,7 +174,7 @@ export interface OntologyEntity {
     */
     'binding'?: Array<any>;
     /**
-    * Relationship definitions associated with the class.
+    * Relationship definitions associated with the entity. For SkosConcept, iri identifies the SKOS match predicate and range identifies the linked resource.
     */
     'relationships'?: Array<any>;
     /**
@@ -165,6 +185,11 @@ export interface OntologyEntity {
 }
 
 export namespace OntologyEntity {
+
+
+
+
+
 
 
 
@@ -238,6 +263,11 @@ export namespace OntologyEntity {
 
 
 
+
+
+
+
+
                 'cardinality': obj.cardinality ?
                 
                 
@@ -260,6 +290,11 @@ export namespace OntologyEntity {
     export function getDeserializedJsonObj(obj: OntologyEntity): object {
         const jsonObj = {...obj, ...{
             
+
+
+
+
+
 
 
 

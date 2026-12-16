@@ -5,7 +5,7 @@ import common = require("oci-common");
 
 
 /**
-* JSON Patch-style operation. Paths are scoped to flat entity property paths.
+* JSON Patch-style operation. Paths are scoped to flat entity property paths. SKOS synonyms accept replace/remove at /altLabels/{index} using original entity list indices, and add at /altLabels/-. Replacements preserve literal metadata; additions inherit the term label language.
 */
 export interface OntologyEntityPatchOperation {
     /**

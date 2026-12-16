@@ -24,6 +24,7 @@ least-privilege policies where available.
 - [Git (GitClient)](#client-gitclient)
 - [ML Ops (MLOpsClient)](#client-mlopsclient)
 - [Notebook (NotebookClient)](#client-notebookclient)
+- [Notifications (NotificationsClient)](#client-notificationsclient)
 - [Private Network Profile (PrivateNetworkProfileClient)](#client-privatenetworkprofileclient)
 - [Role (RoleClient)](#client-roleclient)
 - [Schema (SchemaClient)](#client-schemaclient)
@@ -113,7 +114,7 @@ least-privilege policies where available.
 | `timeUpdated` | `Date` | The date and time the agent was updated. |
 | `createdBy` | `string` | The OCID of the user/principal who created the agent. |
 | `updatedBy` | `string` | The ID of the user who last updated the schema. |
-| `computeKey` | `string` | The key of the agent compute associated with this agent. |
+| `computeKey` | `string` | AI Compute key for this agent in the specified workspace. |
 | `version` | `number` | A number indicating the version of the record. Each time the record is updated, this version will be incremented. This will be used for optimistic locking. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
 **Return:** [Back to Agent (AgentClient)](#client-agentclient) • [Top](#top)
 
@@ -172,7 +173,7 @@ least-privilege policies where available.
 | `timeUpdated` | `Date` | The date and time the agent was updated. |
 | `createdBy` | `string` | The OCID of the user/principal who created the agent. |
 | `updatedBy` | `string` | The ID of the user who last updated the schema. |
-| `computeKey` | `string` | The key of the agent compute associated with this agent. |
+| `computeKey` | `string` | AI Compute key for this agent in the specified workspace. |
 | `version` | `number` | A number indicating the version of the record. Each time the record is updated, this version will be incremented. This will be used for optimistic locking. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
 **Return:** [Back to Agent (AgentClient)](#client-agentclient) • [Top](#top)
 
@@ -302,7 +303,7 @@ least-privilege policies where available.
 | `key` | `string` | Identifier, generally UUID. |
 | `displayName` | `string` | Display name. |
 | `agentKey` | `string` | The unique identifier (UUID) of the agent. |
-| `agentComputeKey` | `string` | The key of the agent compute associated with this agent. |
+| `agentComputeKey` | `string` | AI Compute key for this agent in the specified workspace. |
 | `endpointUrl` | `string` | The endpointUrl where the client should connect to communicate with the agent. |
 | `description` | `string` | deployment description. |
 | `deploymentType` | `model.DeploymentType` | Type of an agent deployment. |
@@ -367,7 +368,7 @@ least-privilege policies where available.
 | `timeUpdated` | `Date` | The date and time the agent was updated. |
 | `createdBy` | `string` | The OCID of the user/principal who created the agent. |
 | `updatedBy` | `string` | The ID of the user who last updated the schema. |
-| `computeKey` | `string` | The key of the agent compute associated with this agent. |
+| `computeKey` | `string` | AI Compute key for this agent in the specified workspace. |
 | `version` | `number` | A number indicating the version of the record. Each time the record is updated, this version will be incremented. This will be used for optimistic locking. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
 **Return:** [Back to Agent (AgentClient)](#client-agentclient) • [Top](#top)
 
@@ -406,7 +407,7 @@ least-privilege policies where available.
 | `key` | `string` | Identifier, generally UUID. |
 | `displayName` | `string` | Display name. |
 | `agentKey` | `string` | The unique identifier (UUID) of the agent. |
-| `agentComputeKey` | `string` | The key of the agent compute associated with this agent. |
+| `agentComputeKey` | `string` | AI Compute key for this agent in the specified workspace. |
 | `endpointUrl` | `string` | The endpointUrl where the client should connect to communicate with the agent. |
 | `description` | `string` | deployment description. |
 | `deploymentType` | `model.DeploymentType` | Type of an agent deployment. |
@@ -456,7 +457,7 @@ least-privilege policies where available.
 | `agentKey` | `string` | The Agent key for which the session is started. |
 | `endpointUrl` | `string` | The endpointUrl where the client should connect to communicate with the agent. |
 | `lifecycleState` | `model.DeploymentLifecycleState` | LifecycleState of an Agent Session or Deployment. |
-| `agentComputeKey` | `string` | The Agent Compute Key where client can run or test the agent. |
+| `agentComputeKey` | `string` | AI Compute key for running or testing the agent in the specified workspace. |
 | `timeCreated` | `Date` | The date and time the Agent session was created. |
 | `updatedBy` | `string` | OCID of the user who updated this record |
 | `createdBy` | `string` | The OCID of the user/principal who created the agent session. |
@@ -532,7 +533,7 @@ least-privilege policies where available.
 | `timeCreatedGreaterThanOrEqualTo` | `Date` | Fetch objects from repository that were created after or at the exact timestamp provided in parameter |
 | `timeCreatedLessThanOrEqualTo` | `Date` | Fetch objects from repository that were created before or at the exact timestamp provided in parameter. |
 | `sortBy` | `ListAgentDeploymentsRequest.SortBy` | The field to sort by. You can provide only one sort order. Default order for {@code timeCreated} is descending. Default order for {@code displayName} is ascending. |
-| `computeKey` | `Array<string>` | Compute key. |
+| `computeKey` | `Array<string>` | AI Compute keys. |
 | `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
 
 **Response Interface:** `responses.ListAgentDeploymentsResponse`
@@ -684,7 +685,8 @@ least-privilege policies where available.
 **Optional Fields:**
 | Field | Type | Description |
 | --- | --- | --- |
-| `computeKey` | `string` | Compute key. |
+| `computeKey` | `string` | AI Compute key. |
+| `deploymentType` | `ListAgentsRequest.DeploymentType` | Returns only agents with a deployment of the specified type, regardless of deployment lifecycle state. If omitted, agents are not filtered by deployment type. |
 | `displayName` | `string` | A filter to return only resources that match the given display name exactly. |
 | `displayNameContains` | `string` | A filter to return only resources that have a display name containing the text provided. |
 | `limit` | `number` | For list pagination. The maximum number of results per page, or items to return in a paginated \"List\" call. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
@@ -815,7 +817,7 @@ least-privilege policies where available.
 | `key` | `string` | Identifier, generally UUID. |
 | `displayName` | `string` | Display name. |
 | `agentKey` | `string` | The unique identifier (UUID) of the agent. |
-| `agentComputeKey` | `string` | The key of the agent compute associated with this agent. |
+| `agentComputeKey` | `string` | AI Compute key for this agent in the specified workspace. |
 | `endpointUrl` | `string` | The endpointUrl where the client should connect to communicate with the agent. |
 | `description` | `string` | deployment description. |
 | `deploymentType` | `model.DeploymentType` | Type of an agent deployment. |
@@ -882,7 +884,7 @@ least-privilege policies where available.
 | `timeUpdated` | `Date` | The date and time the agent was updated. |
 | `createdBy` | `string` | The OCID of the user/principal who created the agent. |
 | `updatedBy` | `string` | The ID of the user who last updated the schema. |
-| `computeKey` | `string` | The key of the agent compute associated with this agent. |
+| `computeKey` | `string` | AI Compute key for this agent in the specified workspace. |
 | `version` | `number` | A number indicating the version of the record. Each time the record is updated, this version will be incremented. This will be used for optimistic locking. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
 **Return:** [Back to Agent (AgentClient)](#client-agentclient) • [Top](#top)
 
@@ -924,7 +926,7 @@ least-privilege policies where available.
 | `key` | `string` | Identifier, generally UUID. |
 | `displayName` | `string` | Display name. |
 | `agentKey` | `string` | The unique identifier (UUID) of the agent. |
-| `agentComputeKey` | `string` | The key of the agent compute associated with this agent. |
+| `agentComputeKey` | `string` | AI Compute key for this agent in the specified workspace. |
 | `endpointUrl` | `string` | The endpointUrl where the client should connect to communicate with the agent. |
 | `description` | `string` | deployment description. |
 | `deploymentType` | `model.DeploymentType` | Type of an agent deployment. |
@@ -1184,19 +1186,23 @@ least-privilege policies where available.
 **Operations:**
 - [`createBundle`](#operation-bundleclient-createbundle)
 - [`createBundleAction`](#operation-bundleclient-createbundleaction)
-- [`deployBundle`](#operation-bundleclient-deploybundle)
+- [`deleteBundle`](#operation-bundleclient-deletebundle)
 - [`deployBundleAction`](#operation-bundleclient-deploybundleaction)
-- [`fetchBundleDeploymentStatus`](#operation-bundleclient-fetchbundledeploymentstatus)
 - [`fetchBundleDeploymentStatusAction`](#operation-bundleclient-fetchbundledeploymentstatusaction)
 - [`fetchBundlePublishStatusAction`](#operation-bundleclient-fetchbundlepublishstatusaction)
+- [`getBundle`](#operation-bundleclient-getbundle)
+- [`getBundlePublishStatus`](#operation-bundleclient-getbundlepublishstatus)
+- [`listBundles`](#operation-bundleclient-listbundles)
+- [`publishBundle`](#operation-bundleclient-publishbundle)
 - [`publishBundleAction`](#operation-bundleclient-publishbundleaction)
 - [`purgeBundle`](#operation-bundleclient-purgebundle)
 - [`purgeBundleAction`](#operation-bundleclient-purgebundleaction)
 - [`syncBundle`](#operation-bundleclient-syncbundle)
 - [`syncBundleAction`](#operation-bundleclient-syncbundleaction)
+- [`updateBundle`](#operation-bundleclient-updatebundle)
 
 ### <a id="operation-bundleclient-createbundle"></a>`createBundle`
-**Description:** (Deprecated)
+**Description:** (Preview) Creates a bundle folder named name inside the parent folder specified by path. For example, path /Workspace/team and name demo create /Workspace/team/demo. The 202 response contains the stable bundle key and an aidp-async-operation-key header. Poll GetAsyncOperation with that operation key until SUCCEEDED before using the bundle. Save the bundle key for later reads and actions; moving the folder within this workspace preserves its key. Reuse the same retry token and request body when retrying this request. Requires ADMIN access to the parent folder.
 
 **Request Interface:** `requests.CreateBundleRequest`
 
@@ -1220,12 +1226,25 @@ least-privilege policies where available.
 | Field | Type | Description |
 | --- | --- | --- |
 | `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `etag` | `string` | Opaque response tag. Bundle APIs do not accept If-Match, and this tag does not version edits to package files. |
 | `aidpAsyncOperationKey` | `string` | The key of the asynchronous operations associated with an AI Data Platform instance. Use GetAsyncOperation with this key to track the status of the request. |
+| `bundle` | `model.Bundle` | The returned model.Bundle instance. |
+
+**Payload `Bundle` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Stable bundle key returned by create or list. A move within the workspace preserves the key; a copy has its own key. |
+| `path` | `string` | Current complete bundle root path, such as /Workspace/team/demo. |
+| `name` | `string` | Name from the bundle manifest. |
+| `description` | `string` | Description from the bundle manifest. |
+| `lifecycleState` | `Bundle.LifecycleState` | Package lifecycle state. ACTIVE means ready for use, not necessarily published. Publish, purge, sync, and metadata updates are UPDATING; failures are reported through the async operation. |
+| `operationalStatus` | `Bundle.OperationalStatus` | Detailed package state. READY means no package operation is in progress and does not imply publication. |
+| `timeCreated` | `Date` | Time the bundle was created. |
 **Return:** [Back to Bundle (BundleClient)](#client-bundleclient) • [Top](#top)
 
 
 ### <a id="operation-bundleclient-createbundleaction"></a>`createBundleAction`
-**Description:** (Preview) Creates a new bundle. This operation is asynchronous. The service validates the request, starts bundle creation, and returns an async operation key in the response headers. Use the async operation APIs to track completion. Typical use cases: - capture selected workspace resources into a version-controlled bundle - prepare a bundle for later deployment or promotion - establish a bundle root that can later be inspected, updated, or deployed Request notes: - `path` identifies the parent folder in the workspace volume where the bundle should be created - `name` identifies the bundle folder name - `bundledResources` identifies which workspace resources should be included
+**Description:** (Deprecated) Creates a new bundle. This operation is asynchronous. The service validates the request, starts bundle creation, and returns an async operation key in the response headers. Use the async operation APIs to track completion. Typical use cases: - capture selected workspace resources into a version-controlled bundle - prepare a bundle for later deployment or promotion - establish a bundle root that can later be inspected, updated, or deployed Request notes: - `path` identifies the parent folder in the workspace volume where the bundle should be created - `name` identifies the bundle folder name - `bundledResources` identifies which workspace resources should be included
 
 **Request Interface:** `requests.CreateBundleActionRequest`
 
@@ -1253,10 +1272,10 @@ least-privilege policies where available.
 **Return:** [Back to Bundle (BundleClient)](#client-bundleclient) • [Top](#top)
 
 
-### <a id="operation-bundleclient-deploybundle"></a>`deployBundle`
-**Description:** (Deprecated)
+### <a id="operation-bundleclient-deletebundle"></a>`deleteBundle`
+**Description:** (Preview) Deletes a ready bundle package when no bundle operation is active. Published jobs and agents remain. To remove them as well, purge the bundle and wait for the purge operation to succeed before deleting the package. The deleted key is no longer available through GetBundle or ListBundles. Requires ADMIN access to the bundle folder.
 
-**Request Interface:** `requests.DeployBundleRequest`
+**Request Interface:** `requests.DeleteBundleRequest`
 
 
 **Required Fields:**
@@ -1264,7 +1283,7 @@ least-privilege policies where available.
 | --- | --- | --- |
 | `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
 | `workspaceKey` | `string` | The key of the Workspace |
-| `deployBundleDetails` | `model.DeployBundleDetails` | Request payload for bundle deploy. |
+| `bundleKey` | `string` | The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path. |
 
 **Optional Fields:**
 | Field | Type | Description |
@@ -1272,18 +1291,17 @@ least-privilege policies where available.
 | `opcRetryToken` | `string` | A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected. |
 | `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
 
-**Response Interface:** `responses.DeployBundleResponse`
+**Response Interface:** `responses.DeleteBundleResponse`
 
 **Response Fields:**
 | Field | Type | Description |
 | --- | --- | --- |
 | `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
-| `aidpAsyncOperationKey` | `string` | The key of the asynchronous operations associated with an AI Data Platform instance. Use GetAsyncOperation with this key to track the status of the request. |
 **Return:** [Back to Bundle (BundleClient)](#client-bundleclient) • [Top](#top)
 
 
 ### <a id="operation-bundleclient-deploybundleaction"></a>`deployBundleAction`
-**Description:** Deprecated compatibility API. Use `publish` for new callers.
+**Description:** (Deprecated) Use the keyed publish API at POST /bundles/{bundleKey}/actions/publish in this workspace. Find bundleKey with ListBundles using the path filter.
 
 **Request Interface:** `requests.DeployBundleActionRequest`
 
@@ -1311,45 +1329,8 @@ least-privilege policies where available.
 **Return:** [Back to Bundle (BundleClient)](#client-bundleclient) • [Top](#top)
 
 
-### <a id="operation-bundleclient-fetchbundledeploymentstatus"></a>`fetchBundleDeploymentStatus`
-**Description:** (Deprecated)
-
-**Request Interface:** `requests.FetchBundleDeploymentStatusRequest`
-
-
-**Required Fields:**
-| Field | Type | Description |
-| --- | --- | --- |
-| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
-| `workspaceKey` | `string` | The key of the Workspace |
-| `fetchBundleDeploymentStatusDetails` | `model.FetchBundleDeploymentStatusDetails` | Request payload for FetchBundleDeploymentStatusDetails. |
-
-**Optional Fields:**
-| Field | Type | Description |
-| --- | --- | --- |
-| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
-
-**Response Interface:** `responses.FetchBundleDeploymentStatusResponse`
-
-**Response Fields:**
-| Field | Type | Description |
-| --- | --- | --- |
-| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
-| `bundleDeploymentStatus` | `model.BundleDeploymentStatus` | The returned model.BundleDeploymentStatus instance. |
-
-**Payload `BundleDeploymentStatus` Summary:**
-| Field | Type | Description |
-| --- | --- | --- |
-| `status` | `BundleDeploymentStatus.Status` | Overall status of the last deployment. |
-| `timeStarted` | `Date` | The deployment start time |
-| `timeCompleted` | `Date` | The deployment end time |
-| `message` | `string` | Optional summary message for the last deployment. |
-| `resources` | `Array<model.BundleDeployedResource>` | List of resources from the last deployment. |
-**Return:** [Back to Bundle (BundleClient)](#client-bundleclient) • [Top](#top)
-
-
 ### <a id="operation-bundleclient-fetchbundledeploymentstatusaction"></a>`fetchBundleDeploymentStatusAction`
-**Description:** Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
+**Description:** (Deprecated) Use GetBundlePublishStatus at GET /bundles/{bundleKey}/actions/getPublishStatus in this workspace. Find bundleKey with ListBundles using the path filter.
 
 **Request Interface:** `requests.FetchBundleDeploymentStatusActionRequest`
 
@@ -1378,15 +1359,15 @@ least-privilege policies where available.
 | Field | Type | Description |
 | --- | --- | --- |
 | `status` | `BundleDeploymentStatus.Status` | Overall status of the last deployment. |
-| `timeStarted` | `Date` | The deployment start time |
-| `timeCompleted` | `Date` | The deployment end time |
+| `timeStarted` | `Date` | Operation start time when known; omitted when no operation has started. |
+| `timeCompleted` | `Date` | Operation completion time when known; omitted until the operation finishes. |
 | `message` | `string` | Optional summary message for the last deployment. |
 | `resources` | `Array<model.BundleDeployedResource>` | List of resources from the last deployment. |
 **Return:** [Back to Bundle (BundleClient)](#client-bundleclient) • [Top](#top)
 
 
 ### <a id="operation-bundleclient-fetchbundlepublishstatusaction"></a>`fetchBundlePublishStatusAction`
-**Description:** (Preview) Returns the latest publish summary.
+**Description:** (Deprecated) Returns the latest publish summary.
 
 **Request Interface:** `requests.FetchBundlePublishStatusActionRequest`
 
@@ -1415,15 +1396,158 @@ least-privilege policies where available.
 | Field | Type | Description |
 | --- | --- | --- |
 | `status` | `BundlePublishStatus.Status` | Publish status. |
-| `timeStarted` | `Date` | Publish start time. |
-| `timeCompleted` | `Date` | Publish end time. |
+| `timeStarted` | `Date` | Operation start time when known; omitted when no operation has started. |
+| `timeCompleted` | `Date` | Operation completion time when known; omitted until the operation finishes. |
 | `message` | `string` | Publish summary. |
 | `resources` | `Array<model.BundlePublishedResource>` | Published resources. |
 **Return:** [Back to Bundle (BundleClient)](#client-bundleclient) • [Top](#top)
 
 
+### <a id="operation-bundleclient-getbundle"></a>`getBundle`
+**Description:** (Preview) Returns bundle metadata and its current root path. Use the key returned by CreateBundle or ListBundles. A move within this workspace preserves the key; a copy has a separate key. ACTIVE means the package is ready for use, not that publication succeeded. Use GetBundlePublishStatus to inspect publication. Requires READ access to the bundle folder.
+
+**Request Interface:** `requests.GetBundleRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `workspaceKey` | `string` | The key of the Workspace |
+| `bundleKey` | `string` | The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.GetBundleResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `etag` | `string` | Opaque response tag. Bundle APIs do not accept If-Match, and this tag does not version edits to package files. |
+| `bundle` | `model.Bundle` | The returned model.Bundle instance. |
+
+**Payload `Bundle` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Stable bundle key returned by create or list. A move within the workspace preserves the key; a copy has its own key. |
+| `path` | `string` | Current complete bundle root path, such as /Workspace/team/demo. |
+| `name` | `string` | Name from the bundle manifest. |
+| `description` | `string` | Description from the bundle manifest. |
+| `lifecycleState` | `Bundle.LifecycleState` | Package lifecycle state. ACTIVE means ready for use, not necessarily published. Publish, purge, sync, and metadata updates are UPDATING; failures are reported through the async operation. |
+| `operationalStatus` | `Bundle.OperationalStatus` | Detailed package state. READY means no package operation is in progress and does not imply publication. |
+| `timeCreated` | `Date` | Time the bundle was created. |
+**Return:** [Back to Bundle (BundleClient)](#client-bundleclient) • [Top](#top)
+
+
+### <a id="operation-bundleclient-getbundlepublishstatus"></a>`getBundlePublishStatus`
+**Description:** (Preview) Returns the latest publish or purge status and recorded resource keys. NOT_PUBLISHED means no publish or purge operation has been recorded, or the latest purge succeeded. This status is independent of the package lifecycleState. Poll the async operation returned by publish or purge to track that specific request. Requires MANAGE access to the bundle folder.
+
+**Request Interface:** `requests.GetBundlePublishStatusRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `workspaceKey` | `string` | The key of the Workspace |
+| `bundleKey` | `string` | The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.GetBundlePublishStatusResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `bundlePublishStatus` | `model.BundlePublishStatus` | The returned model.BundlePublishStatus instance. |
+
+**Payload `BundlePublishStatus` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `status` | `BundlePublishStatus.Status` | Publish status. |
+| `timeStarted` | `Date` | Operation start time when known; omitted when no operation has started. |
+| `timeCompleted` | `Date` | Operation completion time when known; omitted until the operation finishes. |
+| `message` | `string` | Publish summary. |
+| `resources` | `Array<model.BundlePublishedResource>` | Published resources. |
+**Return:** [Back to Bundle (BundleClient)](#client-bundleclient) • [Top](#top)
+
+
+### <a id="operation-bundleclient-listbundles"></a>`listBundles`
+**Description:** (Preview) Returns bundles you can read in this workspace. Continue with opc-next-page until that header is absent, even when a page has no items. Match the returned path to find the key for an existing bundle; keep that key for subsequent operations.
+
+**Request Interface:** `requests.ListBundlesRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `workspaceKey` | `string` | The key of the Workspace |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `path` | `string` | Return bundles at this path or directly inside it, for example /Workspace/team. Use isRecursive=true to include all descendants. Omit path to list all visible bundles. Keep path and isRecursive unchanged when following a page token. |
+| `isRecursive` | `boolean` | Include all bundles beneath path, at any depth. Has no effect when path is omitted. |
+| `limit` | `number` | Maximum number of visible bundles in this page, from 1 to 100; defaults to 50. Follow opc-next-page even if this page has no items. |
+| `page` | `string` | For list pagination. The value of the opc-next-page response header from the previous \"List\" call. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.ListBundlesResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `opcNextPage` | `string` | For list pagination. When this header appears in the response, additional pages of results remain. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `bundleCollection` | `model.BundleCollection` | The returned model.BundleCollection instance. |
+
+**Payload `BundleCollection` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `items` | `Array<model.BundleSummary>` | Bundles visible to the caller. |
+**Return:** [Back to Bundle (BundleClient)](#client-bundleclient) • [Top](#top)
+
+
+### <a id="operation-bundleclient-publishbundle"></a>`publishBundle`
+**Description:** (Preview) Creates or updates jobs and agents from the bundle contents. The 202 response accepts background work; poll GetAsyncOperation with aidp-async-operation-key until SUCCEEDED. Then use GetBundlePublishStatus to inspect the published resource keys. ACTIVE package state alone does not prove publication succeeded. Requires MANAGE access to the bundle folder. For a retry of the same request, reuse its retry token and bundle key.
+
+**Request Interface:** `requests.PublishBundleRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `workspaceKey` | `string` | The key of the Workspace |
+| `bundleKey` | `string` | The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRetryToken` | `string` | A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.PublishBundleResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `aidpAsyncOperationKey` | `string` | The key of the asynchronous operations associated with an AI Data Platform instance. Use GetAsyncOperation with this key to track the status of the request. |
+**Return:** [Back to Bundle (BundleClient)](#client-bundleclient) • [Top](#top)
+
+
 ### <a id="operation-bundleclient-publishbundleaction"></a>`publishBundleAction`
-**Description:** (Preview) Publishes the specified bundle, creating or updating jobs and agent flows according to the bundle manifest. Returns an async job key for tracking publish progress. This operation is asynchronous. The request is accepted for background execution and returns an async operation key in the response headers. Publishing typically uses: - the bundle manifest at the bundle root - top-level resource descriptors in the bundle - dependency descriptors referenced by those top-level resources - default or override variable values when present Use this operation when you want to apply the bundle contents into the target workspace state. Request notes: - `path` identifies the bundle root folder in the workspace volume
+**Description:** (Deprecated) Publishes the specified bundle, creating or updating jobs and agent flows according to the bundle manifest. Returns an async job key for tracking publish progress. This operation is asynchronous. The request is accepted for background execution and returns an async operation key in the response headers. Publishing typically uses: - the bundle manifest at the bundle root - top-level resource descriptors in the bundle - dependency descriptors referenced by those top-level resources - default or override variable values when present Use this operation when you want to apply the bundle contents into the target workspace state. Request notes: - `path` identifies the bundle root folder in the workspace volume
 
 **Request Interface:** `requests.PublishBundleActionRequest`
 
@@ -1452,7 +1576,7 @@ least-privilege policies where available.
 
 
 ### <a id="operation-bundleclient-purgebundle"></a>`purgeBundle`
-**Description:** (Deprecated)
+**Description:** (Preview) Removes resources published from this bundle and keeps the bundle package files. The 202 response accepts background work; poll GetAsyncOperation with aidp-async-operation-key until SUCCEEDED before deleting or publishing the package again. If the operation fails, inspect its error before retrying. Requires ADMIN access to the bundle folder. For a retry of the same request, reuse its retry token and bundle key.
 
 **Request Interface:** `requests.PurgeBundleRequest`
 
@@ -1462,7 +1586,7 @@ least-privilege policies where available.
 | --- | --- | --- |
 | `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
 | `workspaceKey` | `string` | The key of the Workspace |
-| `purgeBundleDetails` | `model.PurgeBundleDetails` | Request payload for bundle purge. |
+| `bundleKey` | `string` | The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path. |
 
 **Optional Fields:**
 | Field | Type | Description |
@@ -1481,7 +1605,7 @@ least-privilege policies where available.
 
 
 ### <a id="operation-bundleclient-purgebundleaction"></a>`purgeBundleAction`
-**Description:** (Preview) Tears down all resources deployed by the specified bundle in the workspace. This operation is intended to tear down resources that were created or managed through bundle deployment. It does not delete the bundle files themselves from the workspace volume. This operation is asynchronous. The service accepts the purge request, starts the background teardown workflow, and returns async operation headers. Typical use cases: - remove resources that were previously deployed from a bundle - clean up a workspace before re-deploying or retiring a bundle Request notes: - `path` identifies the bundle root folder in the workspace volume
+**Description:** (Deprecated) Tears down all resources deployed by the specified bundle in the workspace. This operation is intended to tear down resources that were created or managed through bundle deployment. It does not delete the bundle files themselves from the workspace volume. This operation is asynchronous. The service accepts the purge request, starts the background teardown workflow, and returns async operation headers. Typical use cases: - remove resources that were previously deployed from a bundle - clean up a workspace before re-deploying or retiring a bundle Request notes: - `path` identifies the bundle root folder in the workspace volume
 
 **Request Interface:** `requests.PurgeBundleActionRequest`
 
@@ -1510,7 +1634,7 @@ least-privilege policies where available.
 
 
 ### <a id="operation-bundleclient-syncbundle"></a>`syncBundle`
-**Description:** (Deprecated)
+**Description:** (Preview) Refreshes this bundle from its original source jobs and agents. Sync pulls source changes into the package; it does not publish the package. Sync is supported only in the AIDP instance and workspace where the bundle was created and requires accessible source resources. A bundle copied to another workspace can be published there but cannot sync from its former workspace. Existing environment overrides are preserved. The 202 response accepts background work; poll GetAsyncOperation with aidp-async-operation-key until SUCCEEDED. Requires ADMIN access to the bundle folder. For a retry of the same request, reuse its retry token and bundle key.
 
 **Request Interface:** `requests.SyncBundleRequest`
 
@@ -1520,7 +1644,7 @@ least-privilege policies where available.
 | --- | --- | --- |
 | `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
 | `workspaceKey` | `string` | The key of the Workspace |
-| `syncBundleDetails` | `model.SyncBundleDetails` | Request payload for bundle sync. |
+| `bundleKey` | `string` | The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path. |
 
 **Optional Fields:**
 | Field | Type | Description |
@@ -1539,7 +1663,7 @@ least-privilege policies where available.
 
 
 ### <a id="operation-bundleclient-syncbundleaction"></a>`syncBundleAction`
-**Description:** (Preview) Synchronizes the code, descriptors, and mapping in the bundle by reconciling the contents with the resource origins. Returns an async job key for tracking sync progress. This operation is intended for cases where the bundle should be refreshed to reflect newer source changes while preserving the bundle structure and identity. This operation is asynchronous and returns async operation headers when accepted. Typical use cases: - refresh bundle contents after upstream workspace resources have changed - reconcile descriptor or artifact content with current resource origins - preserve local bundle overrides while pulling in source resource updates - keep a bundle current before promoting it Request notes: - `path` identifies the bundle root folder in the workspace volume - the bundle must contain a valid `aidp_workbench.yaml` - the bundle must contain `.aidp/resource_origins.yaml` - origin metadata must refer to the same AIDP/Data Lake and workspace as the request
+**Description:** (Deprecated) Synchronizes the code, descriptors, and mapping in the bundle by reconciling the contents with the resource origins. Returns an async job key for tracking sync progress. This operation is intended for cases where the bundle should be refreshed to reflect newer source changes while preserving the bundle structure and identity. This operation is asynchronous and returns async operation headers when accepted. Typical use cases: - refresh bundle contents after upstream workspace resources have changed - reconcile descriptor or artifact content with current resource origins - preserve local bundle overrides while pulling in source resource updates - keep a bundle current before promoting it Request notes: - `path` identifies the bundle root folder in the workspace volume - the bundle must contain a valid `aidp_workbench.yaml` - the bundle must contain `.aidp/resource_origins.yaml` - origin metadata must refer to the same AIDP/Data Lake and workspace as the request
 
 **Request Interface:** `requests.SyncBundleActionRequest`
 
@@ -1564,6 +1688,47 @@ least-privilege policies where available.
 | --- | --- | --- |
 | `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
 | `aidpAsyncOperationKey` | `string` | The key of the asynchronous operations associated with an AI Data Platform instance. Use GetAsyncOperation with this key to track the status of the request. |
+**Return:** [Back to Bundle (BundleClient)](#client-bundleclient) • [Top](#top)
+
+
+### <a id="operation-bundleclient-updatebundle"></a>`updateBundle`
+**Description:** (Preview) Updates the bundle name or description and optionally moves its folder. Name changes update bundle metadata; path identifies the complete destination root, not its parent. For example, path /Workspace/shared/demo moves the folder to that exact path while preserving the bundle key. Omitted fields retain their values. Requires MANAGE access for metadata changes and ADMIN access to the source and destination for a move. Bundle APIs do not support caller If-Match preconditions.
+
+**Request Interface:** `requests.UpdateBundleRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `workspaceKey` | `string` | The key of the Workspace |
+| `bundleKey` | `string` | The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path. |
+| `updateBundleDetails` | `model.UpdateBundleDetails` | UpdateBundleDetails payload. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.UpdateBundleResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `etag` | `string` | Opaque response tag. Bundle APIs do not accept If-Match, and this tag does not version edits to package files. |
+| `bundle` | `model.Bundle` | The returned model.Bundle instance. |
+
+**Payload `Bundle` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Stable bundle key returned by create or list. A move within the workspace preserves the key; a copy has its own key. |
+| `path` | `string` | Current complete bundle root path, such as /Workspace/team/demo. |
+| `name` | `string` | Name from the bundle manifest. |
+| `description` | `string` | Description from the bundle manifest. |
+| `lifecycleState` | `Bundle.LifecycleState` | Package lifecycle state. ACTIVE means ready for use, not necessarily published. Publish, purge, sync, and metadata updates are UPDATING; failures are reported through the async operation. |
+| `operationalStatus` | `Bundle.OperationalStatus` | Detailed package state. READY means no package operation is in progress and does not imply publication. |
+| `timeCreated` | `Date` | Time the bundle was created. |
 **Return:** [Back to Bundle (BundleClient)](#client-bundleclient) • [Top](#top)
 
 
@@ -1609,7 +1774,7 @@ least-privilege policies where available.
 
 
 ### <a id="operation-catalogclient-createcatalog"></a>`createCatalog`
-**Description:** Creates a catalog with the given ID.
+**Description:** Creates a catalog asynchronously in the AI Data Platform with the given ID. For an EXTERNAL catalog, set isTestConnectionEnabled to test the connection before creation. Poll the async operation identified by the response headers for completion and connection-test failures.
 
 **Request Interface:** `requests.CreateCatalogRequest`
 
@@ -1972,7 +2137,7 @@ least-privilege policies where available.
 | Field | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | Cluster key. |
-| `displayName` | `string` | Cluster name. |
+| `displayName` | `string` | Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names. |
 | `description` | `string` | Cluster description. |
 | `type` | `model.ClusterType` | ClusterType |
 | `timeCreated` | `Date` | Date and time the cluster was created. |
@@ -1990,7 +2155,7 @@ least-privilege policies where available.
 
 
 ### <a id="operation-clusterclient-deletecluster"></a>`deleteCluster`
-**Description:** Deletes a cluster from a workspace.
+**Description:** Permanently deletes a cluster from a workspace. Requires ADMIN permission on the cluster.
 
 **Request Interface:** `requests.DeleteClusterRequest`
 
@@ -2116,7 +2281,7 @@ least-privilege policies where available.
 | Field | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | Cluster key. |
-| `displayName` | `string` | Cluster name. |
+| `displayName` | `string` | Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names. |
 | `description` | `string` | Cluster description. |
 | `type` | `model.ClusterType` | ClusterType |
 | `timeCreated` | `Date` | Date and time the cluster was created. |
@@ -2490,7 +2655,7 @@ least-privilege policies where available.
 | Field | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | Cluster key. |
-| `displayName` | `string` | Cluster name. |
+| `displayName` | `string` | Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names. |
 | `description` | `string` | Cluster description. |
 | `type` | `model.ClusterType` | ClusterType |
 | `timeCreated` | `Date` | Date and time the cluster was created. |
@@ -2619,7 +2784,7 @@ least-privilege policies where available.
 | Field | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | Cluster key. |
-| `displayName` | `string` | Cluster name. |
+| `displayName` | `string` | Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names. |
 | `description` | `string` | Cluster description. |
 | `type` | `model.ClusterType` | ClusterType |
 | `timeCreated` | `Date` | Date and time the cluster was created. |
@@ -2671,7 +2836,7 @@ least-privilege policies where available.
 | Field | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | Cluster key. |
-| `displayName` | `string` | Cluster name. |
+| `displayName` | `string` | Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names. |
 | `description` | `string` | Cluster description. |
 | `type` | `model.ClusterType` | ClusterType |
 | `timeCreated` | `Date` | Date and time the cluster was created. |
@@ -2760,7 +2925,7 @@ least-privilege policies where available.
 | Field | Type | Description |
 | --- | --- | --- |
 | `key` | `string` | Cluster key. |
-| `displayName` | `string` | Cluster name. |
+| `displayName` | `string` | Cluster name. User-created cluster names start with an ASCII letter and allow only ASCII letters, digits, underscores, and forward slashes. Service-managed compute uses reserved names. |
 | `description` | `string` | Cluster description. |
 | `type` | `model.ClusterType` | ClusterType |
 | `timeCreated` | `Date` | Date and time the cluster was created. |
@@ -2956,36 +3121,38 @@ least-privilege policies where available.
 
 ## <a id="client-datalineageclient"></a>DataLineageClient
 **Operations:**
-- [`exportLineage`](#operation-datalineageclient-exportlineage)
+- [`deleteLineageImport`](#operation-datalineageclient-deletelineageimport)
 - [`fetchEntityLineage`](#operation-datalineageclient-fetchentitylineage)
+- [`getLineageImport`](#operation-datalineageclient-getlineageimport)
+- [`importLineage`](#operation-datalineageclient-importlineage)
+- [`listLineageImportLogs`](#operation-datalineageclient-listlineageimportlogs)
+- [`listLineageImportRunEvents`](#operation-datalineageclient-listlineageimportrunevents)
+- [`listLineageImports`](#operation-datalineageclient-listlineageimports)
 
-### <a id="operation-datalineageclient-exportlineage"></a>`exportLineage`
-**Description:** (Preview) Returns complete lineage for the provided anchor node in CSV format.
+### <a id="operation-datalineageclient-deletelineageimport"></a>`deleteLineageImport`
+**Description:** (Preview) Deletes a lineage import asynchronously.
 
-**Request Interface:** `requests.ExportLineageRequest`
+**Request Interface:** `requests.DeleteLineageImportRequest`
 
 
 **Required Fields:**
 | Field | Type | Description |
 | --- | --- | --- |
 | `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
-| `exportLineageDetails` | `model.ExportLineageDetails` | The information needed to export lineage. |
+| `lineageImportKey` | `string` | Generated lineage import key. |
 
 **Optional Fields:**
 | Field | Type | Description |
 | --- | --- | --- |
-| `opcRetryToken` | `string` | A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected. |
 | `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
-| `ifMatch` | `string` | For optimistic concurrency control. In the PUT or DELETE call for a resource, set the {@code if-match} parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value. |
 
-**Response Interface:** `responses.ExportLineageResponse`
+**Response Interface:** `responses.DeleteLineageImportResponse`
 
 **Response Fields:**
 | Field | Type | Description |
 | --- | --- | --- |
+| `aidpAsyncOperationKey` | `string` | The key of the asynchronous operations associated with an AI Data Platform instance. Use GetAsyncOperation with this key to track the status of the request. |
 | `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
-| `contentDisposition` | `string` | Attachment filename in {@code AnchorNodeName_Timestamp.csv} format. |
-| `value` | `stream.Readable | ReadableStream` | The returned stream.Readable | ReadableStream instance. |
 **Return:** [Back to Data Lineage (DataLineageClient)](#client-datalineageclient) • [Top](#top)
 
 
@@ -3024,6 +3191,191 @@ least-privilege policies where available.
 | --- | --- | --- |
 | `nodes` | `Array<model.LineageObject>` | Set of links that are involved in the lineage. |
 | `links` | `Array<model.LineageRelationship>` | Set of links between the objects in the 'objects' set. |
+**Return:** [Back to Data Lineage (DataLineageClient)](#client-datalineageclient) • [Top](#top)
+
+
+### <a id="operation-datalineageclient-getlineageimport"></a>`getLineageImport`
+**Description:** (Preview) Gets a lineage import by identifier.
+
+**Request Interface:** `requests.GetLineageImportRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `lineageImportKey` | `string` | Generated lineage import key. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.GetLineageImportResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `etag` | `string` | For optimistic concurrency control. See {@code if-match}. |
+| `lineageImport` | `model.LineageImport` | The returned model.LineageImport instance. |
+
+**Payload `LineageImport` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Generated lineage import key. |
+| `producerName` | `string` | Name of the producer that emitted the lineage event. |
+| `producerUri` | `string` | URI of the lineage producer. |
+| `jobNamespace` | `string` | Namespace of the OpenLineage job. |
+| `timeCreated` | `Date` | Time the import was accepted. |
+| `timeFinished` | `Date` | Time import processing completed. |
+| `createdBy` | `string` | Principal that submitted the import. |
+| `createdByName` | `string` | Readable name of the principal that submitted the import, when available. |
+| `lifecycleState` | `model.LineageImportLifecycleState` | Current processing state of the lineage import. |
+**Return:** [Back to Data Lineage (DataLineageClient)](#client-datalineageclient) • [Top](#top)
+
+
+### <a id="operation-datalineageclient-importlineage"></a>`importLineage`
+**Description:** (Preview) Asynchronously imports lineage of the specified payload type. Currently, `OPEN_LINEAGE_RUN_EVENT` is supported.
+
+**Request Interface:** `requests.ImportLineageRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `importLineageDetails` | `model.ImportLineageDetails` | Details of the lineage payload to import. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRetryToken` | `string` | A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.ImportLineageResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aidpAsyncOperationKey` | `string` | The key of the asynchronous operations associated with an AI Data Platform instance. Use GetAsyncOperation with this key to track the status of the request. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+**Return:** [Back to Data Lineage (DataLineageClient)](#client-datalineageclient) • [Top](#top)
+
+
+### <a id="operation-datalineageclient-listlineageimportlogs"></a>`listLineageImportLogs`
+**Description:** (Preview) Lists diagnostic logs associated with a lineage import.
+
+**Request Interface:** `requests.ListLineageImportLogsRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `lineageImportKey` | `string` | Generated lineage import key. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `limit` | `number` | Maximum number of lineage import logs to return in a single response. |
+| `page` | `string` | The value of the {@code opc-next-page} response header from the previous list request. |
+| `sortOrder` | `model.SortOrder` | The sort order to use, either ascending ({@code ASC}) or descending ({@code DESC}). |
+| `sortBy` | `ListLineageImportLogsRequest.SortBy` | Field used to order returned lineage import logs. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.ListLineageImportLogsResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `opcNextPage` | `string` | For list pagination. When this header appears in the response, additional pages of results remain. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `lineageImportLogCollection` | `model.LineageImportLogCollection` | The returned model.LineageImportLogCollection instance. |
+
+**Payload `LineageImportLogCollection` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `items` | `Array<model.LineageImportLogSummary>` | Log entries in the current page. |
+**Return:** [Back to Data Lineage (DataLineageClient)](#client-datalineageclient) • [Top](#top)
+
+
+### <a id="operation-datalineageclient-listlineageimportrunevents"></a>`listLineageImportRunEvents`
+**Description:** (Preview) Lists OpenLineage run events associated with a lineage import.
+
+**Request Interface:** `requests.ListLineageImportRunEventsRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `lineageImportKey` | `string` | Generated lineage import key. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `limit` | `number` | Maximum number of lineage import run events to return in a single response. |
+| `page` | `string` | The value of the {@code opc-next-page} response header from the previous list request. |
+| `sortOrder` | `model.SortOrder` | The sort order to use, either ascending ({@code ASC}) or descending ({@code DESC}). |
+| `sortBy` | `ListLineageImportRunEventsRequest.SortBy` | Field used to order returned lineage import run events. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.ListLineageImportRunEventsResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `opcNextPage` | `string` | For list pagination. When this header appears in the response, additional pages of results remain. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `lineageImportRunEventCollection` | `model.LineageImportRunEventCollection` | The returned model.LineageImportRunEventCollection instance. |
+
+**Payload `LineageImportRunEventCollection` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `items` | `Array<model.LineageImportRunEventSummary>` | Run events in the current page. |
+**Return:** [Back to Data Lineage (DataLineageClient)](#client-datalineageclient) • [Top](#top)
+
+
+### <a id="operation-datalineageclient-listlineageimports"></a>`listLineageImports`
+**Description:** (Preview) Lists lineage imports associated with an AI Data Platform. Optional timeBegin and timeEnd filter timeCreated (the time the import was accepted) inclusively at millisecond precision. When both are provided, timeBegin must not be later than timeEnd. Use the same filters on subsequent pages.
+
+**Request Interface:** `requests.ListLineageImportsRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `lifecycleState` | `model.LineageImportLifecycleState` | Filter imports by lifecycle state. |
+| `producerNameContains` | `string` | Filter imports by producer name substring. |
+| `producerUri` | `string` | Filter imports by producer URI. |
+| `jobNamespace` | `string` | Filter imports by OpenLineage job namespace. |
+| `timeBegin` | `Date` | Inclusive lower bound on timeCreated in RFC 3339 format. If omitted, no lower time bound is applied. |
+| `timeEnd` | `Date` | Inclusive upper bound on timeCreated in RFC 3339 format. If omitted, no upper time bound is applied. |
+| `limit` | `number` | Maximum number of lineage import results to return in a single response. |
+| `page` | `string` | The value of the {@code opc-next-page} response header from the previous list request. |
+| `sortOrder` | `model.SortOrder` | The sort order to use, either ascending ({@code ASC}) or descending ({@code DESC}). |
+| `sortBy` | `ListLineageImportsRequest.SortBy` | Field used to order returned lineage imports. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.ListLineageImportsResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `opcNextPage` | `string` | For list pagination. When this header appears in the response, additional pages of results remain. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `lineageImportCollection` | `model.LineageImportCollection` | The returned model.LineageImportCollection instance. |
+
+**Payload `LineageImportCollection` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `items` | `Array<model.LineageImportSummary>` | Lineage imports in the current page. |
 **Return:** [Back to Data Lineage (DataLineageClient)](#client-datalineageclient) • [Top](#top)
 
 
@@ -4330,6 +4682,7 @@ least-privilege policies where available.
 - [`deleteModelVersionTag`](#operation-mlopsclient-deletemodelversiontag)
 - [`deleteRegisteredModel`](#operation-mlopsclient-deleteregisteredmodel)
 - [`deleteRegisteredModelTag`](#operation-mlopsclient-deleteregisteredmodeltag)
+- [`exportAllModelDeploymentInferences`](#operation-mlopsclient-exportallmodeldeploymentinferences)
 - [`exportModelDeploymentInferences`](#operation-mlopsclient-exportmodeldeploymentinferences)
 - [`getDeploymentLog`](#operation-mlopsclient-getdeploymentlog)
 - [`getExperimentById`](#operation-mlopsclient-getexperimentbyid)
@@ -4512,7 +4865,7 @@ least-privilege policies where available.
 | `modelName` | `string` | Name of the registered model. |
 | `deploymentTargets` | `Array<model.DeploymentTarget>` | Deployment targets of the deployment. |
 | `workspaceKey` | `string` | Workspace key of the deployment. |
-| `computeKey` | `string` | Compute key of the deployment. |
+| `computeKey` | `string` | AI Compute key for model serving in the deployment workspace. |
 | `computeDeploymentId` | `string` | Identifier of the AI Compute deployment currently serving this model deployment, when available. Needed to scope monitoring queries. |
 | `status` | `model.DeploymentStatus` | Status of the deployment. |
 | `activatedTime` | `number` | Unix timestamp in milliseconds of when the deployment was activated. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
@@ -4528,7 +4881,7 @@ least-privilege policies where available.
 
 
 ### <a id="operation-mlopsclient-createmodelversion"></a>`createModelVersion`
-**Description:** (Preview) Creates a model version.
+**Description:** (Preview) Creates a new registered model version from source artifacts accessible independently of a workspace.
 
 **Request Interface:** `requests.CreateModelVersionRequest`
 
@@ -4590,7 +4943,7 @@ least-privilege policies where available.
 
 
 ### <a id="operation-mlopsclient-createworkspacemodelversion"></a>`createWorkspaceModelVersion`
-**Description:** (Preview) Creates a new model version in a specified workspace.
+**Description:** (Preview) Creates a new registered model version using the specified workspace.
 
 **Request Interface:** `requests.CreateWorkspaceModelVersionRequest`
 
@@ -4926,6 +5279,35 @@ least-privilege policies where available.
 **Return:** [Back to ML Ops (MLOpsClient)](#client-mlopsclient) • [Top](#top)
 
 
+### <a id="operation-mlopsclient-exportallmodeldeploymentinferences"></a>`exportAllModelDeploymentInferences`
+**Description:** (Preview) Starts an asynchronous export of every correlated inference invocation record in the requested publish-time window to a JSON file in a Volume, with no filtering. The window defaults to the last 179 days and must not exceed 179 days; the inference log source rejects any start time 180 days or older. The export runs as a tracked asynchronous operation; a second export to the same destination while one is in progress is rejected with 409. A window holding more invocations than one export can process is rejected while the operation runs; narrow it and retry.
+
+**Request Interface:** `requests.ExportAllModelDeploymentInferencesRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `deploymentId` | `string` | The unique 32-character hexadecimal ID of the model deployment. |
+| `exportAllInferenceInvocationsDetails` | `model.ExportAllInferenceInvocationsDetails` | Destination and window for the export. No filters are applied. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.ExportAllModelDeploymentInferencesResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aidpAsyncOperationKey` | `string` | The key of the asynchronous operations associated with an AI Data Platform instance. Use GetAsyncOperation with this key to track the status of the request. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `aidpExportDestination` | `string` | The destination the export will be written to. When the requested file already exists and is_overwrite is false, a non-colliding name is chosen by appending _copy before the extension, so this can differ from the requested volume_location. |
+**Return:** [Back to ML Ops (MLOpsClient)](#client-mlopsclient) • [Top](#top)
+
+
 ### <a id="operation-mlopsclient-exportmodeldeploymentinferences"></a>`exportModelDeploymentInferences`
 **Description:** (Preview) Starts an asynchronous export of the correlated inference invocation records in the requested publish-time window to a JSON file in a Volume. The window defaults to the last 30 days and must not exceed 30 days; export a longer history as consecutive windows. The export runs as a tracked asynchronous operation; a second export to the same destination while one is in progress is rejected with 409.
 
@@ -5159,7 +5541,7 @@ least-privilege policies where available.
 | `modelName` | `string` | Name of the registered model. |
 | `deploymentTargets` | `Array<model.DeploymentTarget>` | Deployment targets of the deployment. |
 | `workspaceKey` | `string` | Workspace key of the deployment. |
-| `computeKey` | `string` | Compute key of the deployment. |
+| `computeKey` | `string` | AI Compute key for model serving in the deployment workspace. |
 | `computeDeploymentId` | `string` | Identifier of the AI Compute deployment currently serving this model deployment, when available. Needed to scope monitoring queries. |
 | `status` | `model.DeploymentStatus` | Status of the deployment. |
 | `activatedTime` | `number` | Unix timestamp in milliseconds of when the deployment was activated. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
@@ -6472,7 +6854,7 @@ least-privilege policies where available.
 | `modelName` | `string` | Name of the registered model. |
 | `deploymentTargets` | `Array<model.DeploymentTarget>` | Deployment targets of the deployment. |
 | `workspaceKey` | `string` | Workspace key of the deployment. |
-| `computeKey` | `string` | Compute key of the deployment. |
+| `computeKey` | `string` | AI Compute key for model serving in the deployment workspace. |
 | `computeDeploymentId` | `string` | Identifier of the AI Compute deployment currently serving this model deployment, when available. Needed to scope monitoring queries. |
 | `status` | `model.DeploymentStatus` | Status of the deployment. |
 | `activatedTime` | `number` | Unix timestamp in milliseconds of when the deployment was activated. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
@@ -6751,7 +7133,7 @@ least-privilege policies where available.
 | `name` | `string` | A user-friendly name for the notebook session. |
 | `path` | `string` | Path to notebook session. For example, /data/test.ipynb |
 | `type` | `Session.Type` | Notebook session type. |
-| `clusterId` | `string` | Cluster ID. |
+| `clusterId` | `string` | AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute. |
 | `agentFlowKey` | `string` | Agent Flow Key of an agent flow. |
 | `lifecycleState` | `Session.LifecycleState` | lifecycleState of a Notebook Session. |
 **Return:** [Back to Notebook (NotebookClient)](#client-notebookclient) • [Top](#top)
@@ -6944,7 +7326,7 @@ least-privilege policies where available.
 | `name` | `string` | A user-friendly name for the notebook session. |
 | `path` | `string` | Path to notebook session. For example, /data/test.ipynb |
 | `type` | `Session.Type` | Notebook session type. |
-| `clusterId` | `string` | Cluster ID. |
+| `clusterId` | `string` | AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute. |
 | `agentFlowKey` | `string` | Agent Flow Key of an agent flow. |
 | `lifecycleState` | `Session.LifecycleState` | lifecycleState of a Notebook Session. |
 **Return:** [Back to Notebook (NotebookClient)](#client-notebookclient) • [Top](#top)
@@ -6965,7 +7347,7 @@ least-privilege policies where available.
 **Optional Fields:**
 | Field | Type | Description |
 | --- | --- | --- |
-| `clusterId` | `string` | Cluster ID attached to a session. |
+| `clusterId` | `string` | Compute key attached to a session. |
 | `path` | `string` | Notebook file path attached to a session. |
 | `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
 | `agentFlowKey` | `string` | Agent flow key of the attached agent flow. |
@@ -7082,7 +7464,7 @@ least-privilege policies where available.
 | `name` | `string` | A user-friendly name for the notebook session. |
 | `path` | `string` | Path to notebook session. For example, /data/test.ipynb |
 | `type` | `Session.Type` | Notebook session type. |
-| `clusterId` | `string` | Cluster ID. |
+| `clusterId` | `string` | AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute. |
 | `agentFlowKey` | `string` | Agent Flow Key of an agent flow. |
 | `lifecycleState` | `Session.LifecycleState` | lifecycleState of a Notebook Session. |
 **Return:** [Back to Notebook (NotebookClient)](#client-notebookclient) • [Top](#top)
@@ -7142,6 +7524,442 @@ least-privilege policies where available.
 | `totalSizeBytes` | `number` | Total decoded notebook bytes for a chunked upload. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
 | `sha256` | `string` | SHA-256 digest of the complete decoded notebook content for a chunked upload. |
 **Return:** [Back to Notebook (NotebookClient)](#client-notebookclient) • [Top](#top)
+
+
+## <a id="client-notificationsclient"></a>NotificationsClient
+**Operations:**
+- [`createNotificationDestination`](#operation-notificationsclient-createnotificationdestination)
+- [`createNotificationRule`](#operation-notificationsclient-createnotificationrule)
+- [`deleteNotificationDestination`](#operation-notificationsclient-deletenotificationdestination)
+- [`deleteNotificationRule`](#operation-notificationsclient-deletenotificationrule)
+- [`getNotificationDestination`](#operation-notificationsclient-getnotificationdestination)
+- [`getNotificationRule`](#operation-notificationsclient-getnotificationrule)
+- [`listNotificationDestinations`](#operation-notificationsclient-listnotificationdestinations)
+- [`listNotificationRules`](#operation-notificationsclient-listnotificationrules)
+- [`updateNotificationDestination`](#operation-notificationsclient-updatenotificationdestination)
+- [`updateNotificationRule`](#operation-notificationsclient-updatenotificationrule)
+
+### <a id="operation-notificationsclient-createnotificationdestination"></a>`createNotificationDestination`
+**Description:** Creates an Email, Slack, or In App notification destination. IN_APP requires USER scope, an absent workspaceKey, and an empty destinationConfig object. Its recipient is the authenticated creator. Slack destinations accept an existing credential key in destinationConfig.webhookCredentialKey and require USE permission on that credential, including when created disabled. The key is not returned in responses. Creating a destination does not send a notification. To retry an uncertain result, reuse the same retry token for the same logical create. The token is scoped to the caller and AIDP. While the destination exists, repeating the token returns that destination as currently stored; the server does not compare or apply the repeated request body. Deleting the destination releases the token for reuse. Referenced Slack credentials are caller-managed and are not deleted with the destination.
+
+**Request Interface:** `requests.CreateNotificationDestinationRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `createNotificationDestinationDetails` | `model.CreateNotificationDestinationDetails` | Details for the notification destination to create. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRetryToken` | `string` | Optional create retry token, at most 200 UTF-8 bytes. Blank tokens are treated as absent. Tokens are scoped to the caller and AIDP. While the destination exists, reuse returns its current stored state without comparing or applying the repeated request body. Deleting the destination releases the token for reuse. Create retries never replace an existing Slack credential reference or modify the referenced credential. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.CreateNotificationDestinationResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `etag` | `string` | For optimistic concurrency control. See {@code if-match}. |
+| `notificationDestination` | `model.NotificationDestination` | The returned model.NotificationDestination instance. |
+
+**Payload `NotificationDestination` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Immutable destination key. |
+| `displayName` | `string` | User-visible name; duplicate names are allowed. Maximum 255 UTF-8 bytes. |
+| `description` | `string` | Optional description, limited to 1000 UTF-8 bytes. |
+| `channelType` | `model.NotificationDestinationChannelType` | Immutable delivery channel. |
+| `visibilityScope` | `model.NotificationDestinationVisibilityScope` | Immutable visibility scope. |
+| `workspaceKey` | `string` | Required owning workspace for WORKSPACE scope; must be absent for USER and AIDP. |
+| `ownerUserId` | `string` | Identifier of the authenticated creator who owns the destination, derived by API Handler. For IN_APP, this is also the recipient; callers cannot select another user. |
+| `isEnabled` | `boolean` | Whether ordinary delivery may use this destination. |
+| `createdBy` | `string` | Identifier of the user who created the destination. |
+| `updatedBy` | `string` | Identifier of the user who last updated the destination. |
+| `version` | `number` | Destination version. Use the ETag response header for conditional requests. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `timeCreated` | `Date` | Creation time in RFC 3339 format. |
+| `timeUpdated` | `Date` | Last update time in RFC 3339 format. |
+**Return:** [Back to Notifications (NotificationsClient)](#client-notificationsclient) • [Top](#top)
+
+
+### <a id="operation-notificationsclient-createnotificationrule"></a>`createNotificationRule`
+**Description:** Creates a notification rule. Workspace scope is optional. The caller owns the rule, and isEnabled defaults to true.
+
+**Request Interface:** `requests.CreateNotificationRuleRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `createNotificationRuleDetails` | `model.CreateNotificationRuleDetails` | Notification rule configuration. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRetryToken` | `string` | Optional create retry token, at most 200 UTF-8 bytes. Blank tokens are treated as absent. Scoped to the data lake and workspace, or data-lake-wide scope when workspaceKey is absent. Reuse returns the existing rule without comparing request bodies. No time-based expiry; the association remains until the rule is deleted. Access must be authorized on retries too. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.CreateNotificationRuleResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `etag` | `string` | For optimistic concurrency control. See {@code if-match}. |
+| `notificationRule` | `model.NotificationRule` | The returned model.NotificationRule instance. |
+
+**Payload `NotificationRule` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Server-generated notification rule key. |
+| `dataLakeId` | `string` | OCID of the data lake containing the rule. |
+| `workspaceKey` | `string` | Workspace scope. Omitted or null for data-lake-wide scope. Immutable after creation. |
+| `displayName` | `string` | Nonblank display name, at most 255 UTF-8 bytes. |
+| `description` | `string` | Optional description, at most 1000 UTF-8 bytes. An empty string clears it on update. |
+| `ownerUserId` | `string` | Owner identity derived from the authenticated caller at creation. |
+| `notificationType` | `model.NotificationRuleNotificationType` | Notification category. |
+| `audienceType` | `model.AudienceType` | Notification audience. ADMIN requires administrative authorization. |
+| `destinationKeys` | `Array<string>` | References to configured destinations accessible to the caller under USER, WORKSPACE, or AIDP scope. Empty removes all destinations. Replaced in full on update. A referenced destination cannot be deleted, even when the rule is disabled. |
+| `isEnabled` | `boolean` | Whether the rule participates in notification matching. Defaults to true on creation. |
+| `lifecycleState` | `NotificationRule.LifecycleState` | Server-managed persistence state. Disabled rules remain ACTIVE. |
+| `version` | `number` | Optimistic-locking version. Required in update requests; stale values return 412. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `createdBy` | `string` | Creating user identity assigned by the server. |
+| `updatedBy` | `string` | Last updating user identity assigned by the server. |
+| `timeCreated` | `Date` | Creation timestamp in RFC 3339 format. |
+| `timeUpdated` | `Date` | Last modification timestamp in RFC 3339 format. |
+**Return:** [Back to Notifications (NotificationsClient)](#client-notificationsclient) • [Top](#top)
+
+
+### <a id="operation-notificationsclient-deletenotificationdestination"></a>`deleteNotificationDestination`
+**Description:** Deletes a notification destination. A destination referenced by any notification rule, including a disabled rule, cannot be deleted; remove those references first. This operation accepts an optional If-Match header; when supplied, it must match the current ETag. Historical delivery records do not prevent deletion.
+
+**Request Interface:** `requests.DeleteNotificationDestinationRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `notificationDestinationKey` | `string` | The notification destination key. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `ifMatch` | `string` | Optional ETag from create, get or update. If supplied on update or delete, a stale value returns 412. Omit this header to skip the client ETag precondition. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.DeleteNotificationDestinationResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+**Return:** [Back to Notifications (NotificationsClient)](#client-notificationsclient) • [Top](#top)
+
+
+### <a id="operation-notificationsclient-deletenotificationrule"></a>`deleteNotificationRule`
+**Description:** Permanently deletes an authorized rule and releases its retry token. No client version or if-match header is required.
+
+**Request Interface:** `requests.DeleteNotificationRuleRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `notificationRuleKey` | `string` | Notification rule key. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.DeleteNotificationRuleResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+**Return:** [Back to Notifications (NotificationsClient)](#client-notificationsclient) • [Top](#top)
+
+
+### <a id="operation-notificationsclient-getnotificationdestination"></a>`getNotificationDestination`
+**Description:** Gets a notification destination that the caller can access. Email destinations include recipient addresses. Slack destinations indicate whether a webhook is configured but do not return the webhook URL.
+
+**Request Interface:** `requests.GetNotificationDestinationRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `notificationDestinationKey` | `string` | The notification destination key. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.GetNotificationDestinationResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `etag` | `string` | For optimistic concurrency control. See {@code if-match}. |
+| `notificationDestination` | `model.NotificationDestination` | The returned model.NotificationDestination instance. |
+
+**Payload `NotificationDestination` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Immutable destination key. |
+| `displayName` | `string` | User-visible name; duplicate names are allowed. Maximum 255 UTF-8 bytes. |
+| `description` | `string` | Optional description, limited to 1000 UTF-8 bytes. |
+| `channelType` | `model.NotificationDestinationChannelType` | Immutable delivery channel. |
+| `visibilityScope` | `model.NotificationDestinationVisibilityScope` | Immutable visibility scope. |
+| `workspaceKey` | `string` | Required owning workspace for WORKSPACE scope; must be absent for USER and AIDP. |
+| `ownerUserId` | `string` | Identifier of the authenticated creator who owns the destination, derived by API Handler. For IN_APP, this is also the recipient; callers cannot select another user. |
+| `isEnabled` | `boolean` | Whether ordinary delivery may use this destination. |
+| `createdBy` | `string` | Identifier of the user who created the destination. |
+| `updatedBy` | `string` | Identifier of the user who last updated the destination. |
+| `version` | `number` | Destination version. Use the ETag response header for conditional requests. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `timeCreated` | `Date` | Creation time in RFC 3339 format. |
+| `timeUpdated` | `Date` | Last update time in RFC 3339 format. |
+**Return:** [Back to Notifications (NotificationsClient)](#client-notificationsclient) • [Top](#top)
+
+
+### <a id="operation-notificationsclient-getnotificationrule"></a>`getNotificationRule`
+**Description:** Gets the complete authorized rule, including its version for subsequent updates.
+
+**Request Interface:** `requests.GetNotificationRuleRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `notificationRuleKey` | `string` | Notification rule key. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.GetNotificationRuleResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `etag` | `string` | For optimistic concurrency control. See {@code if-match}. |
+| `notificationRule` | `model.NotificationRule` | The returned model.NotificationRule instance. |
+
+**Payload `NotificationRule` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Server-generated notification rule key. |
+| `dataLakeId` | `string` | OCID of the data lake containing the rule. |
+| `workspaceKey` | `string` | Workspace scope. Omitted or null for data-lake-wide scope. Immutable after creation. |
+| `displayName` | `string` | Nonblank display name, at most 255 UTF-8 bytes. |
+| `description` | `string` | Optional description, at most 1000 UTF-8 bytes. An empty string clears it on update. |
+| `ownerUserId` | `string` | Owner identity derived from the authenticated caller at creation. |
+| `notificationType` | `model.NotificationRuleNotificationType` | Notification category. |
+| `audienceType` | `model.AudienceType` | Notification audience. ADMIN requires administrative authorization. |
+| `destinationKeys` | `Array<string>` | References to configured destinations accessible to the caller under USER, WORKSPACE, or AIDP scope. Empty removes all destinations. Replaced in full on update. A referenced destination cannot be deleted, even when the rule is disabled. |
+| `isEnabled` | `boolean` | Whether the rule participates in notification matching. Defaults to true on creation. |
+| `lifecycleState` | `NotificationRule.LifecycleState` | Server-managed persistence state. Disabled rules remain ACTIVE. |
+| `version` | `number` | Optimistic-locking version. Required in update requests; stale values return 412. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `createdBy` | `string` | Creating user identity assigned by the server. |
+| `updatedBy` | `string` | Last updating user identity assigned by the server. |
+| `timeCreated` | `Date` | Creation timestamp in RFC 3339 format. |
+| `timeUpdated` | `Date` | Last modification timestamp in RFC 3339 format. |
+**Return:** [Back to Notifications (NotificationsClient)](#client-notificationsclient) • [Top](#top)
+
+
+### <a id="operation-notificationsclient-listnotificationdestinations"></a>`listNotificationDestinations`
+**Description:** Lists notification destinations that the caller can access. A selected workspace filters WORKSPACE destinations only. Results do not include Slack webhook URLs or Email recipient addresses. Access is checked for every page; restart pagination if the caller's access changes. If the caller can access more than 1000 workspaces, specify workspaceKey.
+
+**Request Interface:** `requests.ListNotificationDestinationsRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `workspaceKey` | `string` | Optional selected workspace. It must be accessible to the caller and narrows only WORKSPACE destinations. USER-owned and AIDP destinations remain eligible. Without a selection, all authorized workspaces are included. |
+| `visibilityScope` | `model.NotificationDestinationVisibilityScope` | Optional visibility-scope filter, applied within the caller's access. |
+| `channelType` | `model.NotificationDestinationChannelType` | Optional delivery-channel filter. |
+| `isEnabled` | `boolean` | Optional enabled-state filter. |
+| `displayName` | `string` | Exact display-name filter. |
+| `displayNameContains` | `string` | Case-insensitive display-name substring filter. |
+| `limit` | `number` | Maximum number of summaries returned in a page. |
+| `sortBy` | `ListNotificationDestinationsRequest.SortBy` | Sort field; destination key is a deterministic tie breaker. |
+| `sortOrder` | `ListNotificationDestinationsRequest.SortOrder` | Defaults to DESC for timeCreated and ASC for displayName. |
+| `page` | `string` | For list pagination. The value of the opc-next-page response header from the previous \"List\" call. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.ListNotificationDestinationsResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `opcNextPage` | `string` | For list pagination. When this header appears in the response, additional pages of results remain. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `opcPrevPage` | `string` | For list pagination. When this header appears in the response, previous pages of results remain. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `opcTotalItems` | `number` | For list pagination. This header provides total number of items available. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `notificationDestinationCollection` | `model.NotificationDestinationCollection` | The returned model.NotificationDestinationCollection instance. |
+
+**Payload `NotificationDestinationCollection` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `items` | `Array<model.NotificationDestinationSummary>` | Destination summaries in the current page. |
+**Return:** [Back to Notifications (NotificationsClient)](#client-notificationsclient) • [Top](#top)
+
+
+### <a id="operation-notificationsclient-listnotificationrules"></a>`listNotificationRules`
+**Description:** Lists authorized rules. All supplied filters are combined with AND; pages and total counts reflect the matching rules. Results are ordered by timeCreated DESC with key DESC as a tie-breaker. Reuse the same filters when following page tokens. An omitted filter does not restrict that dimension.
+
+**Request Interface:** `requests.ListNotificationRulesRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `notificationType` | `model.NotificationRuleNotificationType` | Exact notification category filter. |
+| `resourceType` | `string` | Matches the parent resourceType in the resource selectors. For example, WORKSPACE matches workspace job and cluster rules. Does not match subResourceType implicitly. |
+| `operationType` | `string` | Matches an operationType in the action triggers. |
+| `destinationType` | `model.NotificationRuleDestinationType` | Matches rules referencing at least one destination of this channel type. |
+| `status` | `model.NotificationRuleStatus` | ENABLED matches isEnabled=true; DISABLED matches isEnabled=false. This is not lifecycleState. |
+| `displayNameContains` | `string` | Case-insensitive literal substring filter for the rule display name. |
+| `page` | `string` | For list pagination. The value of the opc-next-page response header from the previous \"List\" call. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `limit` | `number` | Maximum number of rules in a page. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.ListNotificationRulesResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `opcNextPage` | `string` | For list pagination. When this header appears in the response, additional pages of results remain. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `opcPrevPage` | `string` | For list pagination. When this header appears in the response, previous pages of results remain. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `opcTotalItems` | `number` | For list pagination. This header provides total number of items available. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `notificationRuleCollection` | `model.NotificationRuleCollection` | The returned model.NotificationRuleCollection instance. |
+
+**Payload `NotificationRuleCollection` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `items` | `Array<model.NotificationRuleSummary>` | Notification rule summaries. |
+**Return:** [Back to Notifications (NotificationsClient)](#client-notificationsclient) • [Top](#top)
+
+
+### <a id="operation-notificationsclient-updatenotificationdestination"></a>`updateNotificationDestination`
+**Description:** Updates mutable fields of a notification destination. Omitted or null fields are unchanged, and an empty description clears it. Channel, visibility scope, workspace, and owner cannot be changed. Supply webhookCredentialKey to replace the Slack credential reference; omitting it preserves the existing reference. Replacing a Slack credential requires USE permission on the replacement. Re-enabling a disabled Slack destination requires USE on the effective credential, including the stored credential when the key is omitted. Renaming or disabling without replacing the credential does not require credential USE. Referenced credentials are not modified or deleted. If-Match is optional; when supplied, it must match the current ETag.
+
+**Request Interface:** `requests.UpdateNotificationDestinationRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `notificationDestinationKey` | `string` | The notification destination key. |
+| `updateNotificationDestinationDetails` | `model.UpdateNotificationDestinationDetails` | Details for the notification destination update. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `ifMatch` | `string` | Optional ETag from create, get or update. If supplied on update or delete, a stale value returns 412. Omit this header to skip the client ETag precondition. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.UpdateNotificationDestinationResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `etag` | `string` | For optimistic concurrency control. See {@code if-match}. |
+| `notificationDestination` | `model.NotificationDestination` | The returned model.NotificationDestination instance. |
+
+**Payload `NotificationDestination` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Immutable destination key. |
+| `displayName` | `string` | User-visible name; duplicate names are allowed. Maximum 255 UTF-8 bytes. |
+| `description` | `string` | Optional description, limited to 1000 UTF-8 bytes. |
+| `channelType` | `model.NotificationDestinationChannelType` | Immutable delivery channel. |
+| `visibilityScope` | `model.NotificationDestinationVisibilityScope` | Immutable visibility scope. |
+| `workspaceKey` | `string` | Required owning workspace for WORKSPACE scope; must be absent for USER and AIDP. |
+| `ownerUserId` | `string` | Identifier of the authenticated creator who owns the destination, derived by API Handler. For IN_APP, this is also the recipient; callers cannot select another user. |
+| `isEnabled` | `boolean` | Whether ordinary delivery may use this destination. |
+| `createdBy` | `string` | Identifier of the user who created the destination. |
+| `updatedBy` | `string` | Identifier of the user who last updated the destination. |
+| `version` | `number` | Destination version. Use the ETag response header for conditional requests. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `timeCreated` | `Date` | Creation time in RFC 3339 format. |
+| `timeUpdated` | `Date` | Last update time in RFC 3339 format. |
+**Return:** [Back to Notifications (NotificationsClient)](#client-notificationsclient) • [Top](#top)
+
+
+### <a id="operation-notificationsclient-updatenotificationrule"></a>`updateNotificationRule`
+**Description:** Updates an authorized rule. Body version is required; a stale version returns 412. Omitted mutable fields remain unchanged. Scope and ownership cannot change. Use isEnabled to enable or disable a rule. The authenticated caller supplies the audit identity.
+
+**Request Interface:** `requests.UpdateNotificationRuleRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `notificationRuleKey` | `string` | Notification rule key. |
+| `updateNotificationRuleDetails` | `model.UpdateNotificationRuleDetails` | Notification rule configuration. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.UpdateNotificationRuleResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `etag` | `string` | For optimistic concurrency control. See {@code if-match}. |
+| `notificationRule` | `model.NotificationRule` | The returned model.NotificationRule instance. |
+
+**Payload `NotificationRule` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | Server-generated notification rule key. |
+| `dataLakeId` | `string` | OCID of the data lake containing the rule. |
+| `workspaceKey` | `string` | Workspace scope. Omitted or null for data-lake-wide scope. Immutable after creation. |
+| `displayName` | `string` | Nonblank display name, at most 255 UTF-8 bytes. |
+| `description` | `string` | Optional description, at most 1000 UTF-8 bytes. An empty string clears it on update. |
+| `ownerUserId` | `string` | Owner identity derived from the authenticated caller at creation. |
+| `notificationType` | `model.NotificationRuleNotificationType` | Notification category. |
+| `audienceType` | `model.AudienceType` | Notification audience. ADMIN requires administrative authorization. |
+| `destinationKeys` | `Array<string>` | References to configured destinations accessible to the caller under USER, WORKSPACE, or AIDP scope. Empty removes all destinations. Replaced in full on update. A referenced destination cannot be deleted, even when the rule is disabled. |
+| `isEnabled` | `boolean` | Whether the rule participates in notification matching. Defaults to true on creation. |
+| `lifecycleState` | `NotificationRule.LifecycleState` | Server-managed persistence state. Disabled rules remain ACTIVE. |
+| `version` | `number` | Optimistic-locking version. Required in update requests; stale values return 412. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `createdBy` | `string` | Creating user identity assigned by the server. |
+| `updatedBy` | `string` | Last updating user identity assigned by the server. |
+| `timeCreated` | `Date` | Creation timestamp in RFC 3339 format. |
+| `timeUpdated` | `Date` | Last modification timestamp in RFC 3339 format. |
+**Return:** [Back to Notifications (NotificationsClient)](#client-notificationsclient) • [Top](#top)
 
 
 ## <a id="client-privatenetworkprofileclient"></a>PrivateNetworkProfileClient
@@ -7675,17 +8493,21 @@ least-privilege policies where available.
 
 ## <a id="client-schemaclient"></a>SchemaClient
 **Operations:**
+- [`createColumnMask`](#operation-schemaclient-createcolumnmask)
 - [`createDataTable`](#operation-schemaclient-createdatatable)
 - [`createSchema`](#operation-schemaclient-createschema)
 - [`createTable`](#operation-schemaclient-createtable)
 - [`createView`](#operation-schemaclient-createview)
+- [`deleteColumnMask`](#operation-schemaclient-deletecolumnmask)
 - [`deleteSchema`](#operation-schemaclient-deleteschema)
 - [`deleteTable`](#operation-schemaclient-deletetable)
 - [`deleteView`](#operation-schemaclient-deleteview)
 - [`generateTempFileUploadTarget`](#operation-schemaclient-generatetempfileuploadtarget)
+- [`getColumnMaskByColumnName`](#operation-schemaclient-getcolumnmaskbycolumnname)
 - [`getSchema`](#operation-schemaclient-getschema)
 - [`getTable`](#operation-schemaclient-gettable)
 - [`getView`](#operation-schemaclient-getview)
+- [`listColumnMasks`](#operation-schemaclient-listcolumnmasks)
 - [`listSchemaPermissions`](#operation-schemaclient-listschemapermissions)
 - [`listSchemas`](#operation-schemaclient-listschemas)
 - [`listTablePermissions`](#operation-schemaclient-listtablepermissions)
@@ -7700,9 +8522,39 @@ least-privilege policies where available.
 - [`refreshSchema`](#operation-schemaclient-refreshschema)
 - [`refreshTable`](#operation-schemaclient-refreshtable)
 - [`retrievePar`](#operation-schemaclient-retrievepar)
+- [`updateColumnMask`](#operation-schemaclient-updatecolumnmask)
 - [`updateSchema`](#operation-schemaclient-updateschema)
 - [`updateTable`](#operation-schemaclient-updatetable)
 - [`updateView`](#operation-schemaclient-updateview)
+- [`validateColumnMask`](#operation-schemaclient-validatecolumnmask)
+
+### <a id="operation-schemaclient-createcolumnmask"></a>`createColumnMask`
+**Description:** Creates a Phase One guided mask for a column on a managed or external Standard Catalog table. The authenticated caller must have ADMIN permission on the table. A separate Validate call is optional. The candidate is validated before the policy write. Success means Ranger acknowledged the policy write. Query engines may refresh their policies afterward.
+
+**Request Interface:** `requests.CreateColumnMaskRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `tableKey` | `string` | The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>. |
+| `createColumnMaskDetails` | `model.CreateColumnMaskDetails` | The column-mask candidate to validate and create. |
+| `opcRetryToken` | `string` | Identifies a request. Reuse the same token only when retrying the same request. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.CreateColumnMaskResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+**Return:** [Back to Schema (SchemaClient)](#client-schemaclient) • [Top](#top)
+
 
 ### <a id="operation-schemaclient-createdatatable"></a>`createDataTable`
 **Description:** Creates a managed table with data loaded from a sample file.
@@ -7844,6 +8696,35 @@ least-privilege policies where available.
 **Return:** [Back to Schema (SchemaClient)](#client-schemaclient) • [Top](#top)
 
 
+### <a id="operation-schemaclient-deletecolumnmask"></a>`deleteColumnMask`
+**Description:** Deletes the mask for the column selected by `columnName`. The caller must have table ADMIN and supply the current mask ETag. Success means Ranger acknowledged the policy deletion. Query engines may refresh their policies afterward.
+
+**Request Interface:** `requests.DeleteColumnMaskRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `tableKey` | `string` | The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>. |
+| `columnName` | `string` | The raw target column name after strict UTF-8 percent-decoding. The service canonicalizes the decoded name using the catalog's identifier rules and rejects duplicate, ambiguous, or malformed encodings. |
+| `ifMatch` | `string` | The ETag of the current column-mask resource for optimistic concurrency control. |
+| `opcRetryToken` | `string` | Identifies a request. Reuse the same token only when retrying the same request. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.DeleteColumnMaskResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+**Return:** [Back to Schema (SchemaClient)](#client-schemaclient) • [Top](#top)
+
+
 ### <a id="operation-schemaclient-deleteschema"></a>`deleteSchema`
 **Description:** Deletes a schema.
 
@@ -7965,6 +8846,43 @@ least-privilege policies where available.
 | `tempFileUploadTarget` | `string` | The generated target URI to upload the file, it must be prefixed by object stroage URL. |
 | `uploadKey` | `string` | The unique key for this request. |
 | `ociFilePath` | `string` | The exact URI path of the object storage. |
+**Return:** [Back to Schema (SchemaClient)](#client-schemaclient) • [Top](#top)
+
+
+### <a id="operation-schemaclient-getcolumnmaskbycolumnname"></a>`getColumnMaskByColumnName`
+**Description:** Gets the stored column-mask definition selected by `columnName`. The caller must have table ADMIN to inspect the detailed masking policy.
+
+**Request Interface:** `requests.GetColumnMaskByColumnNameRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `tableKey` | `string` | The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>. |
+| `columnName` | `string` | The raw target column name after strict UTF-8 percent-decoding. The service canonicalizes the decoded name using the catalog's identifier rules and rejects duplicate, ambiguous, or malformed encodings. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.GetColumnMaskByColumnNameResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `etag` | `string` | For optimistic concurrency control. See {@code if-match}. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `columnMask` | `model.ColumnMask` | The returned model.ColumnMask instance. |
+
+**Payload `ColumnMask` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `key` | `string` | The opaque, stable mask identity returned by the authoritative policy writer. |
+| `displayName` | `string` | A user-friendly name for the column mask. |
+| `description` | `string` | The purpose of the column mask. |
+| `version` | `number` | The authoritative policy version used for optimistic concurrency. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
 **Return:** [Back to Schema (SchemaClient)](#client-schemaclient) • [Top](#top)
 
 
@@ -8111,6 +9029,41 @@ least-privilege policies where available.
 **Return:** [Back to Schema (SchemaClient)](#client-schemaclient) • [Top](#top)
 
 
+### <a id="operation-schemaclient-listcolumnmasks"></a>`listColumnMasks`
+**Description:** Lists stored column-mask summaries for a table. The caller must have table ADMIN.
+
+**Request Interface:** `requests.ListColumnMasksRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `tableKey` | `string` | The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `limit` | `number` | The maximum number of column masks returned in one page. |
+| `page` | `string` | For list pagination. The value of the opc-next-page response header from the previous \"List\" call. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.ListColumnMasksResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `opcNextPage` | `string` | For list pagination. When this header appears in the response, additional pages of results remain. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
+| `columnMaskCollection` | `model.ColumnMaskCollection` | The returned model.ColumnMaskCollection instance. |
+
+**Payload `ColumnMaskCollection` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `items` | `Array<model.ColumnMaskSummary>` | Column-mask summaries in this page. |
+**Return:** [Back to Schema (SchemaClient)](#client-schemaclient) • [Top](#top)
+
+
 ### <a id="operation-schemaclient-listschemapermissions"></a>`listSchemaPermissions`
 **Description:** Returns a list of permissions for a given schema.
 
@@ -8243,6 +9196,7 @@ least-privilege policies where available.
 | Field | Type | Description |
 | --- | --- | --- |
 | `shouldSkipOcidTranslation` | `boolean` | When true, skip user OCID translation and return raw OCIDs. |
+| `shouldSkipUpdatedTimeCheck` | `boolean` | When true, returns stored table metadata without checking the latest table update time. The returned timeUpdated may not reflect the latest data changes. When false or omitted, existing table metadata retrieval behavior is preserved. |
 | `displayName` | `string` | A filter to return only resources that match the given display name exactly. |
 | `tableType` | `model.TableType` | Filters the response by table type. When omitted, existing ListTables behavior is preserved. |
 | `limit` | `number` | For list pagination. The maximum number of results per page, or items to return in a paginated \"List\" call. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine). |
@@ -8563,7 +9517,7 @@ least-privilege policies where available.
 
 
 ### <a id="operation-schemaclient-retrievepar"></a>`retrievePar`
-**Description:** Retrieves PAR for the entities created.
+**Description:** Retrieves a pre-authenticated request for an authorized table without column-level security or masking. Tables with either protection return 405, including for administrators and mask-exempt callers. If table protection cannot be verified, the request fails and no pre-authenticated request is created.
 
 **Request Interface:** `requests.RetrieveParRequest`
 
@@ -8577,6 +9531,7 @@ least-privilege policies where available.
 **Optional Fields:**
 | Field | Type | Description |
 | --- | --- | --- |
+| `shouldSkipOcidTranslation` | `boolean` | When true, skip user OCID translation and return raw OCIDs. |
 | `ifMatch` | `string` | For optimistic concurrency control. In the PUT or DELETE call for a resource, set the {@code if-match} parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value. |
 | `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
 | `shouldUpdateRecent` | `boolean` | A flag to identify if the recent list should be updated. |
@@ -8597,6 +9552,36 @@ least-privilege policies where available.
 | `tableKey` | `string` | The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>. |
 | `timeExpires` | `Date` | The date and time the table was updated. |
 | `parAccessType` | `model.ParAccessType` | The operation that can be performed on this resource. |
+**Return:** [Back to Schema (SchemaClient)](#client-schemaclient) • [Top](#top)
+
+
+### <a id="operation-schemaclient-updatecolumnmask"></a>`updateColumnMask`
+**Description:** Replaces the mask for the column selected by `columnName`. The caller must have table ADMIN and supply the current mask ETag. A separate Validate call is optional. The candidate is validated before the policy write. Success means Ranger acknowledged the policy write. Query engines may refresh their policies afterward.
+
+**Request Interface:** `requests.UpdateColumnMaskRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `tableKey` | `string` | The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>. |
+| `columnName` | `string` | The raw target column name after strict UTF-8 percent-decoding. The service canonicalizes the decoded name using the catalog's identifier rules and rejects duplicate, ambiguous, or malformed encodings. |
+| `updateColumnMaskDetails` | `model.UpdateColumnMaskDetails` | The complete mutable column-mask properties to validate and replace. |
+| `ifMatch` | `string` | The ETag of the current column-mask resource for optimistic concurrency control. |
+| `opcRetryToken` | `string` | Identifies a request. Reuse the same token only when retrying the same request. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.UpdateColumnMaskResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
 **Return:** [Back to Schema (SchemaClient)](#client-schemaclient) • [Top](#top)
 
 
@@ -8724,6 +9709,33 @@ least-privilege policies where available.
 | `viewProperties` | `Array<model.ViewProperty>` | View Properties. |
 | `lifecycleState` | `model.ViewLifecycleState` | The state of the view. |
 | `lifecycleStateDetails` | `string` | A message describing the current state in more detail. For example, it can be used to provide actionable information for a resource in Failed state. |
+**Return:** [Back to Schema (SchemaClient)](#client-schemaclient) • [Top](#top)
+
+
+### <a id="operation-schemaclient-validatecolumnmask"></a>`validateColumnMask`
+**Description:** Validates a Phase One guided full or partial mask. Validation does not read target-table data and requires table ADMIN, not SELECT. Create and Update also validate the candidate before writing.
+
+**Request Interface:** `requests.ValidateColumnMaskRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `tableKey` | `string` | The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>. |
+| `validateColumnMaskDetails` | `model.ValidateColumnMaskDetails` | The prospective guided mask to validate. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.ValidateColumnMaskResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
 **Return:** [Back to Schema (SchemaClient)](#client-schemaclient) • [Top](#top)
 
 
@@ -8916,7 +9928,9 @@ least-privilege policies where available.
 - [`deleteFile`](#operation-volumeclient-deletefile)
 - [`deleteVolume`](#operation-volumeclient-deletevolume)
 - [`downloadFile`](#operation-volumeclient-downloadfile)
+- [`downloadFileByPath`](#operation-volumeclient-downloadfilebypath)
 - [`downloadFileWithPar`](#operation-volumeclient-downloadfilewithpar)
+- [`downloadFileWithParByPath`](#operation-volumeclient-downloadfilewithparbypath)
 - [`getVolume`](#operation-volumeclient-getvolume)
 - [`listFiles`](#operation-volumeclient-listfiles)
 - [`listVolumePermissions`](#operation-volumeclient-listvolumepermissions)
@@ -8928,6 +9942,7 @@ least-privilege policies where available.
 - [`uploadAndExtractVolumeZip`](#operation-volumeclient-uploadandextractvolumezip)
 - [`uploadFile`](#operation-volumeclient-uploadfile)
 - [`uploadFileWithPar`](#operation-volumeclient-uploadfilewithpar)
+- [`uploadFileWithParByPath`](#operation-volumeclient-uploadfilewithparbypath)
 - [`zipAndDownloadVolumeFolder`](#operation-volumeclient-zipanddownloadvolumefolder)
 
 ### <a id="operation-volumeclient-createvolume"></a>`createVolume`
@@ -9096,6 +10111,35 @@ least-privilege policies where available.
 **Return:** [Back to Volume (VolumeClient)](#client-volumeclient) • [Top](#top)
 
 
+### <a id="operation-volumeclient-downloadfilebypath"></a>`downloadFileByPath`
+**Description:** Downloads a file from a volume.
+
+**Request Interface:** `requests.DownloadFileByPathRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `volumeKey` | `string` | The key of the volume. |
+| `downloadFileByPathDetails` | `model.DownloadFileByPathDetails` | Required Unicode download path in the JSON body. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+| `shouldUpdateRecent` | `boolean` | A flag to identify if the recent list should be updated. |
+
+**Response Interface:** `responses.DownloadFileByPathResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `value` | `stream.Readable | ReadableStream` | The returned stream.Readable | ReadableStream instance. |
+**Return:** [Back to Volume (VolumeClient)](#client-volumeclient) • [Top](#top)
+
+
 ### <a id="operation-volumeclient-downloadfilewithpar"></a>`downloadFileWithPar`
 **Description:** provide the par info for downloading the file for given path.
 
@@ -9117,6 +10161,53 @@ least-privilege policies where available.
 | `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
 
 **Response Interface:** `responses.DownloadFileWithParResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `location` | `string` | URL for the uploaded volume file. |
+| `contentLocation` | `string` | Same as location. |
+| `etag` | `string` | For optimistic concurrency control. See {@code if-match}. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `downloadFileWithParResult` | `model.DownloadFileWithParResult` | The returned model.DownloadFileWithParResult instance. |
+
+**Payload `DownloadFileWithParResult` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `parUrl` | `string` | String representing the PAR URL. |
+| `eTag` | `string` | Etag after creating or closing a file. |
+| `locationUri` | `string` | The object storage URI which has bucket and namespace information. |
+| `size` | `number` | File size in bytes. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `createdBy` | `string` | The user who created the file. |
+| `updatedBy` | `string` | The user who last updated the file. |
+| `createdTime` | `string` | The time at which the file was created. |
+| `updatedTime` | `string` | The last modified time of the file. |
+| `description` | `string` | The file description. |
+| `systemTags` | `{ [key: string]: { [key: string]: any` | System tags for this resource. Each key is predefined and scoped to a namespace. <p> Example: {@code {\"orcl-cloud\": {\"free-tier-retained\": \"true\"}}} |
+**Return:** [Back to Volume (VolumeClient)](#client-volumeclient) • [Top](#top)
+
+
+### <a id="operation-volumeclient-downloadfilewithparbypath"></a>`downloadFileWithParByPath`
+**Description:** provide the par info for downloading the file for given path.
+
+**Request Interface:** `requests.DownloadFileWithParByPathRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `volumeKey` | `string` | The key of the volume. |
+| `downloadFileByPathDetails` | `model.DownloadFileByPathDetails` | Required Unicode download path in the JSON body. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `shouldGenerateNewPar` | `boolean` | Flag to toggle to generate short living par |
+| `opcRetryToken` | `string` | A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.DownloadFileWithParByPathResponse`
 
 **Response Fields:**
 | Field | Type | Description |
@@ -9526,7 +10617,7 @@ least-privilege policies where available.
 
 
 ### <a id="operation-volumeclient-uploadfilewithpar"></a>`uploadFileWithPar`
-**Description:** Uploads a volume file by generating PAR. If file exists, then it will be updated.
+**Description:** Uploads a volume file by generating PAR. If file exists, then it will be updated. Supply the absolute file path in the path header.
 
 **Request Interface:** `requests.UploadFileWithParRequest`
 
@@ -9550,6 +10641,56 @@ least-privilege policies where available.
 | `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
 
 **Response Interface:** `responses.UploadFileWithParResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `location` | `string` | URL for the uploaded volume file. |
+| `contentLocation` | `string` | Same as location. |
+| `etag` | `string` | For optimistic concurrency control. See {@code if-match}. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `uploadFileWithParResult` | `model.UploadFileWithParResult` | The returned model.UploadFileWithParResult instance. |
+
+**Payload `UploadFileWithParResult` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `parUrl` | `string` | String representing the PAR URL. |
+| `eTag` | `string` | Etag after creating or closing a file. |
+| `locationUri` | `string` | The object storage URI which has bucket and namespace information. |
+| `size` | `number` | File size in bytes. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `createdBy` | `string` | The user who created the file. |
+| `updatedBy` | `string` | The user who last updated the file. |
+| `createdTime` | `string` | The time at which the file was created. |
+| `updatedTime` | `string` | The last modified time of the file. |
+| `description` | `string` | The file description. |
+| `systemTags` | `{ [key: string]: { [key: string]: any` | System tags for this resource. Each key is predefined and scoped to a namespace. <p> Example: {@code {\"orcl-cloud\": {\"free-tier-retained\": \"true\"}}} |
+**Return:** [Back to Volume (VolumeClient)](#client-volumeclient) • [Top](#top)
+
+
+### <a id="operation-volumeclient-uploadfilewithparbypath"></a>`uploadFileWithParByPath`
+**Description:** Uploads a volume file by generating PAR. If file exists, then it will be updated. Supply the absolute Unicode file path in the required JSON body path property.
+
+**Request Interface:** `requests.UploadFileWithParByPathRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `volumeKey` | `string` | The key of the volume. |
+| `uploadFileWithParByPathDetails` | `model.UploadFileWithParByPathDetails` | Contents of the file to upload. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `isOverwrite` | `boolean` | A boolean which decides if overwrite is allowed |
+| `shouldGenerateNewPar` | `boolean` | Flag to toggle to generate short living par |
+| `shouldCreateRecursively` | `boolean` | A boolean which decides if parent directories should be created recursively during upload. |
+| `shouldUpdateRecent` | `boolean` | A flag to identify if the recent list should be updated. |
+| `opcRetryToken` | `string` | A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+
+**Response Interface:** `responses.UploadFileWithParByPathResponse`
 
 **Response Fields:**
 | Field | Type | Description |
@@ -9683,6 +10824,7 @@ least-privilege policies where available.
 | `createdBy` | `string` | The OCID of the IAM user. |
 | `createdByName` | `string` | Name of the user who created this record |
 | `maxConcurrentRuns` | `number` | Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `isJobRunQueuingEnabled` | `boolean` | Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false. |
 | `originalAttemptRunId` | `string` | The OCID of the job. |
 | `parameters` | `Array<model.Parameter>` | An optional list of parameters. |
 | `unifiedJobAndJobRunParameters` | `Array<model.Parameter>` | Unified List of job and job run parameters after resolving dynamic value references and parameter resolution as per precedence. |
@@ -9783,6 +10925,7 @@ least-privilege policies where available.
 | `name` | `string` | A user-friendly name. Does not have to be unique, and is changeable. |
 | `description` | `string` | A description for the job. |
 | `maxConcurrentRuns` | `number` | Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `isJobRunQueuingEnabled` | `boolean` | Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs. Existing jobs with a missing or null setting remain disabled until explicitly enabled. Independent of task queueing on compute throttling configured by queue.isEnabled. |
 | `path` | `string` | The path to store the job definition in. |
 | `jobClusters` | `Array<model.JobCluster>` | List of job cluster configurations. |
 | `tasks` | `Array<model.Task>` | List of tasks in a job. |
@@ -9839,6 +10982,7 @@ least-privilege policies where available.
 | `createdBy` | `string` | The OCID of the IAM user. |
 | `createdByName` | `string` | Name of the user who created this record |
 | `maxConcurrentRuns` | `number` | Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `isJobRunQueuingEnabled` | `boolean` | Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false. |
 | `originalAttemptRunId` | `string` | The OCID of the job. |
 | `parameters` | `Array<model.Parameter>` | An optional list of parameters. |
 | `unifiedJobAndJobRunParameters` | `Array<model.Parameter>` | Unified List of job and job run parameters after resolving dynamic value references and parameter resolution as per precedence. |
@@ -10042,6 +11186,7 @@ least-privilege policies where available.
 | `name` | `string` | A user-friendly name. Does not have to be unique, and is changeable. |
 | `description` | `string` | A description for the job. |
 | `maxConcurrentRuns` | `number` | Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `isJobRunQueuingEnabled` | `boolean` | Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs. Existing jobs with a missing or null setting remain disabled until explicitly enabled. Independent of task queueing on compute throttling configured by queue.isEnabled. |
 | `path` | `string` | The path to store the job definition in. |
 | `jobClusters` | `Array<model.JobCluster>` | List of job cluster configurations. |
 | `tasks` | `Array<model.Task>` | List of tasks in a job. |
@@ -10096,6 +11241,7 @@ least-privilege policies where available.
 | `createdBy` | `string` | The OCID of the IAM user. |
 | `createdByName` | `string` | Name of the user who created this record |
 | `maxConcurrentRuns` | `number` | Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `isJobRunQueuingEnabled` | `boolean` | Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false. |
 | `originalAttemptRunId` | `string` | The OCID of the job. |
 | `parameters` | `Array<model.Parameter>` | An optional list of parameters. |
 | `unifiedJobAndJobRunParameters` | `Array<model.Parameter>` | Unified List of job and job run parameters after resolving dynamic value references and parameter resolution as per precedence. |
@@ -10503,6 +11649,7 @@ least-privilege policies where available.
 | `createdBy` | `string` | The OCID of the IAM user. |
 | `createdByName` | `string` | Name of the user who created this record |
 | `maxConcurrentRuns` | `number` | Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `isJobRunQueuingEnabled` | `boolean` | Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false. |
 | `originalAttemptRunId` | `string` | The OCID of the job. |
 | `parameters` | `Array<model.Parameter>` | An optional list of parameters. |
 | `unifiedJobAndJobRunParameters` | `Array<model.Parameter>` | Unified List of job and job run parameters after resolving dynamic value references and parameter resolution as per precedence. |
@@ -10571,6 +11718,7 @@ least-privilege policies where available.
 | `name` | `string` | A user-friendly name. Does not have to be unique, and is changeable. |
 | `description` | `string` | A description for the job. |
 | `maxConcurrentRuns` | `number` | Indicates the number of executions for the same job that can be run concurrently. The maximum value cannot exceed 1000. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `isJobRunQueuingEnabled` | `boolean` | Whether job runs can wait for an available job concurrency slot. Defaults to true for newly created jobs. Existing jobs with a missing or null setting remain disabled until explicitly enabled. Independent of task queueing on compute throttling configured by queue.isEnabled. |
 | `path` | `string` | The path to store the job definition in. |
 | `jobClusters` | `Array<model.JobCluster>` | List of job cluster configurations. |
 | `tasks` | `Array<model.Task>` | List of tasks in a job. |
@@ -11053,6 +12201,7 @@ least-privilege policies where available.
 - [`createWorkspaceObject`](#operation-workspaceobjectclient-createworkspaceobject)
 - [`deleteWorkspaceObject`](#operation-workspaceobjectclient-deleteworkspaceobject)
 - [`downloadWorkspaceObjectWithPar`](#operation-workspaceobjectclient-downloadworkspaceobjectwithpar)
+- [`downloadWorkspaceObjectWithParByPath`](#operation-workspaceobjectclient-downloadworkspaceobjectwithparbypath)
 - [`getWorkspaceObject`](#operation-workspaceobjectclient-getworkspaceobject)
 - [`headWorkspaceObject`](#operation-workspaceobjectclient-headworkspaceobject)
 - [`listWorkspaceObjectPermissions`](#operation-workspaceobjectclient-listworkspaceobjectpermissions)
@@ -11063,6 +12212,7 @@ least-privilege policies where available.
 - [`updateWorkspaceObject`](#operation-workspaceobjectclient-updateworkspaceobject)
 - [`uploadAndExtractWorkspaceZip`](#operation-workspaceobjectclient-uploadandextractworkspacezip)
 - [`uploadWorkspaceObjectWithPar`](#operation-workspaceobjectclient-uploadworkspaceobjectwithpar)
+- [`uploadWorkspaceObjectWithParByPath`](#operation-workspaceobjectclient-uploadworkspaceobjectwithparbypath)
 - [`zipAndDownloadWorkspaceFolder`](#operation-workspaceobjectclient-zipanddownloadworkspacefolder)
 
 ### <a id="operation-workspaceobjectclient-copyworkspaceobject"></a>`copyWorkspaceObject`
@@ -11203,6 +12353,57 @@ least-privilege policies where available.
 | `shouldUpdateRecent` | `boolean` | A flag to identify if the recent list should be updated. |
 
 **Response Interface:** `responses.DownloadWorkspaceObjectWithParResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `etag` | `string` | For optimistic concurrency control. See {@code if-match}. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `objectKey` | `string` | Unique key of the object |
+| `path` | `string` | The full path of the object |
+| `type` | `string` | Type of the object |
+| `timeUpdated` | `Date` | The date and time when Workspace Object was updated, in the format defined by <a href=\"https://tools.ietf.org/html/rfc3339\" target=\"_blank\" rel=\"noopener noreferrer\">RFC 3339</a>. Example: {@code 2016-08-25T21:10:29.600Z} |
+| `downloadFileWithParResult` | `model.DownloadFileWithParResult` | The returned model.DownloadFileWithParResult instance. |
+
+**Payload `DownloadFileWithParResult` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `parUrl` | `string` | String representing the PAR URL. |
+| `eTag` | `string` | Etag after creating or closing a file. |
+| `locationUri` | `string` | The object storage URI which has bucket and namespace information. |
+| `size` | `number` | File size in bytes. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `createdBy` | `string` | The user who created the file. |
+| `updatedBy` | `string` | The user who last updated the file. |
+| `createdTime` | `string` | The time at which the file was created. |
+| `updatedTime` | `string` | The last modified time of the file. |
+| `description` | `string` | The file description. |
+| `systemTags` | `{ [key: string]: { [key: string]: any` | System tags for this resource. Each key is predefined and scoped to a namespace. <p> Example: {@code {\"orcl-cloud\": {\"free-tier-retained\": \"true\"}}} |
+**Return:** [Back to Workspace Object (WorkspaceObjectClient)](#client-workspaceobjectclient) • [Top](#top)
+
+
+### <a id="operation-workspaceobjectclient-downloadworkspaceobjectwithparbypath"></a>`downloadWorkspaceObjectWithParByPath`
+**Description:** Downloads a workspace file by providing the PAR info for downloading the file for given path.
+
+**Request Interface:** `requests.DownloadWorkspaceObjectWithParByPathRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `workspaceKey` | `string` | The key of the Workspace |
+| `downloadFileByPathDetails` | `model.DownloadFileByPathDetails` | Required Unicode download path in the JSON body. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `shouldGenerateNewPar` | `boolean` | Flag to toggle to generate short living par |
+| `opcRetryToken` | `string` | A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+| `type` | `string` | The type of workspace object. |
+| `shouldUpdateRecent` | `boolean` | A flag to identify if the recent list should be updated. |
+
+**Response Interface:** `responses.DownloadWorkspaceObjectWithParByPathResponse`
 
 **Response Fields:**
 | Field | Type | Description |
@@ -11599,6 +12800,60 @@ least-privilege policies where available.
 | `objectDescription` | `string` | The description of the workspace object |
 
 **Response Interface:** `responses.UploadWorkspaceObjectWithParResponse`
+
+**Response Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `etag` | `string` | For optimistic concurrency control. See {@code if-match}. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. |
+| `objectKey` | `string` | Unique key of the object |
+| `path` | `string` | The full path of the object |
+| `type` | `string` | Type of the object |
+| `timeUpdated` | `Date` | The date and time when Workspace Object was updated, in the format defined by <a href=\"https://tools.ietf.org/html/rfc3339\" target=\"_blank\" rel=\"noopener noreferrer\">RFC 3339</a>. Example: {@code 2016-08-25T21:10:29.600Z} |
+| `uploadFileWithParResult` | `model.UploadFileWithParResult` | The returned model.UploadFileWithParResult instance. |
+
+**Payload `UploadFileWithParResult` Summary:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `parUrl` | `string` | String representing the PAR URL. |
+| `eTag` | `string` | Etag after creating or closing a file. |
+| `locationUri` | `string` | The object storage URI which has bucket and namespace information. |
+| `size` | `number` | File size in bytes. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues. |
+| `createdBy` | `string` | The user who created the file. |
+| `updatedBy` | `string` | The user who last updated the file. |
+| `createdTime` | `string` | The time at which the file was created. |
+| `updatedTime` | `string` | The last modified time of the file. |
+| `description` | `string` | The file description. |
+| `systemTags` | `{ [key: string]: { [key: string]: any` | System tags for this resource. Each key is predefined and scoped to a namespace. <p> Example: {@code {\"orcl-cloud\": {\"free-tier-retained\": \"true\"}}} |
+**Return:** [Back to Workspace Object (WorkspaceObjectClient)](#client-workspaceobjectclient) • [Top](#top)
+
+
+### <a id="operation-workspaceobjectclient-uploadworkspaceobjectwithparbypath"></a>`uploadWorkspaceObjectWithParByPath`
+**Description:** Creates a workspace file by generating PAR or updates the metadata by close file. If file exists, then it will be updated.
+
+**Request Interface:** `requests.UploadWorkspaceObjectWithParByPathRequest`
+
+
+**Required Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `aiDataPlatformId` | `string` | The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance. |
+| `workspaceKey` | `string` | The key of the Workspace |
+| `uploadFileWithParByPathDetails` | `model.UploadFileWithParByPathDetails` | Contents of the file to upload. |
+
+**Optional Fields:**
+| Field | Type | Description |
+| --- | --- | --- |
+| `isOverwrite` | `boolean` | A boolean which decides if overwrite is allowed |
+| `shouldGenerateNewPar` | `boolean` | Flag to toggle to generate short living par |
+| `shouldCreateRecursively` | `boolean` | A boolean which decides if parent directories should be created recursively during upload. |
+| `shouldUpdateRecent` | `boolean` | A flag to identify if the recent list should be updated. |
+| `opcRetryToken` | `string` | A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected. |
+| `opcRequestId` | `string` | Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash. |
+| `type` | `string` | The type of workspace object. |
+| `objectDescription` | `string` | The description of the workspace object |
+
+**Response Interface:** `responses.UploadWorkspaceObjectWithParByPathResponse`
 
 **Response Fields:**
 | Field | Type | Description |

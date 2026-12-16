@@ -14,13 +14,13 @@ export interface BundlePublishStatus {
     */
     'status': BundlePublishStatus.Status;
     /**
-    * Publish start time.
+    * Operation start time when known; omitted when no operation has started.
     */
-    'timeStarted': Date;
+    'timeStarted'?: Date;
     /**
-    * Publish end time.
+    * Operation completion time when known; omitted until the operation finishes.
     */
-    'timeCompleted': Date;
+    'timeCompleted'?: Date;
     /**
     * Publish summary.
     */

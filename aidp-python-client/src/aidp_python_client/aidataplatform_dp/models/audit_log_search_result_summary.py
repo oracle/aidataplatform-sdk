@@ -113,6 +113,50 @@ class AuditLogSearchResultSummary(object):
     #: This constant has a value of "AGENT"
     OBJECT_TYPE_AGENT = "AGENT"
 
+    #: A constant which can be used with the object_type property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "DIAGENT"
+    OBJECT_TYPE_DIAGENT = "DIAGENT"
+
+    #: A constant which can be used with the object_type property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "LINEAGE_IMPORT"
+    OBJECT_TYPE_LINEAGE_IMPORT = "LINEAGE_IMPORT"
+
+    #: A constant which can be used with the object_type property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "MODEL"
+    OBJECT_TYPE_MODEL = "MODEL"
+
+    #: A constant which can be used with the object_type property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "MODEL_VERSION"
+    OBJECT_TYPE_MODEL_VERSION = "MODEL_VERSION"
+
+    #: A constant which can be used with the object_type property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "MODEL_DEPLOYMENT"
+    OBJECT_TYPE_MODEL_DEPLOYMENT = "MODEL_DEPLOYMENT"
+
+    #: A constant which can be used with the object_type property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "MODEL_ENDPOINT"
+    OBJECT_TYPE_MODEL_ENDPOINT = "MODEL_ENDPOINT"
+
+    #: A constant which can be used with the object_type property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "EXPERIMENT"
+    OBJECT_TYPE_EXPERIMENT = "EXPERIMENT"
+
+    #: A constant which can be used with the object_type property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "RUN"
+    OBJECT_TYPE_RUN = "RUN"
+
+    #: A constant which can be used with the object_type property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "MLOPS_ARTIFACT"
+    OBJECT_TYPE_MLOPS_ARTIFACT = "MLOPS_ARTIFACT"
+
+    #: A constant which can be used with the object_type property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "SHARE"
+    OBJECT_TYPE_SHARE = "SHARE"
+
+    #: A constant which can be used with the object_type property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "RECIPIENT"
+    OBJECT_TYPE_RECIPIENT = "RECIPIENT"
+
     #: A constant which can be used with the operation property of a AuditLogSearchResultSummary.
     #: This constant has a value of "CREATE"
     OPERATION_CREATE = "CREATE"
@@ -209,6 +253,34 @@ class AuditLogSearchResultSummary(object):
     #: This constant has a value of "UNDEPLOY"
     OPERATION_UNDEPLOY = "UNDEPLOY"
 
+    #: A constant which can be used with the operation property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "IMPORT"
+    OPERATION_IMPORT = "IMPORT"
+
+    #: A constant which can be used with the operation property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "PROMOTE"
+    OPERATION_PROMOTE = "PROMOTE"
+
+    #: A constant which can be used with the operation property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "ARCHIVE"
+    OPERATION_ARCHIVE = "ARCHIVE"
+
+    #: A constant which can be used with the operation property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "ACTIVATE"
+    OPERATION_ACTIVATE = "ACTIVATE"
+
+    #: A constant which can be used with the operation property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "DEACTIVATE"
+    OPERATION_DEACTIVATE = "DEACTIVATE"
+
+    #: A constant which can be used with the operation property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "RESTORE"
+    OPERATION_RESTORE = "RESTORE"
+
+    #: A constant which can be used with the operation property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "HARD_DELETE"
+    OPERATION_HARD_DELETE = "HARD_DELETE"
+
     #: A constant which can be used with the status property of a AuditLogSearchResultSummary.
     #: This constant has a value of "SUCCEEDED"
     STATUS_SUCCEEDED = "SUCCEEDED"
@@ -216,6 +288,14 @@ class AuditLogSearchResultSummary(object):
     #: A constant which can be used with the status property of a AuditLogSearchResultSummary.
     #: This constant has a value of "FAILED"
     STATUS_FAILED = "FAILED"
+
+    #: A constant which can be used with the status property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "ACCEPTED"
+    STATUS_ACCEPTED = "ACCEPTED"
+
+    #: A constant which can be used with the status property of a AuditLogSearchResultSummary.
+    #: This constant has a value of "CANCELLED"
+    STATUS_CANCELLED = "CANCELLED"
 
     def __init__(self, **kwargs):
         """
@@ -232,7 +312,7 @@ class AuditLogSearchResultSummary(object):
 
         :param object_type:
             The value to assign to the object_type property of this AuditLogSearchResultSummary.
-            Allowed values for this property are: "DATA_LAKE", "ROLE", "CATALOG", "SCHEMA", "TABLE", "VOLUME", "VIEW", "WORKSPACE", "WORKSPACE_FILE", "WORKSPACE_FOLDER", "COMPUTE", "FOLDER", "FILE", "AUTO_POPULATE", "VOLUME_FILE", "VOLUME_FOLDER", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "KNOWLEDGE_BASE_OWNERSHIP", "VECTOR_STORE_CREDENTIALS", "AUDIT_LOG", "WORKFLOW", "CREDENTIAL", "AGENT", 'UNKNOWN_ENUM_VALUE'.
+            Allowed values for this property are: "DATA_LAKE", "ROLE", "CATALOG", "SCHEMA", "TABLE", "VOLUME", "VIEW", "WORKSPACE", "WORKSPACE_FILE", "WORKSPACE_FOLDER", "COMPUTE", "FOLDER", "FILE", "AUTO_POPULATE", "VOLUME_FILE", "VOLUME_FOLDER", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "KNOWLEDGE_BASE_OWNERSHIP", "VECTOR_STORE_CREDENTIALS", "AUDIT_LOG", "WORKFLOW", "CREDENTIAL", "AGENT", "DIAGENT", "LINEAGE_IMPORT", "MODEL", "MODEL_VERSION", "MODEL_DEPLOYMENT", "MODEL_ENDPOINT", "EXPERIMENT", "RUN", "MLOPS_ARTIFACT", "SHARE", "RECIPIENT", 'UNKNOWN_ENUM_VALUE'.
             Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
         :type object_type: str
 
@@ -242,13 +322,13 @@ class AuditLogSearchResultSummary(object):
 
         :param operation:
             The value to assign to the operation property of this AuditLogSearchResultSummary.
-            Allowed values for this property are: "CREATE", "UPDATE", "DELETE", "VIEW", "GRANT", "REVOKE", "ATTACH", "DETACH", "VIEW_LOGS", "RENAME", "TERMINATE", "MOVE", "EXECUTE", "MANAGE_ACCESS", "QUERY", "SQL_STATEMENT", "MANAGE", "READ", "WRITE", "START", "STOP", "COPY", "DEPLOY", "UNDEPLOY", 'UNKNOWN_ENUM_VALUE'.
+            Allowed values for this property are: "CREATE", "UPDATE", "DELETE", "VIEW", "GRANT", "REVOKE", "ATTACH", "DETACH", "VIEW_LOGS", "RENAME", "TERMINATE", "MOVE", "EXECUTE", "MANAGE_ACCESS", "QUERY", "SQL_STATEMENT", "MANAGE", "READ", "WRITE", "START", "STOP", "COPY", "DEPLOY", "UNDEPLOY", "IMPORT", "PROMOTE", "ARCHIVE", "ACTIVATE", "DEACTIVATE", "RESTORE", "HARD_DELETE", 'UNKNOWN_ENUM_VALUE'.
             Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
         :type operation: str
 
         :param status:
             The value to assign to the status property of this AuditLogSearchResultSummary.
-            Allowed values for this property are: "SUCCEEDED", "FAILED", 'UNKNOWN_ENUM_VALUE'.
+            Allowed values for this property are: "SUCCEEDED", "FAILED", "ACCEPTED", "CANCELLED", 'UNKNOWN_ENUM_VALUE'.
             Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
         :type status: str
 
@@ -358,7 +438,7 @@ class AuditLogSearchResultSummary(object):
         Gets the object_type of this AuditLogSearchResultSummary.
         Type of object.
 
-        Allowed values for this property are: "DATA_LAKE", "ROLE", "CATALOG", "SCHEMA", "TABLE", "VOLUME", "VIEW", "WORKSPACE", "WORKSPACE_FILE", "WORKSPACE_FOLDER", "COMPUTE", "FOLDER", "FILE", "AUTO_POPULATE", "VOLUME_FILE", "VOLUME_FOLDER", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "KNOWLEDGE_BASE_OWNERSHIP", "VECTOR_STORE_CREDENTIALS", "AUDIT_LOG", "WORKFLOW", "CREDENTIAL", "AGENT", 'UNKNOWN_ENUM_VALUE'.
+        Allowed values for this property are: "DATA_LAKE", "ROLE", "CATALOG", "SCHEMA", "TABLE", "VOLUME", "VIEW", "WORKSPACE", "WORKSPACE_FILE", "WORKSPACE_FOLDER", "COMPUTE", "FOLDER", "FILE", "AUTO_POPULATE", "VOLUME_FILE", "VOLUME_FOLDER", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "KNOWLEDGE_BASE_OWNERSHIP", "VECTOR_STORE_CREDENTIALS", "AUDIT_LOG", "WORKFLOW", "CREDENTIAL", "AGENT", "DIAGENT", "LINEAGE_IMPORT", "MODEL", "MODEL_VERSION", "MODEL_DEPLOYMENT", "MODEL_ENDPOINT", "EXPERIMENT", "RUN", "MLOPS_ARTIFACT", "SHARE", "RECIPIENT", 'UNKNOWN_ENUM_VALUE'.
         Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 
 
@@ -377,7 +457,7 @@ class AuditLogSearchResultSummary(object):
         :param object_type: The object_type of this AuditLogSearchResultSummary.
         :type: str
         """
-        allowed_values = ["DATA_LAKE", "ROLE", "CATALOG", "SCHEMA", "TABLE", "VOLUME", "VIEW", "WORKSPACE", "WORKSPACE_FILE", "WORKSPACE_FOLDER", "COMPUTE", "FOLDER", "FILE", "AUTO_POPULATE", "VOLUME_FILE", "VOLUME_FOLDER", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "KNOWLEDGE_BASE_OWNERSHIP", "VECTOR_STORE_CREDENTIALS", "AUDIT_LOG", "WORKFLOW", "CREDENTIAL", "AGENT"]
+        allowed_values = ["DATA_LAKE", "ROLE", "CATALOG", "SCHEMA", "TABLE", "VOLUME", "VIEW", "WORKSPACE", "WORKSPACE_FILE", "WORKSPACE_FOLDER", "COMPUTE", "FOLDER", "FILE", "AUTO_POPULATE", "VOLUME_FILE", "VOLUME_FOLDER", "KNOWLEDGE_BASE", "KNOWLEDGE_BASE_JOB", "KNOWLEDGE_BASE_JOB_RUN", "KNOWLEDGE_BASE_OWNERSHIP", "VECTOR_STORE_CREDENTIALS", "AUDIT_LOG", "WORKFLOW", "CREDENTIAL", "AGENT", "DIAGENT", "LINEAGE_IMPORT", "MODEL", "MODEL_VERSION", "MODEL_DEPLOYMENT", "MODEL_ENDPOINT", "EXPERIMENT", "RUN", "MLOPS_ARTIFACT", "SHARE", "RECIPIENT"]
         if not value_allowed_none_or_none_sentinel(object_type, allowed_values):
             object_type = 'UNKNOWN_ENUM_VALUE'
         self._object_type = object_type
@@ -412,7 +492,7 @@ class AuditLogSearchResultSummary(object):
         Gets the operation of this AuditLogSearchResultSummary.
         Type of operation.
 
-        Allowed values for this property are: "CREATE", "UPDATE", "DELETE", "VIEW", "GRANT", "REVOKE", "ATTACH", "DETACH", "VIEW_LOGS", "RENAME", "TERMINATE", "MOVE", "EXECUTE", "MANAGE_ACCESS", "QUERY", "SQL_STATEMENT", "MANAGE", "READ", "WRITE", "START", "STOP", "COPY", "DEPLOY", "UNDEPLOY", 'UNKNOWN_ENUM_VALUE'.
+        Allowed values for this property are: "CREATE", "UPDATE", "DELETE", "VIEW", "GRANT", "REVOKE", "ATTACH", "DETACH", "VIEW_LOGS", "RENAME", "TERMINATE", "MOVE", "EXECUTE", "MANAGE_ACCESS", "QUERY", "SQL_STATEMENT", "MANAGE", "READ", "WRITE", "START", "STOP", "COPY", "DEPLOY", "UNDEPLOY", "IMPORT", "PROMOTE", "ARCHIVE", "ACTIVATE", "DEACTIVATE", "RESTORE", "HARD_DELETE", 'UNKNOWN_ENUM_VALUE'.
         Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 
 
@@ -431,7 +511,7 @@ class AuditLogSearchResultSummary(object):
         :param operation: The operation of this AuditLogSearchResultSummary.
         :type: str
         """
-        allowed_values = ["CREATE", "UPDATE", "DELETE", "VIEW", "GRANT", "REVOKE", "ATTACH", "DETACH", "VIEW_LOGS", "RENAME", "TERMINATE", "MOVE", "EXECUTE", "MANAGE_ACCESS", "QUERY", "SQL_STATEMENT", "MANAGE", "READ", "WRITE", "START", "STOP", "COPY", "DEPLOY", "UNDEPLOY"]
+        allowed_values = ["CREATE", "UPDATE", "DELETE", "VIEW", "GRANT", "REVOKE", "ATTACH", "DETACH", "VIEW_LOGS", "RENAME", "TERMINATE", "MOVE", "EXECUTE", "MANAGE_ACCESS", "QUERY", "SQL_STATEMENT", "MANAGE", "READ", "WRITE", "START", "STOP", "COPY", "DEPLOY", "UNDEPLOY", "IMPORT", "PROMOTE", "ARCHIVE", "ACTIVATE", "DEACTIVATE", "RESTORE", "HARD_DELETE"]
         if not value_allowed_none_or_none_sentinel(operation, allowed_values):
             operation = 'UNKNOWN_ENUM_VALUE'
         self._operation = operation
@@ -442,7 +522,7 @@ class AuditLogSearchResultSummary(object):
         Gets the status of this AuditLogSearchResultSummary.
         Status of log.
 
-        Allowed values for this property are: "SUCCEEDED", "FAILED", 'UNKNOWN_ENUM_VALUE'.
+        Allowed values for this property are: "SUCCEEDED", "FAILED", "ACCEPTED", "CANCELLED", 'UNKNOWN_ENUM_VALUE'.
         Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 
 
@@ -461,7 +541,7 @@ class AuditLogSearchResultSummary(object):
         :param status: The status of this AuditLogSearchResultSummary.
         :type: str
         """
-        allowed_values = ["SUCCEEDED", "FAILED"]
+        allowed_values = ["SUCCEEDED", "FAILED", "ACCEPTED", "CANCELLED"]
         if not value_allowed_none_or_none_sentinel(status, allowed_values):
             status = 'UNKNOWN_ENUM_VALUE'
         self._status = status

@@ -9,6 +9,10 @@ import common = require("oci-common");
 */
 export interface McpToolConfiguration {
     /**
+    * Identifier of the AI Registry entry from which this MCP server was added.
+    */
+    'aiRegistryId'?: string;
+    /**
     * The endpoint of the mcp to connect to
     */
     'endpoint': string;
@@ -30,9 +34,11 @@ export namespace McpToolConfiguration {
 
 
 
+
     export function getJsonObj(obj: McpToolConfiguration): object {
         const jsonObj = {...obj, ...{
             
+
 
                 'auth': obj.auth ?
                 
@@ -54,6 +60,7 @@ export namespace McpToolConfiguration {
     export function getDeserializedJsonObj(obj: McpToolConfiguration): object {
         const jsonObj = {...obj, ...{
             
+
 
                     'auth': obj.auth ?
                 

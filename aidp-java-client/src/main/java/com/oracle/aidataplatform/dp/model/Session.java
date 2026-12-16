@@ -102,14 +102,14 @@ public Builder type(Type type) {
     return this;
 }
             /**
-     * Cluster ID.
+     * AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("cluster_id")
 private String clusterId;
 
         /**
-         * Cluster ID.
+         * AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute.
          * @param clusterId the value to set
          * @return this builder
          **/
@@ -322,14 +322,14 @@ return this;
 
 
         /**
-     * Cluster ID.
+     * AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("cluster_id")
     private final String clusterId;
 
         /**
-     * Cluster ID.
+     * AI Data Platform compute key. Notebook sessions require Spark compute; agentflow sessions require AI Compute.
      * @return the value
      **/
     

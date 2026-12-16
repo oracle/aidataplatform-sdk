@@ -34,17 +34,68 @@ public class ListAgentsRequest extends com.oracle.bmc.requests.BmcRequest<java.l
         return workspaceKey;
     }
         /**
-     * Compute key.
+     * AI Compute key.
      */
     private String computeKey;
 
     
 
         /**
-     * Compute key.
+     * AI Compute key.
      */
     public String getComputeKey() {
         return computeKey;
+    }
+        /**
+     * Returns only agents with a deployment of the specified type, regardless of deployment lifecycle state. If omitted, agents are not filtered by deployment type.
+     */
+    private DeploymentType deploymentType;
+
+        /**
+     * Returns only agents with a deployment of the specified type, regardless of deployment lifecycle state. If omitted, agents are not filtered by deployment type.
+     **/
+    public enum DeploymentType implements com.oracle.bmc.http.internal.BmcEnum {
+        Test("TEST"),
+        Prod("PROD"),
+        Code("CODE"),
+        ;
+
+        
+
+        private final String value;
+        private static java.util.Map<String, DeploymentType> map;
+
+        static {
+            map = new java.util.HashMap<>();
+            for (DeploymentType v : DeploymentType.values()) {
+                    map.put(v.getValue(), v);
+                
+            }
+        }
+
+        DeploymentType(String value) {
+            this.value = value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonCreator
+        public static DeploymentType create(String key) {
+            if (map.containsKey(key)) {
+                return map.get(key);
+            }
+            throw new IllegalArgumentException("Invalid DeploymentType: " + key);
+        }
+    };
+
+        /**
+     * Returns only agents with a deployment of the specified type, regardless of deployment lifecycle state. If omitted, agents are not filtered by deployment type.
+     */
+    public DeploymentType getDeploymentType() {
+        return deploymentType;
     }
         /**
      * A filter to return only resources that match the given display name exactly.
@@ -231,17 +282,32 @@ public class ListAgentsRequest extends com.oracle.bmc.requests.BmcRequest<java.l
         }
 
             /**
-     * Compute key.
+     * AI Compute key.
      */
         private String computeKey = null;
 
         /**
-         * Compute key.
+         * AI Compute key.
          * @param computeKey the value to set
          * @return this builder instance
          */
         public Builder computeKey(String computeKey) {
             this.computeKey = computeKey;
+            return this;
+        }
+
+            /**
+     * Returns only agents with a deployment of the specified type, regardless of deployment lifecycle state. If omitted, agents are not filtered by deployment type.
+     */
+        private DeploymentType deploymentType = null;
+
+        /**
+         * Returns only agents with a deployment of the specified type, regardless of deployment lifecycle state. If omitted, agents are not filtered by deployment type.
+         * @param deploymentType the value to set
+         * @return this builder instance
+         */
+        public Builder deploymentType(DeploymentType deploymentType) {
+            this.deploymentType = deploymentType;
             return this;
         }
 
@@ -396,7 +462,7 @@ public class ListAgentsRequest extends com.oracle.bmc.requests.BmcRequest<java.l
          * @return this builder instance
          */
         public Builder copy(ListAgentsRequest o) {
-            aiDataPlatformId(o.getAiDataPlatformId());workspaceKey(o.getWorkspaceKey());computeKey(o.getComputeKey());displayName(o.getDisplayName());displayNameContains(o.getDisplayNameContains());limit(o.getLimit());page(o.getPage());sortOrder(o.getSortOrder());sortBy(o.getSortBy());opcRequestId(o.getOpcRequestId());
+            aiDataPlatformId(o.getAiDataPlatformId());workspaceKey(o.getWorkspaceKey());computeKey(o.getComputeKey());deploymentType(o.getDeploymentType());displayName(o.getDisplayName());displayNameContains(o.getDisplayNameContains());limit(o.getLimit());page(o.getPage());sortOrder(o.getSortOrder());sortBy(o.getSortBy());opcRequestId(o.getOpcRequestId());
             invocationCallback(o.getInvocationCallback());
             retryConfiguration(o.getRetryConfiguration());
             return this;
@@ -432,6 +498,7 @@ public class ListAgentsRequest extends com.oracle.bmc.requests.BmcRequest<java.l
             request.aiDataPlatformId = aiDataPlatformId;
             request.workspaceKey = workspaceKey;
             request.computeKey = computeKey;
+            request.deploymentType = deploymentType;
             request.displayName = displayName;
             request.displayNameContains = displayNameContains;
             request.limit = limit;
@@ -440,7 +507,7 @@ public class ListAgentsRequest extends com.oracle.bmc.requests.BmcRequest<java.l
             request.sortBy = sortBy;
             request.opcRequestId = opcRequestId;
             return request;
-            // new ListAgentsRequest(aiDataPlatformId, workspaceKey, computeKey, displayName, displayNameContains, limit, page, sortOrder, sortBy, opcRequestId);
+            // new ListAgentsRequest(aiDataPlatformId, workspaceKey, computeKey, deploymentType, displayName, displayNameContains, limit, page, sortOrder, sortBy, opcRequestId);
         }
     }
 
@@ -453,6 +520,7 @@ public class ListAgentsRequest extends com.oracle.bmc.requests.BmcRequest<java.l
             .aiDataPlatformId(aiDataPlatformId)
             .workspaceKey(workspaceKey)
             .computeKey(computeKey)
+            .deploymentType(deploymentType)
             .displayName(displayName)
             .displayNameContains(displayNameContains)
             .limit(limit)
@@ -478,6 +546,7 @@ public class ListAgentsRequest extends com.oracle.bmc.requests.BmcRequest<java.l
         sb.append(",aiDataPlatformId=").append(String.valueOf(this.aiDataPlatformId));
         sb.append(",workspaceKey=").append(String.valueOf(this.workspaceKey));
         sb.append(",computeKey=").append(String.valueOf(this.computeKey));
+        sb.append(",deploymentType=").append(String.valueOf(this.deploymentType));
         sb.append(",displayName=").append(String.valueOf(this.displayName));
         sb.append(",displayNameContains=").append(String.valueOf(this.displayNameContains));
         sb.append(",limit=").append(String.valueOf(this.limit));
@@ -503,6 +572,7 @@ public class ListAgentsRequest extends com.oracle.bmc.requests.BmcRequest<java.l
             && java.util.Objects.equals(this.aiDataPlatformId, other.aiDataPlatformId)
             && java.util.Objects.equals(this.workspaceKey, other.workspaceKey)
             && java.util.Objects.equals(this.computeKey, other.computeKey)
+            && java.util.Objects.equals(this.deploymentType, other.deploymentType)
             && java.util.Objects.equals(this.displayName, other.displayName)
             && java.util.Objects.equals(this.displayNameContains, other.displayNameContains)
             && java.util.Objects.equals(this.limit, other.limit)
@@ -519,6 +589,7 @@ public class ListAgentsRequest extends com.oracle.bmc.requests.BmcRequest<java.l
         result = (result * PRIME) + (this.aiDataPlatformId == null ? 43 : this.aiDataPlatformId.hashCode());
         result = (result * PRIME) + (this.workspaceKey == null ? 43 : this.workspaceKey.hashCode());
         result = (result * PRIME) + (this.computeKey == null ? 43 : this.computeKey.hashCode());
+        result = (result * PRIME) + (this.deploymentType == null ? 43 : this.deploymentType.hashCode());
         result = (result * PRIME) + (this.displayName == null ? 43 : this.displayName.hashCode());
         result = (result * PRIME) + (this.displayNameContains == null ? 43 : this.displayNameContains.hashCode());
         result = (result * PRIME) + (this.limit == null ? 43 : this.limit.hashCode());

@@ -20,6 +20,10 @@ public enum AsyncOperationActionType implements com.oracle.bmc.http.internal.Bmc
     CreateTable("CREATE_TABLE"),
     UpdateTable("UPDATE_TABLE"),
     DeleteTable("DELETE_TABLE"),
+    CreateColumnMask("CREATE_COLUMN_MASK"),
+    UpdateColumnMask("UPDATE_COLUMN_MASK"),
+    DeleteColumnMask("DELETE_COLUMN_MASK"),
+    ValidateColumnMask("VALIDATE_COLUMN_MASK"),
     CreateVolume("CREATE_VOLUME"),
     DeleteVolume("DELETE_VOLUME"),
     CopyVolumeFile("COPY_VOLUME_FILE"),
@@ -73,8 +77,17 @@ public enum AsyncOperationActionType implements com.oracle.bmc.http.internal.Bmc
     RollForwardModelDeployment("ROLL_FORWARD_MODEL_DEPLOYMENT"),
     RollBackModelDeployment("ROLL_BACK_MODEL_DEPLOYMENT"),
     ExportModelDeploymentInferences("EXPORT_MODEL_DEPLOYMENT_INFERENCES"),
+    ExportAllModelDeploymentInferences("EXPORT_ALL_MODEL_DEPLOYMENT_INFERENCES"),
     CreatePrivateNetworkProfile("CREATE_PRIVATE_NETWORK_PROFILE"),
     DeletePrivateNetworkProfile("DELETE_PRIVATE_NETWORK_PROFILE"),
+    PublishOntology("PUBLISH_ONTOLOGY"),
+    UnpublishOntology("UNPUBLISH_ONTOLOGY"),
+    CreateOntology("CREATE_ONTOLOGY"),
+    UploadOntology("UPLOAD_ONTOLOGY"),
+    ImportOntology("IMPORT_ONTOLOGY"),
+    DiscoverOntology("DISCOVER_ONTOLOGY"),
+    CreateDiscoveryOntology("CREATE_DISCOVERY_ONTOLOGY"),
+    ValidateOntology("VALIDATE_ONTOLOGY"),
     
 
     /**

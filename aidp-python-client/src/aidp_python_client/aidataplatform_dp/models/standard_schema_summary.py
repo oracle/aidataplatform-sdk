@@ -21,7 +21,7 @@ class StandardSchemaSummary(SchemaSummary):
 
         :param entity_type:
             The value to assign to the entity_type property of this StandardSchemaSummary.
-            Allowed values for this property are: "ADW", "ALH", "STANDARD", "KAFKA_TOPIC", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "ORACLE_ANALYTICS"
+            Allowed values for this property are: "ADW", "ALH", "STANDARD", "KAFKA_TOPIC", "ATP", "ORACLE", "EXADATA", "MYSQL", "DB2", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DATABRICKS_UNITY_CATALOG", "ORACLE_ANALYTICS"
         :type entity_type: str
 
         :param key:

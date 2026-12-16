@@ -3,7 +3,7 @@
 
 
 
-from oci.util import formatted_flat_dict, NONE_SENTINEL, value_allowed_none_or_none_sentinel  # noqa: F401
+from oci.util import formatted_flat_dict, NONE_SENTINEL, value_allowed_none_or_none_sentinel, to_dict, redact_password_field  # noqa: F401
 from oci.decorators import init_model_state_from_kwargs
 
 
@@ -24,6 +24,10 @@ class CredentialV2Summary(object):
     #: A constant which can be used with the credential_type property of a CredentialV2Summary.
     #: This constant has a value of "SERVICE_ACCOUNT"
     CREDENTIAL_TYPE_SERVICE_ACCOUNT = "SERVICE_ACCOUNT"
+
+    #: A constant which can be used with the credential_type property of a CredentialV2Summary.
+    #: This constant has a value of "OAUTH"
+    CREDENTIAL_TYPE_OAUTH = "OAUTH"
 
     #: A constant which can be used with the life_cycle_state property of a CredentialV2Summary.
     #: This constant has a value of "ACTIVE"
@@ -60,7 +64,7 @@ class CredentialV2Summary(object):
 
         :param credential_type:
             The value to assign to the credential_type property of this CredentialV2Summary.
-            Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"
+            Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"
         :type credential_type: str
 
         :param time_created:
@@ -84,6 +88,10 @@ class CredentialV2Summary(object):
             Allowed values for this property are: "ACTIVE", "CREATING", "UPDATING", "DELETING"
         :type life_cycle_state: str
 
+        :param oauth_flow_config_details:
+            The value to assign to the oauth_flow_config_details property of this CredentialV2Summary.
+        :type oauth_flow_config_details: oci.aidataplatform_dp.models.OAuthFlowConfigDetails
+
         """
         self.swagger_types = {
             'key': 'str',
@@ -94,7 +102,8 @@ class CredentialV2Summary(object):
             'created_by': 'str',
             'time_updated': 'datetime',
             'updated_by': 'str',
-            'life_cycle_state': 'str'
+            'life_cycle_state': 'str',
+            'oauth_flow_config_details': 'OAuthFlowConfigDetails'
         }
         self.attribute_map = {
             'key': 'key',
@@ -105,8 +114,13 @@ class CredentialV2Summary(object):
             'created_by': 'createdBy',
             'time_updated': 'timeUpdated',
             'updated_by': 'updatedBy',
-            'life_cycle_state': 'lifeCycleState'
+            'life_cycle_state': 'lifeCycleState',
+            'oauth_flow_config_details': 'oauthFlowConfigDetails'
         }
+        self._redacted_field_paths = [
+            ['oauth_flow_config_details', 'client_id'],
+            ['oauth_flow_config_details', 'client_secret'],
+        ]
         self._key = None
         self._display_name = None
         self._description = None
@@ -116,6 +130,7 @@ class CredentialV2Summary(object):
         self._time_updated = None
         self._updated_by = None
         self._life_cycle_state = None
+        self._oauth_flow_config_details = None
 
     @property
     def key(self):
@@ -195,7 +210,7 @@ class CredentialV2Summary(object):
         **[Required]** Gets the credential_type of this CredentialV2Summary.
         The type of credential stored. Allowed values are defined in CredentialType.
 
-        Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"
+        Allowed values for this property are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"
 
 
         :return: The credential_type of this CredentialV2Summary.
@@ -213,7 +228,7 @@ class CredentialV2Summary(object):
         :param credential_type: The credential_type of this CredentialV2Summary.
         :type: str
         """
-        allowed_values = ["SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"]
+        allowed_values = ["SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"]
         if not value_allowed_none_or_none_sentinel(credential_type, allowed_values):
             raise ValueError(
                 f"Invalid value for `credential_type`, must be None or one of {allowed_values}"
@@ -347,8 +362,31 @@ class CredentialV2Summary(object):
             )
         self._life_cycle_state = life_cycle_state
 
+    @property
+    def oauth_flow_config_details(self):
+        """
+        Gets the oauth_flow_config_details of this CredentialV2Summary.
+
+        :return: The oauth_flow_config_details of this CredentialV2Summary.
+        :rtype: oci.aidataplatform_dp.models.OAuthFlowConfigDetails
+        """
+        return self._oauth_flow_config_details
+
+    @oauth_flow_config_details.setter
+    def oauth_flow_config_details(self, oauth_flow_config_details):
+        """
+        Sets the oauth_flow_config_details of this CredentialV2Summary.
+
+        :param oauth_flow_config_details: The oauth_flow_config_details of this CredentialV2Summary.
+        :type: oci.aidataplatform_dp.models.OAuthFlowConfigDetails
+        """
+        self._oauth_flow_config_details = oauth_flow_config_details
+
     def __repr__(self):
-        return formatted_flat_dict(self)
+        as_dict = to_dict(self)
+        redact_password_field(as_dict, ['oauth_flow_config_details', 'client_id'])
+        redact_password_field(as_dict, ['oauth_flow_config_details', 'client_secret'])
+        return formatted_flat_dict(as_dict)
 
     def __eq__(self, other):
         if other is None:

@@ -134,8 +134,8 @@ class StartDiscoveryDetails(object):
     @property
     def sources(self):
         """
-        **[Required]** Gets the sources of this StartDiscoveryDetails.
-        Sources selected for ontology discovery.
+        Gets the sources of this StartDiscoveryDetails.
+        Optional sources selected for ontology discovery. When omitted or empty for an existing project, discovery uses the project's saved sources. Explicit sources are required when creating a project from discovery.
 
 
         :return: The sources of this StartDiscoveryDetails.
@@ -147,7 +147,7 @@ class StartDiscoveryDetails(object):
     def sources(self, sources):
         """
         Sets the sources of this StartDiscoveryDetails.
-        Sources selected for ontology discovery.
+        Optional sources selected for ontology discovery. When omitted or empty for an existing project, discovery uses the project's saved sources. Explicit sources are required when creating a project from discovery.
 
 
         :param sources: The sources of this StartDiscoveryDetails.

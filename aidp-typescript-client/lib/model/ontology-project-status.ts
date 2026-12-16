@@ -19,6 +19,10 @@ export interface OntologyProjectStatus {
     */
     'publishVersion'?: number;
     /**
+    * Version of the published ontology named by publishedOntologyName. Counts only successful deployments of that name within the project, starting at 1. Absent for unpublish and failed or in-progress publish attempts. Returned by the publish history listing. Independent of the deploy target's own graph version, which may restart after an unpublish. Note: Numbers greater than Number.MAX_SAFE_INTEGER will result in rounding issues.
+    */
+    'ontologyVersion'?: number;
+    /**
     * Published ontology identity used by the deploy target. Defaults to the project key for older requests.
     */
     'publishedOntologyName'?: string;
@@ -37,8 +41,9 @@ export interface OntologyProjectStatus {
     'status': OntologyProjectStatus.Status;
     'comment'?: string;
     'importDetails'?: model.OntologyProjectImportStatusDetails;
+    'indexDetails'?: model.OntologyProjectIndexStatusDetails;
     /**
-    * JSON validation report produced by a compiler worker.
+    * JSON-encoded validation report produced by a compiler worker or asynchronous static validation. Legacy text reports are returned unchanged.
     */
     'validationReport'?: string;
     'compiledArtifactRef'?: string;
@@ -63,13 +68,16 @@ export namespace OntologyProjectStatus {
 
 
 
+
     export enum Status {
     
     Created = "CREATED",
     Updated = "UPDATED",
     Validating = "VALIDATING",
+    Validated = "VALIDATED",
     ValidationFailed = "VALIDATION_FAILED",
     Publishing = "PUBLISHING",
+    Indexing = "INDEXING",
     Published = "PUBLISHED",
     PublishFailed = "PUBLISH_FAILED",
     Unpublishing = "UNPUBLISHING",
@@ -79,9 +87,13 @@ export namespace OntologyProjectStatus {
     Imported = "IMPORTED",
     ImportFailed = "IMPORT_FAILED",
     Discovering = "DISCOVERING",
+    Enriching = "ENRICHING",
+    Enriched = "ENRICHED",
+    EnrichFailed = "ENRICH_FAILED",
     Archived = "ARCHIVED"
 
 }
+
 
 
 
@@ -106,10 +118,15 @@ export namespace OntologyProjectStatus {
 
 
 
+
                 'importDetails': obj.importDetails ?
                 
                 
                 model.OntologyProjectImportStatusDetails.getJsonObj(obj.importDetails) : undefined,
+                'indexDetails': obj.indexDetails ?
+                
+                
+                model.OntologyProjectIndexStatusDetails.getJsonObj(obj.indexDetails) : undefined,
 
 
 
@@ -137,10 +154,15 @@ export namespace OntologyProjectStatus {
 
 
 
+
                     'importDetails': obj.importDetails ?
                 
                 
                 model.OntologyProjectImportStatusDetails.getDeserializedJsonObj(obj.importDetails) : undefined,
+                    'indexDetails': obj.indexDetails ?
+                
+                
+                model.OntologyProjectIndexStatusDetails.getDeserializedJsonObj(obj.indexDetails) : undefined,
 
 
 

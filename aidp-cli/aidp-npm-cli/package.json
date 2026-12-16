@@ -1,6 +1,6 @@
 {
   "name": "aidp-cli",
-  "version": "5.1.1",
+  "version": "5.2.0",
   "description": "Command line interface for Oracle AI Data Platform.",
   "keywords": [
     "oracle",

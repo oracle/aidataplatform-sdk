@@ -265,7 +265,7 @@ class CreateAgentDetails(object):
     def compute_key(self):
         """
         Gets the compute_key of this CreateAgentDetails.
-        The key of the agent compute associated with this agent.
+        AI Compute key for this agent in the specified workspace.
 
 
         :return: The compute_key of this CreateAgentDetails.
@@ -277,7 +277,7 @@ class CreateAgentDetails(object):
     def compute_key(self, compute_key):
         """
         Sets the compute_key of this CreateAgentDetails.
-        The key of the agent compute associated with this agent.
+        AI Compute key for this agent in the specified workspace.
 
 
         :param compute_key: The compute_key of this CreateAgentDetails.

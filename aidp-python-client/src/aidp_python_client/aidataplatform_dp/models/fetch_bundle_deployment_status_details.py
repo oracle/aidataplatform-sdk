@@ -35,7 +35,7 @@ class FetchBundleDeploymentStatusDetails(object):
     def path(self):
         """
         **[Required]** Gets the path of this FetchBundleDeploymentStatusDetails.
-        Target folder for the new bundle.
+        Complete bundle root path in the workspace, such as /Workspace/team/demo.
 
 
         :return: The path of this FetchBundleDeploymentStatusDetails.
@@ -47,7 +47,7 @@ class FetchBundleDeploymentStatusDetails(object):
     def path(self, path):
         """
         Sets the path of this FetchBundleDeploymentStatusDetails.
-        Target folder for the new bundle.
+        Complete bundle root path in the workspace, such as /Workspace/team/demo.
 
 
         :param path: The path of this FetchBundleDeploymentStatusDetails.

@@ -55,7 +55,7 @@ public class VolumeClient extends com.oracle.bmc.http.internal.BaseSyncClient im
                 if (isStreamWarningEnabled && com.oracle.bmc.util.StreamUtils.isExtraStreamLogsEnabled()) {
              LOG.warn(com.oracle.bmc.util.StreamUtils.getStreamWarningMessage(
                 "VolumeClient",
-                 "downloadFile"
+                 "downloadFile,downloadFileByPath"
                  )
              );
         }
@@ -318,6 +318,41 @@ return clientCall(request, DownloadFileResponse::builder)
 
     @Override
     
+    public DownloadFileByPathResponse downloadFileByPath(DownloadFileByPathRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getVolumeKey(), "volumeKey must not be blank");
+        Objects.requireNonNull(request.getDownloadFileByPathDetails(), "downloadFileByPathDetails is required");
+        
+
+
+return clientCall(request, DownloadFileByPathResponse::builder)
+        .logger(LOG, "downloadFileByPath")
+        .serviceDetails("Volume", "DownloadFileByPath", "")
+        .method(com.oracle.bmc.http.client.Method.POST)
+        .requestBuilder(DownloadFileByPathRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("volumes").appendPathParam(request.getVolumeKey()).appendPathParam("actions").appendPathParam("downloadFileByPath")
+        .accept("application/json")
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                
+                .appendHeader("should-update-recent", request.getShouldUpdateRecent())
+        .operationUsesDefaultRetries()
+        
+        .hasBody()
+            .handleBody(java.io.InputStream.class, DownloadFileByPathResponse.Builder::inputStream)
+                .handleResponseHeaderString("opc-request-id", 
+            DownloadFileByPathResponse.Builder::opcRequestId)
+
+                .callSync();
+    }
+
+    @Override
+    
     public DownloadFileWithParResponse downloadFileWithPar(DownloadFileWithParRequest request) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
@@ -359,6 +394,51 @@ return clientCall(request, DownloadFileWithParResponse::builder)
             DownloadFileWithParResponse.Builder::etag)
                 .handleResponseHeaderString("opc-request-id", 
             DownloadFileWithParResponse.Builder::opcRequestId)
+
+                .callSync();
+    }
+
+    @Override
+    
+    public DownloadFileWithParByPathResponse downloadFileWithParByPath(DownloadFileWithParByPathRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getVolumeKey(), "volumeKey must not be blank");
+        Objects.requireNonNull(request.getDownloadFileByPathDetails(), "downloadFileByPathDetails is required");
+        
+
+
+return clientCall(request, DownloadFileWithParByPathResponse::builder)
+        .logger(LOG, "downloadFileWithParByPath")
+        .serviceDetails("Volume", "DownloadFileWithParByPath", "")
+        .method(com.oracle.bmc.http.client.Method.POST)
+        .requestBuilder(DownloadFileWithParByPathRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("volumes").appendPathParam(request.getVolumeKey()).appendPathParam("actions").appendPathParam("downloadFileMetaByPath")
+            
+                
+                    
+                    .appendQueryParam("shouldGenerateNewPar", request.getShouldGenerateNewPar())
+        .accept("application/json")
+                
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        .operationUsesDefaultRetries()
+        
+        .hasBody()
+            .handleBody(com.oracle.aidataplatform.dp.model.DownloadFileWithParResult.class, DownloadFileWithParByPathResponse.Builder::downloadFileWithParResult)
+                .handleResponseHeaderString("location", 
+            DownloadFileWithParByPathResponse.Builder::location)
+                .handleResponseHeaderString("content-location", 
+            DownloadFileWithParByPathResponse.Builder::contentLocation)
+                .handleResponseHeaderString("etag", 
+            DownloadFileWithParByPathResponse.Builder::etag)
+                .handleResponseHeaderString("opc-request-id", 
+            DownloadFileWithParByPathResponse.Builder::opcRequestId)
 
                 .callSync();
     }
@@ -890,6 +970,61 @@ return clientCall(request, UploadFileWithParResponse::builder)
             UploadFileWithParResponse.Builder::etag)
                 .handleResponseHeaderString("opc-request-id", 
             UploadFileWithParResponse.Builder::opcRequestId)
+
+                .callSync();
+    }
+
+    @Override
+    
+    public UploadFileWithParByPathResponse uploadFileWithParByPath(UploadFileWithParByPathRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getVolumeKey(), "volumeKey must not be blank");
+        Objects.requireNonNull(request.getUploadFileWithParByPathDetails(), "uploadFileWithParByPathDetails is required");
+        
+
+
+return clientCall(request, UploadFileWithParByPathResponse::builder)
+        .logger(LOG, "uploadFileWithParByPath")
+        .serviceDetails("Volume", "UploadFileWithParByPath", "")
+        .method(com.oracle.bmc.http.client.Method.POST)
+        .requestBuilder(UploadFileWithParByPathRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("volumes").appendPathParam(request.getVolumeKey()).appendPathParam("actions").appendPathParam("uploadFileMetaByPath")
+            
+                
+                    
+                    .appendQueryParam("isOverwrite", request.getIsOverwrite())
+            
+                
+                    
+                    .appendQueryParam("shouldGenerateNewPar", request.getShouldGenerateNewPar())
+            
+                
+                    
+                    .appendQueryParam("shouldCreateRecursively", request.getShouldCreateRecursively())
+        .accept("application/json")
+                
+                .appendHeader("should-update-recent", request.getShouldUpdateRecent())
+                
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        .operationUsesDefaultRetries()
+        
+        .hasBody()
+            .handleBody(com.oracle.aidataplatform.dp.model.UploadFileWithParResult.class, UploadFileWithParByPathResponse.Builder::uploadFileWithParResult)
+                .handleResponseHeaderString("location", 
+            UploadFileWithParByPathResponse.Builder::location)
+                .handleResponseHeaderString("content-location", 
+            UploadFileWithParByPathResponse.Builder::contentLocation)
+                .handleResponseHeaderString("etag", 
+            UploadFileWithParByPathResponse.Builder::etag)
+                .handleResponseHeaderString("opc-request-id", 
+            UploadFileWithParByPathResponse.Builder::opcRequestId)
 
                 .callSync();
     }

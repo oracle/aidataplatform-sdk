@@ -86,6 +86,10 @@ class JobRun(object):
             The value to assign to the queue property of this JobRun.
         :type queue: oci.aidataplatform_dp.models.Queue
 
+        :param is_job_run_queuing_enabled:
+            The value to assign to the is_job_run_queuing_enabled property of this JobRun.
+        :type is_job_run_queuing_enabled: bool
+
         :param original_attempt_run_id:
             The value to assign to the original_attempt_run_id property of this JobRun.
         :type original_attempt_run_id: str
@@ -213,6 +217,7 @@ class JobRun(object):
             'max_concurrent_runs': 'int',
             'git_config': 'GitConfig',
             'queue': 'Queue',
+            'is_job_run_queuing_enabled': 'bool',
             'original_attempt_run_id': 'str',
             'state': 'State',
             'schedule': 'Schedule',
@@ -255,6 +260,7 @@ class JobRun(object):
             'max_concurrent_runs': 'maxConcurrentRuns',
             'git_config': 'gitConfig',
             'queue': 'queue',
+            'is_job_run_queuing_enabled': 'isJobRunQueuingEnabled',
             'original_attempt_run_id': 'originalAttemptRunId',
             'state': 'state',
             'schedule': 'schedule',
@@ -296,6 +302,7 @@ class JobRun(object):
         self._max_concurrent_runs = None
         self._git_config = None
         self._queue = None
+        self._is_job_run_queuing_enabled = None
         self._original_attempt_run_id = None
         self._state = None
         self._schedule = None
@@ -627,6 +634,30 @@ class JobRun(object):
         :type: oci.aidataplatform_dp.models.Queue
         """
         self._queue = queue
+
+    @property
+    def is_job_run_queuing_enabled(self):
+        """
+        Gets the is_job_run_queuing_enabled of this JobRun.
+        Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false.
+
+
+        :return: The is_job_run_queuing_enabled of this JobRun.
+        :rtype: bool
+        """
+        return self._is_job_run_queuing_enabled
+
+    @is_job_run_queuing_enabled.setter
+    def is_job_run_queuing_enabled(self, is_job_run_queuing_enabled):
+        """
+        Sets the is_job_run_queuing_enabled of this JobRun.
+        Snapshot of the job-level concurrency queue setting at run creation. A missing legacy setting is treated as false.
+
+
+        :param is_job_run_queuing_enabled: The is_job_run_queuing_enabled of this JobRun.
+        :type: bool
+        """
+        self._is_job_run_queuing_enabled = is_job_run_queuing_enabled
 
     @property
     def original_attempt_run_id(self):

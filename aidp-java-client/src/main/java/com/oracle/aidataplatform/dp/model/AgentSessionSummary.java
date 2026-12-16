@@ -104,14 +104,14 @@ public Builder lifecycleState(DeploymentLifecycleState lifecycleState) {
     return this;
 }
             /**
-     * The Agent Compute Key where client can run or test the agent.
+     * AI Compute key for running or testing the agent in the specified workspace.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("agentComputeKey")
 private String agentComputeKey;
 
         /**
-         * The Agent Compute Key where client can run or test the agent.
+         * AI Compute key for running or testing the agent in the specified workspace.
          * @param agentComputeKey the value to set
          * @return this builder
          **/
@@ -366,14 +366,14 @@ return this;
 
 
         /**
-     * The Agent Compute Key where client can run or test the agent.
+     * AI Compute key for running or testing the agent in the specified workspace.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("agentComputeKey")
     private final String agentComputeKey;
 
         /**
-     * The Agent Compute Key where client can run or test the agent.
+     * AI Compute key for running or testing the agent in the specified workspace.
      * @return the value
      **/
     

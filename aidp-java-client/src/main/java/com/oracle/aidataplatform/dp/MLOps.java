@@ -99,7 +99,8 @@ public interface MLOps extends AutoCloseable {
     CreateModelDeploymentResponse createModelDeployment(CreateModelDeploymentRequest request);
     
     /**
-     * (Preview) Creates a model version.
+     * (Preview) Creates a new registered model version from source artifacts accessible independently of a workspace.
+* 
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
      * @throws BmcException when an error occurs.
@@ -119,7 +120,7 @@ public interface MLOps extends AutoCloseable {
     CreateRegisteredModelResponse createRegisteredModel(CreateRegisteredModelRequest request);
     
     /**
-     * (Preview) Creates a new model version in a specified workspace.
+     * (Preview) Creates a new registered model version using the specified workspace.
      * @param request The request object containing the details to send
      * @return A response object containing details about the completed operation
      * @throws BmcException when an error occurs.
@@ -227,6 +228,16 @@ public interface MLOps extends AutoCloseable {
      * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
      */
     DeleteRegisteredModelTagResponse deleteRegisteredModelTag(DeleteRegisteredModelTagRequest request);
+    
+    /**
+     * (Preview) Starts an asynchronous export of every correlated inference invocation record in the requested publish-time window to a JSON file in a Volume, with no filtering. The window defaults to the last 179 days and must not exceed 179 days; the inference log source rejects any start time 180 days or older. The export runs as a tracked asynchronous operation; a second export to the same destination while one is in progress is rejected with 409. A window holding more invocations than one export can process is rejected while the operation runs; narrow it and retry.
+     * @param request The request object containing the details to send
+     * @return A response object containing details about the completed operation
+     * @throws BmcException when an error occurs.
+     * This operation uses RetryConfiguration.SDK_DEFAULT_RETRY_CONFIGURATION as default if no retry strategy is provided.
+     * The specifics of the default retry strategy are described here https://docs.oracle.com/en-us/iaas/Content/API/SDKDocs/javasdkconcepts.htm#javasdkconcepts_topic_Retries
+     */
+    ExportAllModelDeploymentInferencesResponse exportAllModelDeploymentInferences(ExportAllModelDeploymentInferencesRequest request);
     
     /**
      * (Preview) Starts an asynchronous export of the correlated inference invocation records in the requested publish-time window to a JSON file in a Volume. The window defaults to the last 30 days and must not exceed 30 days; export a longer history as consecutive windows. The export runs as a tracked asynchronous operation; a second export to the same destination while one is in progress is rejected with 409.

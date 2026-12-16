@@ -46,6 +46,14 @@ class CatalogTestConnectionDetails(object):
     SOURCE_TYPE_AZURE_SQLSERVER = "AZURE_SQLSERVER"
 
     #: A constant which can be used with the source_type property of a CatalogTestConnectionDetails.
+    #: This constant has a value of "SQLSERVER"
+    SOURCE_TYPE_SQLSERVER = "SQLSERVER"
+
+    #: A constant which can be used with the source_type property of a CatalogTestConnectionDetails.
+    #: This constant has a value of "POSTGRESQL"
+    SOURCE_TYPE_POSTGRESQL = "POSTGRESQL"
+
+    #: A constant which can be used with the source_type property of a CatalogTestConnectionDetails.
     #: This constant has a value of "SNOWFLAKE"
     SOURCE_TYPE_SNOWFLAKE = "SNOWFLAKE"
 
@@ -61,6 +69,10 @@ class CatalogTestConnectionDetails(object):
     #: This constant has a value of "ORACLE_ANALYTICS"
     SOURCE_TYPE_ORACLE_ANALYTICS = "ORACLE_ANALYTICS"
 
+    #: A constant which can be used with the source_type property of a CatalogTestConnectionDetails.
+    #: This constant has a value of "DATABRICKS_UNITY_CATALOG"
+    SOURCE_TYPE_DATABRICKS_UNITY_CATALOG = "DATABRICKS_UNITY_CATALOG"
+
     def __init__(self, **kwargs):
         """
         Initializes a new CatalogTestConnectionDetails object with values from keyword arguments.
@@ -72,7 +84,7 @@ class CatalogTestConnectionDetails(object):
 
         :param source_type:
             The value to assign to the source_type property of this CatalogTestConnectionDetails.
-            Allowed values for this property are: "ADW", "ALH", "KAFKA", "ATP", "ORACLE", "EXADATA", "MYSQL", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DB2", "ORACLE_ANALYTICS"
+            Allowed values for this property are: "ADW", "ALH", "KAFKA", "ATP", "ORACLE", "EXADATA", "MYSQL", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DB2", "ORACLE_ANALYTICS", "DATABRICKS_UNITY_CATALOG"
         :type source_type: str
 
         :param connection_details:
@@ -124,7 +136,7 @@ class CatalogTestConnectionDetails(object):
         Gets the source_type of this CatalogTestConnectionDetails.
         External catalog source type.
 
-        Allowed values for this property are: "ADW", "ALH", "KAFKA", "ATP", "ORACLE", "EXADATA", "MYSQL", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DB2", "ORACLE_ANALYTICS"
+        Allowed values for this property are: "ADW", "ALH", "KAFKA", "ATP", "ORACLE", "EXADATA", "MYSQL", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DB2", "ORACLE_ANALYTICS", "DATABRICKS_UNITY_CATALOG"
 
 
         :return: The source_type of this CatalogTestConnectionDetails.
@@ -142,7 +154,7 @@ class CatalogTestConnectionDetails(object):
         :param source_type: The source_type of this CatalogTestConnectionDetails.
         :type: str
         """
-        allowed_values = ["ADW", "ALH", "KAFKA", "ATP", "ORACLE", "EXADATA", "MYSQL", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DB2", "ORACLE_ANALYTICS"]
+        allowed_values = ["ADW", "ALH", "KAFKA", "ATP", "ORACLE", "EXADATA", "MYSQL", "AZURE_SQLSERVER", "SQLSERVER", "POSTGRESQL", "SNOWFLAKE", "GOOGLE_BIGQUERY", "DB2", "ORACLE_ANALYTICS", "DATABRICKS_UNITY_CATALOG"]
         if not value_allowed_none_or_none_sentinel(source_type, allowed_values):
             raise ValueError(
                 f"Invalid value for `source_type`, must be None or one of {allowed_values}"

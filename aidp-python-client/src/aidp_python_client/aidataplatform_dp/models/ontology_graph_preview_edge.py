@@ -34,23 +34,30 @@ class OntologyGraphPreviewEdge(object):
             The value to assign to the target_id property of this OntologyGraphPreviewEdge.
         :type target_id: str
 
+        :param property_iri:
+            The value to assign to the property_iri property of this OntologyGraphPreviewEdge.
+        :type property_iri: str
+
         """
         self.swagger_types = {
             'id': 'str',
             'label': 'str',
             'source_id': 'str',
-            'target_id': 'str'
+            'target_id': 'str',
+            'property_iri': 'str'
         }
         self.attribute_map = {
             'id': 'id',
             'label': 'label',
             'source_id': 'sourceId',
-            'target_id': 'targetId'
+            'target_id': 'targetId',
+            'property_iri': 'propertyIri'
         }
         self._id = None
         self._label = None
         self._source_id = None
         self._target_id = None
+        self._property_iri = None
 
     @property
     def id(self):
@@ -131,6 +138,30 @@ class OntologyGraphPreviewEdge(object):
         :type: str
         """
         self._target_id = target_id
+
+    @property
+    def property_iri(self):
+        """
+        Gets the property_iri of this OntologyGraphPreviewEdge.
+        Canonical full IRI of the asserted predicate or object property; omitted when unavailable in legacy graph data.
+
+
+        :return: The property_iri of this OntologyGraphPreviewEdge.
+        :rtype: str
+        """
+        return self._property_iri
+
+    @property_iri.setter
+    def property_iri(self, property_iri):
+        """
+        Sets the property_iri of this OntologyGraphPreviewEdge.
+        Canonical full IRI of the asserted predicate or object property; omitted when unavailable in legacy graph data.
+
+
+        :param property_iri: The property_iri of this OntologyGraphPreviewEdge.
+        :type: str
+        """
+        self._property_iri = property_iri
 
     def __repr__(self):
         return formatted_flat_dict(self)

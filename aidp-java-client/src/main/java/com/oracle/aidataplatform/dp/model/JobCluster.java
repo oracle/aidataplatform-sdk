@@ -12,9 +12,10 @@ package com.oracle.aidataplatform.dp.model;
 
 public final class JobCluster  {
     @Deprecated
-    @java.beans.ConstructorProperties({"clusterKey", "clusterName", "newCluster"})
-    public JobCluster(String clusterKey, String clusterName, NewClusterConfiguration newCluster) {
+    @java.beans.ConstructorProperties({"computeMode", "clusterKey", "clusterName", "newCluster"})
+    public JobCluster(ComputeMode computeMode, String clusterKey, String clusterName, NewClusterConfiguration newCluster) {
         super();
+        this.computeMode = computeMode;
         this.clusterKey = clusterKey;
         this.clusterName = clusterName;
         this.newCluster = newCluster;
@@ -23,14 +24,38 @@ public final class JobCluster  {
     @com.fasterxml.jackson.databind.annotation.JsonPOJOBuilder(withPrefix = "")
     public static class Builder {
                 /**
-     * A unique identifier for the job cluster.
+     * Select SERVERLESS for a Python, Notebook, or Jar task without customer-managed compute.
+* This task-level selection cannot be combined with clusterKey, clusterName, or newCluster.
+* When omitted, existing customer-managed compute selection is unchanged.
+* 
+     **/
+    
+@com.fasterxml.jackson.annotation.JsonProperty("computeMode")
+private ComputeMode computeMode;
+
+        /**
+         * Select SERVERLESS for a Python, Notebook, or Jar task without customer-managed compute.
+* This task-level selection cannot be combined with clusterKey, clusterName, or newCluster.
+* When omitted, existing customer-managed compute selection is unchanged.
+* 
+         * @param computeMode the value to set
+         * @return this builder
+         **/
+        
+
+public Builder computeMode(ComputeMode computeMode) {
+    this.computeMode = computeMode;
+    return this;
+}
+            /**
+     * Workspace USER Spark compute key for customer jobs.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("clusterKey")
 private String clusterKey;
 
         /**
-         * A unique identifier for the job cluster.
+         * Workspace USER Spark compute key for customer jobs.
          * @param clusterKey the value to set
          * @return this builder
          **/
@@ -71,14 +96,16 @@ public Builder newCluster(NewClusterConfiguration newCluster) {
 
 
         public JobCluster build() {
-            JobCluster model = new JobCluster(this.clusterKey
+            JobCluster model = new JobCluster(this.computeMode
+                , this.clusterKey
                 , this.clusterName
                 , this.newCluster);            return model;
         }
 
         @com.fasterxml.jackson.annotation.JsonIgnore
         public Builder copy(JobCluster model) {
-                this.clusterKey(model.getClusterKey());
+                this.computeMode(model.getComputeMode());
+    this.clusterKey(model.getClusterKey());
     this.clusterName(model.getClusterName());
     this.newCluster(model.getNewCluster());
 return this;
@@ -99,16 +126,86 @@ return this;
 
     
 
+    /**
+     * Select SERVERLESS for a Python, Notebook, or Jar task without customer-managed compute.
+* This task-level selection cannot be combined with clusterKey, clusterName, or newCluster.
+* When omitted, existing customer-managed compute selection is unchanged.
+* 
+     **/
+    public enum ComputeMode implements com.oracle.bmc.http.internal.BmcEnum {
+        Serverless("SERVERLESS"),
+        
 
         /**
-     * A unique identifier for the job cluster.
+         * This value is used if a service returns a value for this enum that is not recognized by this
+         * version of the SDK.
+         */
+        UnknownEnumValue(null);
+
+        private static final org.slf4j.Logger LOG = org.slf4j.LoggerFactory.getLogger(ComputeMode.class);
+
+        private final String value;
+        private static java.util.Map<String, ComputeMode> map;
+
+        static {
+            map = new java.util.HashMap<>();
+            for (ComputeMode v : ComputeMode.values()) {
+                if (v != UnknownEnumValue) {
+                    map.put(v.getValue(), v);
+                }
+            }
+        }
+
+        ComputeMode(String value) {
+            this.value = value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonValue
+        public String getValue() {
+            return value;
+        }
+
+        @com.fasterxml.jackson.annotation.JsonCreator
+        public static ComputeMode create(String key) {
+            if (map.containsKey(key)) {
+                return map.get(key);
+            }
+            LOG.warn("Received unknown value '{}' for enum 'ComputeMode', returning UnknownEnumValue", key);
+            return UnknownEnumValue;
+        }
+    };
+        /**
+     * Select SERVERLESS for a Python, Notebook, or Jar task without customer-managed compute.
+* This task-level selection cannot be combined with clusterKey, clusterName, or newCluster.
+* When omitted, existing customer-managed compute selection is unchanged.
+* 
+     **/
+    
+    @com.fasterxml.jackson.annotation.JsonProperty("computeMode")
+    private final ComputeMode computeMode;
+
+        /**
+     * Select SERVERLESS for a Python, Notebook, or Jar task without customer-managed compute.
+* This task-level selection cannot be combined with clusterKey, clusterName, or newCluster.
+* When omitted, existing customer-managed compute selection is unchanged.
+* 
+     * @return the value
+     **/
+    
+    public ComputeMode getComputeMode() {
+        return computeMode;
+    }
+
+
+        /**
+     * Workspace USER Spark compute key for customer jobs.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("clusterKey")
     private final String clusterKey;
 
         /**
-     * A unique identifier for the job cluster.
+     * Workspace USER Spark compute key for customer jobs.
      * @return the value
      **/
     
@@ -156,7 +253,8 @@ return this;
     public String toString(boolean includeByteArrayContents) {
         java.lang.StringBuilder sb = new java.lang.StringBuilder();
         sb.append("JobCluster(");
-        sb.append("clusterKey=").append(String.valueOf(this.clusterKey));
+        sb.append("computeMode=").append(String.valueOf(this.computeMode));
+        sb.append(", clusterKey=").append(String.valueOf(this.clusterKey));
         sb.append(", clusterName=").append(String.valueOf(this.clusterName));
         sb.append(", newCluster=").append(String.valueOf(this.newCluster));
         sb.append(")");
@@ -173,7 +271,8 @@ return this;
         }
 
         JobCluster other = (JobCluster) o;
-        return java.util.Objects.equals(this.clusterKey, other.clusterKey) &&
+        return java.util.Objects.equals(this.computeMode, other.computeMode) &&
+            java.util.Objects.equals(this.clusterKey, other.clusterKey) &&
             java.util.Objects.equals(this.clusterName, other.clusterName) &&
             java.util.Objects.equals(this.newCluster, other.newCluster);
     }
@@ -182,6 +281,7 @@ return this;
     public int hashCode() {
         final int PRIME = 59;
         int result = 1;
+        result = (result * PRIME) + (this.computeMode == null ? 43 : this.computeMode.hashCode());
         result = (result * PRIME) + (this.clusterKey == null ? 43 : this.clusterKey.hashCode());
         result = (result * PRIME) + (this.clusterName == null ? 43 : this.clusterName.hashCode());
         result = (result * PRIME) + (this.newCluster == null ? 43 : this.newCluster.hashCode());

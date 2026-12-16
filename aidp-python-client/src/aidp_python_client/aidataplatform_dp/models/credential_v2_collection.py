@@ -3,7 +3,7 @@
 
 
 
-from oci.util import formatted_flat_dict, NONE_SENTINEL, value_allowed_none_or_none_sentinel  # noqa: F401
+from oci.util import formatted_flat_dict, NONE_SENTINEL, value_allowed_none_or_none_sentinel, to_dict, redact_password_field  # noqa: F401
 from oci.decorators import init_model_state_from_kwargs
 
 
@@ -29,6 +29,10 @@ class CredentialV2Collection(object):
         self.attribute_map = {
             'items': 'items'
         }
+        self._redacted_field_paths = [
+            ['items', '*', 'oauth_flow_config_details', 'client_id'],
+            ['items', '*', 'oauth_flow_config_details', 'client_secret'],
+        ]
         self._items = None
 
     @property
@@ -56,7 +60,10 @@ class CredentialV2Collection(object):
         self._items = items
 
     def __repr__(self):
-        return formatted_flat_dict(self)
+        as_dict = to_dict(self)
+        redact_password_field(as_dict, ['items', '*', 'oauth_flow_config_details', 'client_id'])
+        redact_password_field(as_dict, ['items', '*', 'oauth_flow_config_details', 'client_secret'])
+        return formatted_flat_dict(as_dict)
 
     def __eq__(self, other):
         if other is None:

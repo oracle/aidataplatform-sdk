@@ -11,6 +11,7 @@ package com.oracle.aidataplatform.dp.model;
 @com.fasterxml.jackson.annotation.JsonTypeInfo(use=com.fasterxml.jackson.annotation.JsonTypeInfo.Id.NAME, include=com.fasterxml.jackson.annotation.JsonTypeInfo.As.PROPERTY, property="entityType", defaultImpl=SchemaSummary.class)
 @com.fasterxml.jackson.annotation.JsonSubTypes({
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = OracleSchemaSummary.class, name = "ORACLE"),
+    @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = DatabricksUnityCatalogSchemaSummary.class, name = "DATABRICKS_UNITY_CATALOG"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = MysqlSchemaSummary.class, name = "MYSQL"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = Db2SchemaSummary.class, name = "DB2"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = OacSchemaSummary.class, name = "ORACLE_ANALYTICS"),
@@ -22,6 +23,8 @@ package com.oracle.aidataplatform.dp.model;
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = AlhSchemaSummary.class, name = "ALH"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = ExadataSchemaSummary.class, name = "EXADATA"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = GoogleBigquerySchemaSummary.class, name = "GOOGLE_BIGQUERY"),
+    @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = PostgresqlSchemaSummary.class, name = "POSTGRESQL"),
+    @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = SqlServerSchemaSummary.class, name = "SQLSERVER"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = SqlServerOnAzureSchemaSummary.class, name = "AZURE_SQLSERVER")
 })
 

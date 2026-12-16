@@ -24,6 +24,7 @@ least-privilege policies where available.
 - [Git (`GitClient`)](#gitclient-client)
 - [ML Ops (`MLOpsClient`)](#mlopsclient-client)
 - [Notebook (`NotebookClient`)](#notebookclient-client)
+- [Notifications (`NotificationsClient`)](#notificationsclient-client)
 - [Private Network Profile (`PrivateNetworkProfileClient`)](#privatenetworkprofileclient-client)
 - [Role (`RoleClient`)](#roleclient-client)
 - [Schema (`SchemaClient`)](#schemaclient-client)
@@ -335,7 +336,7 @@ Returns a list of all deployments of an agent.
 - `timeCreatedGreaterThanOrEqualTo` (`java.util.Date`) — Fetch objects from repository that were created after or at the exact timestamp provided in parameter
 - `timeCreatedLessThanOrEqualTo` (`java.util.Date`) — Fetch objects from repository that were created before or at the exact timestamp provided in parameter.
 - `sortBy` (`SortBy`) — The field to sort by. You can provide only one sort order. Default order for {@code timeCreated} is descending. Default order for {@code displayName} is ascending.
-- `computeKey` (`java.util.List<String>`) — Compute key.
+- `computeKey` (`java.util.List<String>`) — AI Compute keys.
 - `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 - `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
 - `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
@@ -447,7 +448,8 @@ Returns a list of agents in a schema.
 - `workspaceKey` (`String`) — The key of the Workspace
 
 **Optional Parameters:**
-- `computeKey` (`String`) — Compute key.
+- `computeKey` (`String`) — AI Compute key.
+- `deploymentType` (`DeploymentType`) — Returns only agents with a deployment of the specified type, regardless of deployment lifecycle state. If omitted, agents are not filtered by deployment type.
 - `displayName` (`String`) — A filter to return only resources that match the given display name exactly.
 - `displayNameContains` (`String`) — A filter to return only resources that have a display name containing the text provided.
 - `limit` (`Integer`) — For list pagination. The maximum number of results per page, or items to return in a paginated "List" call. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine).
@@ -772,19 +774,23 @@ Searches audit logs.
 **Operations:**
 - [`createBundle`](#bundleclient-createbundle)
 - [`createBundleAction`](#bundleclient-createbundleaction)
-- [`deployBundle`](#bundleclient-deploybundle)
+- [`deleteBundle`](#bundleclient-deletebundle)
 - [`deployBundleAction`](#bundleclient-deploybundleaction)
-- [`fetchBundleDeploymentStatus`](#bundleclient-fetchbundledeploymentstatus)
 - [`fetchBundleDeploymentStatusAction`](#bundleclient-fetchbundledeploymentstatusaction)
 - [`fetchBundlePublishStatusAction`](#bundleclient-fetchbundlepublishstatusaction)
+- [`getBundle`](#bundleclient-getbundle)
+- [`getBundlePublishStatus`](#bundleclient-getbundlepublishstatus)
+- [`listBundles`](#bundleclient-listbundles)
+- [`publishBundle`](#bundleclient-publishbundle)
 - [`publishBundleAction`](#bundleclient-publishbundleaction)
 - [`purgeBundle`](#bundleclient-purgebundle)
 - [`purgeBundleAction`](#bundleclient-purgebundleaction)
 - [`syncBundle`](#bundleclient-syncbundle)
 - [`syncBundleAction`](#bundleclient-syncbundleaction)
+- [`updateBundle`](#bundleclient-updatebundle)
 
 ### <a id="bundleclient-createbundle"></a>`createBundle`
-(Deprecated)
+(Preview) Creates a bundle folder named name inside the parent folder specified by path. For example, path /Workspace/team and name demo create /Workspace/team/demo. The 202 response contains the stable bundle key and an aidp-async-operation-key header. Poll GetAsyncOperation with that operation key until SUCCEEDED before using the bundle. Save the bundle key for later reads and actions; moving the folder within this workspace preserves its key. Reuse the same retry token and request body when retrying this request. Requires ADMIN access to the parent folder.
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
@@ -802,13 +808,15 @@ Searches audit logs.
 
 **Response Fields:**
 - `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `etag` (`String`) — Opaque response tag. Bundle APIs do not accept If-Match, and this tag does not version edits to package files.
 - `aidpAsyncOperationKey` (`String`) — The key of the asynchronous operations associated with an AI Data Platform instance. Use GetAsyncOperation with this key to track the status of the request.
+- `bundle` (`com.oracle.aidataplatform.dp.model.Bundle`) — The returned {@code Bundle} instance.
 
 **Return:** [Back to Bundle (`BundleClient`)](#bundleclient-client) • [Top](#top)
 
 
 ### <a id="bundleclient-createbundleaction"></a>`createBundleAction`
-(Preview) Creates a new bundle. This operation is asynchronous. The service validates the request, starts bundle creation, and returns an async operation key in the response headers. Use the async operation APIs to track completion. Typical use cases: - capture selected workspace resources into a version-controlled bundle - prepare a bundle for later deployment or promotion - establish a bundle root that can later be inspected, updated, or deployed Request notes: - `path` identifies the parent folder in the workspace volume where the bundle should be created - `name` identifies the bundle folder name - `bundledResources` identifies which workspace resources should be included
+(Deprecated) Creates a new bundle. This operation is asynchronous. The service validates the request, starts bundle creation, and returns an async operation key in the response headers. Use the async operation APIs to track completion. Typical use cases: - capture selected workspace resources into a version-controlled bundle - prepare a bundle for later deployment or promotion - establish a bundle root that can later be inspected, updated, or deployed Request notes: - `path` identifies the parent folder in the workspace volume where the bundle should be created - `name` identifies the bundle folder name - `bundledResources` identifies which workspace resources should be included
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
@@ -831,13 +839,13 @@ Searches audit logs.
 **Return:** [Back to Bundle (`BundleClient`)](#bundleclient-client) • [Top](#top)
 
 
-### <a id="bundleclient-deploybundle"></a>`deployBundle`
-(Deprecated)
+### <a id="bundleclient-deletebundle"></a>`deleteBundle`
+(Preview) Deletes a ready bundle package when no bundle operation is active. Published jobs and agents remain. To remove them as well, purge the bundle and wait for the purge operation to succeed before deleting the package. The deleted key is no longer available through GetBundle or ListBundles. Requires ADMIN access to the bundle folder.
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
 - `workspaceKey` (`String`) — The key of the Workspace
-- `deployBundleDetails` (`com.oracle.aidataplatform.dp.model.DeployBundleDetails`) — Request payload for bundle deploy.
+- `bundleKey` (`String`) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
 
 **Optional Parameters:**
 - `opcRetryToken` (`String`) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
@@ -846,17 +854,16 @@ Searches audit logs.
 - `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
 - `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
 
-**Return Response:** `deployBundleResponse`
+**Return Response:** `deleteBundleResponse`
 
 **Response Fields:**
 - `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
-- `aidpAsyncOperationKey` (`String`) — The key of the asynchronous operations associated with an AI Data Platform instance. Use GetAsyncOperation with this key to track the status of the request.
 
 **Return:** [Back to Bundle (`BundleClient`)](#bundleclient-client) • [Top](#top)
 
 
 ### <a id="bundleclient-deploybundleaction"></a>`deployBundleAction`
-Deprecated compatibility API. Use `publish` for new callers.
+(Deprecated) Use the keyed publish API at POST /bundles/{bundleKey}/actions/publish in this workspace. Find bundleKey with ListBundles using the path filter.
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
@@ -879,31 +886,8 @@ Deprecated compatibility API. Use `publish` for new callers.
 **Return:** [Back to Bundle (`BundleClient`)](#bundleclient-client) • [Top](#top)
 
 
-### <a id="bundleclient-fetchbundledeploymentstatus"></a>`fetchBundleDeploymentStatus`
-(Deprecated)
-
-**Required Parameters:**
-- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
-- `workspaceKey` (`String`) — The key of the Workspace
-- `fetchBundleDeploymentStatusDetails` (`com.oracle.aidataplatform.dp.model.FetchBundleDeploymentStatusDetails`) — Request payload for FetchBundleDeploymentStatusDetails.
-
-**Optional Parameters:**
-- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
-- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
-- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
-- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
-
-**Return Response:** `fetchBundleDeploymentStatusResponse`
-
-**Response Fields:**
-- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
-- `bundleDeploymentStatus` (`com.oracle.aidataplatform.dp.model.BundleDeploymentStatus`) — The returned {@code BundleDeploymentStatus} instance.
-
-**Return:** [Back to Bundle (`BundleClient`)](#bundleclient-client) • [Top](#top)
-
-
 ### <a id="bundleclient-fetchbundledeploymentstatusaction"></a>`fetchBundleDeploymentStatusAction`
-Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
+(Deprecated) Use GetBundlePublishStatus at GET /bundles/{bundleKey}/actions/getPublishStatus in this workspace. Find bundleKey with ListBundles using the path filter.
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
@@ -926,7 +910,7 @@ Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
 
 
 ### <a id="bundleclient-fetchbundlepublishstatusaction"></a>`fetchBundlePublishStatusAction`
-(Preview) Returns the latest publish summary.
+(Deprecated) Returns the latest publish summary.
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
@@ -948,8 +932,106 @@ Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
 **Return:** [Back to Bundle (`BundleClient`)](#bundleclient-client) • [Top](#top)
 
 
+### <a id="bundleclient-getbundle"></a>`getBundle`
+(Preview) Returns bundle metadata and its current root path. Use the key returned by CreateBundle or ListBundles. A move within this workspace preserves the key; a copy has a separate key. ACTIVE means the package is ready for use, not that publication succeeded. Use GetBundlePublishStatus to inspect publication. Requires READ access to the bundle folder.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `workspaceKey` (`String`) — The key of the Workspace
+- `bundleKey` (`String`) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `getBundleResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `etag` (`String`) — Opaque response tag. Bundle APIs do not accept If-Match, and this tag does not version edits to package files.
+- `bundle` (`com.oracle.aidataplatform.dp.model.Bundle`) — The returned {@code Bundle} instance.
+
+**Return:** [Back to Bundle (`BundleClient`)](#bundleclient-client) • [Top](#top)
+
+
+### <a id="bundleclient-getbundlepublishstatus"></a>`getBundlePublishStatus`
+(Preview) Returns the latest publish or purge status and recorded resource keys. NOT_PUBLISHED means no publish or purge operation has been recorded, or the latest purge succeeded. This status is independent of the package lifecycleState. Poll the async operation returned by publish or purge to track that specific request. Requires MANAGE access to the bundle folder.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `workspaceKey` (`String`) — The key of the Workspace
+- `bundleKey` (`String`) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `getBundlePublishStatusResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `bundlePublishStatus` (`com.oracle.aidataplatform.dp.model.BundlePublishStatus`) — The returned {@code BundlePublishStatus} instance.
+
+**Return:** [Back to Bundle (`BundleClient`)](#bundleclient-client) • [Top](#top)
+
+
+### <a id="bundleclient-listbundles"></a>`listBundles`
+(Preview) Returns bundles you can read in this workspace. Continue with opc-next-page until that header is absent, even when a page has no items. Match the returned path to find the key for an existing bundle; keep that key for subsequent operations.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `workspaceKey` (`String`) — The key of the Workspace
+
+**Optional Parameters:**
+- `path` (`String`) — Return bundles at this path or directly inside it, for example /Workspace/team. Use isRecursive=true to include all descendants. Omit path to list all visible bundles. Keep path and isRecursive unchanged when following a page token.
+- `isRecursive` (`Boolean`) — Include all bundles beneath path, at any depth. Has no effect when path is omitted.
+- `limit` (`Integer`) — Maximum number of visible bundles in this page, from 1 to 100; defaults to 50. Follow opc-next-page even if this page has no items.
+- `page` (`String`) — For list pagination. The value of the opc-next-page response header from the previous "List" call. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine).
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `listBundlesResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `opcNextPage` (`String`) — For pagination of a list of items. When paging through a list, if this header appears in the response, then a partial list might have been returned. Include this value as the {@code page} parameter for the subsequent GET request to get the next batch of items.
+- `bundleCollection` (`com.oracle.aidataplatform.dp.model.BundleCollection`) — The returned {@code BundleCollection} instance.
+
+**Return:** [Back to Bundle (`BundleClient`)](#bundleclient-client) • [Top](#top)
+
+
+### <a id="bundleclient-publishbundle"></a>`publishBundle`
+(Preview) Creates or updates jobs and agents from the bundle contents. The 202 response accepts background work; poll GetAsyncOperation with aidp-async-operation-key until SUCCEEDED. Then use GetBundlePublishStatus to inspect the published resource keys. ACTIVE package state alone does not prove publication succeeded. Requires MANAGE access to the bundle folder. For a retry of the same request, reuse its retry token and bundle key.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `workspaceKey` (`String`) — The key of the Workspace
+- `bundleKey` (`String`) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+
+**Optional Parameters:**
+- `opcRetryToken` (`String`) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `publishBundleResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `aidpAsyncOperationKey` (`String`) — The key of the asynchronous operations associated with an AI Data Platform instance. Use GetAsyncOperation with this key to track the status of the request.
+
+**Return:** [Back to Bundle (`BundleClient`)](#bundleclient-client) • [Top](#top)
+
+
 ### <a id="bundleclient-publishbundleaction"></a>`publishBundleAction`
-(Preview) Publishes the specified bundle, creating or updating jobs and agent flows according to the bundle manifest. Returns an async job key for tracking publish progress. This operation is asynchronous. The request is accepted for background execution and returns an async operation key in the response headers. Publishing typically uses: - the bundle manifest at the bundle root - top-level resource descriptors in the bundle - dependency descriptors referenced by those top-level resources - default or override variable values when present Use this operation when you want to apply the bundle contents into the target workspace state. Request notes: - `path` identifies the bundle root folder in the workspace volume
+(Deprecated) Publishes the specified bundle, creating or updating jobs and agent flows according to the bundle manifest. Returns an async job key for tracking publish progress. This operation is asynchronous. The request is accepted for background execution and returns an async operation key in the response headers. Publishing typically uses: - the bundle manifest at the bundle root - top-level resource descriptors in the bundle - dependency descriptors referenced by those top-level resources - default or override variable values when present Use this operation when you want to apply the bundle contents into the target workspace state. Request notes: - `path` identifies the bundle root folder in the workspace volume
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
@@ -973,12 +1055,12 @@ Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
 
 
 ### <a id="bundleclient-purgebundle"></a>`purgeBundle`
-(Deprecated)
+(Preview) Removes resources published from this bundle and keeps the bundle package files. The 202 response accepts background work; poll GetAsyncOperation with aidp-async-operation-key until SUCCEEDED before deleting or publishing the package again. If the operation fails, inspect its error before retrying. Requires ADMIN access to the bundle folder. For a retry of the same request, reuse its retry token and bundle key.
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
 - `workspaceKey` (`String`) — The key of the Workspace
-- `purgeBundleDetails` (`com.oracle.aidataplatform.dp.model.PurgeBundleDetails`) — Request payload for bundle purge.
+- `bundleKey` (`String`) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
 
 **Optional Parameters:**
 - `opcRetryToken` (`String`) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
@@ -997,7 +1079,7 @@ Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
 
 
 ### <a id="bundleclient-purgebundleaction"></a>`purgeBundleAction`
-(Preview) Tears down all resources deployed by the specified bundle in the workspace. This operation is intended to tear down resources that were created or managed through bundle deployment. It does not delete the bundle files themselves from the workspace volume. This operation is asynchronous. The service accepts the purge request, starts the background teardown workflow, and returns async operation headers. Typical use cases: - remove resources that were previously deployed from a bundle - clean up a workspace before re-deploying or retiring a bundle Request notes: - `path` identifies the bundle root folder in the workspace volume
+(Deprecated) Tears down all resources deployed by the specified bundle in the workspace. This operation is intended to tear down resources that were created or managed through bundle deployment. It does not delete the bundle files themselves from the workspace volume. This operation is asynchronous. The service accepts the purge request, starts the background teardown workflow, and returns async operation headers. Typical use cases: - remove resources that were previously deployed from a bundle - clean up a workspace before re-deploying or retiring a bundle Request notes: - `path` identifies the bundle root folder in the workspace volume
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
@@ -1021,12 +1103,12 @@ Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
 
 
 ### <a id="bundleclient-syncbundle"></a>`syncBundle`
-(Deprecated)
+(Preview) Refreshes this bundle from its original source jobs and agents. Sync pulls source changes into the package; it does not publish the package. Sync is supported only in the AIDP instance and workspace where the bundle was created and requires accessible source resources. A bundle copied to another workspace can be published there but cannot sync from its former workspace. Existing environment overrides are preserved. The 202 response accepts background work; poll GetAsyncOperation with aidp-async-operation-key until SUCCEEDED. Requires ADMIN access to the bundle folder. For a retry of the same request, reuse its retry token and bundle key.
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
 - `workspaceKey` (`String`) — The key of the Workspace
-- `syncBundleDetails` (`com.oracle.aidataplatform.dp.model.SyncBundleDetails`) — Request payload for bundle sync.
+- `bundleKey` (`String`) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
 
 **Optional Parameters:**
 - `opcRetryToken` (`String`) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
@@ -1045,7 +1127,7 @@ Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
 
 
 ### <a id="bundleclient-syncbundleaction"></a>`syncBundleAction`
-(Preview) Synchronizes the code, descriptors, and mapping in the bundle by reconciling the contents with the resource origins. Returns an async job key for tracking sync progress. This operation is intended for cases where the bundle should be refreshed to reflect newer source changes while preserving the bundle structure and identity. This operation is asynchronous and returns async operation headers when accepted. Typical use cases: - refresh bundle contents after upstream workspace resources have changed - reconcile descriptor or artifact content with current resource origins - preserve local bundle overrides while pulling in source resource updates - keep a bundle current before promoting it Request notes: - `path` identifies the bundle root folder in the workspace volume - the bundle must contain a valid `aidp_workbench.yaml` - the bundle must contain `.aidp/resource_origins.yaml` - origin metadata must refer to the same AIDP/Data Lake and workspace as the request
+(Deprecated) Synchronizes the code, descriptors, and mapping in the bundle by reconciling the contents with the resource origins. Returns an async job key for tracking sync progress. This operation is intended for cases where the bundle should be refreshed to reflect newer source changes while preserving the bundle structure and identity. This operation is asynchronous and returns async operation headers when accepted. Typical use cases: - refresh bundle contents after upstream workspace resources have changed - reconcile descriptor or artifact content with current resource origins - preserve local bundle overrides while pulling in source resource updates - keep a bundle current before promoting it Request notes: - `path` identifies the bundle root folder in the workspace volume - the bundle must contain a valid `aidp_workbench.yaml` - the bundle must contain `.aidp/resource_origins.yaml` - origin metadata must refer to the same AIDP/Data Lake and workspace as the request
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
@@ -1064,6 +1146,31 @@ Deprecated compatibility API. Use `getBundlePublishStatus` for new callers.
 **Response Fields:**
 - `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
 - `aidpAsyncOperationKey` (`String`) — The key of the asynchronous operations associated with an AI Data Platform instance. Use GetAsyncOperation with this key to track the status of the request.
+
+**Return:** [Back to Bundle (`BundleClient`)](#bundleclient-client) • [Top](#top)
+
+
+### <a id="bundleclient-updatebundle"></a>`updateBundle`
+(Preview) Updates the bundle name or description and optionally moves its folder. Name changes update bundle metadata; path identifies the complete destination root, not its parent. For example, path /Workspace/shared/demo moves the folder to that exact path while preserving the bundle key. Omitted fields retain their values. Requires MANAGE access for metadata changes and ADMIN access to the source and destination for a move. Bundle APIs do not support caller If-Match preconditions.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `workspaceKey` (`String`) — The key of the Workspace
+- `bundleKey` (`String`) — The stable bundle key returned by CreateBundle or ListBundles in this workspace; use ListBundles to find a key from a known folder path.
+- `updateBundleDetails` (`com.oracle.aidataplatform.dp.model.UpdateBundleDetails`) — UpdateBundleDetails payload.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `updateBundleResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `etag` (`String`) — Opaque response tag. Bundle APIs do not accept If-Match, and this tag does not version edits to package files.
+- `bundle` (`com.oracle.aidataplatform.dp.model.Bundle`) — The returned {@code Bundle} instance.
 
 **Return:** [Back to Bundle (`BundleClient`)](#bundleclient-client) • [Top](#top)
 
@@ -1105,7 +1212,7 @@ Tests the connection to an external catalog.
 
 
 ### <a id="catalogclient-createcatalog"></a>`createCatalog`
-Creates a catalog with the given ID.
+Creates a catalog asynchronously in the AI Data Platform with the given ID. For an EXTERNAL catalog, set isTestConnectionEnabled to test the connection before creation. Poll the async operation identified by the response headers for completion and connection-test failures.
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
@@ -1390,7 +1497,7 @@ Creates a new cluster with the provided details.
 
 
 ### <a id="clusterclient-deletecluster"></a>`deleteCluster`
-Deletes a cluster from a workspace.
+Permanently deletes a cluster from a workspace. Requires ADMIN permission on the cluster.
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
@@ -2062,30 +2169,32 @@ Updates a credential object. The operation completes synchronously; callers can 
 
 ## <a id="datalineageclient-client"></a>Data Lineage (`DataLineageClient`)
 **Operations:**
-- [`exportLineage`](#datalineageclient-exportlineage)
+- [`deleteLineageImport`](#datalineageclient-deletelineageimport)
 - [`fetchEntityLineage`](#datalineageclient-fetchentitylineage)
+- [`getLineageImport`](#datalineageclient-getlineageimport)
+- [`importLineage`](#datalineageclient-importlineage)
+- [`listLineageImportLogs`](#datalineageclient-listlineageimportlogs)
+- [`listLineageImportRunEvents`](#datalineageclient-listlineageimportrunevents)
+- [`listLineageImports`](#datalineageclient-listlineageimports)
 
-### <a id="datalineageclient-exportlineage"></a>`exportLineage`
-(Preview) Returns complete lineage for the provided anchor node in CSV format.
+### <a id="datalineageclient-deletelineageimport"></a>`deleteLineageImport`
+(Preview) Deletes a lineage import asynchronously.
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
-- `exportLineageDetails` (`com.oracle.aidataplatform.dp.model.ExportLineageDetails`) — The information needed to export lineage.
+- `lineageImportKey` (`String`) — Generated lineage import key.
 
 **Optional Parameters:**
-- `opcRetryToken` (`String`) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
 - `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
-- `ifMatch` (`String`) — For optimistic concurrency control. In the PUT or DELETE call for a resource, set the {@code if-match} parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.
 - `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
 - `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
 - `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
 
-**Return Response:** `exportLineageResponse`
+**Return Response:** `deleteLineageImportResponse`
 
 **Response Fields:**
+- `aidpAsyncOperationKey` (`String`) — The key of the asynchronous operations associated with an AI Data Platform instance. Use GetAsyncOperation with this key to track the status of the request.
 - `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
-- `contentDisposition` (`String`) — Attachment filename in {@code AnchorNodeName_Timestamp.csv} format.
-- `inputStream` (`java.io.InputStream`) — The returned {@code java.io.InputStream} instance.
 
 **Return:** [Back to Data Lineage (`DataLineageClient`)](#datalineageclient-client) • [Top](#top)
 
@@ -2113,6 +2222,138 @@ Updates a credential object. The operation completes synchronously; callers can 
 - `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
 - `opcNextPage` (`String`) — For pagination of a list of items. When paging through a list, if this header appears in the response, then a partial list might have been returned. Include this value as the {@code page} parameter for the subsequent GET request to get the next batch of items.
 - `entityLineage` (`com.oracle.aidataplatform.dp.model.EntityLineage`) — The returned {@code EntityLineage} instance.
+
+**Return:** [Back to Data Lineage (`DataLineageClient`)](#datalineageclient-client) • [Top](#top)
+
+
+### <a id="datalineageclient-getlineageimport"></a>`getLineageImport`
+(Preview) Gets a lineage import by identifier.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `lineageImportKey` (`String`) — Generated lineage import key.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `getLineageImportResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
+- `lineageImport` (`com.oracle.aidataplatform.dp.model.LineageImport`) — The returned {@code LineageImport} instance.
+
+**Return:** [Back to Data Lineage (`DataLineageClient`)](#datalineageclient-client) • [Top](#top)
+
+
+### <a id="datalineageclient-importlineage"></a>`importLineage`
+(Preview) Asynchronously imports lineage of the specified payload type. Currently, `OPEN_LINEAGE_RUN_EVENT` is supported.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `importLineageDetails` (`com.oracle.aidataplatform.dp.model.ImportLineageDetails`) — Details of the lineage payload to import.
+
+**Optional Parameters:**
+- `opcRetryToken` (`String`) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `importLineageResponse`
+
+**Response Fields:**
+- `aidpAsyncOperationKey` (`String`) — The key of the asynchronous operations associated with an AI Data Platform instance. Use GetAsyncOperation with this key to track the status of the request.
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+
+**Return:** [Back to Data Lineage (`DataLineageClient`)](#datalineageclient-client) • [Top](#top)
+
+
+### <a id="datalineageclient-listlineageimportlogs"></a>`listLineageImportLogs`
+(Preview) Lists diagnostic logs associated with a lineage import.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `lineageImportKey` (`String`) — Generated lineage import key.
+
+**Optional Parameters:**
+- `limit` (`Integer`) — Maximum number of lineage import logs to return in a single response.
+- `page` (`String`) — The value of the {@code opc-next-page} response header from the previous list request.
+- `sortOrder` (`com.oracle.aidataplatform.dp.model.SortOrder`) — The sort order to use, either ascending ({@code ASC}) or descending ({@code DESC}).
+- `sortBy` (`SortBy`) — Field used to order returned lineage import logs.
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `listLineageImportLogsResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `opcNextPage` (`String`) — For pagination of a list of items. When paging through a list, if this header appears in the response, then a partial list might have been returned. Include this value as the {@code page} parameter for the subsequent GET request to get the next batch of items.
+- `lineageImportLogCollection` (`com.oracle.aidataplatform.dp.model.LineageImportLogCollection`) — The returned {@code LineageImportLogCollection} instance.
+
+**Return:** [Back to Data Lineage (`DataLineageClient`)](#datalineageclient-client) • [Top](#top)
+
+
+### <a id="datalineageclient-listlineageimportrunevents"></a>`listLineageImportRunEvents`
+(Preview) Lists OpenLineage run events associated with a lineage import.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `lineageImportKey` (`String`) — Generated lineage import key.
+
+**Optional Parameters:**
+- `limit` (`Integer`) — Maximum number of lineage import run events to return in a single response.
+- `page` (`String`) — The value of the {@code opc-next-page} response header from the previous list request.
+- `sortOrder` (`com.oracle.aidataplatform.dp.model.SortOrder`) — The sort order to use, either ascending ({@code ASC}) or descending ({@code DESC}).
+- `sortBy` (`SortBy`) — Field used to order returned lineage import run events.
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `listLineageImportRunEventsResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `opcNextPage` (`String`) — For pagination of a list of items. When paging through a list, if this header appears in the response, then a partial list might have been returned. Include this value as the {@code page} parameter for the subsequent GET request to get the next batch of items.
+- `lineageImportRunEventCollection` (`com.oracle.aidataplatform.dp.model.LineageImportRunEventCollection`) — The returned {@code LineageImportRunEventCollection} instance.
+
+**Return:** [Back to Data Lineage (`DataLineageClient`)](#datalineageclient-client) • [Top](#top)
+
+
+### <a id="datalineageclient-listlineageimports"></a>`listLineageImports`
+(Preview) Lists lineage imports associated with an AI Data Platform. Optional timeBegin and timeEnd filter timeCreated (the time the import was accepted) inclusively at millisecond precision. When both are provided, timeBegin must not be later than timeEnd. Use the same filters on subsequent pages.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+
+**Optional Parameters:**
+- `lifecycleState` (`com.oracle.aidataplatform.dp.model.LineageImportLifecycleState`) — Filter imports by lifecycle state.
+- `producerNameContains` (`String`) — Filter imports by producer name substring.
+- `producerUri` (`String`) — Filter imports by producer URI.
+- `jobNamespace` (`String`) — Filter imports by OpenLineage job namespace.
+- `timeBegin` (`java.util.Date`) — Inclusive lower bound on timeCreated in RFC 3339 format. If omitted, no lower time bound is applied.
+- `timeEnd` (`java.util.Date`) — Inclusive upper bound on timeCreated in RFC 3339 format. If omitted, no upper time bound is applied.
+- `limit` (`Integer`) — Maximum number of lineage import results to return in a single response.
+- `page` (`String`) — The value of the {@code opc-next-page} response header from the previous list request.
+- `sortOrder` (`com.oracle.aidataplatform.dp.model.SortOrder`) — The sort order to use, either ascending ({@code ASC}) or descending ({@code DESC}).
+- `sortBy` (`SortBy`) — Field used to order returned lineage imports.
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `listLineageImportsResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `opcNextPage` (`String`) — For pagination of a list of items. When paging through a list, if this header appears in the response, then a partial list might have been returned. Include this value as the {@code page} parameter for the subsequent GET request to get the next batch of items.
+- `lineageImportCollection` (`com.oracle.aidataplatform.dp.model.LineageImportCollection`) — The returned {@code LineageImportCollection} instance.
 
 **Return:** [Back to Data Lineage (`DataLineageClient`)](#datalineageclient-client) • [Top](#top)
 
@@ -3075,6 +3316,7 @@ Update a Delta Share with the provided metadata.
 - [`deleteModelVersionTag`](#mlopsclient-deletemodelversiontag)
 - [`deleteRegisteredModel`](#mlopsclient-deleteregisteredmodel)
 - [`deleteRegisteredModelTag`](#mlopsclient-deleteregisteredmodeltag)
+- [`exportAllModelDeploymentInferences`](#mlopsclient-exportallmodeldeploymentinferences)
 - [`exportModelDeploymentInferences`](#mlopsclient-exportmodeldeploymentinferences)
 - [`getDeploymentLog`](#mlopsclient-getdeploymentlog)
 - [`getExperimentById`](#mlopsclient-getexperimentbyid)
@@ -3224,7 +3466,7 @@ Update a Delta Share with the provided metadata.
 
 
 ### <a id="mlopsclient-createmodelversion"></a>`createModelVersion`
-(Preview) Creates a model version.
+(Preview) Creates a new registered model version from source artifacts accessible independently of a workspace.
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
@@ -3272,7 +3514,7 @@ Update a Delta Share with the provided metadata.
 
 
 ### <a id="mlopsclient-createworkspacemodelversion"></a>`createWorkspaceModelVersion`
-(Preview) Creates a new model version in a specified workspace.
+(Preview) Creates a new registered model version using the specified workspace.
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
@@ -3531,6 +3773,30 @@ Update a Delta Share with the provided metadata.
 - `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
 - `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
 - `deleteRegisteredModelTagResponseDetails` (`com.oracle.aidataplatform.dp.model.DeleteRegisteredModelTagResponseDetails`) — The returned {@code DeleteRegisteredModelTagResponseDetails} instance.
+
+**Return:** [Back to ML Ops (`MLOpsClient`)](#mlopsclient-client) • [Top](#top)
+
+
+### <a id="mlopsclient-exportallmodeldeploymentinferences"></a>`exportAllModelDeploymentInferences`
+(Preview) Starts an asynchronous export of every correlated inference invocation record in the requested publish-time window to a JSON file in a Volume, with no filtering. The window defaults to the last 179 days and must not exceed 179 days; the inference log source rejects any start time 180 days or older. The export runs as a tracked asynchronous operation; a second export to the same destination while one is in progress is rejected with 409. A window holding more invocations than one export can process is rejected while the operation runs; narrow it and retry.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `deploymentId` (`String`) — The unique 32-character hexadecimal ID of the model deployment.
+- `exportAllInferenceInvocationsDetails` (`com.oracle.aidataplatform.dp.model.ExportAllInferenceInvocationsDetails`) — Destination and window for the export. No filters are applied.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `exportAllModelDeploymentInferencesResponse`
+
+**Response Fields:**
+- `aidpAsyncOperationKey` (`String`) — The key of the asynchronous operations associated with an AI Data Platform instance. Use GetAsyncOperation with this key to track the status of the request.
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `aidpExportDestination` (`String`) — The destination the export will be written to. When the requested file already exists and is_overwrite is false, a non-colliding name is chosen by appending _copy before the extension, so this can differ from the requested volume_location.
 
 **Return:** [Back to ML Ops (`MLOpsClient`)](#mlopsclient-client) • [Top](#top)
 
@@ -4974,7 +5240,7 @@ Returns a list of all available sessions.
 - `workspaceKey` (`String`) — The key of the Workspace
 
 **Optional Parameters:**
-- `clusterId` (`String`) — Cluster ID attached to a session.
+- `clusterId` (`String`) — Compute key attached to a session.
 - `path` (`String`) — Notebook file path attached to a session.
 - `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 - `agentFlowKey` (`String`) — Agent flow key of the attached agent flow.
@@ -5078,6 +5344,271 @@ Updates the contents of an existing notebook with the provided details or saves 
 - `content` (`com.oracle.aidataplatform.dp.model.Content`) — The returned {@code Content} instance.
 
 **Return:** [Back to Notebook (`NotebookClient`)](#notebookclient-client) • [Top](#top)
+
+
+## <a id="notificationsclient-client"></a>Notifications (`NotificationsClient`)
+**Operations:**
+- [`createNotificationDestination`](#notificationsclient-createnotificationdestination)
+- [`createNotificationRule`](#notificationsclient-createnotificationrule)
+- [`deleteNotificationDestination`](#notificationsclient-deletenotificationdestination)
+- [`deleteNotificationRule`](#notificationsclient-deletenotificationrule)
+- [`getNotificationDestination`](#notificationsclient-getnotificationdestination)
+- [`getNotificationRule`](#notificationsclient-getnotificationrule)
+- [`listNotificationDestinations`](#notificationsclient-listnotificationdestinations)
+- [`listNotificationRules`](#notificationsclient-listnotificationrules)
+- [`updateNotificationDestination`](#notificationsclient-updatenotificationdestination)
+- [`updateNotificationRule`](#notificationsclient-updatenotificationrule)
+
+### <a id="notificationsclient-createnotificationdestination"></a>`createNotificationDestination`
+Creates an Email, Slack, or In App notification destination. IN_APP requires USER scope, an absent workspaceKey, and an empty destinationConfig object. Its recipient is the authenticated creator. Slack destinations accept an existing credential key in destinationConfig.webhookCredentialKey and require USE permission on that credential, including when created disabled. The key is not returned in responses. Creating a destination does not send a notification. To retry an uncertain result, reuse the same retry token for the same logical create. The token is scoped to the caller and AIDP. While the destination exists, repeating the token returns that destination as currently stored; the server does not compare or apply the repeated request body. Deleting the destination releases the token for reuse. Referenced Slack credentials are caller-managed and are not deleted with the destination.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `createNotificationDestinationDetails` (`com.oracle.aidataplatform.dp.model.CreateNotificationDestinationDetails`) — Details for the notification destination to create.
+
+**Optional Parameters:**
+- `opcRetryToken` (`String`) — Optional create retry token, at most 200 UTF-8 bytes. Blank tokens are treated as absent. Tokens are scoped to the caller and AIDP. While the destination exists, reuse returns its current stored state without comparing or applying the repeated request body. Deleting the destination releases the token for reuse. Create retries never replace an existing Slack credential reference or modify the referenced credential.
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `createNotificationDestinationResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
+- `notificationDestination` (`com.oracle.aidataplatform.dp.model.NotificationDestination`) — The returned {@code NotificationDestination} instance.
+
+**Return:** [Back to Notifications (`NotificationsClient`)](#notificationsclient-client) • [Top](#top)
+
+
+### <a id="notificationsclient-createnotificationrule"></a>`createNotificationRule`
+Creates a notification rule. Workspace scope is optional. The caller owns the rule, and isEnabled defaults to true.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `createNotificationRuleDetails` (`com.oracle.aidataplatform.dp.model.CreateNotificationRuleDetails`) — Notification rule configuration.
+
+**Optional Parameters:**
+- `opcRetryToken` (`String`) — Optional create retry token, at most 200 UTF-8 bytes. Blank tokens are treated as absent. Scoped to the data lake and workspace, or data-lake-wide scope when workspaceKey is absent. Reuse returns the existing rule without comparing request bodies. No time-based expiry; the association remains until the rule is deleted. Access must be authorized on retries too.
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `createNotificationRuleResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
+- `notificationRule` (`com.oracle.aidataplatform.dp.model.NotificationRule`) — The returned {@code NotificationRule} instance.
+
+**Return:** [Back to Notifications (`NotificationsClient`)](#notificationsclient-client) • [Top](#top)
+
+
+### <a id="notificationsclient-deletenotificationdestination"></a>`deleteNotificationDestination`
+Deletes a notification destination. A destination referenced by any notification rule, including a disabled rule, cannot be deleted; remove those references first. This operation accepts an optional If-Match header; when supplied, it must match the current ETag. Historical delivery records do not prevent deletion.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `notificationDestinationKey` (`String`) — The notification destination key.
+
+**Optional Parameters:**
+- `ifMatch` (`String`) — Optional ETag from create, get or update. If supplied on update or delete, a stale value returns 412. Omit this header to skip the client ETag precondition.
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `deleteNotificationDestinationResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+
+**Return:** [Back to Notifications (`NotificationsClient`)](#notificationsclient-client) • [Top](#top)
+
+
+### <a id="notificationsclient-deletenotificationrule"></a>`deleteNotificationRule`
+Permanently deletes an authorized rule and releases its retry token. No client version or if-match header is required.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `notificationRuleKey` (`String`) — Notification rule key.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `deleteNotificationRuleResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+
+**Return:** [Back to Notifications (`NotificationsClient`)](#notificationsclient-client) • [Top](#top)
+
+
+### <a id="notificationsclient-getnotificationdestination"></a>`getNotificationDestination`
+Gets a notification destination that the caller can access. Email destinations include recipient addresses. Slack destinations indicate whether a webhook is configured but do not return the webhook URL.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `notificationDestinationKey` (`String`) — The notification destination key.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `getNotificationDestinationResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
+- `notificationDestination` (`com.oracle.aidataplatform.dp.model.NotificationDestination`) — The returned {@code NotificationDestination} instance.
+
+**Return:** [Back to Notifications (`NotificationsClient`)](#notificationsclient-client) • [Top](#top)
+
+
+### <a id="notificationsclient-getnotificationrule"></a>`getNotificationRule`
+Gets the complete authorized rule, including its version for subsequent updates.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `notificationRuleKey` (`String`) — Notification rule key.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `getNotificationRuleResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
+- `notificationRule` (`com.oracle.aidataplatform.dp.model.NotificationRule`) — The returned {@code NotificationRule} instance.
+
+**Return:** [Back to Notifications (`NotificationsClient`)](#notificationsclient-client) • [Top](#top)
+
+
+### <a id="notificationsclient-listnotificationdestinations"></a>`listNotificationDestinations`
+Lists notification destinations that the caller can access. A selected workspace filters WORKSPACE destinations only. Results do not include Slack webhook URLs or Email recipient addresses. Access is checked for every page; restart pagination if the caller's access changes. If the caller can access more than 1000 workspaces, specify workspaceKey.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+
+**Optional Parameters:**
+- `workspaceKey` (`String`) — Optional selected workspace. It must be accessible to the caller and narrows only WORKSPACE destinations. USER-owned and AIDP destinations remain eligible. Without a selection, all authorized workspaces are included.
+- `visibilityScope` (`com.oracle.aidataplatform.dp.model.NotificationDestinationVisibilityScope`) — Optional visibility-scope filter, applied within the caller's access.
+- `channelType` (`com.oracle.aidataplatform.dp.model.NotificationDestinationChannelType`) — Optional delivery-channel filter.
+- `isEnabled` (`Boolean`) — Optional enabled-state filter.
+- `displayName` (`String`) — Exact display-name filter.
+- `displayNameContains` (`String`) — Case-insensitive display-name substring filter.
+- `limit` (`Integer`) — Maximum number of summaries returned in a page.
+- `sortBy` (`SortBy`) — Sort field; destination key is a deterministic tie breaker.
+- `sortOrder` (`SortOrder`) — Defaults to DESC for timeCreated and ASC for displayName.
+- `page` (`String`) — For list pagination. The value of the opc-next-page response header from the previous "List" call. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine).
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `listNotificationDestinationsResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `opcNextPage` (`String`) — For pagination of a list of items. When paging through a list, if this header appears in the response, then a partial list might have been returned. Include this value as the {@code page} parameter for the subsequent GET request to get the next batch of items.
+- `opcPrevPage` (`String`) — For list pagination. When this header appears in the response, previous pages of results remain.
+- `opcTotalItems` (`Integer`) — For list pagination. This header provides total number of items available.
+- `notificationDestinationCollection` (`com.oracle.aidataplatform.dp.model.NotificationDestinationCollection`) — The returned {@code NotificationDestinationCollection} instance.
+
+**Return:** [Back to Notifications (`NotificationsClient`)](#notificationsclient-client) • [Top](#top)
+
+
+### <a id="notificationsclient-listnotificationrules"></a>`listNotificationRules`
+Lists authorized rules. All supplied filters are combined with AND; pages and total counts reflect the matching rules. Results are ordered by timeCreated DESC with key DESC as a tie-breaker. Reuse the same filters when following page tokens. An omitted filter does not restrict that dimension.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+
+**Optional Parameters:**
+- `notificationType` (`com.oracle.aidataplatform.dp.model.NotificationRuleNotificationType`) — Exact notification category filter.
+- `resourceType` (`String`) — Matches the parent resourceType in the resource selectors. For example, WORKSPACE matches workspace job and cluster rules. Does not match subResourceType implicitly.
+- `operationType` (`String`) — Matches an operationType in the action triggers.
+- `destinationType` (`com.oracle.aidataplatform.dp.model.NotificationRuleDestinationType`) — Matches rules referencing at least one destination of this channel type.
+- `status` (`com.oracle.aidataplatform.dp.model.NotificationRuleStatus`) — ENABLED matches isEnabled=true; DISABLED matches isEnabled=false. This is not lifecycleState.
+- `displayNameContains` (`String`) — Case-insensitive literal substring filter for the rule display name.
+- `page` (`String`) — For list pagination. The value of the opc-next-page response header from the previous "List" call. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine).
+- `limit` (`Integer`) — Maximum number of rules in a page.
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `listNotificationRulesResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `opcNextPage` (`String`) — For pagination of a list of items. When paging through a list, if this header appears in the response, then a partial list might have been returned. Include this value as the {@code page} parameter for the subsequent GET request to get the next batch of items.
+- `opcPrevPage` (`String`) — For list pagination. When this header appears in the response, previous pages of results remain.
+- `opcTotalItems` (`Integer`) — For list pagination. This header provides total number of items available.
+- `notificationRuleCollection` (`com.oracle.aidataplatform.dp.model.NotificationRuleCollection`) — The returned {@code NotificationRuleCollection} instance.
+
+**Return:** [Back to Notifications (`NotificationsClient`)](#notificationsclient-client) • [Top](#top)
+
+
+### <a id="notificationsclient-updatenotificationdestination"></a>`updateNotificationDestination`
+Updates mutable fields of a notification destination. Omitted or null fields are unchanged, and an empty description clears it. Channel, visibility scope, workspace, and owner cannot be changed. Supply webhookCredentialKey to replace the Slack credential reference; omitting it preserves the existing reference. Replacing a Slack credential requires USE permission on the replacement. Re-enabling a disabled Slack destination requires USE on the effective credential, including the stored credential when the key is omitted. Renaming or disabling without replacing the credential does not require credential USE. Referenced credentials are not modified or deleted. If-Match is optional; when supplied, it must match the current ETag.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `notificationDestinationKey` (`String`) — The notification destination key.
+- `updateNotificationDestinationDetails` (`com.oracle.aidataplatform.dp.model.UpdateNotificationDestinationDetails`) — Details for the notification destination update.
+
+**Optional Parameters:**
+- `ifMatch` (`String`) — Optional ETag from create, get or update. If supplied on update or delete, a stale value returns 412. Omit this header to skip the client ETag precondition.
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `updateNotificationDestinationResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
+- `notificationDestination` (`com.oracle.aidataplatform.dp.model.NotificationDestination`) — The returned {@code NotificationDestination} instance.
+
+**Return:** [Back to Notifications (`NotificationsClient`)](#notificationsclient-client) • [Top](#top)
+
+
+### <a id="notificationsclient-updatenotificationrule"></a>`updateNotificationRule`
+Updates an authorized rule. Body version is required; a stale version returns 412. Omitted mutable fields remain unchanged. Scope and ownership cannot change. Use isEnabled to enable or disable a rule. The authenticated caller supplies the audit identity.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `notificationRuleKey` (`String`) — Notification rule key.
+- `updateNotificationRuleDetails` (`com.oracle.aidataplatform.dp.model.UpdateNotificationRuleDetails`) — Notification rule configuration.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `updateNotificationRuleResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
+- `notificationRule` (`com.oracle.aidataplatform.dp.model.NotificationRule`) — The returned {@code NotificationRule} instance.
+
+**Return:** [Back to Notifications (`NotificationsClient`)](#notificationsclient-client) • [Top](#top)
 
 
 ## <a id="privatenetworkprofileclient-client"></a>Private Network Profile (`PrivateNetworkProfileClient`)
@@ -5426,17 +5957,21 @@ Updates a role with the provided information.
 
 ## <a id="schemaclient-client"></a>Schema (`SchemaClient`)
 **Operations:**
+- [`createColumnMask`](#schemaclient-createcolumnmask)
 - [`createDataTable`](#schemaclient-createdatatable)
 - [`createSchema`](#schemaclient-createschema)
 - [`createTable`](#schemaclient-createtable)
 - [`createView`](#schemaclient-createview)
+- [`deleteColumnMask`](#schemaclient-deletecolumnmask)
 - [`deleteSchema`](#schemaclient-deleteschema)
 - [`deleteTable`](#schemaclient-deletetable)
 - [`deleteView`](#schemaclient-deleteview)
 - [`generateTempFileUploadTarget`](#schemaclient-generatetempfileuploadtarget)
+- [`getColumnMaskByColumnName`](#schemaclient-getcolumnmaskbycolumnname)
 - [`getSchema`](#schemaclient-getschema)
 - [`getTable`](#schemaclient-gettable)
 - [`getView`](#schemaclient-getview)
+- [`listColumnMasks`](#schemaclient-listcolumnmasks)
 - [`listSchemaPermissions`](#schemaclient-listschemapermissions)
 - [`listSchemas`](#schemaclient-listschemas)
 - [`listTablePermissions`](#schemaclient-listtablepermissions)
@@ -5451,9 +5986,34 @@ Updates a role with the provided information.
 - [`refreshSchema`](#schemaclient-refreshschema)
 - [`refreshTable`](#schemaclient-refreshtable)
 - [`retrievePar`](#schemaclient-retrievepar)
+- [`updateColumnMask`](#schemaclient-updatecolumnmask)
 - [`updateSchema`](#schemaclient-updateschema)
 - [`updateTable`](#schemaclient-updatetable)
 - [`updateView`](#schemaclient-updateview)
+- [`validateColumnMask`](#schemaclient-validatecolumnmask)
+
+### <a id="schemaclient-createcolumnmask"></a>`createColumnMask`
+Creates a Phase One guided mask for a column on a managed or external Standard Catalog table. The authenticated caller must have ADMIN permission on the table. A separate Validate call is optional. The candidate is validated before the policy write. Success means Ranger acknowledged the policy write. Query engines may refresh their policies afterward.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `tableKey` (`String`) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+- `createColumnMaskDetails` (`com.oracle.aidataplatform.dp.model.CreateColumnMaskDetails`) — The column-mask candidate to validate and create.
+- `opcRetryToken` (`String`) — Identifies a request. Reuse the same token only when retrying the same request.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `createColumnMaskResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+
+**Return:** [Back to Schema (`SchemaClient`)](#schemaclient-client) • [Top](#top)
+
 
 ### <a id="schemaclient-createdatatable"></a>`createDataTable`
 Creates a managed table with data loaded from a sample file.
@@ -5557,6 +6117,30 @@ Creates a view.
 **Return:** [Back to Schema (`SchemaClient`)](#schemaclient-client) • [Top](#top)
 
 
+### <a id="schemaclient-deletecolumnmask"></a>`deleteColumnMask`
+Deletes the mask for the column selected by `columnName`. The caller must have table ADMIN and supply the current mask ETag. Success means Ranger acknowledged the policy deletion. Query engines may refresh their policies afterward.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `tableKey` (`String`) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+- `columnName` (`String`) — The raw target column name after strict UTF-8 percent-decoding. The service canonicalizes the decoded name using the catalog's identifier rules and rejects duplicate, ambiguous, or malformed encodings.
+- `ifMatch` (`String`) — The ETag of the current column-mask resource for optimistic concurrency control.
+- `opcRetryToken` (`String`) — Identifies a request. Reuse the same token only when retrying the same request.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `deleteColumnMaskResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+
+**Return:** [Back to Schema (`SchemaClient`)](#schemaclient-client) • [Top](#top)
+
+
 ### <a id="schemaclient-deleteschema"></a>`deleteSchema`
 Deletes a schema.
 
@@ -5654,6 +6238,30 @@ Generates a URI for uploading a sample file to a temporary folder in a schema.
 **Return:** [Back to Schema (`SchemaClient`)](#schemaclient-client) • [Top](#top)
 
 
+### <a id="schemaclient-getcolumnmaskbycolumnname"></a>`getColumnMaskByColumnName`
+Gets the stored column-mask definition selected by `columnName`. The caller must have table ADMIN to inspect the detailed masking policy.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `tableKey` (`String`) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+- `columnName` (`String`) — The raw target column name after strict UTF-8 percent-decoding. The service canonicalizes the decoded name using the catalog's identifier rules and rejects duplicate, ambiguous, or malformed encodings.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `getColumnMaskByColumnNameResponse`
+
+**Response Fields:**
+- `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `columnMask` (`com.oracle.aidataplatform.dp.model.ColumnMask`) — The returned {@code ColumnMask} instance.
+
+**Return:** [Back to Schema (`SchemaClient`)](#schemaclient-client) • [Top](#top)
+
+
 ### <a id="schemaclient-getschema"></a>`getSchema`
 Returns detailed information about a specified schema.
 
@@ -5724,6 +6332,31 @@ Returns information about a view.
 - `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
 - `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
 - `view` (`com.oracle.aidataplatform.dp.model.View`) — The returned {@code View} instance.
+
+**Return:** [Back to Schema (`SchemaClient`)](#schemaclient-client) • [Top](#top)
+
+
+### <a id="schemaclient-listcolumnmasks"></a>`listColumnMasks`
+Lists stored column-mask summaries for a table. The caller must have table ADMIN.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `tableKey` (`String`) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+
+**Optional Parameters:**
+- `limit` (`Integer`) — The maximum number of column masks returned in one page.
+- `page` (`String`) — For list pagination. The value of the opc-next-page response header from the previous "List" call. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine).
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `listColumnMasksResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `opcNextPage` (`String`) — For pagination of a list of items. When paging through a list, if this header appears in the response, then a partial list might have been returned. Include this value as the {@code page} parameter for the subsequent GET request to get the next batch of items.
+- `columnMaskCollection` (`com.oracle.aidataplatform.dp.model.ColumnMaskCollection`) — The returned {@code ColumnMaskCollection} instance.
 
 **Return:** [Back to Schema (`SchemaClient`)](#schemaclient-client) • [Top](#top)
 
@@ -5823,6 +6456,7 @@ Returns a list of tables in a schema.
 
 **Optional Parameters:**
 - `shouldSkipOcidTranslation` (`Boolean`) — When true, skip user OCID translation and return raw OCIDs.
+- `shouldSkipUpdatedTimeCheck` (`Boolean`) — When true, returns stored table metadata without checking the latest table update time. The returned timeUpdated may not reflect the latest data changes. When false or omitted, existing table metadata retrieval behavior is preserved.
 - `displayName` (`String`) — A filter to return only resources that match the given display name exactly.
 - `tableType` (`com.oracle.aidataplatform.dp.model.TableType`) — Filters the response by table type. When omitted, existing ListTables behavior is preserved.
 - `limit` (`Integer`) — For list pagination. The maximum number of results per page, or items to return in a paginated "List" call. For important details about how pagination works, see [List Pagination]({{DOC_SERVER_URL}}/iaas/Content/API/Concepts/usingapi.htm#nine).
@@ -6074,13 +6708,14 @@ Refreshes a table through the crawler.
 
 
 ### <a id="schemaclient-retrievepar"></a>`retrievePar`
-Retrieves PAR for the entities created.
+Retrieves a pre-authenticated request for an authorized table without column-level security or masking. Tables with either protection return 405, including for administrators and mask-exempt callers. If table protection cannot be verified, the request fails and no pre-authenticated request is created.
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
 - `tableKey` (`String`) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
 
 **Optional Parameters:**
+- `shouldSkipOcidTranslation` (`Boolean`) — When true, skip user OCID translation and return raw OCIDs.
 - `ifMatch` (`String`) — For optimistic concurrency control. In the PUT or DELETE call for a resource, set the {@code if-match} parameter to the value of the etag from a previous GET or POST response for that resource. The resource will be updated or deleted only if the etag you provide matches the resource's current etag value.
 - `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
 - `shouldUpdateRecent` (`Boolean`) — A flag to identify if the recent list should be updated.
@@ -6094,6 +6729,31 @@ Retrieves PAR for the entities created.
 - `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
 - `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
 - `parDetails` (`com.oracle.aidataplatform.dp.model.ParDetails`) — The returned {@code ParDetails} instance.
+
+**Return:** [Back to Schema (`SchemaClient`)](#schemaclient-client) • [Top](#top)
+
+
+### <a id="schemaclient-updatecolumnmask"></a>`updateColumnMask`
+Replaces the mask for the column selected by `columnName`. The caller must have table ADMIN and supply the current mask ETag. A separate Validate call is optional. The candidate is validated before the policy write. Success means Ranger acknowledged the policy write. Query engines may refresh their policies afterward.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `tableKey` (`String`) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+- `columnName` (`String`) — The raw target column name after strict UTF-8 percent-decoding. The service canonicalizes the decoded name using the catalog's identifier rules and rejects duplicate, ambiguous, or malformed encodings.
+- `updateColumnMaskDetails` (`com.oracle.aidataplatform.dp.model.UpdateColumnMaskDetails`) — The complete mutable column-mask properties to validate and replace.
+- `ifMatch` (`String`) — The ETag of the current column-mask resource for optimistic concurrency control.
+- `opcRetryToken` (`String`) — Identifies a request. Reuse the same token only when retrying the same request.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `updateColumnMaskResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
 
 **Return:** [Back to Schema (`SchemaClient`)](#schemaclient-client) • [Top](#top)
 
@@ -6172,6 +6832,28 @@ Updates a view with given information.
 - `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
 - `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
 - `view` (`com.oracle.aidataplatform.dp.model.View`) — The returned {@code View} instance.
+
+**Return:** [Back to Schema (`SchemaClient`)](#schemaclient-client) • [Top](#top)
+
+
+### <a id="schemaclient-validatecolumnmask"></a>`validateColumnMask`
+Validates a Phase One guided full or partial mask. Validation does not read target-table data and requires table ADMIN, not SELECT. Create and Update also validate the candidate before writing.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `tableKey` (`String`) — The fully qualified name of the table in the format <catalog_name>.<schema_name>.<table_name>.
+- `validateColumnMaskDetails` (`com.oracle.aidataplatform.dp.model.ValidateColumnMaskDetails`) — The prospective guided mask to validate.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `validateColumnMaskResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
 
 **Return:** [Back to Schema (`SchemaClient`)](#schemaclient-client) • [Top](#top)
 
@@ -6314,7 +6996,9 @@ Updates a view with given information.
 - [`deleteFile`](#volumeclient-deletefile)
 - [`deleteVolume`](#volumeclient-deletevolume)
 - [`downloadFile`](#volumeclient-downloadfile)
+- [`downloadFileByPath`](#volumeclient-downloadfilebypath)
 - [`downloadFileWithPar`](#volumeclient-downloadfilewithpar)
+- [`downloadFileWithParByPath`](#volumeclient-downloadfilewithparbypath)
 - [`getVolume`](#volumeclient-getvolume)
 - [`listFiles`](#volumeclient-listfiles)
 - [`listVolumePermissions`](#volumeclient-listvolumepermissions)
@@ -6326,6 +7010,7 @@ Updates a view with given information.
 - [`uploadAndExtractVolumeZip`](#volumeclient-uploadandextractvolumezip)
 - [`uploadFile`](#volumeclient-uploadfile)
 - [`uploadFileWithPar`](#volumeclient-uploadfilewithpar)
+- [`uploadFileWithParByPath`](#volumeclient-uploadfilewithparbypath)
 - [`zipAndDownloadVolumeFolder`](#volumeclient-zipanddownloadvolumefolder)
 
 ### <a id="volumeclient-createvolume"></a>`createVolume`
@@ -6450,6 +7135,30 @@ Downloads a file from a volume.
 **Return:** [Back to Volume (`VolumeClient`)](#volumeclient-client) • [Top](#top)
 
 
+### <a id="volumeclient-downloadfilebypath"></a>`downloadFileByPath`
+Downloads a file from a volume.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `volumeKey` (`String`) — The key of the volume.
+- `downloadFileByPathDetails` (`com.oracle.aidataplatform.dp.model.DownloadFileByPathDetails`) — Required Unicode download path in the JSON body.
+
+**Optional Parameters:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `shouldUpdateRecent` (`Boolean`) — A flag to identify if the recent list should be updated.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `downloadFileByPathResponse`
+
+**Response Fields:**
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `inputStream` (`java.io.InputStream`) — The returned {@code java.io.InputStream} instance.
+
+**Return:** [Back to Volume (`VolumeClient`)](#volumeclient-client) • [Top](#top)
+
+
 ### <a id="volumeclient-downloadfilewithpar"></a>`downloadFileWithPar`
 provide the par info for downloading the file for given path.
 
@@ -6467,6 +7176,34 @@ provide the par info for downloading the file for given path.
 - `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
 
 **Return Response:** `downloadFileWithParResponse`
+
+**Response Fields:**
+- `location` (`String`) — URL for the uploaded volume file.
+- `contentLocation` (`String`) — Same as location.
+- `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `downloadFileWithParResult` (`com.oracle.aidataplatform.dp.model.DownloadFileWithParResult`) — The returned {@code DownloadFileWithParResult} instance.
+
+**Return:** [Back to Volume (`VolumeClient`)](#volumeclient-client) • [Top](#top)
+
+
+### <a id="volumeclient-downloadfilewithparbypath"></a>`downloadFileWithParByPath`
+provide the par info for downloading the file for given path.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `volumeKey` (`String`) — The key of the volume.
+- `downloadFileByPathDetails` (`com.oracle.aidataplatform.dp.model.DownloadFileByPathDetails`) — Required Unicode download path in the JSON body.
+
+**Optional Parameters:**
+- `shouldGenerateNewPar` (`Boolean`) — Flag to toggle to generate short living par
+- `opcRetryToken` (`String`) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `downloadFileWithParByPathResponse`
 
 **Response Fields:**
 - `location` (`String`) — URL for the uploaded volume file.
@@ -6752,7 +7489,7 @@ Uploads a file to volume. If the file already exists, it is updated.
 
 
 ### <a id="volumeclient-uploadfilewithpar"></a>`uploadFileWithPar`
-Uploads a volume file by generating PAR. If file exists, then it will be updated.
+Uploads a volume file by generating PAR. If file exists, then it will be updated. Supply the absolute file path in the path header.
 
 **Required Parameters:**
 - `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
@@ -6772,6 +7509,37 @@ Uploads a volume file by generating PAR. If file exists, then it will be updated
 - `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
 
 **Return Response:** `uploadFileWithParResponse`
+
+**Response Fields:**
+- `location` (`String`) — URL for the uploaded volume file.
+- `contentLocation` (`String`) — Same as location.
+- `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `uploadFileWithParResult` (`com.oracle.aidataplatform.dp.model.UploadFileWithParResult`) — The returned {@code UploadFileWithParResult} instance.
+
+**Return:** [Back to Volume (`VolumeClient`)](#volumeclient-client) • [Top](#top)
+
+
+### <a id="volumeclient-uploadfilewithparbypath"></a>`uploadFileWithParByPath`
+Uploads a volume file by generating PAR. If file exists, then it will be updated. Supply the absolute Unicode file path in the required JSON body path property.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `volumeKey` (`String`) — The key of the volume.
+- `uploadFileWithParByPathDetails` (`com.oracle.aidataplatform.dp.model.UploadFileWithParByPathDetails`) — Contents of the file to upload.
+
+**Optional Parameters:**
+- `isOverwrite` (`Boolean`) — A boolean which decides if overwrite is allowed
+- `shouldGenerateNewPar` (`Boolean`) — Flag to toggle to generate short living par
+- `shouldCreateRecursively` (`Boolean`) — A boolean which decides if parent directories should be created recursively during upload.
+- `shouldUpdateRecent` (`Boolean`) — A flag to identify if the recent list should be updated.
+- `opcRetryToken` (`String`) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `uploadFileWithParByPathResponse`
 
 **Response Fields:**
 - `location` (`String`) — URL for the uploaded volume file.
@@ -7695,6 +8463,7 @@ Updates the status of a workspace.
 - [`createWorkspaceObject`](#workspaceobjectclient-createworkspaceobject)
 - [`deleteWorkspaceObject`](#workspaceobjectclient-deleteworkspaceobject)
 - [`downloadWorkspaceObjectWithPar`](#workspaceobjectclient-downloadworkspaceobjectwithpar)
+- [`downloadWorkspaceObjectWithParByPath`](#workspaceobjectclient-downloadworkspaceobjectwithparbypath)
 - [`getWorkspaceObject`](#workspaceobjectclient-getworkspaceobject)
 - [`headWorkspaceObject`](#workspaceobjectclient-headworkspaceobject)
 - [`listWorkspaceObjectPermissions`](#workspaceobjectclient-listworkspaceobjectpermissions)
@@ -7705,6 +8474,7 @@ Updates the status of a workspace.
 - [`updateWorkspaceObject`](#workspaceobjectclient-updateworkspaceobject)
 - [`uploadAndExtractWorkspaceZip`](#workspaceobjectclient-uploadandextractworkspacezip)
 - [`uploadWorkspaceObjectWithPar`](#workspaceobjectclient-uploadworkspaceobjectwithpar)
+- [`uploadWorkspaceObjectWithParByPath`](#workspaceobjectclient-uploadworkspaceobjectwithparbypath)
 - [`zipAndDownloadWorkspaceFolder`](#workspaceobjectclient-zipanddownloadworkspacefolder)
 
 ### <a id="workspaceobjectclient-copyworkspaceobject"></a>`copyWorkspaceObject`
@@ -7815,6 +8585,38 @@ Downloads a workspace file by providing the PAR info for downloading the file fo
 - `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
 
 **Return Response:** `downloadWorkspaceObjectWithParResponse`
+
+**Response Fields:**
+- `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `objectKey` (`String`) — Unique key of the object
+- `path` (`String`) — The full path of the object
+- `type` (`String`) — Type of the object
+- `timeUpdated` (`java.util.Date`) — The date and time when Workspace Object was updated, in the format defined by <a href="https://tools.ietf.org/html/rfc3339" target="_blank" rel="noopener noreferrer">RFC 3339</a>. Example: {@code 2016-08-25T21:10:29.600Z}
+- `downloadFileWithParResult` (`com.oracle.aidataplatform.dp.model.DownloadFileWithParResult`) — The returned {@code DownloadFileWithParResult} instance.
+
+**Return:** [Back to Workspace Object (`WorkspaceObjectClient`)](#workspaceobjectclient-client) • [Top](#top)
+
+
+### <a id="workspaceobjectclient-downloadworkspaceobjectwithparbypath"></a>`downloadWorkspaceObjectWithParByPath`
+Downloads a workspace file by providing the PAR info for downloading the file for given path.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `workspaceKey` (`String`) — The key of the Workspace
+- `downloadFileByPathDetails` (`com.oracle.aidataplatform.dp.model.DownloadFileByPathDetails`) — Required Unicode download path in the JSON body.
+
+**Optional Parameters:**
+- `shouldGenerateNewPar` (`Boolean`) — Flag to toggle to generate short living par
+- `opcRetryToken` (`String`) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `type` (`String`) — The type of workspace object.
+- `shouldUpdateRecent` (`Boolean`) — A flag to identify if the recent list should be updated.
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `downloadWorkspaceObjectWithParByPathResponse`
 
 **Response Fields:**
 - `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
@@ -8107,6 +8909,41 @@ Creates a workspace file by generating PAR or updates the metadata by close file
 - `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
 
 **Return Response:** `uploadWorkspaceObjectWithParResponse`
+
+**Response Fields:**
+- `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.
+- `opcRequestId` (`String`) — Unique Oracle-assigned ID for the request. If you need to contact Oracle about a particular request, please provide the request ID.
+- `objectKey` (`String`) — Unique key of the object
+- `path` (`String`) — The full path of the object
+- `type` (`String`) — Type of the object
+- `timeUpdated` (`java.util.Date`) — The date and time when Workspace Object was updated, in the format defined by <a href="https://tools.ietf.org/html/rfc3339" target="_blank" rel="noopener noreferrer">RFC 3339</a>. Example: {@code 2016-08-25T21:10:29.600Z}
+- `uploadFileWithParResult` (`com.oracle.aidataplatform.dp.model.UploadFileWithParResult`) — The returned {@code UploadFileWithParResult} instance.
+
+**Return:** [Back to Workspace Object (`WorkspaceObjectClient`)](#workspaceobjectclient-client) • [Top](#top)
+
+
+### <a id="workspaceobjectclient-uploadworkspaceobjectwithparbypath"></a>`uploadWorkspaceObjectWithParByPath`
+Creates a workspace file by generating PAR or updates the metadata by close file. If file exists, then it will be updated.
+
+**Required Parameters:**
+- `aiDataPlatformId` (`String`) — The [OCID]({{DOC_SERVER_URL}}/iaas/Content/General/Concepts/identifiers.htm) of the AI Data Platform (Data Lake) instance.
+- `workspaceKey` (`String`) — The key of the Workspace
+- `uploadFileWithParByPathDetails` (`com.oracle.aidataplatform.dp.model.UploadFileWithParByPathDetails`) — Contents of the file to upload.
+
+**Optional Parameters:**
+- `isOverwrite` (`Boolean`) — A boolean which decides if overwrite is allowed
+- `shouldGenerateNewPar` (`Boolean`) — Flag to toggle to generate short living par
+- `shouldCreateRecursively` (`Boolean`) — A boolean which decides if parent directories should be created recursively during upload.
+- `shouldUpdateRecent` (`Boolean`) — A flag to identify if the recent list should be updated.
+- `opcRetryToken` (`String`) — A token that uniquely identifies a request so it can be retried in case of a timeout or server error without risk of running that same action again. Retry tokens expire after 24 hours, but can be invalidated before then due to conflicting operations. For example, if a resource has been deleted and removed from the system, then a retry of the original creation request might be rejected.
+- `opcRequestId` (`String`) — Unique Oracle-assigned identifier for the request. If you need to contact Oracle about a particular request, please provide the request ID. The only valid characters for request IDs are letters, numbers, underscore, and dash.
+- `type` (`String`) — The type of workspace object.
+- `objectDescription` (`String`) — The description of the workspace object
+- `retryStrategy` (`obj`) — A retry strategy to apply to this specific operation/call. This will override any retry strategy set at the client-level. This should be one of the strategies available in the oci.retry module. This operation uses oci.retry.DEFAULT_RETRY_STRATEGY as default if no retry strategy is provided. The specifics of the default retry strategy are described here. To have this operation explicitly not perform any retries, pass an instance of oci.retry.NoneRetryStrategy.
+- `allowControlChars` (`boolean`) — allow_control_chars is a boolean to indicate whether or not this request should allow control characters in the response object. By default, the response will not allow control characters in strings
+- `enableStrictUrlEncoding` (`boolean`) — enable_strict_url_encoding is a boolean to indicate whether or not this request should enable strict url encoding for path params. By default, strict url encoding for path params is disabled
+
+**Return Response:** `uploadWorkspaceObjectWithParByPathResponse`
 
 **Response Fields:**
 - `etag` (`String`) — For optimistic concurrency control. See {@code if-match}.

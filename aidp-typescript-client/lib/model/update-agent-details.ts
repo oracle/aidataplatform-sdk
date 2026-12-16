@@ -17,7 +17,7 @@ export interface UpdateAgentDetails {
     */
     'description'?: string;
     /**
-    * The key of the agent compute associated with this agent.
+    * AI Compute key for this agent in the specified workspace.
     */
     'computeKey'?: string;
     'diagram'?: model.AgentDiagram;

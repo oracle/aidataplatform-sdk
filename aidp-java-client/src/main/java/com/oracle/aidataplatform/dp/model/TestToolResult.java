@@ -13,6 +13,7 @@ package com.oracle.aidataplatform.dp.model;
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = McpTestToolResult.class, name = "MCP"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = HttpTestToolResult.class, name = "HTTP"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = RagTestToolResult.class, name = "RAG"),
+    @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = AgentTestToolResult.class, name = "AGENT"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = SqlTestToolResult.class, name = "SQL"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = PromptTestToolResult.class, name = "PROMPT"),
     @com.fasterxml.jackson.annotation.JsonSubTypes.Type(value = CustomTestToolResult.class, name = "CUSTOM")
@@ -74,6 +75,7 @@ public class TestToolResult  {
         Mcp("MCP"),
         Http("HTTP"),
         Custom("CUSTOM"),
+        Agent("AGENT"),
         ;
 
         

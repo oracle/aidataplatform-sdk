@@ -34,6 +34,19 @@ public class RetrieveParRequest extends com.oracle.bmc.requests.BmcRequest<java.
         return tableKey;
     }
         /**
+     * When true, skip user OCID translation and return raw OCIDs.
+     */
+    private Boolean shouldSkipOcidTranslation;
+
+    
+
+        /**
+     * When true, skip user OCID translation and return raw OCIDs.
+     */
+    public Boolean getShouldSkipOcidTranslation() {
+        return shouldSkipOcidTranslation;
+    }
+        /**
      * For optimistic concurrency control. In the PUT or DELETE call for a resource, set the
 * {@code if-match} parameter to the value of the etag from a previous GET or POST response for
 * that resource. The resource will be updated or deleted only if the etag you provide
@@ -125,6 +138,21 @@ public class RetrieveParRequest extends com.oracle.bmc.requests.BmcRequest<java.
         }
 
             /**
+     * When true, skip user OCID translation and return raw OCIDs.
+     */
+        private Boolean shouldSkipOcidTranslation = null;
+
+        /**
+         * When true, skip user OCID translation and return raw OCIDs.
+         * @param shouldSkipOcidTranslation the value to set
+         * @return this builder instance
+         */
+        public Builder shouldSkipOcidTranslation(Boolean shouldSkipOcidTranslation) {
+            this.shouldSkipOcidTranslation = shouldSkipOcidTranslation;
+            return this;
+        }
+
+            /**
      * For optimistic concurrency control. In the PUT or DELETE call for a resource, set the
 * {@code if-match} parameter to the value of the etag from a previous GET or POST response for
 * that resource. The resource will be updated or deleted only if the etag you provide
@@ -211,7 +239,7 @@ public class RetrieveParRequest extends com.oracle.bmc.requests.BmcRequest<java.
          * @return this builder instance
          */
         public Builder copy(RetrieveParRequest o) {
-            aiDataPlatformId(o.getAiDataPlatformId());tableKey(o.getTableKey());ifMatch(o.getIfMatch());opcRequestId(o.getOpcRequestId());shouldUpdateRecent(o.getShouldUpdateRecent());
+            aiDataPlatformId(o.getAiDataPlatformId());tableKey(o.getTableKey());shouldSkipOcidTranslation(o.getShouldSkipOcidTranslation());ifMatch(o.getIfMatch());opcRequestId(o.getOpcRequestId());shouldUpdateRecent(o.getShouldUpdateRecent());
             invocationCallback(o.getInvocationCallback());
             retryConfiguration(o.getRetryConfiguration());
             return this;
@@ -246,11 +274,12 @@ public class RetrieveParRequest extends com.oracle.bmc.requests.BmcRequest<java.
             RetrieveParRequest request = new RetrieveParRequest();
             request.aiDataPlatformId = aiDataPlatformId;
             request.tableKey = tableKey;
+            request.shouldSkipOcidTranslation = shouldSkipOcidTranslation;
             request.ifMatch = ifMatch;
             request.opcRequestId = opcRequestId;
             request.shouldUpdateRecent = shouldUpdateRecent;
             return request;
-            // new RetrieveParRequest(aiDataPlatformId, tableKey, ifMatch, opcRequestId, shouldUpdateRecent);
+            // new RetrieveParRequest(aiDataPlatformId, tableKey, shouldSkipOcidTranslation, ifMatch, opcRequestId, shouldUpdateRecent);
         }
     }
 
@@ -262,6 +291,7 @@ public class RetrieveParRequest extends com.oracle.bmc.requests.BmcRequest<java.
         return new Builder()
             .aiDataPlatformId(aiDataPlatformId)
             .tableKey(tableKey)
+            .shouldSkipOcidTranslation(shouldSkipOcidTranslation)
             .ifMatch(ifMatch)
             .opcRequestId(opcRequestId)
             .shouldUpdateRecent(shouldUpdateRecent);
@@ -282,6 +312,7 @@ public class RetrieveParRequest extends com.oracle.bmc.requests.BmcRequest<java.
         sb.append("super=").append(super.toString());
         sb.append(",aiDataPlatformId=").append(String.valueOf(this.aiDataPlatformId));
         sb.append(",tableKey=").append(String.valueOf(this.tableKey));
+        sb.append(",shouldSkipOcidTranslation=").append(String.valueOf(this.shouldSkipOcidTranslation));
         sb.append(",ifMatch=").append(String.valueOf(this.ifMatch));
         sb.append(",opcRequestId=").append(String.valueOf(this.opcRequestId));
         sb.append(",shouldUpdateRecent=").append(String.valueOf(this.shouldUpdateRecent));
@@ -302,6 +333,7 @@ public class RetrieveParRequest extends com.oracle.bmc.requests.BmcRequest<java.
         return super.equals(o)
             && java.util.Objects.equals(this.aiDataPlatformId, other.aiDataPlatformId)
             && java.util.Objects.equals(this.tableKey, other.tableKey)
+            && java.util.Objects.equals(this.shouldSkipOcidTranslation, other.shouldSkipOcidTranslation)
             && java.util.Objects.equals(this.ifMatch, other.ifMatch)
             && java.util.Objects.equals(this.opcRequestId, other.opcRequestId)
             && java.util.Objects.equals(this.shouldUpdateRecent, other.shouldUpdateRecent);
@@ -313,6 +345,7 @@ public class RetrieveParRequest extends com.oracle.bmc.requests.BmcRequest<java.
         int result = super.hashCode();
         result = (result * PRIME) + (this.aiDataPlatformId == null ? 43 : this.aiDataPlatformId.hashCode());
         result = (result * PRIME) + (this.tableKey == null ? 43 : this.tableKey.hashCode());
+        result = (result * PRIME) + (this.shouldSkipOcidTranslation == null ? 43 : this.shouldSkipOcidTranslation.hashCode());
         result = (result * PRIME) + (this.ifMatch == null ? 43 : this.ifMatch.hashCode());
         result = (result * PRIME) + (this.opcRequestId == null ? 43 : this.opcRequestId.hashCode());
         result = (result * PRIME) + (this.shouldUpdateRecent == null ? 43 : this.shouldUpdateRecent.hashCode());

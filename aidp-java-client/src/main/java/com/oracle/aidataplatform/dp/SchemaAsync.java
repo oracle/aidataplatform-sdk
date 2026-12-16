@@ -58,6 +58,22 @@ public interface SchemaAsync extends AutoCloseable {
     void useRealmSpecificEndpointTemplate(boolean realmSpecificEndpointTemplateEnabled);
 
     /**
+     * Creates a Phase One guided mask for a column on a managed or external Standard
+* Catalog table. The authenticated caller must have ADMIN permission on the table.
+* A separate Validate call is optional. The candidate is validated before the policy write.
+* Success means Ranger acknowledged the policy write. Query engines may refresh their policies afterward.
+* 
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<CreateColumnMaskResponse> createColumnMask(CreateColumnMaskRequest request, com.oracle.bmc.responses.AsyncHandler<CreateColumnMaskRequest, CreateColumnMaskResponse> handler);
+    
+    /**
      * Creates a managed table with data loaded from a sample file.
      * 
      * @param request The request object containing the details to send
@@ -104,6 +120,21 @@ public interface SchemaAsync extends AutoCloseable {
      *         both places as the underlying stream may only be consumed once.
      */
     java.util.concurrent.Future<CreateViewResponse> createView(CreateViewRequest request, com.oracle.bmc.responses.AsyncHandler<CreateViewRequest, CreateViewResponse> handler);
+    
+    /**
+     * Deletes the mask for the column selected by `columnName`. The
+* caller must have table ADMIN and supply the current mask ETag.
+* Success means Ranger acknowledged the policy deletion. Query engines may refresh their policies afterward.
+* 
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<DeleteColumnMaskResponse> deleteColumnMask(DeleteColumnMaskRequest request, com.oracle.bmc.responses.AsyncHandler<DeleteColumnMaskRequest, DeleteColumnMaskResponse> handler);
     
     /**
      * Deletes a schema.
@@ -154,6 +185,20 @@ public interface SchemaAsync extends AutoCloseable {
     java.util.concurrent.Future<GenerateTempFileUploadTargetResponse> generateTempFileUploadTarget(GenerateTempFileUploadTargetRequest request, com.oracle.bmc.responses.AsyncHandler<GenerateTempFileUploadTargetRequest, GenerateTempFileUploadTargetResponse> handler);
     
     /**
+     * Gets the stored column-mask definition selected by `columnName`. The caller
+* must have table ADMIN to inspect the detailed masking policy.
+* 
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<GetColumnMaskByColumnNameResponse> getColumnMaskByColumnName(GetColumnMaskByColumnNameRequest request, com.oracle.bmc.responses.AsyncHandler<GetColumnMaskByColumnNameRequest, GetColumnMaskByColumnNameResponse> handler);
+    
+    /**
      * Returns detailed information about a specified schema.
      * 
      * @param request The request object containing the details to send
@@ -188,6 +233,18 @@ public interface SchemaAsync extends AutoCloseable {
      *         both places as the underlying stream may only be consumed once.
      */
     java.util.concurrent.Future<GetViewResponse> getView(GetViewRequest request, com.oracle.bmc.responses.AsyncHandler<GetViewRequest, GetViewResponse> handler);
+    
+    /**
+     * Lists stored column-mask summaries for a table. The caller must have table ADMIN.
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<ListColumnMasksResponse> listColumnMasks(ListColumnMasksRequest request, com.oracle.bmc.responses.AsyncHandler<ListColumnMasksRequest, ListColumnMasksResponse> handler);
     
     /**
      * Returns a list of permissions for a given schema.
@@ -348,7 +405,10 @@ public interface SchemaAsync extends AutoCloseable {
     java.util.concurrent.Future<RefreshTableResponse> refreshTable(RefreshTableRequest request, com.oracle.bmc.responses.AsyncHandler<RefreshTableRequest, RefreshTableResponse> handler);
     
     /**
-     * Retrieves PAR for the entities created.
+     * Retrieves a pre-authenticated request for an authorized table without column-level security or masking.
+* Tables with either protection return 405, including for administrators and mask-exempt callers.
+* If table protection cannot be verified, the request fails and no pre-authenticated request is created.
+* 
      * 
      * @param request The request object containing the details to send
      * @param handler The request handler to invoke upon completion, may be null.
@@ -358,6 +418,22 @@ public interface SchemaAsync extends AutoCloseable {
      *         both places as the underlying stream may only be consumed once.
      */
     java.util.concurrent.Future<RetrieveParResponse> retrievePar(RetrieveParRequest request, com.oracle.bmc.responses.AsyncHandler<RetrieveParRequest, RetrieveParResponse> handler);
+    
+    /**
+     * Replaces the mask for the column selected by `columnName`. The
+* caller must have table ADMIN and supply the current mask ETag.
+* A separate Validate call is optional. The candidate is validated before the policy write.
+* Success means Ranger acknowledged the policy write. Query engines may refresh their policies afterward.
+* 
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<UpdateColumnMaskResponse> updateColumnMask(UpdateColumnMaskRequest request, com.oracle.bmc.responses.AsyncHandler<UpdateColumnMaskRequest, UpdateColumnMaskResponse> handler);
     
     /**
      * Updates a schema.
@@ -394,5 +470,20 @@ public interface SchemaAsync extends AutoCloseable {
      *         both places as the underlying stream may only be consumed once.
      */
     java.util.concurrent.Future<UpdateViewResponse> updateView(UpdateViewRequest request, com.oracle.bmc.responses.AsyncHandler<UpdateViewRequest, UpdateViewResponse> handler);
+    
+    /**
+     * Validates a Phase One guided full or partial mask.
+* Validation does not read target-table data and requires table ADMIN, not SELECT.
+* Create and Update also validate the candidate before writing.
+* 
+     * 
+     * @param request The request object containing the details to send
+     * @param handler The request handler to invoke upon completion, may be null.
+     * @return A Future that can be used to get the response if no AsyncHandler was
+     *         provided. Note, if you provide an AsyncHandler and use the Future, some
+     *         types of responses (like java.io.InputStream) may not be able to be read in 
+     *         both places as the underlying stream may only be consumed once.
+     */
+    java.util.concurrent.Future<ValidateColumnMaskResponse> validateColumnMask(ValidateColumnMaskRequest request, com.oracle.bmc.responses.AsyncHandler<ValidateColumnMaskRequest, ValidateColumnMaskResponse> handler);
     
 }

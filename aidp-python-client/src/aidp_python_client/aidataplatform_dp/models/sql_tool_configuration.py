@@ -165,7 +165,7 @@ class SqlToolConfiguration(object):
     def spark_compute_key(self):
         """
         Gets the spark_compute_key of this SqlToolConfiguration.
-        Required for SPARK queries; identifies the Spark compute target that runs the statement.
+        Workspace Spark compute key required for SPARK queries.
 
 
         :return: The spark_compute_key of this SqlToolConfiguration.
@@ -177,7 +177,7 @@ class SqlToolConfiguration(object):
     def spark_compute_key(self, spark_compute_key):
         """
         Sets the spark_compute_key of this SqlToolConfiguration.
-        Required for SPARK queries; identifies the Spark compute target that runs the statement.
+        Workspace Spark compute key required for SPARK queries.
 
 
         :param spark_compute_key: The spark_compute_key of this SqlToolConfiguration.

@@ -531,7 +531,7 @@ class CredentialsClient(object):
         :param str credential_type: (optional)
             The type of the Credential
 
-            Allowed values are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"
+            Allowed values are: "SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"
 
         :param str opc_request_id: (optional)
             Unique Oracle-assigned identifier for the request. If you need to contact
@@ -614,7 +614,7 @@ class CredentialsClient(object):
                 )
 
         if 'credential_type' in kwargs:
-            credential_type_allowed_values = ["SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT"]
+            credential_type_allowed_values = ["SECRET_TOKEN", "VAULT_REFERENCE", "SERVICE_ACCOUNT", "OAUTH"]
             if kwargs['credential_type'] not in credential_type_allowed_values:
                 raise ValueError(
                     f"Invalid value for `credential_type`, must be one of { credential_type_allowed_values }"

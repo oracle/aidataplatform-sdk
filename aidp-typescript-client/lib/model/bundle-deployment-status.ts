@@ -5,7 +5,7 @@ import common = require("oci-common");
 
 
 /**
-* Summary of the most recent completed bundle deployment.
+* Summary of the most recent bundle deployment.
 * 
 */
 export interface BundleDeploymentStatus {
@@ -14,13 +14,13 @@ export interface BundleDeploymentStatus {
     */
     'status': BundleDeploymentStatus.Status;
     /**
-    * The deployment start time
+    * Operation start time when known; omitted when no operation has started.
     */
-    'timeStarted': Date;
+    'timeStarted'?: Date;
     /**
-    * The deployment end time
+    * Operation completion time when known; omitted until the operation finishes.
     */
-    'timeCompleted': Date;
+    'timeCompleted'?: Date;
     /**
     * Optional summary message for the last deployment.
     */

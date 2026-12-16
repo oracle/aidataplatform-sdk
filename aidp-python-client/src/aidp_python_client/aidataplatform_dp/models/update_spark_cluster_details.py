@@ -10,7 +10,7 @@ from oci.decorators import init_model_state_from_kwargs
 @init_model_state_from_kwargs
 class UpdateSparkClusterDetails(UpdateClusterDetails):
     """
-    Spark cluster details for creation
+    Spark cluster details for update.
     """
 
     def __init__(self, **kwargs):
@@ -40,6 +40,10 @@ class UpdateSparkClusterDetails(UpdateClusterDetails):
             The value to assign to the node_type property of this UpdateSparkClusterDetails.
         :type node_type: str
 
+        :param is_accelerated_cluster:
+            The value to assign to the is_accelerated_cluster property of this UpdateSparkClusterDetails.
+        :type is_accelerated_cluster: bool
+
         :param worker_config:
             The value to assign to the worker_config property of this UpdateSparkClusterDetails.
         :type worker_config: oci.aidataplatform_dp.models.WorkerConfig
@@ -67,6 +71,7 @@ class UpdateSparkClusterDetails(UpdateClusterDetails):
             'description': 'str',
             'driver_config': 'DriverConfig',
             'node_type': 'str',
+            'is_accelerated_cluster': 'bool',
             'worker_config': 'WorkerConfig',
             'cluster_runtime_config': 'ClusterRuntimeConfig',
             'logging_config': 'LoggingConfig',
@@ -79,6 +84,7 @@ class UpdateSparkClusterDetails(UpdateClusterDetails):
             'description': 'description',
             'driver_config': 'driverConfig',
             'node_type': 'nodeType',
+            'is_accelerated_cluster': 'isAcceleratedCluster',
             'worker_config': 'workerConfig',
             'cluster_runtime_config': 'clusterRuntimeConfig',
             'logging_config': 'loggingConfig',
@@ -90,12 +96,37 @@ class UpdateSparkClusterDetails(UpdateClusterDetails):
         self._description = None
         self._driver_config = None
         self._node_type = None
+        self._is_accelerated_cluster = None
         self._worker_config = None
         self._cluster_runtime_config = None
         self._logging_config = None
         self._auto_termination_minutes = None
         self._subscription = None
         self._type = 'USER'
+
+    @property
+    def is_accelerated_cluster(self):
+        """
+        Gets the is_accelerated_cluster of this UpdateSparkClusterDetails.
+        For Spark 3.5.0, set to true to enable acceleration when enabled for the tenant, or false to disable it. Omit to leave the current setting unchanged. Spark 4.1.3 always disables acceleration, including when this field is omitted, which restarts an accelerated cluster.
+
+
+        :return: The is_accelerated_cluster of this UpdateSparkClusterDetails.
+        :rtype: bool
+        """
+        return self._is_accelerated_cluster
+
+    @is_accelerated_cluster.setter
+    def is_accelerated_cluster(self, is_accelerated_cluster):
+        """
+        Sets the is_accelerated_cluster of this UpdateSparkClusterDetails.
+        For Spark 3.5.0, set to true to enable acceleration when enabled for the tenant, or false to disable it. Omit to leave the current setting unchanged. Spark 4.1.3 always disables acceleration, including when this field is omitted, which restarts an accelerated cluster.
+
+
+        :param is_accelerated_cluster: The is_accelerated_cluster of this UpdateSparkClusterDetails.
+        :type: bool
+        """
+        self._is_accelerated_cluster = is_accelerated_cluster
 
     @property
     def worker_config(self):

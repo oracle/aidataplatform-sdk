@@ -48,7 +48,8 @@ class LineageImportRunEventSummary(object):
 
         :param ingestion_lifecycle_state:
             The value to assign to the ingestion_lifecycle_state property of this LineageImportRunEventSummary.
-            Allowed values for this property are: "PENDING", "SUCCEEDED", "FAILED"
+            Allowed values for this property are: "PENDING", "SUCCEEDED", "FAILED", 'UNKNOWN_ENUM_VALUE'.
+            Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
         :type ingestion_lifecycle_state: str
 
         :param inputs:
@@ -188,7 +189,8 @@ class LineageImportRunEventSummary(object):
         **[Required]** Gets the ingestion_lifecycle_state of this LineageImportRunEventSummary.
         Graph-ingestion state for this imported run event.
 
-        Allowed values for this property are: "PENDING", "SUCCEEDED", "FAILED"
+        Allowed values for this property are: "PENDING", "SUCCEEDED", "FAILED", 'UNKNOWN_ENUM_VALUE'.
+        Any unrecognized values returned by a service will be mapped to 'UNKNOWN_ENUM_VALUE'.
 
 
         :return: The ingestion_lifecycle_state of this LineageImportRunEventSummary.
@@ -208,9 +210,7 @@ class LineageImportRunEventSummary(object):
         """
         allowed_values = ["PENDING", "SUCCEEDED", "FAILED"]
         if not value_allowed_none_or_none_sentinel(ingestion_lifecycle_state, allowed_values):
-            raise ValueError(
-                f"Invalid value for `ingestion_lifecycle_state`, must be None or one of {allowed_values}"
-            )
+            ingestion_lifecycle_state = 'UNKNOWN_ENUM_VALUE'
         self._ingestion_lifecycle_state = ingestion_lifecycle_state
 
     @property

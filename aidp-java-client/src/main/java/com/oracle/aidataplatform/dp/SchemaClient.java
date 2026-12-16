@@ -99,6 +99,42 @@ com.oracle.bmc.internal.Alloy.throwDisabledServiceExceptionIfAppropriate(package
 
     @Override
     
+    public CreateColumnMaskResponse createColumnMask(CreateColumnMaskRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getTableKey(), "tableKey must not be blank");
+        Objects.requireNonNull(request.getCreateColumnMaskDetails(), "createColumnMaskDetails is required");
+        
+        Objects.requireNonNull(request.getOpcRetryToken(), "opcRetryToken is required");
+        
+
+
+return clientCall(request, CreateColumnMaskResponse::builder)
+        .logger(LOG, "createColumnMask")
+        .serviceDetails("Schema", "CreateColumnMask", "")
+        .method(com.oracle.bmc.http.client.Method.POST)
+        .requestBuilder(CreateColumnMaskRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("tables").appendPathParam(request.getTableKey()).appendPathParam("columnMasks")
+        .accept("application/json")
+                
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        .operationUsesDefaultRetries()
+        
+        .hasBody()
+                .handleResponseHeaderString("opc-request-id", 
+            CreateColumnMaskResponse.Builder::opcRequestId)
+
+                .callSync();
+    }
+
+    @Override
+    
     public CreateDataTableResponse createDataTable(CreateDataTableRequest request) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
@@ -254,6 +290,50 @@ return clientCall(request, CreateViewResponse::builder)
 
     @Override
     
+    public DeleteColumnMaskResponse deleteColumnMask(DeleteColumnMaskRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getTableKey(), "tableKey must not be blank");
+        Objects.requireNonNull(request.getColumnName(), "columnName is required");
+        
+        Objects.requireNonNull(request.getIfMatch(), "ifMatch is required");
+        
+        Objects.requireNonNull(request.getOpcRetryToken(), "opcRetryToken is required");
+        
+
+
+return clientCall(request, DeleteColumnMaskResponse::builder)
+        .logger(LOG, "deleteColumnMask")
+        .serviceDetails("Schema", "DeleteColumnMask", "")
+        .method(com.oracle.bmc.http.client.Method.DELETE)
+        .requestBuilder(DeleteColumnMaskRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("tables").appendPathParam(request.getTableKey()).appendPathParam("columnMasks")
+            
+                
+                    
+                    .appendQueryParam("columnName", request.getColumnName())
+        .accept("application/json")
+                
+                .appendHeader("if-match", request.getIfMatch())
+                
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        .operationUsesDefaultRetries()
+        
+        
+                .handleResponseHeaderString("opc-request-id", 
+            DeleteColumnMaskResponse.Builder::opcRequestId)
+
+                .callSync();
+    }
+
+    @Override
+    
     public DeleteSchemaResponse deleteSchema(DeleteSchemaRequest request) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
@@ -403,6 +483,45 @@ return clientCall(request, GenerateTempFileUploadTargetResponse::builder)
 
     @Override
     
+    public GetColumnMaskByColumnNameResponse getColumnMaskByColumnName(GetColumnMaskByColumnNameRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getTableKey(), "tableKey must not be blank");
+        Objects.requireNonNull(request.getColumnName(), "columnName is required");
+        
+
+
+return clientCall(request, GetColumnMaskByColumnNameResponse::builder)
+        .logger(LOG, "getColumnMaskByColumnName")
+        .serviceDetails("Schema", "GetColumnMaskByColumnName", "")
+        .method(com.oracle.bmc.http.client.Method.GET)
+        .requestBuilder(GetColumnMaskByColumnNameRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("tables").appendPathParam(request.getTableKey()).appendPathParam("columnMasks").appendPathParam("byColumnName")
+            
+                
+                    
+                    .appendQueryParam("columnName", request.getColumnName())
+        .accept("application/json")
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        .operationUsesDefaultRetries()
+        
+        
+            .handleBody(com.oracle.aidataplatform.dp.model.ColumnMask.class, GetColumnMaskByColumnNameResponse.Builder::columnMask)
+                .handleResponseHeaderString("etag", 
+            GetColumnMaskByColumnNameResponse.Builder::etag)
+                .handleResponseHeaderString("opc-request-id", 
+            GetColumnMaskByColumnNameResponse.Builder::opcRequestId)
+
+                .callSync();
+    }
+
+    @Override
+    
     public GetSchemaResponse getSchema(GetSchemaRequest request) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
@@ -510,6 +629,47 @@ return clientCall(request, GetViewResponse::builder)
             GetViewResponse.Builder::etag)
                 .handleResponseHeaderString("opc-request-id", 
             GetViewResponse.Builder::opcRequestId)
+
+                .callSync();
+    }
+
+    @Override
+    
+    public ListColumnMasksResponse listColumnMasks(ListColumnMasksRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getTableKey(), "tableKey must not be blank");
+
+
+return clientCall(request, ListColumnMasksResponse::builder)
+        .logger(LOG, "listColumnMasks")
+        .serviceDetails("Schema", "ListColumnMasks", "")
+        .method(com.oracle.bmc.http.client.Method.GET)
+        .requestBuilder(ListColumnMasksRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("tables").appendPathParam(request.getTableKey()).appendPathParam("columnMasks")
+            
+                
+                    
+                    .appendQueryParam("limit", request.getLimit())
+            
+                
+                    
+                    .appendQueryParam("page", request.getPage())
+        .accept("application/json")
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        .operationUsesDefaultRetries()
+        
+        
+            .handleBody(com.oracle.aidataplatform.dp.model.ColumnMaskCollection.class, ListColumnMasksResponse.Builder::columnMaskCollection)
+                .handleResponseHeaderString("opc-request-id", 
+            ListColumnMasksResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("opc-next-page", 
+            ListColumnMasksResponse.Builder::opcNextPage)
 
                 .callSync();
     }
@@ -705,6 +865,10 @@ return clientCall(request, ListTablesResponse::builder)
                 
                     
                     .appendQueryParam("shouldSkipOcidTranslation", request.getShouldSkipOcidTranslation())
+            
+                
+                    
+                    .appendQueryParam("shouldSkipUpdatedTimeCheck", request.getShouldSkipUpdatedTimeCheck())
             
                 
                     
@@ -1138,6 +1302,10 @@ return clientCall(request, RetrieveParResponse::builder)
         
         .basePath("/20260430")
         .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("tables").appendPathParam(request.getTableKey()).appendPathParam("actions").appendPathParam("getPar")
+            
+                
+                    
+                    .appendQueryParam("shouldSkipOcidTranslation", request.getShouldSkipOcidTranslation())
         .accept("application/json")
                 
                 .appendHeader("if-match", request.getIfMatch())
@@ -1153,6 +1321,52 @@ return clientCall(request, RetrieveParResponse::builder)
             RetrieveParResponse.Builder::etag)
                 .handleResponseHeaderString("opc-request-id", 
             RetrieveParResponse.Builder::opcRequestId)
+
+                .callSync();
+    }
+
+    @Override
+    
+    public UpdateColumnMaskResponse updateColumnMask(UpdateColumnMaskRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getTableKey(), "tableKey must not be blank");
+        Objects.requireNonNull(request.getColumnName(), "columnName is required");
+        
+        Objects.requireNonNull(request.getUpdateColumnMaskDetails(), "updateColumnMaskDetails is required");
+        
+        Objects.requireNonNull(request.getIfMatch(), "ifMatch is required");
+        
+        Objects.requireNonNull(request.getOpcRetryToken(), "opcRetryToken is required");
+        
+
+
+return clientCall(request, UpdateColumnMaskResponse::builder)
+        .logger(LOG, "updateColumnMask")
+        .serviceDetails("Schema", "UpdateColumnMask", "")
+        .method(com.oracle.bmc.http.client.Method.PUT)
+        .requestBuilder(UpdateColumnMaskRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("tables").appendPathParam(request.getTableKey()).appendPathParam("columnMasks")
+            
+                
+                    
+                    .appendQueryParam("columnName", request.getColumnName())
+        .accept("application/json")
+                
+                .appendHeader("if-match", request.getIfMatch())
+                
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        .operationUsesDefaultRetries()
+        
+        .hasBody()
+                .handleResponseHeaderString("opc-request-id", 
+            UpdateColumnMaskResponse.Builder::opcRequestId)
 
                 .callSync();
     }
@@ -1271,6 +1485,38 @@ return clientCall(request, UpdateViewResponse::builder)
             UpdateViewResponse.Builder::etag)
                 .handleResponseHeaderString("opc-request-id", 
             UpdateViewResponse.Builder::opcRequestId)
+
+                .callSync();
+    }
+
+    @Override
+    
+    public ValidateColumnMaskResponse validateColumnMask(ValidateColumnMaskRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getTableKey(), "tableKey must not be blank");
+        Objects.requireNonNull(request.getValidateColumnMaskDetails(), "validateColumnMaskDetails is required");
+        
+
+
+return clientCall(request, ValidateColumnMaskResponse::builder)
+        .logger(LOG, "validateColumnMask")
+        .serviceDetails("Schema", "ValidateColumnMask", "")
+        .method(com.oracle.bmc.http.client.Method.POST)
+        .requestBuilder(ValidateColumnMaskRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("tables").appendPathParam(request.getTableKey()).appendPathParam("columnMasks").appendPathParam("actions").appendPathParam("validate")
+        .accept("application/json")
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+        .operationUsesDefaultRetries()
+        
+        .hasBody()
+                .handleResponseHeaderString("opc-request-id", 
+            ValidateColumnMaskResponse.Builder::opcRequestId)
 
                 .callSync();
     }

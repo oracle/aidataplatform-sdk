@@ -267,7 +267,7 @@ class AgentSession(object):
     def agent_compute_key(self):
         """
         **[Required]** Gets the agent_compute_key of this AgentSession.
-        The Agent Compute Key where client can run or test the agent.
+        AI Compute key for running or testing the agent in the specified workspace.
 
 
         :return: The agent_compute_key of this AgentSession.
@@ -279,7 +279,7 @@ class AgentSession(object):
     def agent_compute_key(self, agent_compute_key):
         """
         Sets the agent_compute_key of this AgentSession.
-        The Agent Compute Key where client can run or test the agent.
+        AI Compute key for running or testing the agent in the specified workspace.
 
 
         :param agent_compute_key: The agent_compute_key of this AgentSession.

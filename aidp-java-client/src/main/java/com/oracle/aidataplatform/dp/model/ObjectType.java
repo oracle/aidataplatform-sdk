@@ -33,6 +33,17 @@ public enum ObjectType implements com.oracle.bmc.http.internal.BmcEnum {
     Workflow("WORKFLOW"),
     Credential("CREDENTIAL"),
     Agent("AGENT"),
+    Diagent("DIAGENT"),
+    LineageImport("LINEAGE_IMPORT"),
+    Model("MODEL"),
+    ModelVersion("MODEL_VERSION"),
+    ModelDeployment("MODEL_DEPLOYMENT"),
+    ModelEndpoint("MODEL_ENDPOINT"),
+    Experiment("EXPERIMENT"),
+    Run("RUN"),
+    MlopsArtifact("MLOPS_ARTIFACT"),
+    Share("SHARE"),
+    Recipient("RECIPIENT"),
     
 
     /**

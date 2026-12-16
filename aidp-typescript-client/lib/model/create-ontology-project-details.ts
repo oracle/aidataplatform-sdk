@@ -5,6 +5,17 @@ import common = require("oci-common");
 
 
 export interface CreateOntologyProjectDetails {
+    /**
+    * Optional ACTIVE VOLUME project in the same workspace to copy into this new GIT project.
+* Requires a new gitBranchName and either gitCheckout (OMS clones a dedicated working copy
+* under {@code .ontologies}) or gitRepositoryKey plus an unused gitFolderPath beneath that existing
+* working copy. The source is retained. The new project stays CREATING until the clone,
+* branch creation and commit/push succeed; failures leave it FAILED. Omit for ordinary
+* project creation.
+* 
+    */
+    'copyFromProjectId'?: string;
+    'gitCheckout'?: model.OntologyProjectGitCheckoutDetails;
     'workspaceId'?: string;
     'key': string;
     'displayName': string;
@@ -67,9 +78,16 @@ export namespace CreateOntologyProjectDetails {
 
 
 
+
+
     export function getJsonObj(obj: CreateOntologyProjectDetails): object {
         const jsonObj = {...obj, ...{
             
+
+                'gitCheckout': obj.gitCheckout ?
+                
+                
+                model.OntologyProjectGitCheckoutDetails.getJsonObj(obj.gitCheckout) : undefined,
 
 
 
@@ -98,6 +116,11 @@ export namespace CreateOntologyProjectDetails {
     export function getDeserializedJsonObj(obj: CreateOntologyProjectDetails): object {
         const jsonObj = {...obj, ...{
             
+
+                    'gitCheckout': obj.gitCheckout ?
+                
+                
+                model.OntologyProjectGitCheckoutDetails.getDeserializedJsonObj(obj.gitCheckout) : undefined,
 
 
 

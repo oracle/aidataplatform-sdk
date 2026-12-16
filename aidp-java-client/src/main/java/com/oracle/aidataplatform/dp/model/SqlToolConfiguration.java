@@ -81,14 +81,14 @@ public Builder schemaKey(String schemaKey) {
     return this;
 }
             /**
-     * Required for SPARK queries; identifies the Spark compute target that runs the statement.
+     * Workspace Spark compute key required for SPARK queries.
      **/
     
 @com.fasterxml.jackson.annotation.JsonProperty("sparkComputeKey")
 private String sparkComputeKey;
 
         /**
-         * Required for SPARK queries; identifies the Spark compute target that runs the statement.
+         * Workspace Spark compute key required for SPARK queries.
          * @param sparkComputeKey the value to set
          * @return this builder
          **/
@@ -244,14 +244,14 @@ return this;
 
 
         /**
-     * Required for SPARK queries; identifies the Spark compute target that runs the statement.
+     * Workspace Spark compute key required for SPARK queries.
      **/
     
     @com.fasterxml.jackson.annotation.JsonProperty("sparkComputeKey")
     private final String sparkComputeKey;
 
         /**
-     * Required for SPARK queries; identifies the Spark compute target that runs the statement.
+     * Workspace Spark compute key required for SPARK queries.
      * @return the value
      **/
     

@@ -305,6 +305,59 @@ return clientCall(request, DownloadWorkspaceObjectWithParResponse::builder)
 
     @Override
     
+    public DownloadWorkspaceObjectWithParByPathResponse downloadWorkspaceObjectWithParByPath(DownloadWorkspaceObjectWithParByPathRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getWorkspaceKey(), "workspaceKey must not be blank");
+        Objects.requireNonNull(request.getDownloadFileByPathDetails(), "downloadFileByPathDetails is required");
+        
+
+
+return clientCall(request, DownloadWorkspaceObjectWithParByPathResponse::builder)
+        .logger(LOG, "downloadWorkspaceObjectWithParByPath")
+        .serviceDetails("WorkspaceObject", "DownloadWorkspaceObjectWithParByPath", "")
+        .method(com.oracle.bmc.http.client.Method.POST)
+        .requestBuilder(DownloadWorkspaceObjectWithParByPathRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("workspaces").appendPathParam(request.getWorkspaceKey()).appendPathParam("actions").appendPathParam("downloadFileMetaByPath")
+            
+                
+                    
+                    .appendQueryParam("shouldGenerateNewPar", request.getShouldGenerateNewPar())
+        .accept("application/json")
+                
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                
+                .appendHeader("type", request.getType())
+                
+                .appendHeader("should-update-recent", request.getShouldUpdateRecent())
+        .operationUsesDefaultRetries()
+        
+        .hasBody()
+            .handleBody(com.oracle.aidataplatform.dp.model.DownloadFileWithParResult.class, DownloadWorkspaceObjectWithParByPathResponse.Builder::downloadFileWithParResult)
+                .handleResponseHeaderString("etag", 
+            DownloadWorkspaceObjectWithParByPathResponse.Builder::etag)
+                .handleResponseHeaderString("opc-request-id", 
+            DownloadWorkspaceObjectWithParByPathResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("object-key", 
+            DownloadWorkspaceObjectWithParByPathResponse.Builder::objectKey)
+                .handleResponseHeaderString("path", 
+            DownloadWorkspaceObjectWithParByPathResponse.Builder::path)
+                .handleResponseHeaderString("type", 
+            DownloadWorkspaceObjectWithParByPathResponse.Builder::type)
+                .handleResponseHeaderDate("time-updated", 
+            DownloadWorkspaceObjectWithParByPathResponse.Builder::timeUpdated)
+
+                .callSync();
+    }
+
+    @Override
+    
     public GetWorkspaceObjectResponse getWorkspaceObject(GetWorkspaceObjectRequest request) {
                 
         Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
@@ -795,6 +848,71 @@ return clientCall(request, UploadWorkspaceObjectWithParResponse::builder)
             UploadWorkspaceObjectWithParResponse.Builder::type)
                 .handleResponseHeaderDate("time-updated", 
             UploadWorkspaceObjectWithParResponse.Builder::timeUpdated)
+
+                .callSync();
+    }
+
+    @Override
+    
+    public UploadWorkspaceObjectWithParByPathResponse uploadWorkspaceObjectWithParByPath(UploadWorkspaceObjectWithParByPathRequest request) {
+                
+        Validate.notBlank(request.getAiDataPlatformId(), "aiDataPlatformId must not be blank");
+        
+        Validate.notBlank(request.getWorkspaceKey(), "workspaceKey must not be blank");
+        Objects.requireNonNull(request.getUploadFileWithParByPathDetails(), "uploadFileWithParByPathDetails is required");
+        
+
+
+return clientCall(request, UploadWorkspaceObjectWithParByPathResponse::builder)
+        .logger(LOG, "uploadWorkspaceObjectWithParByPath")
+        .serviceDetails("WorkspaceObject", "UploadWorkspaceObjectWithParByPath", "")
+        .method(com.oracle.bmc.http.client.Method.POST)
+        .requestBuilder(UploadWorkspaceObjectWithParByPathRequest::builder)
+        
+        
+        .basePath("/20260430")
+        .appendPathParam("aiDataPlatforms").appendPathParam(request.getAiDataPlatformId()).appendPathParam("workspaces").appendPathParam(request.getWorkspaceKey()).appendPathParam("actions").appendPathParam("uploadFileMetaByPath")
+            
+                
+                    
+                    .appendQueryParam("isOverwrite", request.getIsOverwrite())
+            
+                
+                    
+                    .appendQueryParam("shouldGenerateNewPar", request.getShouldGenerateNewPar())
+            
+                
+                    
+                    .appendQueryParam("shouldCreateRecursively", request.getShouldCreateRecursively())
+            
+                
+                    
+                    .appendQueryParam("objectDescription", request.getObjectDescription())
+        .accept("application/json")
+                
+                .appendHeader("should-update-recent", request.getShouldUpdateRecent())
+                
+                .appendHeader("opc-retry-token", request.getOpcRetryToken())
+                
+                .appendHeader("opc-request-id", request.getOpcRequestId())
+                
+                .appendHeader("type", request.getType())
+        .operationUsesDefaultRetries()
+        
+        .hasBody()
+            .handleBody(com.oracle.aidataplatform.dp.model.UploadFileWithParResult.class, UploadWorkspaceObjectWithParByPathResponse.Builder::uploadFileWithParResult)
+                .handleResponseHeaderString("etag", 
+            UploadWorkspaceObjectWithParByPathResponse.Builder::etag)
+                .handleResponseHeaderString("opc-request-id", 
+            UploadWorkspaceObjectWithParByPathResponse.Builder::opcRequestId)
+                .handleResponseHeaderString("object-key", 
+            UploadWorkspaceObjectWithParByPathResponse.Builder::objectKey)
+                .handleResponseHeaderString("path", 
+            UploadWorkspaceObjectWithParByPathResponse.Builder::path)
+                .handleResponseHeaderString("type", 
+            UploadWorkspaceObjectWithParByPathResponse.Builder::type)
+                .handleResponseHeaderDate("time-updated", 
+            UploadWorkspaceObjectWithParByPathResponse.Builder::timeUpdated)
 
                 .callSync();
     }

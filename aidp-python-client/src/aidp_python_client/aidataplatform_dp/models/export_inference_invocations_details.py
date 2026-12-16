@@ -111,7 +111,7 @@ class ExportInferenceInvocationsDetails(object):
     def time_start(self):
         """
         Gets the time_start of this ExportInferenceInvocationsDetails.
-        Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 30 days before timeEnd. The window must not exceed 30 days; export a longer history as consecutive windows. Body timestamps require millisecond precision. Example: 2026-09-01T00:00:00.000Z.
+        Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 30 days before timeEnd, but no earlier than 179 days ago. The window must not exceed 30 days; export a longer history as consecutive windows, within the last 179 days the inference log source serves. Body timestamps require millisecond precision. Example: 2026-09-01T00:00:00.000Z.
 
 
         :return: The time_start of this ExportInferenceInvocationsDetails.
@@ -123,7 +123,7 @@ class ExportInferenceInvocationsDetails(object):
     def time_start(self, time_start):
         """
         Sets the time_start of this ExportInferenceInvocationsDetails.
-        Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 30 days before timeEnd. The window must not exceed 30 days; export a longer history as consecutive windows. Body timestamps require millisecond precision. Example: 2026-09-01T00:00:00.000Z.
+        Start of the exported publish-time window (RFC 3339, inclusive). Defaults to 30 days before timeEnd, but no earlier than 179 days ago. The window must not exceed 30 days; export a longer history as consecutive windows, within the last 179 days the inference log source serves. Body timestamps require millisecond precision. Example: 2026-09-01T00:00:00.000Z.
 
 
         :param time_start: The time_start of this ExportInferenceInvocationsDetails.
@@ -135,7 +135,7 @@ class ExportInferenceInvocationsDetails(object):
     def time_end(self):
         """
         Gets the time_end of this ExportInferenceInvocationsDetails.
-        End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future. Body timestamps require millisecond precision. Example: 2026-10-01T00:00:00.000Z.
+        End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future, and must be within the last 179 days. Body timestamps require millisecond precision. Example: 2026-10-01T00:00:00.000Z.
 
 
         :return: The time_end of this ExportInferenceInvocationsDetails.
@@ -147,7 +147,7 @@ class ExportInferenceInvocationsDetails(object):
     def time_end(self, time_end):
         """
         Sets the time_end of this ExportInferenceInvocationsDetails.
-        End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future. Body timestamps require millisecond precision. Example: 2026-10-01T00:00:00.000Z.
+        End of the exported publish-time window (RFC 3339, exclusive). Defaults to the current time. Must not be in the future, and must be within the last 179 days. Body timestamps require millisecond precision. Example: 2026-10-01T00:00:00.000Z.
 
 
         :param time_end: The time_end of this ExportInferenceInvocationsDetails.
