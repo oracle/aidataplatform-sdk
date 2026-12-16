@@ -177,10 +177,11 @@ class CheckPrerequisitesTest(unittest.TestCase):
 
     def test_outdated_matching_packages_offer_upgrade(self) -> None:
         self.install_aidp()
-        summary = self.run_check(FAKE_CLI="5.1.1", FAKE_CLIENT="5.1.1")
+        summary = self.run_check(FAKE_CLI="5.2.0", FAKE_CLIENT="5.2.0")
         self.assertTrue(summary["versions"]["match"])
         self.assertEqual(summary["versions"]["aidp_cli_update"], "update available")
         [action] = summary["actions"]
+        self.assertEqual(action["kind"], "upgrade_aidp_packages")
         self.assertEqual(action["target_version"], "5.2.1")
         self.assertIn("aidp-cli 5.2.1 is available", action["reasons"])
 
@@ -384,16 +385,17 @@ class CheckPrerequisitesTest(unittest.TestCase):
 
     def test_cli_below_minimum_blocks_and_offers_install(self) -> None:
         self.install_aidp()
-        summary = self.run_check(expected=1, FAKE_CLI="5.0.9", FAKE_CLIENT="5.0.9")
+        summary = self.run_check("--python", str(self.fake_python), expected=1,
+                                 FAKE_CLI="5.1.1", FAKE_CLIENT="5.1.1")
         self.assertFalse(summary["ok"])
         self.assertEqual(summary["blocking"], ["aidp_cli"])
         aidp_cli = summary["prerequisites"]["aidp_cli"]
         self.assertEqual(aidp_cli["status"], "invalid")
-        self.assertEqual(aidp_cli["version"], "5.0.9")
-        self.assertEqual(aidp_cli["detail"], "aidp-cli 5.1.0 or later is required")
+        self.assertEqual(aidp_cli["version"], "5.1.1")
+        self.assertEqual(aidp_cli["detail"], "aidp-cli 5.2.0 or later is required")
         [action] = summary["actions"]
         self.assertEqual(action["kind"], "install_aidp_packages")
-        self.assertIn("aidp-cli 5.1.0 or later is required; 5.0.9 is installed", action["reasons"])
+        self.assertIn("aidp-cli 5.2.0 or later is required; 5.1.1 is installed", action["reasons"])
         self.assertEqual(
             without_path(action["command"]),
             trusted("%s -m pip install --upgrade aidp-python-client==5.2.1 aidp-cli==5.2.1"
@@ -402,14 +404,14 @@ class CheckPrerequisitesTest(unittest.TestCase):
 
     def test_cli_at_minimum_is_installed(self) -> None:
         self.install_aidp()
-        summary = self.run_check(FAKE_CLI="5.1.0", FAKE_CLIENT="5.1.0", FAKE_LATEST="5.1.0")
+        summary = self.run_check(FAKE_CLI="5.2.0", FAKE_CLIENT="5.2.0", FAKE_LATEST="5.2.0")
         self.assertTrue(summary["ok"])
         self.assertEqual(summary["prerequisites"]["aidp_cli"]["status"], "installed")
         self.assertEqual(summary["actions"], [])
 
     def test_cli_minimum_ignores_build_numbers_and_suffixes(self) -> None:
         self.install_aidp()
-        for version in ("5.1.0.36.45595", "5.1.0.1.2.3", "5.1.0rc1", "5.1.0.dev1", "5.1.0-garbage"):
+        for version in ("5.2.0.2", "5.2.0.1.2.3", "5.2.0rc1", "5.2.0.dev1", "5.2.0-garbage"):
             with self.subTest(version=version):
                 summary = self.run_check("--skip-latest", FAKE_CLI=version, FAKE_CLIENT=version)
                 self.assertTrue(summary["ok"])
@@ -444,10 +446,10 @@ class CheckPrerequisitesTest(unittest.TestCase):
 
     def test_numeric_build_update_is_still_offered(self) -> None:
         self.install_aidp()
-        summary = self.run_check(FAKE_CLI="5.1.0.36.45595", FAKE_CLIENT="5.1.0.36.45595", FAKE_LATEST="5.1.0.36.45596")
+        summary = self.run_check(FAKE_CLI="5.2.0.2", FAKE_CLIENT="5.2.0.2", FAKE_LATEST="5.2.0.3")
         self.assertTrue(summary["ok"])
         self.assertEqual(summary["versions"]["aidp_cli_update"], "update available")
-        self.assertEqual(summary["versions"]["target_version"], "5.1.0.36.45596")
+        self.assertEqual(summary["versions"]["target_version"], "5.2.0.3")
 
     def test_bootstrap_version_check_does_not_require_site_packages(self) -> None:
         program = ("import runpy; m=runpy.run_path(" + repr(str(SCRIPT)) + "); "
@@ -457,7 +459,8 @@ class CheckPrerequisitesTest(unittest.TestCase):
 
     def test_cli_below_minimum_with_skipped_lookup_defers_install(self) -> None:
         self.install_aidp()
-        summary = self.run_check("--skip-latest", expected=1, FAKE_CLI="4.2.1", FAKE_CLIENT="4.2.1")
+        summary = self.run_check("--skip-latest", "--python", str(self.fake_python),
+                                 expected=1, FAKE_CLI="4.2.1", FAKE_CLIENT="4.2.1")
         [action] = summary["actions"]
         self.assertEqual(action["kind"], "install_aidp_packages")
         self.assertIsNone(action["command"])
@@ -465,11 +468,12 @@ class CheckPrerequisitesTest(unittest.TestCase):
 
     def test_no_release_at_minimum_offers_no_command(self) -> None:
         self.install_aidp()
-        summary = self.run_check(expected=1, FAKE_CLI="4.2.1", FAKE_CLIENT="4.2.1", FAKE_LATEST="5.0.0")
+        summary = self.run_check("--python", str(self.fake_python), expected=1,
+                                 FAKE_CLI="5.1.1", FAKE_CLIENT="5.1.1", FAKE_LATEST="5.1.1")
         [action] = summary["actions"]
         self.assertIsNone(action["command"])
         self.assertEqual(
-            action["blocked"], "no release of aidp-cli 5.1.0 or later is published for both packages"
+            action["blocked"], "no release of aidp-cli 5.2.0 or later is published for both packages"
         )
 
     def test_version_problems_alone_are_an_upgrade(self) -> None:
@@ -742,6 +746,32 @@ class CheckPrerequisitesTest(unittest.TestCase):
                 summary = self.run_check("--skip-latest")
                 self.assertEqual(summary["prerequisites"]["aidp_cli"]["path"], str(self.bin_dir / "aidp"))
                 self.assertEqual(summary["prerequisites"]["aidp_cli"]["source"], "aidp")
+
+    def test_saved_cli_below_minimum_blocks_and_offers_guided_upgrade(self) -> None:
+        self.install_aidp()  # The PATH candidate reports 5.2.1.
+        saved = Path(self.temp_dir.name) / "saved-aidp"
+        saved_python = saved.with_name("saved-python")
+        _executable(saved, "#!/bin/sh\necho 5.1.1\n")
+        _executable(saved_python, '#!/bin/sh\nFAKE_CLIENT=5.1.1 exec %s "$@"\n'
+                    % shlex.quote(str(self.fake_python)))
+        self.remember(saved, saved_python)
+        summary = self.run_check("--check-latest", expected=1)
+        self.assertEqual(summary["blocking"], ["aidp_cli"])
+        aidp_cli = summary["prerequisites"]["aidp_cli"]
+        self.assertEqual(aidp_cli["source"], "context")
+        self.assertEqual(aidp_cli["path"], str(saved))
+        self.assertEqual(aidp_cli["status"], "invalid")
+        self.assertEqual(aidp_cli["version"], "5.1.1")
+        self.assertEqual(aidp_cli["detail"], "aidp-cli 5.2.0 or later is required")
+        [action] = summary["actions"]
+        self.assertEqual(action["kind"], "install_aidp_packages")
+        self.assertEqual(action["target_version"], "5.2.1")
+        self.assertIn("aidp-cli 5.2.0 or later is required; 5.1.1 is installed", action["reasons"])
+        self.assertEqual(
+            without_path(action["command"]),
+            trusted("%s -m pip install --upgrade aidp-python-client==5.2.1 aidp-cli==5.2.1"
+                    % shlex.quote(str(saved_python))),
+        )
 
     def test_failed_saved_package_probe_blocks_validation_without_claiming_packages_missing(self) -> None:
         self.install_aidp()

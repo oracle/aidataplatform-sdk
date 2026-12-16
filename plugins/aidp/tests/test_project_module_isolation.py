@@ -96,12 +96,12 @@ class ProjectModuleIsolationTests(unittest.TestCase):
                 module = load(host)
                 facts = {'python': '3.13.17', 'virtualenv': False, 'pip': True, 'ensurepip': True,
                          'externally_managed': True,
-                         'packages': {'aidp-cli': '5.1.0', 'aidp-python-client': '5.1.0'}}
-                index = {'latest': '5.1.1', 'available': ['5.1.1']}
+                         'packages': {'aidp-cli': '5.2.0', 'aidp-python-client': '5.2.0'}}
+                index = {'latest': '5.2.1', 'available': ['5.2.1']}
                 aidp = os.path.join(os.path.dirname(sys.executable), module.AIDP_EXE)
                 with mock.patch.object(module, '_read_context', return_value=({'schemaVersion': 2}, None)), \
                      mock.patch.object(module, '_select_cli', return_value=(
-                         {'status': 'installed', 'version': '5.1.0', 'path': aidp}, sys.executable, 'path',
+                         {'status': 'installed', 'version': '5.2.0', 'path': aidp}, sys.executable, 'path',
                          {sys.executable: (facts, None)})), \
                      mock.patch.object(module, '_tool', return_value={
                          'status': 'installed', 'version': '3.96.0', 'path': '/opt/tools/oci',
@@ -263,7 +263,7 @@ class ProjectModuleIsolationTests(unittest.TestCase):
         module = load('codex')
         facts = {'python': '3.13.17', 'virtualenv': False, 'pip': True,
                  'ensurepip': True, 'packages': {'aidp-cli': None, 'aidp-python-client': None}}
-        index = {'latest': '5.1.1', 'available': ['5.1.1']}
+        index = {'latest': '5.2.1', 'available': ['5.2.1']}
         with tempfile.TemporaryDirectory() as directory:
             previous = os.getcwd()
             os.chdir(directory)

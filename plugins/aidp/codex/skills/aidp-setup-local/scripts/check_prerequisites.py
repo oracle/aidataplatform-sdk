@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 MIN_PYTHON = (3, 9)
-MIN_AIDP_CLI = "5.1.0"
+MIN_AIDP_CLI = "5.2.0"
 CLI_PACKAGE = "aidp-cli"
 CLIENT_PACKAGE = "aidp-python-client"
 PACKAGES = (CLI_PACKAGE, CLIENT_PACKAGE)
