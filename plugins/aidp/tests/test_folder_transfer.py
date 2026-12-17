@@ -51,12 +51,15 @@ class FolderTransferTests(unittest.TestCase):
                     self.assertEqual(upload.call_args.args[0],PAR)
                     wait.assert_called_once()
 
+    @unittest.skipIf(os.name == "nt", "Automatic folder packaging requires directory descriptors")
     def test_folder_source_packages_contents_and_cleans_temporary_archive(self):
         with tempfile.TemporaryDirectory() as temp:
             folder=Path(temp)/'MyFolder';folder.mkdir()
             (folder/'.hidden').write_text('hidden')
             (folder/'file.txt').write_text('data')
             (folder/'empty').mkdir()
+            (folder/'nested').mkdir()
+            (folder/'nested'/'report.txt').write_text('report')
             for target in ['workspace','volume']:
                 captured=[]
                 args=self.arguments('upload',target,folder,'.')
@@ -64,13 +67,16 @@ class FolderTransferTests(unittest.TestCase):
                 def upload(url,archive,timeout):
                     captured.append(archive)
                     with zipfile.ZipFile(archive) as contents:
-                        self.assertEqual(set(contents.namelist()),{'.hidden','file.txt','empty/'})
+                        self.assertEqual(set(contents.namelist()), {'.hidden', 'file.txt', 'empty/',
+                                                                   'nested/', 'nested/report.txt'})
+                        self.assertEqual(contents.read('nested/report.txt'), b'report')
                     return 'etag',archive.stat().st_size
                 with patch.object(module,'api',side_effect=[{'operationKey':'job-folder','uploadUrl':PAR},{}]), patch.object(module,'put_archive',side_effect=upload), patch.object(module,'wait'), contextlib.redirect_stdout(io.StringIO()):
                     self.assertEqual(module.main(args),0)
                 self.assertFalse(captured[0].exists())
                 self.assertTrue((folder/'.hidden').exists())
 
+    @unittest.skipIf(os.name == "nt", "Automatic folder packaging requires directory descriptors")
     def test_folder_source_cleanup_on_failed_upload_and_no_retry(self):
         with tempfile.TemporaryDirectory() as temp:
             folder=Path(temp)/'MyFolder';folder.mkdir();(folder/'file').write_text('data')
@@ -94,12 +100,53 @@ class FolderTransferTests(unittest.TestCase):
             args[args.index('--sourcePath')]='--sourceZipPath'
             with patch.object(module,'api',side_effect=[{'operationKey':'job-archive','uploadUrl':PAR},{}]), patch.object(module,'put_archive',return_value=('etag',source.stat().st_size)),patch.object(module,'wait'),contextlib.redirect_stdout(io.StringIO()):
                 self.assertEqual(module.main(args),0)
+            if os.name == "nt":
+                return
             folder=Path(temp)/'folder';folder.mkdir();(folder/'link').symlink_to(source)
             args=self.arguments('upload','workspace',folder,'.')
             args[args.index('--sourcePath')]='--sourceFolderPath'
             with patch.object(module,'api') as api,contextlib.redirect_stdout(io.StringIO()),contextlib.redirect_stderr(io.StringIO()):
                 self.assertEqual(module.main(args),1)
                 api.assert_not_called()
+
+    def test_folder_source_without_descriptor_support_stops_before_upload(self):
+        args = self.arguments('upload', 'workspace', 'folder', '.')
+        args[args.index('--sourcePath')] = '--sourceFolderPath'
+        with patch.object(module.os, 'supports_fd', set()), patch.object(module, 'api') as api, \
+                contextlib.redirect_stderr(io.StringIO()) as error:
+            self.assertEqual(module.main(args), 1)
+        self.assertIn('--sourceZipPath', error.getvalue())
+        api.assert_not_called()
+
+    @unittest.skipIf(os.name == "nt", "Automatic folder packaging requires directory descriptors")
+    def test_folder_source_streams_members_and_excludes_staging(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            (folder / 'report.txt').write_bytes(b'report')
+            args = SimpleNamespace(sourceFolderPath=temp)
+            with patch.object(module.tempfile, 'tempdir', temp), \
+                    patch.object(zipfile.ZipFile, 'write', side_effect=AssertionError('pathname reopen')), \
+                    module.upload_source(args) as archive, zipfile.ZipFile(archive) as contents:
+                self.assertEqual(contents.namelist(), ['report.txt'])
+                self.assertEqual(contents.read('report.txt'), b'report')
+
+    @unittest.skipIf(os.name == "nt", "Automatic folder packaging requires directory descriptors")
+    def test_folder_source_rejects_an_entry_with_a_changed_identity(self):
+        with tempfile.TemporaryDirectory() as temp:
+            folder = Path(temp)
+            report = folder / 'report.txt'
+            report.write_bytes(b'report')
+            report_info = report.stat()
+            same_file = os.path.samestat
+            args = self.arguments('upload', 'workspace', folder, '.')
+            args[args.index('--sourcePath')] = '--sourceFolderPath'
+            with patch.object(module.os.path, 'samestat',
+                              side_effect=lambda left, right: not same_file(left, report_info) and same_file(left, right)), \
+                    patch.object(module, 'api') as api, contextlib.redirect_stdout(io.StringIO()), \
+                    contextlib.redirect_stderr(io.StringIO()) as error:
+                self.assertEqual(module.main(args), 1)
+            self.assertIn('contents changed', error.getvalue())
+            api.assert_not_called()
 
     def test_download_both_targets_waits_before_get(self):
         with tempfile.TemporaryDirectory() as temp:

@@ -44,8 +44,7 @@ Compare the validated path with `context.ociCli.path` and write only when new or
 changed, independently of AIDP target/authentication validation. Save no version,
 credentials or token contents. Each new session revalidates the saved executable
 with `--version`; a working saved path skips OCI PATH discovery and other OCI
-version probes. Use the returned session PATH adjustment for child commands,
-preserving the validated OCI executable if another directory would shadow it. Stale or failing paths fall back to normal discovery. An
+version probes. Use setup’s verified PATH prefix for child commands. Stale or failing paths fall back to normal discovery. An
 explicit prerequisite-checker `--oci <path>` overrides the saved selection.
 Existing schema-2 contexts without `ociCli` remain valid. Codex and Claude share
 this per-user context when configured with the same context path.

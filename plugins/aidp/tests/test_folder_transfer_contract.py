@@ -6,6 +6,7 @@ import contextlib
 from contextlib import contextmanager
 import importlib.util
 import io
+import os
 from pathlib import Path
 import shutil
 import subprocess
@@ -113,9 +114,20 @@ class FolderTransferContractTests(unittest.TestCase):
 
                     common = ["--aidpOCID", "instance", "--" + target + "Key", "target",
                               "--region", "region", "--destPath", str(root / "download")]
-                    with patch.object(helper, "api", side_effect=api), \
-                            patch.object(helper, "put_archive", return_value=("etag", archive.stat().st_size)), \
+                    with patch.object(helper, "api", side_effect=api) as call_api, \
+                            patch.object(helper, "put_archive", return_value=("etag", archive.stat().st_size)) as upload, \
                             patch.object(helper, "get_archive"), contextlib.redirect_stdout(io.StringIO()):
+                        # Use the real platform check on Windows. Exercise the same
+                        # fallback on POSIX by withholding directory descriptors.
+                        platform = (contextlib.nullcontext() if os.name == "nt"
+                                    else patch.object(helper.os, "supports_fd", set()))
+                        with platform, contextlib.redirect_stderr(io.StringIO()) as error, \
+                                patch.object(helper, "open_upload_directory") as open_directory:
+                            self.assertEqual(helper.main(["upload", *common, "--sourceFolderPath", str(root)]), 1)
+                        self.assertIn("--sourceZipPath", error.getvalue())
+                        open_directory.assert_not_called()
+                        call_api.assert_not_called()
+                        upload.assert_not_called()
                         self.assertEqual(helper.main(["upload", *common, "--sourceZipPath", str(archive)]), 0)
                         self.assertEqual(helper.main(["download", *common, "--sourcePath", "folder"]), 0)
                     self.assertEqual([call[0][0] for call in events], [group, group, "async-operations", group, "async-operations"])

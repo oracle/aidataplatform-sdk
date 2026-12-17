@@ -23,12 +23,15 @@ commands in PowerShell without translating them to cmd.exe or a POSIX shell.
 
 When the command tool already runs PowerShell, pass the command text directly to that session. Do not nest another `pwsh.exe -Command` or `powershell.exe -Command`, or construct another layer of escaped/encoded command text. Let the host select the shell. Use `&` with the quoted executable path and pass arguments separately as shown above; apply environment assignments in the same invocation.
 
-Only when the checker requires a PATH adjustment, prepend its `path_hint` for
-each process invocation, with the Windows separator. Preserve the selected OCI
-executable if this would shadow it. Do not modify shell startup files.
+Apply setup’s verified PATH prefix to the invocation’s current PATH. Keep the assignment
+in the same tool call as the command. Pass checked absolute executable paths
+to Python helpers: use `prerequisites.aidp_cli.path` with `--aidp` for folder
+transfers or as the executable after `--` for protected AIDP commands. Use
+`prerequisites.oci_cli.path` with `--oci` for OCI helpers, including instance
+name lookup, token validation, identity lookup, and wallet download.
 
 ```powershell
-$env:PATH = 'C:\Users\User\.aidp-venv\Scripts' + [IO.Path]::PathSeparator + $env:PATH
+$env:PATH = '<actual_aidp_dir_path>;<actual_oci_dir_path>;' + $env:PATH
 $env:AIDP_CLI_STRICT_URL_ENCODING = 'true'
 & 'C:\Users\User\.aidp-venv\Scripts\aidp.exe' <existing arguments>
 ```

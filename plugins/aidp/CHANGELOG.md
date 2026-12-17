@@ -8,7 +8,7 @@ These notes cover the AIDP plugins for AI assistants. Plugin versions are
 independent of the AIDP SDK and CLI versions, which are documented in the
 [project changelog](../../CHANGELOG.md).
 
-## 1.0.0 - 2026-11-09
+## 1.0.0 - 2026-12-16
 
 The first stable release brings guided setup and everyday AIDP operations to
 Codex and Claude Code.
@@ -45,6 +45,6 @@ Codex and Claude Code.
 - Have access to an AIDP instance and an Oracle Cloud account with permission
   to perform the requested operations.
 - The plugin operates through the Python AIDP CLI and SDK. Setup requires Python
-  3.9 or later, pip, OCI CLI, AIDP CLI 5.1.0 or later, and a matching Python SDK
+  3.9 or later, pip, OCI CLI, AIDP CLI 5.2.0 or later, and a matching Python SDK
   version. The guided setup checks these requirements and helps resolve gaps.
 - Windows workflows use PowerShell; macOS and Linux workflows use a POSIX shell.

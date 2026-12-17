@@ -11,6 +11,7 @@ import os
 import re
 import shutil
 import ssl
+import stat
 import subprocess
 import sys
 import tempfile
@@ -36,7 +37,7 @@ def parser():
     target.add_argument("--workspaceKey")
     target.add_argument("--volumeKey")
     source = p.add_mutually_exclusive_group(required=True)
-    source.add_argument("--sourcePath", help="Remote download folder; legacy archive upload alias")
+    source.add_argument("--sourcePath", help="Remote download folder; for upload, an alias for --sourceZipPath")
     source.add_argument("--sourceFolderPath", help="Local folder to ZIP and upload/extract")
     source.add_argument("--sourceZipPath", help="Existing .zip archive (.aidp also supported for workspace)")
     p.add_argument("--destPath", required=True)
@@ -245,37 +246,81 @@ def get_archive(url, destination, timeout):
 
 
 @contextmanager
+def open_upload_directory(folder):
+    flags = os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW
+    parts = folder.parts[1:]
+    directory = os.open(folder.anchor, flags)
+    try:
+        # Only recognize the standard root-managed macOS aliases.
+        if sys.platform == "darwin" and parts[0] in {"etc", "tmp", "var"}:
+            try:
+                target = os.readlink(parts[0], dir_fd=directory)
+            except OSError:
+                target = None
+            if target in {f"private/{parts[0]}", f"/private/{parts[0]}"}:
+                parts = ("private", *parts)
+        for name in parts:
+            child = os.open(name, flags, dir_fd=directory)
+            os.close(directory)
+            directory = child
+        yield directory
+    finally:
+        os.close(directory)
+
+
+def archive_directory(output, directory, staging, prefix=""):
+    for name in sorted(os.listdir(directory)):
+        relative = prefix + name
+        expected = os.stat(name, dir_fd=directory, follow_symlinks=False)
+        if stat.S_ISDIR(expected.st_mode):
+            if os.path.samestat(expected, staging):
+                continue
+            child = os.open(name, os.O_RDONLY | os.O_DIRECTORY | os.O_NOFOLLOW, dir_fd=directory)
+            try:
+                if not os.path.samestat(expected, os.fstat(child)):
+                    raise TransferError("Folder contents changed during packaging; upload was not started.")
+                output.writestr(relative + "/", b"")
+                archive_directory(output, child, staging, relative + "/")
+            finally:
+                os.close(child)
+            continue
+        if not stat.S_ISREG(expected.st_mode):
+            raise TransferError("Folder contains a symlink or unsupported non-regular file.")
+        fd = os.open(name, os.O_RDONLY | os.O_NOFOLLOW | os.O_NONBLOCK, dir_fd=directory)
+        try:
+            actual = os.fstat(fd)
+            if not stat.S_ISREG(actual.st_mode) or not os.path.samestat(expected, actual):
+                raise TransferError("Folder contents changed during packaging; upload was not started.")
+            entry = zipfile.ZipInfo(relative, time.localtime(actual.st_mtime)[:6])
+            entry.compress_type = output.compression
+            entry.external_attr = (actual.st_mode & 0xFFFF) << 16
+            entry.file_size = actual.st_size
+            with os.fdopen(fd, "rb", closefd=False) as stream, output.open(entry, "w") as member:
+                shutil.copyfileobj(stream, member, length=1024 * 1024)
+        finally:
+            os.close(fd)
+
+
+@contextmanager
 def upload_source(args):
     if args.sourceFolderPath:
-        folder = Path(args.sourceFolderPath).expanduser()
-        if folder.is_symlink() or not folder.is_dir():
-            raise TransferError("sourceFolderPath must be a local directory, not a symlink.")
-        folder = folder.resolve()
-        if not folder.name:
-            raise TransferError("Uploading the filesystem root as a folder is not supported.")
+        if (os.name == "nt" or not all(hasattr(os, flag) for flag in ("O_NOFOLLOW", "O_DIRECTORY", "O_NONBLOCK"))
+                or os.open not in os.supports_dir_fd or os.stat not in os.supports_dir_fd
+                or os.listdir not in os.supports_fd):
+            raise TransferError("Automatic folder packaging is unavailable on this platform; use --sourceZipPath.")
+        folder = Path(args.sourceFolderPath).expanduser().absolute()
+        if not folder.name or ".." in folder.parts:
+            raise TransferError("Choose a local source directory other than the filesystem root, without '..' components.")
         with tempfile.TemporaryDirectory(prefix="aidp-folder-upload-") as staging:
-            staging_path = Path(staging).resolve()
+            staging_path = Path(staging)
             archive = staging_path / (folder.name + ".zip")
             print("Creating temporary ZIP from folder contents", flush=True)
-            def unreadable_folder(error):
-                raise TransferError("Cannot read all folder contents; upload was not started.")
-
-            with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as output:
-                for directory, dirs, files in os.walk(folder, followlinks=False, onerror=unreadable_folder):
-                    current = Path(directory)
-                    # Avoid including the staging archive when the source contains /tmp.
-                    dirs[:] = sorted(d for d in dirs if (current / d).resolve() != staging_path)
-                    for name in dirs + sorted(files):
-                        path = current / name
-                        if path.is_symlink():
-                            raise TransferError("Folder contains a symlink; symbolic links are not supported.")
-                        relative = path.relative_to(folder).as_posix()
-                        if path.is_dir():
-                            output.writestr(relative + "/", b"")
-                        elif path.is_file():
-                            output.write(path, relative)
-                        else:
-                            raise TransferError("Folder contains an unsupported non-regular file.")
+            try:
+                with open_upload_directory(folder) as directory:
+                    with zipfile.ZipFile(archive, "w", zipfile.ZIP_DEFLATED) as output:
+                        archive_directory(output, directory, staging_path.stat())
+            except OSError:
+                raise TransferError("Cannot safely read all folder contents; upload was not started.") from None
             yield archive
         return
     source = Path(args.sourceZipPath or args.sourcePath).expanduser().resolve()

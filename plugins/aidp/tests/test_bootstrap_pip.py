@@ -41,12 +41,12 @@ class BootstrapPipTests(unittest.TestCase):
                 saved = os.path.abspath('saved-environment/python.exe')
                 cli = os.path.abspath('saved-environment/aidp.exe')
                 facts = {'python': '3.13.17', 'virtualenv': True, 'pip': True, 'ensurepip': True,
-                         'packages': {'aidp-cli': '5.1.1', 'aidp-python-client': '5.1.1'}}
+                         'packages': {'aidp-cli': '5.2.1', 'aidp-python-client': '5.2.1'}}
                 context = {'schemaVersion': 2, 'pythonCli': {'path': cli, 'pythonPath': saved}}
-                index = {'latest': '5.1.1', 'available': ['5.1.1']}
+                index = {'latest': '5.2.1', 'available': ['5.2.1']}
                 with mock.patch.object(module, '_read_context', return_value=(context, None)), \
                      mock.patch.object(module, '_select_cli', return_value=(
-                         {'status': 'installed', 'path': cli, 'version': '5.1.1'},
+                         {'status': 'installed', 'path': cli, 'version': '5.2.1'},
                          saved, 'context', {saved: (facts, None)})) as selection, \
                      mock.patch.object(module, '_pip', side_effect=[
                          {'status': 'missing', 'detail': 'No module named pip'},

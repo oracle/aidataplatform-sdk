@@ -8,7 +8,7 @@ The helper keeps PAR URLs inside the process: CREATE → PUT → UPDATE → poll
 upload; create ZIP → poll → GET for download. It prints only progress, operation
 key, final paths, and URL-redacted error diagnostics. It neither modifies the GA CLI nor retries failed transfers.
 Use the session's validated authentication, profile, instance, and endpoint. Pass the session's authentication mode as `<auth_type>`, `security_token` or `api_key`; never assume `security_token`.
-Use setup’s session command environment. When either `prerequisites.aidp_cli.path_adjustment_required` or `prerequisites.oci_cli.path_adjustment_required` is true, prepend the `add_to_path` action’s `path_hint` to the helper process’s `PATH`; its child `aidp` calls inherit the selection. No separate CLI-path argument is needed.
+Apply setup’s verified PATH prefix to the helper process. On Windows, also pass the checked absolute `prerequisites.aidp_cli.path` via `--aidp`.
 `<skill_dir>` is the aidp-cli skill directory containing SKILL.md. In a restricted
 environment, obtain network access for the helper before running it; this covers
 both its AIDP CLI calls and Object Storage transfer.
@@ -44,9 +44,11 @@ python3 <skill_dir>/scripts/folder-transfer.py download \
 For automatic folder packaging, replace `--sourceZipPath /local/MyFolder.zip`
 with `--sourceFolderPath /local/MyFolder`. The helper ZIPs the folder's contents,
 including hidden files and empty subdirectories, without adding the enclosing
-folder. Temporary archives are removed after success or failure; symlinks are
-rejected. Supply exactly one source option. Download continues to use `--sourcePath`;
-the old upload `--sourcePath` remains an alias for an existing archive.
+folder. Temporary archives are removed after success or failure. The source path
+and contents must be free of symbolic links, apart from standard macOS system
+path aliases. On Windows, supply a prebuilt archive with `--sourceZipPath`.
+Supply exactly one source option. Download uses `--sourcePath`; for upload,
+`--sourcePath` is also accepted as an alias for `--sourceZipPath`.
 
 Upload `destPath` is the remote parent directory; `.` means root. Extraction adds
 the archive basename without its extension. Existing remote files are preserved

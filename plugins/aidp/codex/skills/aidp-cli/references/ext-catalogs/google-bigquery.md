@@ -5,11 +5,12 @@ Check the exact installed CLI version's reference documentation using the
 For new source-specific fields, also read
 [Additional properties](#additional-properties).
 
-Use source type `GOOGLE_BIGQUERY` and [the common protected workflow](common.md).
-Installed Python SDK/CLI `5.1.0.36.45595` includes this source in catalog create
-and test-connection models/help. Some repository SDK checkouts omit it; always
-check the installed CLI contract before concluding the connector is unsupported.
-The UI shows this connector only when its connector availability flag allows it.
+Use source type `GOOGLE_BIGQUERY` with [the common protected workflow](common.md)
+to create an external catalog or test its connection.
+
+Some repository SDK checkouts omit `GOOGLE_BIGQUERY`. Always check the installed
+CLI contract before concluding that the connector is unsupported. The UI shows
+the connector only when its availability flag is enabled for the target instance.
 
 ## Minimum inputs and discovery
 

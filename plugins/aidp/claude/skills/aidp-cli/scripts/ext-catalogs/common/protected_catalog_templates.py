@@ -10,7 +10,7 @@ import sys
 from urllib.parse import urlsplit
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
-from protected_aidp import MAX_TEMPLATE, ProtectedError, read_file, write_body_template
+from protected_aidp import KINDS, MAX_TEMPLATE, PROMPT_MARKER, ProtectedError, read_file, write_body_template
 
 TYPES = ("MYSQL", "DB2", "AZURE_SQLSERVER", "SNOWFLAKE", "GOOGLE_BIGQUERY",
          "SQLSERVER", "POSTGRESQL", "DATABRICKS_UNITY_CATALOG")
@@ -33,6 +33,30 @@ def boolean(config, name):
 
 def prompt(label, hidden=True, required=True):
     return "{" + ("invisible" if hidden else "visible") + "_prompt_input:" + ("required" if required else "optional") + ":" + label + "}"
+
+
+def copy_catalog_metadata(config, body):
+    metadata = []
+    if "description" in config:
+        description = config["description"]
+        if not isinstance(description, str):
+            raise ProtectedError("INVALID_CONFIG", "Description must be text.")
+        metadata.append(description)
+    if "properties" in config:
+        properties = config["properties"]
+        if not isinstance(properties, dict) or any(
+            not isinstance(key, str) or not isinstance(value, str)
+            for key, value in properties.items()
+        ):
+            raise ProtectedError("INVALID_CONFIG", "Catalog properties must be a public string-to-string object.")
+        metadata.extend(properties)
+        metadata.extend(properties.values())
+    for value in metadata:
+        if any("{" + kind + ":" in value for kind in KINDS) or PROMPT_MARKER.search(value) or "{aidp-secret-input" in value:
+            raise ProtectedError("INVALID_CONFIG", "Catalog metadata cannot contain protected placeholders.")
+    for field in ("description", "properties"):
+        if field in config:
+            body[field] = config[field]
 
 
 def template(source, operation, config):
@@ -99,15 +123,7 @@ def template(source, operation, config):
     body = {"sourceType": source, "connectionDetails": {"connectionProperties": props}}
     if operation == "create":
         body.update(displayName=text(config, "displayName"), catalogType="EXTERNAL")
-        if "description" in config:
-            if not isinstance(config["description"], str):
-                raise ProtectedError("INVALID_CONFIG", "Description must be text.")
-            body["description"] = config["description"]
-        if "properties" in config:
-            properties = config["properties"]
-            if not isinstance(properties, dict) or any(not isinstance(value, str) for value in properties.values()):
-                raise ProtectedError("INVALID_CONFIG", "Catalog properties must be a non-sensitive string-to-string object.")
-            body["properties"] = properties
+        copy_catalog_metadata(config, body)
     return body
 
 
@@ -163,15 +179,7 @@ def connector_template(source, operation, config):
     body = {"sourceType": source, "connectionDetails": {"connectionProperties": props}}
     if operation == "create":
         body.update(displayName=text(config, "displayName"), catalogType="EXTERNAL")
-        if "description" in config:
-            if not isinstance(config["description"], str):
-                raise ProtectedError("INVALID_CONFIG", "Description must be text.")
-            body["description"] = config["description"]
-        if "properties" in config:
-            properties = config["properties"]
-            if not isinstance(properties, dict) or any(not isinstance(value, str) for value in properties.values()):
-                raise ProtectedError("INVALID_CONFIG", "Catalog properties must be a public string-to-string object.")
-            body["properties"] = properties
+        copy_catalog_metadata(config, body)
         if "isTestConnectionEnabled" in config:
             body["isTestConnectionEnabled"] = boolean(config, "isTestConnectionEnabled")
     return body
@@ -202,14 +210,7 @@ def google_bigquery_template(operation, config):
     body = {"sourceType": "GOOGLE_BIGQUERY", "connectionDetails": {"connectionProperties": props}}
     if operation == "create":
         body.update(displayName=text(config, "displayName"), catalogType="EXTERNAL")
-        if "description" in config:
-            if not isinstance(config["description"], str):
-                raise ProtectedError("INVALID_CONFIG", "Description must be text.")
-            body["description"] = config["description"]
-        if "properties" in config:
-            if not isinstance(config["properties"], dict) or any(not isinstance(value, str) for value in config["properties"].values()):
-                raise ProtectedError("INVALID_CONFIG", "Catalog properties must be a non-sensitive string-to-string object.")
-            body["properties"] = config["properties"]
+        copy_catalog_metadata(config, body)
     return body
 
 

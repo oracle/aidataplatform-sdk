@@ -97,10 +97,7 @@ report the error and offer repair instead of silently installing a duplicate.
 Otherwise, follow the missing-prerequisite installation question in `SKILL.md`.
 
 Keep the validated path for the session and save it when new or changed through
-the [context helper](context-cli.md#record-successful-context). Apply the checker's
-scoped PATH prefix on each invocation when required; an earlier chat or tool
-call's PATH update is not assumed to persist. Preserve the validated OCI selection
-if another prepended directory would shadow it. Never edit global PATH or shell
+the [context helper](context-cli.md#record-successful-context). Apply setup’s verified PATH prefix to each OCI invocation. Never edit global PATH or shell
 startup files, recursively scan drives, or guess custom installation folders.
 
 On macOS/Linux, when Python and pip are available, installation into the active Python environment is acceptable:

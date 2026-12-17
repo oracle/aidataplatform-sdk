@@ -99,7 +99,7 @@ class OciContextTests(unittest.TestCase):
         saved = os.path.abspath('saved/oci')
         python = sys.executable
         facts = {'python': '3.13.17', 'virtualenv': True, 'pip': True, 'ensurepip': True,
-                 'packages': {'aidp-cli': '5.1.1', 'aidp-python-client': '5.1.1'}}
+                 'packages': {'aidp-cli': '5.2.1', 'aidp-python-client': '5.2.1'}}
         calls = []
 
         def tool(name, arguments, path=None, **kwargs):
@@ -108,7 +108,7 @@ class OciContextTests(unittest.TestCase):
 
         with mock.patch.object(module, '_read_context', return_value=({'schemaVersion': 2, 'ociCli': {'path': saved}}, None)), \
              mock.patch.object(module, '_select_cli', return_value=(
-                 {'status': 'installed', 'path': python, 'version': '5.1.1'}, python, 'context', {python: (facts, None)})), \
+                 {'status': 'installed', 'path': python, 'version': '5.2.1'}, python, 'context', {python: (facts, None)})), \
              mock.patch.object(module, '_pip', return_value={'status': 'installed', 'version': '26.2.2'}), \
              mock.patch.object(module, '_tool', side_effect=tool), \
              mock.patch.object(module.shutil, 'which', return_value=None):
@@ -122,7 +122,7 @@ class OciContextTests(unittest.TestCase):
         saved = os.path.abspath('saved/oci')
         python = sys.executable
         facts = {'python': '3.13.17', 'virtualenv': True, 'pip': True, 'ensurepip': True,
-                 'packages': {'aidp-cli': '5.1.1', 'aidp-python-client': '5.1.1'}}
+                 'packages': {'aidp-cli': '5.2.1', 'aidp-python-client': '5.2.1'}}
 
         def which(name):
             if name == 'aidp':
@@ -131,11 +131,11 @@ class OciContextTests(unittest.TestCase):
 
         with mock.patch.object(module, '_read_context', return_value=({'schemaVersion': 2, 'ociCli': {'path': saved}}, None)), \
              mock.patch.object(module, '_select_cli', return_value=(
-                 {'status': 'installed', 'path': python, 'version': '5.1.1'}, python, 'context', {python: (facts, None)})), \
+                 {'status': 'installed', 'path': python, 'version': '5.2.1'}, python, 'context', {python: (facts, None)})), \
              mock.patch.object(module, '_pip', return_value={'status': 'installed', 'version': '26.2.2'}), \
              mock.patch.object(module, '_executable_file', return_value=True), \
              mock.patch.object(module, '_tool', return_value={'status': 'installed', 'path': saved, 'version': '3.96.0'}) as tool, \
-             mock.patch.object(module.shutil, 'which', side_effect=which):
+             mock.patch.object(module, '_which', side_effect=which):
             summary = module.check(True, 20)
         self.assertTrue(summary['ok'])
         self.assertEqual(summary['prerequisites']['oci_cli']['path'], saved)

@@ -18,7 +18,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 
 MIN_PYTHON = (3, 9)
-MIN_AIDP_CLI = "5.1.0"
+MIN_AIDP_CLI = "5.2.0"
 CLI_PACKAGE = "aidp-cli"
 CLIENT_PACKAGE = "aidp-python-client"
 PACKAGES = (CLI_PACKAGE, CLIENT_PACKAGE)
@@ -33,6 +33,9 @@ AIDP_EXE = "aidp.exe" if WINDOWS else "aidp"
 OCI_EXE = "oci.exe" if WINDOWS else "oci"
 PYTHON_EXE = "python.exe" if WINDOWS else "python"
 VENV_DIR = os.path.join(os.path.expanduser("~"), ".aidp-venv")
+TRUSTED_DIRECTORY = os.path.dirname(os.path.realpath(__file__))
+PYTHON_PATH_OVERRIDES = ("PYTHONPATH", "PYTHONHOME")
+POWERSHELL_CHECK_EXIT = "if (-not $?) { if ($LASTEXITCODE) { exit $LASTEXITCODE }; exit 1 }"
 
 VERSION_RE = re.compile(r"(?<![\w.])(\d+(?:\.\d+)+[A-Za-z0-9.+-]*)")
 RELEASE_RE = re.compile(r"^(\d+(?:\.\d+)*)")
@@ -137,8 +140,43 @@ def _parser():
     return parser
 
 
+def _absolute_path(path):
+    # A Windows path rooted on the current drive is not fully qualified.
+    return os.path.isabs(path) and (os.name != "nt" or bool(os.path.splitdrive(path)[0]))
+
+
+def _path_directories():
+    return [directory for directory in os.get_exec_path() if _absolute_path(directory)]
+
+
+def _which(name):
+    if os.path.dirname(name):
+        return name if _absolute_path(name) and _executable_file(name) else None
+    directories = _path_directories()
+    if WINDOWS:
+        # Look up exact candidates ourselves. shutil.which can search the current
+        # directory for a bare name or append another PATHEXT suffix to a path.
+        extensions = [ext for ext in (os.environ.get("PATHEXT") or ".COM;.EXE;.BAT;.CMD").split(";")
+                      if re.fullmatch(r"\.[a-zA-Z0-9]+", ext)]
+        if os.path.splitext(name)[1].casefold() in {ext.casefold() for ext in extensions}:
+            extensions = [""]
+        for directory in directories:
+            for extension in extensions:
+                path = os.path.join(directory, name + extension)
+                if _executable_file(path):
+                    return path
+        return None
+    return shutil.which(name, path=os.pathsep.join(directories)) if directories else None
+
+
 def _run(command, timeout):
+    # Keep the selected interpreter's path, including a virtualenv symlink.
+    if not _absolute_path(command[0]):
+        return None, "", "command must be selected by absolute path"
     environment = os.environ.copy()
+    for name in PYTHON_PATH_OVERRIDES:
+        environment.pop(name, None)
+    environment["PATH"] = os.pathsep.join(_path_directories())
     environment["PIP_DISABLE_PIP_VERSION_CHECK"] = "1"
     environment["PIP_NO_INPUT"] = "1"
     try:
@@ -149,6 +187,7 @@ def _run(command, timeout):
             text=True,
             timeout=timeout,
             env=environment,
+            cwd=TRUSTED_DIRECTORY,
         )
     except FileNotFoundError:
         return None, "", "command not found"
@@ -191,7 +230,7 @@ def _is_older(installed, latest, components=None):
 
 
 def _tool(name, arguments, path=None, timeout=VERSION_TIMEOUT_SECONDS):
-    path = path or shutil.which(name)
+    path = path or _which(name)
     if not path:
         return {"status": "missing"}
     returncode, stdout, stderr = _run([path] + list(arguments), timeout)
@@ -227,7 +266,7 @@ def _oci_cli(path_result, aidp_path, interpreter, venv_dir=None):
     """Retain the initial selection or discover bounded environment candidates."""
     if "path_adjustment_required" in path_result:
         return path_result
-    path_oci = shutil.which("oci")
+    path_oci = _which("oci")
 
     def selected(result):
         return dict(result, path_adjustment_required=(
@@ -309,7 +348,7 @@ def interpreter_from_script(script_path):
     candidate = parts[0]
     if os.path.basename(candidate) == "env":
         names = [part for part in parts[1:] if not part.startswith("-")]
-        candidate = shutil.which(names[0]) if names else None
+        candidate = _which(names[0]) if names else None
     elif os.path.basename(candidate) == "sh":
         # pip writes this form when the interpreter path is long or has spaces.
         match = SH_EXEC_RE.search(head)
@@ -364,7 +403,7 @@ def _shell(command):
 
 def _chain(first, second):
     if WINDOWS:
-        return first + "; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE }; " + second
+        return first + "; " + POWERSHELL_CHECK_EXIT + "; " + second
     return first + " && " + second
 
 
@@ -403,15 +442,47 @@ def _venv_command(interpreter, target, venv_dir=None):
         # Test at execution time because actions may precede preparation.
         literal_python = "'" + venv_python.replace("'", "''") + "'"
         return ("if (-not (Test-Path -LiteralPath " + literal_python + ")) { "
-                + create + "; if ($LASTEXITCODE -ne 0) { exit $LASTEXITCODE } }; " + install)
+                + create + "; " + POWERSHELL_CHECK_EXIT + " }; " + install)
     return _chain(create, install)
 
 
-def _pipx_command(target):
+def _pipx_command(target, pipx="pipx"):
     return _chain(
-        _shell(["pipx", "install", "--force", "%s==%s" % (CLI_PACKAGE, target)]),
-        _shell(["pipx", "inject", "aidp-cli", "%s==%s" % (CLIENT_PACKAGE, target)]),
+        _shell([pipx, "install", "--force", "%s==%s" % (CLI_PACKAGE, target)]),
+        _shell([pipx, "inject", "aidp-cli", "%s==%s" % (CLIENT_PACKAGE, target)]),
     )
+
+
+def _trusted(command):
+    """Make a generated installer command carry the checker's execution policy.
+
+    Python adds the working directory to the module search path for -m and -c,
+    so a project pip.py could otherwise run when the command is pasted into a
+    shell inside that project. Executables are already absolute, so changing
+    directory does not change which programs run. Child lookups by name, such
+    as an env shebang or a build tool, use the same absolute PATH directories
+    as the checker's own probes.
+    """
+    path = os.pathsep.join(_path_directories())
+    if WINDOWS:
+        directory = "'" + TRUSTED_DIRECTORY.replace("'", "''") + "'"
+        return ("$aidpSavedPythonPath = $env:PYTHONPATH; $aidpSavedPythonHome = $env:PYTHONHOME; "
+                "$aidpSavedPath = $env:PATH; "
+                # A failed Push-Location is non-terminating by default and would
+                # leave the installer running in the caller's directory.
+                "try { Push-Location -LiteralPath " + directory + " -ErrorAction Stop } "
+                "catch { [Console]::Error.WriteLine('Cannot enter the trusted setup directory; nothing was installed.'); exit 1 }; "
+                "try { $env:PYTHONPATH = $null; $env:PYTHONHOME = $null; "
+                "$env:PATH = '" + path.replace("'", "''") + "'; " + command
+                # $? also catches a launch failure, which can leave
+                # $LASTEXITCODE unchanged. Exit still runs finally.
+                + "; " + POWERSHELL_CHECK_EXIT + " } finally { Pop-Location; "
+                "$env:PYTHONPATH = $aidpSavedPythonPath; $env:PYTHONHOME = $aidpSavedPythonHome; "
+                "$env:PATH = $aidpSavedPath }")
+    # A subshell keeps the caller's directory and environment unchanged; a
+    # failed cd stops it before anything runs.
+    return "(cd %s && unset %s && PATH=%s && %s)" % (
+        shlex.quote(TRUSTED_DIRECTORY), " ".join(PYTHON_PATH_OVERRIDES), shlex.quote(path), command)
 
 
 def _common_target(index):
@@ -507,7 +578,7 @@ def _select_cli(context, python=None, aidp=None, venv_dir=None):
 
     # A timed-out remembered executable must not consume fallback discovery's budget.
     deadline = time.monotonic() + VERSION_TIMEOUT_SECONDS
-    paths = [os.path.join(directory, AIDP_EXE) for directory in os.get_exec_path()]
+    paths = [os.path.join(directory, AIDP_EXE) for directory in _path_directories()]
     if venv_dir:
         paths.append(os.path.join(venv_dir, VENV_BIN, AIDP_EXE))
     paths.append(os.path.join(VENV_DIR, VENV_BIN, AIDP_EXE))
@@ -536,11 +607,13 @@ def _select_cli(context, python=None, aidp=None, venv_dir=None):
 
 
 def check(skip_latest, index_timeout, python=None, aidp=None, venv_dir=None, oci=None):
+    # Generated commands run from the trusted directory; anchor the caller's path first.
+    venv_dir = os.path.abspath(venv_dir) if venv_dir else None
     install_directory = venv_dir or VENV_DIR
     context, context_error = _read_context()
     if skip_latest is None:
         skip_latest = not _latest_due(context)
-    path_aidp = shutil.which("aidp")
+    path_aidp = _which("aidp")
     off_path_dir = None
     with ThreadPoolExecutor(max_workers=6) as pool:
         pip_future = pool.submit(_pip)
@@ -735,10 +808,10 @@ def check(skip_latest, index_timeout, python=None, aidp=None, venv_dir=None, oci
             {
                 "kind": "restore_pip",
                 "reasons": ["the Python that owns aidp has no pip"],
-                "command": _shell(
+                "command": _trusted(_shell(
                     [interpreter, "-m", "ensurepip", "--upgrade"]
                     + (["--user"] if user_install else [])
-                ),
+                )),
             }
         )
     if reasons:
@@ -775,21 +848,21 @@ def check(skip_latest, index_timeout, python=None, aidp=None, venv_dir=None, oci
             # environment built from the checker's own Python is the reliable path.
             venv_base = interpreter if owner_has_ensurepip else sys.executable
             action["install_method"] = "virtualenv"
-            action["command"] = _venv_command(venv_base, target, install_directory)
+            action["command"] = _trusted(_venv_command(venv_base, target, install_directory))
             action["path_hint"] = os.path.join(install_directory, VENV_BIN)
             action["verify_aidp"] = os.path.join(install_directory, VENV_BIN, AIDP_EXE)
-            alternative = _pipx_command(target) if shutil.which("pipx") else None
-            if alternative:
-                action["alternative_command"] = alternative
+            pipx = _which("pipx")
+            if pipx:
+                action["alternative_command"] = _trusted(_pipx_command(target, pipx))
             if managed_existing and owner_has_pip:
-                action["in_place_command"] = _upgrade_command(
+                action["in_place_command"] = _trusted(_upgrade_command(
                     interpreter, target, user_install, break_system_packages=True
-                )
+                ))
         else:
             action["install_method"] = "pip"
-            action["command"] = _upgrade_command(
+            action["command"] = _trusted(_upgrade_command(
                 interpreter, target, user_install, bootstrap_pip=not owner_has_pip
-            )
+            ))
         actions.append(action)
 
     required = ("python", "pip", "oci_cli", "aidp_cli", "aidp_python_client")

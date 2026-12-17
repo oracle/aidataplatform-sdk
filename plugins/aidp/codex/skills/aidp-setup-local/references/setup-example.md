@@ -6,11 +6,11 @@ User request:
 Set up the AIDP CLI on my machine.
 ```
 
-The agent first runs the prerequisite script with `--check-latest` for explicit setup. It reads context internally, reuses a saved CLI after `--version` only, or discovers and verifies a Python CLI when needed. It checks Python 3.9+, pip, OCI CLI, AIDP CLI 5.1.0+, and the AIDP Python client, and reports every result before changing the machine. If a required tool is missing, it asks whether the user will install it or wants the agent to do so. If the AIDP CLI and Python client versions do not match, or the AIDP CLI is older than the latest published release, and the check returns an upgrade command, the agent offers that upgrade, which moves both packages to the same version, before validation. When the check returns no command, because no matching release could be verified, the agent reports why it cannot upgrade and continues without the upgrade prompt.
+The agent first runs the prerequisite script with `--check-latest` for explicit setup. It reads context internally, reuses a saved CLI after `--version` only, or discovers and verifies a Python CLI when needed. It checks Python 3.9+, pip, OCI CLI, AIDP CLI 5.2.0+, and the AIDP Python client, and reports every result before changing the machine. If a required tool is missing, it asks whether the user will install it or wants the agent to do so. If the AIDP CLI and Python client versions do not match, or the AIDP CLI is older than the latest published release, and the check returns an upgrade command, the agent offers that upgrade, which moves both packages to the same version, before validation. When the check returns no command, because no matching release could be verified, the agent reports why it cannot upgrade and continues without the upgrade prompt.
 
 The agent finishes all planned installations and final prerequisite checks before asking for the instance OCID, endpoint, or authentication help. It retains volunteered details without asking again.
 
-After successful verification, the agent saves a changed Python CLI/interpreter selection through the context helper and applies scoped `PATH` only if the script reports it is required. Existing TypeScript installations remain intact. Only after all planned installations, upgrades, and download recovery finish and final prerequisite checks pass, the agent asks:
+After successful verification, the agent saves a changed Python CLI/interpreter selection through the context helper and builds and verifies the scoped PATH for subsequent CLI calls. Existing TypeScript installations remain intact. Only after all planned installations, upgrades, and download recovery finish and final prerequisite checks pass, the agent asks:
 
 ```text
 Prerequisites are ready.

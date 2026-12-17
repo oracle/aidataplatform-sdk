@@ -324,8 +324,9 @@ def main() -> int:
     )
     parser.add_argument("--profile", required=True)
     parser.add_argument("--target-region", required=True)
+    parser.add_argument("--oci", default="oci", help="OCI CLI executable path")
     args = parser.parse_args()
-    return validate(args.profile, args.target_region)
+    return validate(args.profile, args.target_region, args.oci)
 
 
 if __name__ == "__main__":

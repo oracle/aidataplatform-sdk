@@ -182,8 +182,52 @@ class PlatformSupportTests(unittest.TestCase):
             self.assertIn("& 'C:/Program Files/Python/python.exe'", command)
             self.assertIn("O''Brien", command)
             self.assertIn('Scripts', command)
-            self.assertIn('if ($LASTEXITCODE -ne 0)', command)
+            self.assertIn('if (-not $?)', command)
             self.assertNotIn('&&', command)
+
+    def test_windows_setup_lookup_uses_exact_suffixes_in_absolute_directories(self):
+        module = load('windows_setup_lookup', SETUP / 'check_prerequisites.py')
+        with tempfile.TemporaryDirectory() as directory:
+            tools = Path(directory)
+            def tool(name):
+                # Windows treats any file as executable; POSIX hosts need the mode bit.
+                (tools / name).touch()
+                (tools / name).chmod(0o755)
+
+            tool('oci.EXE.CMD')
+            tool('oci.CMD')
+            tool('python.EXE')
+            with patch.object(module, 'WINDOWS', True), patch.dict(os.environ, {
+                'PATH': os.pathsep.join(('.', 'relative-bin', directory)),
+                'PATHEXT': '.EXE;.CMD',
+            }):
+                self.assertEqual(module._which('oci'), str(tools / 'oci.CMD'))
+                self.assertEqual(module._which('python.EXE'), str(tools / 'python.EXE'))
+                tool('oci.EXE')
+                self.assertEqual(module._which('oci'), str(tools / 'oci.EXE'))
+
+    def test_setup_subprocesses_use_trusted_directory_and_environment(self):
+        module = load('setup_execution_environment', SETUP / 'check_prerequisites.py')
+        probe = [
+            sys.executable, '-c',
+            'import json, os; print(json.dumps([os.getcwd(), os.environ["PATH"], '
+            'os.getenv("PYTHONPATH"), os.getenv("PYTHONHOME"), os.getenv("PYTHONUSERBASE")]))',
+        ]
+        with tempfile.TemporaryDirectory() as directory:
+            absolute_path = str(Path(sys.executable).parent)
+            environment = {
+                'PATH': os.pathsep.join(('.', 'relative-bin', '', absolute_path)),
+                'PYTHONPATH': directory,
+                'PYTHONHOME': directory,
+                'PYTHONUSERBASE': directory,
+            }
+            with patch.dict(os.environ, environment):
+                code, stdout, stderr = module._run(probe, 30)
+            self.assertEqual(code, 0, stderr)
+            expected = [absolute_path, None, None, directory]
+            cwd, *actual = json.loads(stdout)
+            self.assertTrue(Path(cwd).samefile(SETUP))
+            self.assertEqual(actual, expected)
 
     def test_identity_local_ocid_and_tenancy_never_need_oci(self):
         module = load('portable_whoami', CLI / 'oci-whoami.py')

@@ -26,7 +26,7 @@ class InstallationLocationTests(unittest.TestCase):
     def fresh_check(self, module, **kwargs):
         facts = {'python': '3.13.17', 'virtualenv': False, 'pip': True,
                  'ensurepip': True, 'packages': {'aidp-cli': None, 'aidp-python-client': None}}
-        index = {'latest': '5.1.1', 'available': ['5.1.1']}
+        index = {'latest': '5.2.1', 'available': ['5.2.1']}
         with mock.patch.object(module, '_read_context', return_value=({'schemaVersion': 2}, None)), \
              mock.patch.object(module, '_select_cli', return_value=(
                  {'status': 'missing'}, sys.executable, 'option', {sys.executable: (facts, None)})), \
@@ -47,7 +47,7 @@ class InstallationLocationTests(unittest.TestCase):
             self.assertEqual(action['verify_aidp'], str(target / module.VENV_BIN / module.AIDP_EXE))
             self.assertEqual(action['path_hint'], str(target / module.VENV_BIN))
             self.assertIn(str(target), action['command'])
-            self.assertIn('aidp-cli==5.1.1', action['command'])
+            self.assertIn('aidp-cli==5.2.1', action['command'])
             self.assertFalse(target.exists(), 'The prerequisite checker must stay read-only')
 
     def test_omitted_destination_keeps_existing_default(self):
